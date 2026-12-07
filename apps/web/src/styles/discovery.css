@@ -89,7 +89,7 @@
 .color-sample-warm {color:#67462a;background:#ead0a0;}
 .color-sample-night {color:#ffe0a0;background:#183650;}
 .color-picker-panel :focus-visible {outline-color:var(--accent);}
-@media (max-width:600px) {.site-header:has(.save-button) {gap:8px;}.site-header:has(.save-button) .brand {font-size:.92rem;}.color-picker summary {min-width:44px;min-height:44px;}.site-header:has(.save-button) .color-picker-panel {right:-85px;}}
+@media (max-width:600px) {.site-header:has(.save-button) {gap:8px;}.site-header:has(.save-button) .brand-wordmark-main {font-size:1rem;}.site-header:has(.save-button) .brand-wordmark-sub {font-size:.55rem;}.color-picker summary {min-width:44px;min-height:44px;}.site-header:has(.save-button) .color-picker-panel {right:-85px;}}
 .saga-card .card-art {position:relative;}
 .saga-card .card-art img {position:absolute;inset:0;}
 .portal-art {object-position:70% 30%;}

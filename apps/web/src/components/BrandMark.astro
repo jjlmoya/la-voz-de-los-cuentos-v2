@@ -1,0 +1,6 @@
+---
+import { Image } from 'astro:assets';
+import emblem from '../../../../metadata/identidad/imagenes/emblema-voz-principal.webp';
+const { class: className = '' } = Astro.props;
+---
+<Image src={emblem} alt="" class:list={['brand-emblem', className]} widths={[48,96,144]} sizes="(max-width: 600px) 42px, 48px" format="webp" loading="eager"/>

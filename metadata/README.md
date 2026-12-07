@@ -16,6 +16,8 @@ El cargador deriva también los enlaces entrantes: permite consultar qué cuento
 
 Los estados editoriales `propuesta`, `borrador`, `pendiente` y `aprobado` se conservan para el trabajo del autor; no se muestran como avisos de prueba al público. Una producción pendiente no se presenta en la web como un botón o reproductor disponible.
 
+La identidad global de La Voz de los Cuentos está documentada en [`identidad/guia-visual.md`](identidad/guia-visual.md). Su emblema ilustrado maestro, compartido por la web, el audio y el vídeo, está en [`identidad/imagenes/emblema-voz-principal.webp`](identidad/imagenes/emblema-voz-principal.webp).
+
 ## Texto y libro ilustrado
 
 El texto vive una sola vez en `scenes[].blocks[]`. Cada bloque tiene un `id` y puede ser narración, diálogo con `speaker`, o indicación de sonido para la grabación del autor.

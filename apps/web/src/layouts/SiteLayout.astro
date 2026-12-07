@@ -1,6 +1,8 @@
 ---
 import { getImage } from 'astro:assets';
 import Icon from '../components/Icon.astro';
+import BrandMark from '../components/BrandMark.astro';
+import brandEmblem from '../../../../metadata/identidad/imagenes/emblema-voz-principal.webp';
 import readingRoom from '../theme/imagenes/biblioteca-nocturna.webp';
 import '../styles/book.css';
 import '../theme/tokens.css';
@@ -8,6 +10,7 @@ import '../styles/discovery.css';
 
 const { title, description, story, backHref = '/', immersive = false } = Astro.props;
 const backdrop = await getImage({ src: readingRoom, width: 1920, format: 'webp', quality: 85 });
+const brandFavicon = await getImage({ src: brandEmblem, width: 128, format: 'png' });
 const path = Astro.url.pathname;
 const links = [{ href: '/', label: 'Inicio' }, { href: '/cuentos/', label: 'Cuentos' }, { href: '/sagas/', label: 'Sagas' }, { href: '/mundos/', label: 'Mundos' }, { href: '/personajes/', label: 'Personajes' }];
 ---
@@ -20,7 +23,7 @@ const links = [{ href: '/', label: 'Inicio' }, { href: '/cuentos/', label: 'Cuen
     <meta name="theme-color" content="#102a43" />
     <slot name="head" />
     <title>{title} · La Voz de los Cuentos</title>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" href={brandFavicon.src} />
     <script is:inline>
       try {
         const preferences = JSON.parse(localStorage.getItem('cuentos:preferencias') || '{}');
@@ -31,7 +34,7 @@ const links = [{ href: '/', label: 'Inicio' }, { href: '/cuentos/', label: 'Cuen
   <body class:list={{ 'immersive-world': immersive }} data-story-id={story?.id} data-story-version={story?.version} style={`--reading-backdrop: url('${backdrop.src}')`}>
     <a class="skip-link" href={story ? '#lectura' : '#contenido'}>{story ? 'Ir al cuento' : 'Ir al contenido'}</a>
     {!immersive && <header class="site-header">
-      <a href="/" class="brand" aria-label="La Voz de los Cuentos, inicio"><span class="brand-mark"><Icon name="book" size={27} /></span><span>La Voz <em>de los</em> Cuentos</span></a>
+      <a href="/" class="brand" aria-label="La Voz de los Cuentos, inicio"><BrandMark/><span class="brand-wordmark"><span class="brand-wordmark-main">La <strong>Voz</strong></span><span class="brand-wordmark-sub">de los Cuentos</span></span></a>
       <nav class="main-nav" aria-label="Navegación principal">{links.map(link => <a aria-current={(link.href === '/' ? path === '/' : path.startsWith(link.href)) ? 'page' : undefined} class:list={{ active: link.href === '/' ? path === '/' : path.startsWith(link.href) }} href={link.href}>{link.label}</a>)}</nav>
       <details class="color-picker" data-color-picker>
         <summary aria-label="Cambiar los colores de la web" title="Colores"><span class="palette-preview" aria-hidden="true"><i></i><i></i><i></i></span></summary>
@@ -44,7 +47,7 @@ const links = [{ href: '/', label: 'Inicio' }, { href: '/cuentos/', label: 'Cuen
       {story && <button class="save-button" data-save aria-pressed="false"><Icon name="bookmark" size={18} /><span data-save-label>Guardar</span></button>}
     </header>}
     <main id="contenido"><slot /></main>
-    {!immersive && <footer class="site-footer"><a href="/" class="footer-brand"><Icon name="book" size={21} /> La Voz de los Cuentos</a><p>Historias para crecer. Mundos para volver.</p></footer>}
+    {!immersive && <footer class="site-footer"><a href="/" class="footer-brand"><BrandMark/><span class="footer-wordmark">La Voz de los Cuentos</span></a><p>Historias para crecer. Mundos para volver.</p></footer>}
     <slot name="overlays" />
     <script src="../scripts/theme.ts"></script>
   </body>

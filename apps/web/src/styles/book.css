@@ -45,9 +45,12 @@ button, a { touch-action: manipulation; }
   border-bottom: 1px solid var(--header-border);
   transition: color .22s, background-color .22s, border-color .22s;
 }
-.brand { display: flex; align-items: center; gap: 11px; font: 400 1.25rem var(--font-display); white-space: nowrap; }
-.brand em { font-size: .8em; }
-.brand-mark { color: var(--header-accent); }
+.brand { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; }
+.brand-emblem { width: 48px; height: 48px; flex: 0 0 48px; filter: drop-shadow(0 3px 0 #174b5033); }
+.brand-wordmark { display: flex; flex-direction: column; align-items: flex-start; color: var(--header-ink); font-family: var(--font-display); line-height: .96; }
+.brand-wordmark-main { font-size: 1.35rem; letter-spacing: -.025em; }
+.brand-wordmark-main strong { color: #c76149; font-weight: 400; }
+.brand-wordmark-sub { margin-top: 3px; font: 700 .68rem/1.1 var(--font-ui); letter-spacing: .09em; }
 .main-nav { display: flex; align-items: center; gap: 30px; color: var(--nav-ink); font-size: .9rem; }
 .main-nav a, .sidebar-links a { transition: color .18s, background-color .18s; }
 .main-nav a { position: relative; padding-block: 12px; }
@@ -173,8 +176,9 @@ h1 { font: 400 clamp(2.6rem, 4vw, 3.8rem)/1.15 var(--font-display); letter-spaci
 @media (max-width:600px) { .universe-section.story-world { width: 100%; margin: 48px auto; padding: 0 12px; }.story-world-atlas { margin-top: 8px; }.story-world-destination { top: calc(var(--place-y) - 8px); }.story-world-destination > img { width: 68px; }.story-world-place-label { padding: 8px 10px 10px; }.story-world-place-label > span { font-size: .45rem; }.story-world-enter { margin-top: 46px; font-size: 1rem; }.story-world-scene { padding-bottom: 0; } }
 
 .site-footer { padding: 30px 20px; color: var(--header-ink); background: var(--footer-bg); border-top: 1px solid var(--header-border); text-align: center; }
-.footer-brand { display: inline-flex; align-items: center; gap: 10px; font: 1rem var(--font-display); }
-.footer-brand svg { color: var(--header-accent); }
+.footer-brand { display: inline-flex; align-items: center; gap: 9px; font: 1rem var(--font-display); }
+.footer-brand .brand-emblem { width: 35px; height: 35px; flex-basis: 35px; }
+.footer-wordmark { color: var(--header-ink); }
 .site-footer p { margin: 12px 0; color: var(--nav-ink); font-size: .82rem; }
 
 .settings-dialog { width: min(420px, calc(100% - 32px)); padding: 28px; color: var(--site-ink); background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 24px 100px var(--book-shadow); }
@@ -336,8 +340,10 @@ body.focus-mode .book-toolbar { visibility: hidden; }
 }
 @media (max-width: 600px) {
   .site-header { min-height: 66px; gap: 10px; padding: 0 18px; }
-  .brand { gap: 8px; font-size: 1rem; }
-  .brand-mark svg { width: 23px; }
+  .brand { gap: 8px; }
+  .brand-emblem { width: 42px; height: 42px; flex-basis: 42px; }
+  .brand-wordmark-main { font-size: 1.15rem; }
+  .brand-wordmark-sub { font-size: .61rem; }
   .save-button { padding: 10px; border: 0; }
   .save-button span { display: none; }
   .story-opening { padding: 18px 20px 8px; }
