@@ -5,11 +5,14 @@ const { character } = Astro.props;
 const album = character.lifeAlbum;
 const months = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 ---
-{album && <section class="life-album" aria-label={`El álbum de ${character.title}`}>
+{album && <section class="life-album" data-life-album data-character={character.id} data-version={character.version} aria-label={`El álbum de ${character.title}`}>
   <div class="life-stages">{album.stages.map((stage, index) => {
     const art = illustration(stage.illustration);
     return <figure class:list={['life-stage',{'life-stage-current':index === album.stages.length - 1}]}>
-      <div class="life-stage-picture"><Image src={art.image} alt={art.entity.alt} widths={[240,480,720]} sizes="(max-width:600px) 28vw, 240px" format="webp" loading={index === album.stages.length - 1 ? 'eager' : 'lazy'}/></div>
+      <div class:list={['life-stage-picture',{'scratch-portrait':index!==album.stages.length-1}]} data-scratch-stage={index!==album.stages.length-1 ? stage.id : undefined}>
+        <Image src={art.image} alt={art.entity.alt} widths={[240,480,720]} sizes="(max-width:600px) 28vw, 240px" format="webp" loading={index === album.stages.length - 1 ? 'eager' : 'lazy'}/>
+        {index!==album.stages.length-1 && <><canvas class="scratch-coating" aria-hidden="true"></canvas><button class="scratch-keyboard" type="button" data-reveal-stage>Descubrir a {character.title} con {stage.age} años</button><span class="sr-only" data-scratch-announcement role="status"></span></>}
+      </div>
       <figcaption><span>{stage.age} años</span><p>{stage.label}</p></figcaption>
     </figure>;
   })}</div>
@@ -17,4 +20,6 @@ const months = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto
     <div class="birthday-keepsake"><div class="birthday-calendar" aria-hidden="true"><span>{months[album.birthday.month-1]}</span><strong>{album.birthday.day}</strong></div><div><h2>Mi cumpleaños</h2><p>{album.birthday.day} de {months[album.birthday.month-1]}</p></div></div>
     <div class="color-keepsake"><span class="favorite-paint" style={`--favorite-paint:${album.favoriteColor.hex}`} aria-hidden="true"></span><div><h2>Mi color favorito</h2><p>{album.favoriteColor.name}</p></div></div>
   </div>
+  <noscript><style>.scratch-portrait img{opacity:1!important}.scratch-coating,.scratch-prompt,.scratch-keyboard{display:none!important}</style></noscript>
+  <script src="../scripts/character-life-album.ts"></script>
 </section>}

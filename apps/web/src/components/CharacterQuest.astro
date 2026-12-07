@@ -1,0 +1,20 @@
+---
+const { character, kind, title, items, pageSize, celebration } = Astro.props;
+const colors = ['#f3c666','#a6d9cd','#edb4a1','#bfc1e9','#a9ce8d','#ecd29b'];
+---
+<section class:list={['character-quest',{'question-quest':Boolean(pageSize)}]} data-character-quest data-page-size={pageSize} data-storage-key={`cuentos:${kind}:${character.id}:${character.version}`} aria-labelledby={`quest-${kind}-title`}>
+  <header class="quest-heading"><h3 id={`quest-${kind}-title`}>{title}</h3><output data-quest-count>0 de {items.length}</output></header>
+  <ol class="quest-stars" aria-label={`Progreso de ${title.toLocaleLowerCase('es')}`}>{items.map(()=><li><span aria-hidden="true">✦</span></li>)}</ol>
+  <p class="sr-only" role="status" data-quest-progress></p>
+  <div class="quest-board">{items.map((item,index)=><div class="quest-slot" data-quest-slot data-active={!pageSize || index<pageSize ? '' : undefined} inert={Boolean(pageSize && index>=pageSize)}>
+    <button class="quest-card" type="button" data-discovery-id={item.id} data-card-title={item.label} style={`--secret-tint:${colors[index%colors.length]}`} aria-pressed="false" aria-label={`Descubrir: ${item.label}`}>
+      <span class="quest-card-turn">
+        <span class="quest-face quest-front" data-card-front><span class="quest-card-mark" data-card-mark aria-hidden="true">?</span><span class="quest-card-title">{item.label}</span><span class="quest-card-hint" data-card-hint>Dar la vuelta</span></span>
+        <span class="quest-face quest-back" data-card-back aria-hidden="true"><span class="quest-card-prize" aria-hidden="true">✦</span><span class="quest-card-answer" data-card-answer>{item.answer}</span><span class="quest-card-hint">Toca para volver</span></span>
+      </span>
+    </button>
+  </div>)}</div>
+  {pageSize && items.length>pageSize && <button class="quest-next" type="button" data-next-question>Más preguntas</button>}
+  <div class="quest-complete" data-quest-complete hidden><span aria-hidden="true">✦ ✦ ✦</span><h4>{celebration}</h4></div>
+  <noscript><ul>{items.map(item=><li><strong>{item.label}:</strong> {item.answer}</li>)}</ul></noscript>
+</section>

@@ -1,26 +1,13 @@
 ---
-import Icon from './Icon.astro';
+import CharacterQuest from './CharacterQuest.astro';
 const { character } = Astro.props;
 const notebook = character.notebook;
-const colors = ['#f3c666','#a6d9cd','#edb4a1','#bfc1e9','#a9ce8d','#ecd29b'];
-const questions = JSON.stringify(notebook?.questions ?? []).replaceAll('<', String.fromCharCode(92) + 'u003c');
+const discoveries = notebook?.facts.map(fact=>({id:fact.id,label:fact.label,answer:fact.value})) ?? [];
+const questions = notebook?.questions.map(question=>({id:question.id,label:question.question,answer:question.shortAnswer ?? question.answer})) ?? [];
 ---
-{notebook && <section class="character-notebook secret-game" data-secret-game data-character={character.id} data-version={character.version} aria-labelledby="notebook-title">
-  <header class="notebook-heading"><p class="eyebrow">EL CUADERNO DE {character.title.toLocaleUpperCase('es')}</p><h2 id="notebook-title">¿Encuentras mis secretos?</h2><p>Elige una tarjeta. ¡Cada descubrimiento es una estrella!</p></header>
-  <div class="secret-collection"><ol class="secret-stars" aria-label="Estrellas de descubrimientos">{notebook.facts.map(() => <li><span aria-hidden="true">✦</span></li>)}</ol><p class="sr-only" role="status" data-secret-progress></p></div>
-  <div class="secret-board">{notebook.facts.map((fact,index) => <button class="secret-door" style={`--secret-tint:${colors[index % colors.length]}`} type="button" data-secret-id={fact.id} data-secret-title={fact.label} data-secret-answer={fact.value} aria-haspopup="dialog">
-    <span class="secret-door-mark" aria-hidden="true">?</span><span class="secret-door-title">{fact.label}</span><span class="secret-door-state" data-secret-state>Descúbrelo</span>
-  </button>)}</div>
-  <div class="secret-complete" data-secret-complete hidden><span aria-hidden="true">✦ ✦ ✦</span><h3>¡Tienes ojo de detective!</h3><p>{notebook.discoveryMessage ?? '¡Ya nos conocemos un poquito mejor!'}</p><button class="secret-replay" type="button" data-restart-secrets>Volver a jugar</button></div>
-  <button class="surprise-question" type="button" data-surprise-question aria-haspopup="dialog"><span aria-hidden="true">?</span>Tengo una pregunta</button>
-  <dialog class="secret-discovery" data-secret-dialog aria-labelledby={`${character.slug}-secret-title`} aria-describedby={`${character.slug}-secret-answer`}>
-    <button class="secret-dialog-close" type="button" data-close-secret aria-label="Cerrar descubrimiento"><Icon name="close" size={24}/></button>
-    <div class="secret-sparkles" aria-hidden="true">{Array.from({length:8},(_,index)=><span style={`--spark:${index}`}>✦</span>)}</div>
-    <span class="secret-reward" data-secret-reward aria-hidden="true">✦</span><p class="secret-dialog-caption" data-secret-caption>¡Un secreto descubierto!</p>
-    <h3 id={`${character.slug}-secret-title`} data-discovery-title></h3><p id={`${character.slug}-secret-answer`} data-discovery-answer></p>
-    <button class="keep-exploring" type="button" data-close-secret>Seguir jugando</button>
-  </dialog>
-  <script type="application/json" data-secret-questions set:html={questions}/>
-  <noscript><ul>{notebook.facts.map(fact=><li><strong>{fact.label}:</strong> {fact.value}</li>)}</ul></noscript>
+{notebook && <section class="character-notebook" aria-labelledby="notebook-title">
+  <header class="notebook-heading"><p class="eyebrow">EL CUADERNO DE {character.title.toLocaleUpperCase('es')}</p><h2 id="notebook-title">Vamos a curiosear</h2><p>Da la vuelta a las tarjetas. ¡Hay dos colecciones por descubrir!</p></header>
+  <CharacterQuest character={character} kind="secretos" title="Descubrimientos" items={discoveries} celebration="¡Tienes ojo de detective!"/>
+  <CharacterQuest character={character} kind="preguntas" title="Preguntas curiosas" items={questions} pageSize={4} celebration="¡Has descubierto todas mis respuestas!"/>
   <script src="../scripts/character-notebook.ts"></script>
 </section>}
