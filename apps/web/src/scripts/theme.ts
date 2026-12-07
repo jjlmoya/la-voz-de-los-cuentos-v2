@@ -28,6 +28,23 @@ document.querySelectorAll<HTMLButtonElement>('[data-theme-choice]').forEach(butt
     if (!theme) return;
     try { localStorage.setItem(preferenceKey, JSON.stringify({ ...latest, theme })); } catch {}
     applyTheme();
+    const picker = button.closest<HTMLDetailsElement>('[data-color-picker]');
+    if (picker) {
+      picker.open = false;
+      picker.querySelector<HTMLElement>('summary')?.focus();
+    }
+  });
+});
+document.addEventListener('click', event => {
+  document.querySelectorAll<HTMLDetailsElement>('[data-color-picker][open]').forEach(picker => {
+    if (event.target instanceof Node && !picker.contains(event.target)) picker.open = false;
+  });
+});
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape') return;
+  document.querySelectorAll<HTMLDetailsElement>('[data-color-picker][open]').forEach(picker => {
+    picker.open = false;
+    picker.querySelector<HTMLElement>('summary')?.focus();
   });
 });
 window.addEventListener('storage', event => { if (event.key === preferenceKey) applyTheme(); });

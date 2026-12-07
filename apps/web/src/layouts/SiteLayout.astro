@@ -33,11 +33,18 @@ const links = [{ href: '/', label: 'Inicio' }, { href: '/cuentos/', label: 'Cuen
     {!immersive && <header class="site-header">
       <a href="/" class="brand" aria-label="La Voz de los Cuentos, inicio"><span class="brand-mark"><Icon name="book" size={27} /></span><span>La Voz <em>de los</em> Cuentos</span></a>
       <nav class="main-nav" aria-label="Navegación principal">{links.map(link => <a aria-current={(link.href === '/' ? path === '/' : path.startsWith(link.href)) ? 'page' : undefined} class:list={{ active: link.href === '/' ? path === '/' : path.startsWith(link.href) }} href={link.href}>{link.label}</a>)}</nav>
+      <details class="color-picker" data-color-picker>
+        <summary aria-label="Cambiar los colores de la web" title="Colores"><span class="palette-preview" aria-hidden="true"><i></i><i></i><i></i></span></summary>
+        <div class="color-picker-panel" role="group" aria-label="Colores de toda la web">
+          <button data-theme-choice="light" aria-label="Blanco: luz de día" aria-pressed="true" title="Luz de día"><span class="color-sample color-sample-day"><Icon name="sun" size={25}/></span><span>Día</span></button>
+          <button data-theme-choice="warm" aria-label="Sepia: papel cálido" aria-pressed="false" title="Papel cálido"><span class="color-sample color-sample-warm"><Icon name="book" size={25}/></span><span>Papel</span></button>
+          <button data-theme-choice="dark" aria-label="Oscuro: noche" aria-pressed="false" title="Noche"><span class="color-sample color-sample-night"><Icon name="moon" size={25}/></span><span>Noche</span></button>
+        </div>
+      </details>
       {story && <button class="save-button" data-save aria-pressed="false"><Icon name="bookmark" size={18} /><span data-save-label>Guardar</span></button>}
     </header>}
     <main id="contenido"><slot /></main>
     {!immersive && <footer class="site-footer"><a href="/" class="footer-brand"><Icon name="book" size={21} /> La Voz de los Cuentos</a><p>Historias para crecer. Mundos para volver.</p></footer>}
-    {!immersive && <div class="global-theme-bar"><span>Tu rincón, a tu manera</span><div role="group" aria-label="Tema de toda la web"><button data-theme-choice="light" aria-pressed="true">Blanco</button><button data-theme-choice="warm" aria-pressed="false">Sepia</button><button data-theme-choice="dark" aria-pressed="false">Oscuro</button></div></div>}
     <slot name="overlays" />
     <script src="../scripts/theme.ts"></script>
   </body>

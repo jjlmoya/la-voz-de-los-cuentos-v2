@@ -40,6 +40,7 @@
   --header-ink: #23384d;
   --header-border: #dce6e8;
   --nav-ink: #4e6275;
+  --header-accent: #286d70;
   --surface: #fffdf7;
   --surface-alt: #eaf1f3;
   --page: #fffdf7;
@@ -69,6 +70,7 @@
   --header-ink: #fff0d3;
   --header-border: #97764d;
   --nav-ink: #f1dfbf;
+  --header-accent: #ffe0a0;
   --surface: #fff2d6;
   --surface-alt: #ead7b0;
   --page: #fff5df;
@@ -98,6 +100,7 @@
   --header-ink: #fff0d3;
   --header-border: #d5b87566;
   --nav-ink: #e4d9c6;
+  --header-accent: #ebbf70;
   --surface: #20394f;
   --surface-alt: #18344b;
   --page: #253c52;

@@ -65,17 +65,31 @@
 .place-note {padding:30px;border-radius:20px;background:var(--surface);scroll-margin-top:25px;}
 .place-note h3 {font:1.6rem var(--font-display);margin:8px 0 16px;}
 .place-note > p:not(.eyebrow) {line-height:1.9;color:var(--muted);}
-.global-theme-bar {display:flex;justify-content:center;align-items:center;gap:20px;padding:0 20px 25px;background:var(--footer-bg);color:var(--muted);font-size:.8rem;flex-wrap:wrap;}
-.global-theme-bar > div {display:flex;gap:6px;}
-.global-theme-bar button {min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:24px;color:var(--site-ink);background:var(--surface);}
-.global-theme-bar button[aria-pressed='true'] {background:var(--accent-soft);border-color:var(--accent);color:var(--accent);}
-body.focus-reading .global-theme-bar {display:none;}
 @media (min-width:900px) {.main-nav {gap:24px;}}
 @media (max-width:900px) {.site-header {gap:12px;flex-wrap:wrap;padding:16px 5%;}.main-nav {order:3;flex:1 0 100%;justify-content:center;gap:24px;}.main-nav a {padding:8px 0;}.saga-opening {margin:24px;}.saga-opening-copy {padding:30px;}.saga-opening > img {min-height:480px;}.portal-hero {min-height:580px;}.portal-shade {background:linear-gradient(90deg,#102d3eeb,#14323c88 65%,#102d3e44);}.saga-card .card-copy {padding:28px;}}
-@media (max-width:600px) {.portal-hero {min-height:600px;align-items:flex-end;}.portal-art {object-position:63% center;}.portal-shade {background:linear-gradient(0deg,#102a3ff5,#133b4999 65%,#123d4833);}.portal-copy {padding:155px 24px 60px;}.portal-copy h1 {font-size:3.2rem;}.portal-copy > p:not(.eyebrow) {font-size:1.05rem;}.discovery-section {width:calc(100% - 36px);margin:45px auto;}.saga-card,.saga-opening {grid-template-columns:1fr;}.saga-card .card-art {min-height:0;aspect-ratio:16/10;}.card-copy,.saga-card .card-copy {padding:24px;}.invitation-panel {margin:45px 18px;padding:36px 22px;}.saga-opening {margin:20px 18px;}.saga-opening > img {min-height:0;max-height:390px;aspect-ratio:4/3;grid-row:1;}.saga-opening-copy {padding:28px 24px;}.discovery-heading {padding-top:40px;}.main-nav {gap:17px;font-size:.8rem;}.site-header .brand {font-size:1.05rem;}.site-header .save-button {padding:8px 12px;}.atlas-section {width:calc(100% - 24px);}.world-map {aspect-ratio:1000/680;}.map-landscape {object-fit:cover;}.map-building {width:42px;height:42px;}.map-place {min-width:70px;gap:3px;}.map-place-label {padding:5px 7px;font-size:.68rem;}.map-caption {font-size:.95rem;bottom:15px;left:15px;}.place-grid {grid-template-columns:1fr;}.global-theme-bar {gap:8px;}}
+@media (max-width:600px) {.portal-hero {min-height:600px;align-items:flex-end;}.portal-art {object-position:63% center;}.portal-shade {background:linear-gradient(0deg,#102a3ff5,#133b4999 65%,#123d4833);}.portal-copy {padding:155px 24px 60px;}.portal-copy h1 {font-size:3.2rem;}.portal-copy > p:not(.eyebrow) {font-size:1.05rem;}.discovery-section {width:calc(100% - 36px);margin:45px auto;}.saga-card,.saga-opening {grid-template-columns:1fr;}.saga-card .card-art {min-height:0;aspect-ratio:16/10;}.card-copy,.saga-card .card-copy {padding:24px;}.invitation-panel {margin:45px 18px;padding:36px 22px;}.saga-opening {margin:20px 18px;}.saga-opening > img {min-height:0;max-height:390px;aspect-ratio:4/3;grid-row:1;}.saga-opening-copy {padding:28px 24px;}.discovery-heading {padding-top:40px;}.main-nav {gap:17px;font-size:.8rem;}.site-header .brand {font-size:1.05rem;}.site-header .save-button {padding:8px 12px;}.atlas-section {width:calc(100% - 24px);}.world-map {aspect-ratio:1000/680;}.map-landscape {object-fit:cover;}.map-building {width:42px;height:42px;}.map-place {min-width:70px;gap:3px;}.map-place-label {padding:5px 7px;font-size:.68rem;}.map-caption {font-size:.95rem;bottom:15px;left:15px;}.place-grid {grid-template-columns:1fr;}}
 @media (prefers-reduced-motion:reduce) {.storybook-button,.card-art img,.map-place {transition:none;}}
 
 .site-header .main-nav {display:flex;}
+.color-picker {position:relative;flex-shrink:0;z-index:40;}
+.color-picker summary {display:flex;align-items:center;justify-content:center;min-width:48px;min-height:48px;border-radius:50%;cursor:pointer;list-style:none;}
+.color-picker summary::-webkit-details-marker {display:none;}
+.color-picker summary:hover,.color-picker[open] summary {background:color-mix(in srgb,var(--header-accent) 15%,transparent);}
+.palette-preview {position:relative;display:block;width:30px;height:30px;}
+.palette-preview i {position:absolute;width:19px;height:19px;border:2px solid var(--header-bg);border-radius:50%;box-shadow:0 0 0 1px var(--header-accent);}
+.palette-preview i:nth-child(1) {top:0;left:1px;background:#fffefa;}
+.palette-preview i:nth-child(2) {top:4px;right:0;background:#e6c286;}
+.palette-preview i:nth-child(3) {bottom:0;left:5px;background:#183650;}
+.color-picker-panel {position:absolute;top:calc(100% + 10px);right:0;display:flex;gap:8px;width:244px;padding:14px;color:var(--site-ink);background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:0 12px 35px #0003;}
+.color-picker-panel button {display:flex;flex:1;align-items:center;flex-direction:column;gap:7px;min-height:83px;padding:8px 4px;border-radius:15px;font-size:.8rem;font-weight:700;}
+.color-picker-panel button:hover {background:var(--surface-alt);}
+.color-picker-panel button[aria-pressed='true'] {background:var(--accent-soft);outline:2px solid var(--accent);outline-offset:-2px;}
+.color-sample {display:grid;place-items:center;width:44px;height:44px;border-radius:50%;}
+.color-sample-day {color:#76551d;background:#fff9e9;}
+.color-sample-warm {color:#67462a;background:#ead0a0;}
+.color-sample-night {color:#ffe0a0;background:#183650;}
+.color-picker-panel :focus-visible {outline-color:var(--accent);}
+@media (max-width:600px) {.site-header:has(.save-button) {gap:8px;}.site-header:has(.save-button) .brand {font-size:.92rem;}.color-picker summary {min-width:44px;min-height:44px;}.site-header:has(.save-button) .color-picker-panel {right:-85px;}}
 .saga-card .card-art {position:relative;}
 .saga-card .card-art img {position:absolute;inset:0;}
 .portal-art {object-position:70% 30%;}

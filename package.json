@@ -11,10 +11,11 @@
   },
   "scripts": {
     "dev": "npm run dev --workspace @cuentos/web",
-    "build": "npm run validate && npm run build --workspace @cuentos/web",
+    "build": "npm run lint && npm run validate && npm run build --workspace @cuentos/web",
+    "lint": "node scripts/lint-ui.mjs",
     "preview": "npm run preview --workspace @cuentos/web",
     "validate": "node packages/content/validate.mjs",
-    "test": "node --test packages/content/*.test.mjs",
+    "test": "node --test packages/content/*.test.mjs scripts/*.test.mjs",
     "test:maps": "node --test packages/maps/*.test.mjs"
   },
   "dependencies": {
