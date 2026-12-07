@@ -1,0 +1,7 @@
+---
+const { atmosphere } = Astro.props;
+---
+{atmosphere && <div class:list={['illustration-atmosphere', `illustration-atmosphere--${atmosphere.style}`, `illustration-atmosphere--${atmosphere.intensity}`]} aria-hidden="true">
+  <span class="illustration-light" />
+  {Array.from({ length: 20 }, (_, i) => <span class="ambient-mote" style={`--mote-x:${8 + (i * 37) % 84}%;--mote-y:${15 + (i * 23) % 75}%;--mote-delay:${i * -.43}s;--mote-size:${8 + (i % 4) * 5}px;`} />)}
+</div>}

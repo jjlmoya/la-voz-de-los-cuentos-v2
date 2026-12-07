@@ -6,8 +6,8 @@
   "version": 1,
   "language": "es-ES",
   "file": "metadata/finalizador/cuentos/la-cancion-de-nora/imagenes/13-la-ultima-nota.webp",
-  "alt": "Nora toca tranquila su canción junto al banco; Gregorio e Inés la escuchan con galletas y la mochila cerrada a sus pies.",
-  "promptBrief": "Cierre quieto: Nora toca relajada bajo los farolillos; Gregorio e Inés escuchan sentados con galletas; mochila cerrada bajo el banco. Mismo escenario del aplauso, sensación de resolución y silencio acogedor.",
+  "alt": "Nora toca tranquila junto al banco; Gregorio e Inés la escuchan, con una galleta en el banco y la mochila debajo.",
+  "promptBrief": "Cierre en la misma plaza con farolillos: Nora toca relajada; Gregorio e Inés escuchan sentados. Una galleta descansa en el banco y la mochila queda debajo. Conservar el peinado de dos trenzas cortas de Nora y el diseño fijo de la plaza.",
   "usedByBlocks": [
     "el-final-16",
     "el-final-17",
@@ -40,7 +40,20 @@
     },
     {
       "relation": "lugar",
-      "id": "finalizador:lugar:villa-a-medias"
+      "id": "finalizador:lugar:plaza"
     }
-  ]
+  ],
+  "visualEffect": {
+    "type": "music",
+    "style": "quiet",
+    "position": {
+      "left": 0.79,
+      "top": 0.54,
+      "width": 0.6
+    }
+  },
+  "atmosphere": {
+    "style": "enchanted",
+    "intensity": "soft"
+  }
 }

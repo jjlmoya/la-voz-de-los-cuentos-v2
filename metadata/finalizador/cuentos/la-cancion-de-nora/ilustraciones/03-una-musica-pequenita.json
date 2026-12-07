@@ -6,8 +6,8 @@
   "version": 1,
   "language": "es-ES",
   "file": "metadata/finalizador/cuentos/la-cancion-de-nora/imagenes/03-una-musica-pequenita.webp",
-  "alt": "Gregorio se agacha para escuchar a Nora, que le enseña la partitura de su canción; Inés observa desde la panadería.",
-  "promptBrief": "En la plaza cálida de Villa a Medias, Nora sostiene violín de madera y señala una partitura; Gregorio se agacha para escuchar a su altura; Inés observa desde la puerta de la panadería.",
+  "alt": "Gregorio escucha a Nora en la plaza mientras ella le enseña la partitura de su canción.",
+  "promptBrief": "Gregorio y Nora en la plaza fija. Solo aparecen ellos dos; sin Inés ni elementos de la panadería. Mantener el árbol, la fuente baja, las casas y la torre de la referencia del lugar. Nora conserva sus dos trenzas cortas.",
   "usedByBlocks": [
     "la-cancion-01",
     "la-cancion-02",
@@ -41,12 +41,8 @@
       "id": "finalizador:personaje:nora"
     },
     {
-      "relation": "personaje",
-      "id": "finalizador:personaje:ines"
-    },
-    {
       "relation": "lugar",
-      "id": "finalizador:lugar:villa-a-medias"
+      "id": "finalizador:lugar:plaza"
     }
   ]
 }

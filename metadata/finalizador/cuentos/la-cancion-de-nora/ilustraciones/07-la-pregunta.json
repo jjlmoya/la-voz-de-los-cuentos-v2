@@ -6,8 +6,8 @@
   "version": 1,
   "language": "es-ES",
   "file": "metadata/finalizador/cuentos/la-cancion-de-nora/imagenes/07-la-pregunta.webp",
-  "alt": "Gregorio deja de buscar en su mochila y le pregunta a Nora qué siente cuando se detiene.",
-  "promptBrief": "Gregorio arrodillado escucha con calma a Nora, que abraza el violín; mochila ya cerrada a un lado; Inés permanece cerca de la panadería. Gesto de confianza y pausa.",
+  "alt": "Gregorio se sienta a la altura de Nora y la escucha contar por qué deja de tocar.",
+  "promptBrief": "Gregorio escucha a Nora en la plaza. Solo ellos dos. Usar el escenario fijo del lugar, sin Inés ni elementos de la panadería. Nora conserva sus dos trenzas cortas.",
   "usedByBlocks": [
     "los-intentos-17",
     "los-intentos-18",
@@ -40,12 +40,8 @@
       "id": "finalizador:personaje:nora"
     },
     {
-      "relation": "personaje",
-      "id": "finalizador:personaje:ines"
-    },
-    {
       "relation": "lugar",
-      "id": "finalizador:lugar:villa-a-medias"
+      "id": "finalizador:lugar:plaza"
     }
   ]
 }

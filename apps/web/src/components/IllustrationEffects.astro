@@ -1,0 +1,18 @@
+---
+const { effect } = Astro.props;
+const position = effect ? `--effect-left:${effect.position.left * 100}%;--effect-top:${effect.position.top * 100}%;--effect-width:${effect.position.width * 100}%;` : '';
+const x = effect?.position.left * 1000;
+const y = effect?.position.top * 1250;
+const flight = `M ${x} ${y} C ${x+210} ${y-120}, ${x-310} ${y-240}, ${x-180} ${y-380} S ${x+160} ${y-470}, ${x-30} ${y-650}`;
+---
+{effect?.type === 'music' && <div class:list={['music-magic', `music-magic--${effect.style}`]} aria-hidden="true">
+  <svg viewBox="0 0 1000 1250" preserveAspectRatio="none">
+    <path class="music-aura" d={flight}/>
+    <path class="music-ribbon" d={flight}/>
+    {Array.from({length: 7}, (_, i) => <g class="music-flight" style={`offset-path:path('${flight}');--flight-delay:${i * -.83}s;--note-color:${['#fff2a3','#8ff5e3','#ffc7df'][i % 3]};`}>
+      <g class="music-note-shape"><ellipse cx="-10" cy="4" rx="12" ry="8" transform="rotate(-22)"/><path d="M0 2 V-43 Q27 -35 15 -13 Q23 -31 0 -33"/></g>
+    </g>)}
+    {Array.from({length: 18}, (_, i) => <g class="music-dust" style={`offset-path:path('${flight}');--flight-delay:${i * -.31}s;--dust-shift:${(i % 3 - 1) * 24}px;`}><path d="M0 -7 Q1 -1 7 0 Q1 1 0 7 Q-1 1 -7 0 Q-1 -1 0 -7"/></g>)}
+  </svg>
+</div>}
+{effect?.type === 'onomatopoeia' && <div class:list={['illustration-effect', 'sound-burst', `sound-burst--${effect.style}`]} style={position} aria-hidden="true"><span>{effect.text}</span></div>}

@@ -1,0 +1,29 @@
+{
+  "id": "finalizador:ilustracion:plaza-referencia",
+  "kind": "ilustracion",
+  "title": "Diseño de referencia de la plaza",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "purpose": "continuidad-escenario",
+  "file": "metadata/finalizador/mundo/lugares/imagenes/plaza-referencia.webp",
+  "alt": "Plaza llana de adoquines color miel, con un árbol grande a la izquierda, fuente redonda baja, casas claras de tejado de teja y una torre al fondo.",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "mundo",
+      "id": "finalizador:mundo:principal"
+    },
+    {
+      "relation": "lugar",
+      "id": "finalizador:lugar:plaza"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    }
+  ]
+}

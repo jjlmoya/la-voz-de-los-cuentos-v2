@@ -3,6 +3,8 @@ import { Image } from 'astro:assets';
 import { paginateStory } from '@cuentos/content';
 import { illustration } from '../lib/catalog';
 import Icon from './Icon.astro';
+import IllustrationEffects from './IllustrationEffects.astro';
+import IllustrationAtmosphere from './IllustrationAtmosphere.astro';
 
 const { story, saga } = Astro.props;
 const spreads = paginateStory(story);
@@ -23,13 +25,16 @@ const sagaArt = illustration(saga.presentation.hero);
       </div>
       <div class="tools-right"><button class="quiet-button" data-focus aria-pressed="false" aria-label="Ver solo el libro"><Icon name="focus" size={18} /></button><button class="quiet-button" data-settings aria-haspopup="dialog" aria-label="Ajustar letra y luz"><span class="type-icon">Aa</span></button></div>
     </div>
-    <div class="resume-note" data-resume hidden><span>Te hemos guardado la página.</span><button data-resume-go>Seguir donde lo dejé</button></div>
     <div class="storybook" data-book tabindex="0" aria-label={`${story.title}, libro ilustrado`}>
       {spreads.map((spread, index) => {
         const art = illustration(spread.illustration);
         return <article class="book-spread" data-spread={index} data-spread-id={spread.id} data-active={index === 0 ? '' : undefined} aria-label={`Páginas ${index * 2 + 1} y ${index * 2 + 2}`}>
-          <figure class="book-picture">
+          <figure class="book-picture" data-motion={art.entity.visualEffect?.type === 'onomatopoeia' ? art.entity.visualEffect.style : undefined}>
+            <div class="illustration-scene" data-atmosphere={art.entity.atmosphere?.style} data-intensity={art.entity.atmosphere?.intensity}>
             <Image src={art.image} alt={art.entity.alt} widths={[480, 720, 1024]} sizes="(max-width: 700px) 100vw, (max-width: 1100px) 45vw, 470px" format="webp" quality={85} loading={index === 0 ? 'eager' : 'lazy'} fetchpriority={index === 0 ? 'high' : undefined} />
+            <IllustrationEffects effect={art.entity.visualEffect} />
+            </div>
+            <IllustrationAtmosphere atmosphere={art.entity.atmosphere} />
             <span class="picture-corner" aria-hidden="true">✦</span>
           </figure>
           <div class="book-copy story-prose"><div class="page-text">

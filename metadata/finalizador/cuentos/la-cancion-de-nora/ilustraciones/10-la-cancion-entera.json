@@ -6,8 +6,8 @@
   "version": 1,
   "language": "es-ES",
   "file": "metadata/finalizador/cuentos/la-cancion-de-nora/imagenes/10-la-cancion-entera.webp",
-  "alt": "Nora llega al final de la melodía; Gregorio aplaude y a Inés se le levanta una nubecita de harina.",
-  "promptBrief": "Nora termina su canción; Gregorio aplaude sentado en el taburete y Inés aplaude desde la panadería, levantando una nubecita de harina. Luz más clara, alegría espontánea.",
+  "alt": "Nora termina la canción; Gregorio aplaude y, al otro lado de la plaza, Inés se une con las manos llenas de harina.",
+  "promptBrief": "Nora toca hasta el final. Gregorio aplaude cerca; Inés aparece por primera vez al otro lado de la plaza con las manos llenas de harina. No mostrarla en una puerta o ventana. Usar el escenario fijo de la plaza, sin cambiar su arquitectura.",
   "usedByBlocks": [
     "escuchar-19",
     "escuchar-20",
@@ -45,7 +45,7 @@
     },
     {
       "relation": "lugar",
-      "id": "finalizador:lugar:villa-a-medias"
+      "id": "finalizador:lugar:plaza"
     }
   ]
 }

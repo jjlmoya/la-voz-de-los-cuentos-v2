@@ -6,8 +6,8 @@
   "version": 1,
   "language": "es-ES",
   "file": "metadata/finalizador/cuentos/la-cancion-de-nora/imagenes/11-el-banco-y-los-farolillos.webp",
-  "alt": "Gregorio prueba el banco reparado, Inés trae galletas y Nora se acerca con su violín al anochecer.",
-  "promptBrief": "Al atardecer, Gregorio prueba un banco completo recién reparado; Inés trae una bandeja de galletas; Nora se acerca con su violín. Se encienden farolillos de la fiesta.",
+  "alt": "Gregorio e Inés se sientan juntos en el banco; Nora se acerca con el violín y la mochila espera junto al banco.",
+  "promptBrief": "En la plaza al atardecer, Gregorio e Inés están sentados juntos en el banco; Nora se acerca con el violín. Inés lleva una bandeja de galletas. Mochila junto al banco, todavía no debajo. Mismos edificios y distribución de la plaza; solo se añaden farolillos.",
   "usedByBlocks": [
     "el-final-01",
     "el-final-02",
@@ -44,7 +44,7 @@
     },
     {
       "relation": "lugar",
-      "id": "finalizador:lugar:villa-a-medias"
+      "id": "finalizador:lugar:plaza"
     }
   ]
 }

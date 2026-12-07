@@ -10,7 +10,11 @@
   "readerDescription": "Aquí Nora ensaya con su violín. Cuando llega la fiesta, los farolillos llenan la plaza de luz.",
   "tagline": "El corazón del pueblo",
   "rules": [
-    "Mantener la continuidad de los cambios en cada cuento."
+    "Usar metadata/finalizador/mundo/lugares/imagenes/plaza-referencia.webp como guía del escenario.",
+    "Mantener la plaza llana de adoquín color miel, el árbol grande a la izquierda, la fuente redonda baja, las casas bajas de cal y teja, y la torre centrada al fondo.",
+    "No incluir escaleras, escaparates, toldo, cartel, mostrador ni repisa de la panadería en las escenas de la plaza.",
+    "En la fiesta solo se añaden los farolillos; la arquitectura y la distribución de la plaza no cambian.",
+    "Inés aparece únicamente cuando la acción del cuento la sitúa en la escena."
   ],
   "references": [
     {
@@ -24,6 +28,10 @@
     {
       "relation": "lugar-padre",
       "id": "finalizador:lugar:villa-a-medias"
+    },
+    {
+      "relation": "ilustracion-referencia",
+      "id": "finalizador:ilustracion:plaza-referencia"
     }
   ],
   "world": "finalizador:mundo:principal",

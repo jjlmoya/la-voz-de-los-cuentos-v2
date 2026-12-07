@@ -6,8 +6,8 @@
   "version": 2,
   "language": "es-ES",
   "file": "metadata/finalizador/cuentos/la-cancion-de-nora/imagenes/08-el-taburete-v2.webp",
-  "alt": "Nora ríe con el violín sujeto contra el cuerpo mientras Gregorio se sienta en el taburete que chirría; Inés ríe desde la panadería.",
-  "promptBrief": "Gregorio se sienta en el taburete que chirría y todos ríen. Nora tiene exactamente dos brazos y dos manos: una sostiene el violín y el arco contra el cuerpo y la otra descansa junto a su pierna. Conservar su rostro, trenzas, ropa y la escena. El embudo en el suelo es de latón dorado cálido, igual que en la escena 06.",
+  "alt": "Gregorio prueba el taburete que chirría; Nora se ríe y el gorrión da un saltito en la plaza.",
+  "promptBrief": "Gregorio se sienta en el taburete que chirría y Nora se ríe; aparece el gorrión. Solo Gregorio y Nora como personajes. Usar el escenario fijo de la plaza; sin panadería ni Inés. Mantener a Nora con dos trenzas cortas.",
   "usedByBlocks": [
     "escuchar-04",
     "escuchar-05",
@@ -40,7 +40,17 @@
     },
     {
       "relation": "lugar",
-      "id": "finalizador:lugar:villa-a-medias"
+      "id": "finalizador:lugar:plaza"
     }
-  ]
+  ],
+  "visualEffect": {
+    "type": "onomatopoeia",
+    "style": "squeak",
+    "text": "¡GRIIIIIC!",
+    "position": {
+      "left": 0.34,
+      "top": 0.8,
+      "width": 0.46
+    }
+  }
 }

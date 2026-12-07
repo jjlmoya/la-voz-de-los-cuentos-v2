@@ -8,6 +8,12 @@ const mapPoint = z.object({
   discoveredBy: z.array(z.object({ story: text, scene: text })).min(1),
 }).refine(point => (point.x === undefined) === (point.y === undefined), 'Las coordenadas necesitan X e Y juntas');
 
+const visualEffectPosition = z.object({ left: unit, top: unit, width: z.number().min(.12).max(.8) });
+const visualEffect = z.discriminatedUnion('type', [
+  z.object({ type: z.literal('music'), style: z.enum(['incomplete', 'crooked', 'complete', 'quiet']), position: visualEffectPosition }),
+  z.object({ type: z.literal('onomatopoeia'), style: z.enum(['squeak', 'impact', 'wobble']), text, position: visualEffectPosition }),
+]);
+
 const reference = z.object({ relation: text, id: text }).strict();
 
 const base = z.object({
@@ -62,7 +68,7 @@ export const entitySchema = base.superRefine((entity, context) => {
 
     }),
 
-    ilustracion: z.object({ file: text, alt: text }),
+    ilustracion: z.object({ file: text, alt: text, visualEffect: visualEffect.optional(), atmosphere: z.object({ style: z.enum(['enchanted', 'gentle']), intensity: z.enum(['soft', 'lively']) }).optional() }),
 
     personaje: z.object({
 

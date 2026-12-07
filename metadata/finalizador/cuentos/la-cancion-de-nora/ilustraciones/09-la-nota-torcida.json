@@ -6,8 +6,8 @@
   "version": 1,
   "language": "es-ES",
   "file": "metadata/finalizador/cuentos/la-cancion-de-nora/imagenes/09-la-nota-torcida.webp",
-  "alt": "Nora toca una nota inesperadamente torcida y mira a Gregorio, que la escucha sin juzgarla; Inés acompaña desde la puerta.",
-  "promptBrief": "Nora toca una nota con una sonrisa sorprendida; Gregorio escucha sentado en el taburete con manos quietas sobre las rodillas; Inés observa desde la panadería. Humor amable, sin texto ni símbolos musicales flotantes.",
+  "alt": "Nora toca una nota torcida mientras Gregorio la escucha tranquilo en la plaza.",
+  "promptBrief": "Nora prueba una nota nueva y Gregorio la escucha sin interrumpir. Solo ellos dos. Usar la plaza de referencia, sin panadería ni Inés. Mantener las dos trenzas cortas de Nora.",
   "usedByBlocks": [
     "escuchar-12",
     "escuchar-13",
@@ -39,12 +39,21 @@
       "id": "finalizador:personaje:gregorio"
     },
     {
-      "relation": "personaje",
-      "id": "finalizador:personaje:ines"
-    },
-    {
       "relation": "lugar",
-      "id": "finalizador:lugar:villa-a-medias"
+      "id": "finalizador:lugar:plaza"
     }
-  ]
+  ],
+  "visualEffect": {
+    "type": "music",
+    "style": "crooked",
+    "position": {
+      "left": 0.71,
+      "top": 0.52,
+      "width": 0.6
+    }
+  },
+  "atmosphere": {
+    "style": "enchanted",
+    "intensity": "lively"
+  }
 }

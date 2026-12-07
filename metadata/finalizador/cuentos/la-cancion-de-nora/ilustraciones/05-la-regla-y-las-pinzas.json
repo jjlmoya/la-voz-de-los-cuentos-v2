@@ -6,8 +6,8 @@
   "version": 1,
   "language": "es-ES",
   "file": "metadata/finalizador/cuentos/la-cancion-de-nora/imagenes/05-la-regla-y-las-pinzas.webp",
-  "alt": "Gregorio mide la partitura y la sujeta con pinzas; Nora sabe que a la canción no le faltan centímetros.",
-  "promptBrief": "Gregorio mide la partitura con una regla y la sujeta con cuatro pinzas; Nora lo mira con duda divertida; Inés aparece al fondo de la calle.",
+  "alt": "Gregorio mide la partitura con una regla mientras Nora sostiene el violín; cuatro pinzas sujetan la hoja.",
+  "promptBrief": "Gregorio mide la partitura de Nora en la plaza. Solo ellos dos. Cuatro pinzas de madera. Usar el escenario fijo de la plaza; no mostrar panadería ni escaleras. Nora conserva sus dos trenzas cortas.",
   "usedByBlocks": [
     "los-intentos-01",
     "los-intentos-02",
@@ -40,12 +40,8 @@
       "id": "finalizador:personaje:nora"
     },
     {
-      "relation": "personaje",
-      "id": "finalizador:personaje:ines"
-    },
-    {
       "relation": "lugar",
-      "id": "finalizador:lugar:villa-a-medias"
+      "id": "finalizador:lugar:plaza"
     }
   ]
 }

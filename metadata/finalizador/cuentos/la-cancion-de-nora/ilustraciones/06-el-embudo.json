@@ -6,8 +6,8 @@
   "version": 1,
   "language": "es-ES",
   "file": "metadata/finalizador/cuentos/la-cancion-de-nora/imagenes/06-el-embudo.webp",
-  "alt": "Gregorio escucha un embudo de latón; Nora se ríe y un gorrión salta sobre el taburete.",
-  "promptBrief": "Gregorio prueba a escuchar un embudo grande de latón junto a la oreja; Nora se ríe; al fondo Inés sonríe y un gorrión da un saltito sobre el taburete. Regla y pinzas en el suelo.",
+  "alt": "Gregorio prueba a escuchar el final con un embudo; Nora se ríe y el gorrión salta junto al taburete.",
+  "promptBrief": "Gregorio prueba el embudo junto a Nora en la plaza. Solo ellos dos y el gorrión. Usar el escenario fijo de la plaza; sin panadería, Inés, escaleras o escaparate. Nora conserva sus dos trenzas cortas.",
   "usedByBlocks": [
     "los-intentos-09",
     "los-intentos-10",
@@ -40,12 +40,8 @@
       "id": "finalizador:personaje:nora"
     },
     {
-      "relation": "personaje",
-      "id": "finalizador:personaje:ines"
-    },
-    {
       "relation": "lugar",
-      "id": "finalizador:lugar:villa-a-medias"
+      "id": "finalizador:lugar:plaza"
     }
   ]
 }

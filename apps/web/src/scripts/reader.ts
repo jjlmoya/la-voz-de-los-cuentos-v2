@@ -99,7 +99,6 @@ async function showSpread(index: number, persist = true) {
   if (persist) {
     saved.spreadId = spreads[current].dataset.spreadId;
     writeStorage(storageKey, saved);
-    query('[data-resume]').hidden = true;
   }
   if (leaf) {
     const direction = forward ? -1 : 1;
@@ -127,7 +126,10 @@ async function showSpread(index: number, persist = true) {
 }
 const requestedSpread = new URLSearchParams(location.search).get('hoja');
 const initialSpread = spreads.findIndex(spread => spread.dataset.spreadId === requestedSpread);
-showSpread(initialSpread >= 0 ? initialSpread : 0, false);
+const savedSpread = spreads.findIndex(spread => spread.dataset.spreadId === saved.spreadId);
+showSpread(initialSpread >= 0 ? initialSpread : Math.max(0, savedSpread), false);
+saved.spreadId = spreads[current].dataset.spreadId;
+writeStorage(storageKey, saved);
 all('[data-next], [data-mobile-next]').forEach(button => button.addEventListener('click', () => showSpread(current + 1)));
 all('[data-previous], [data-mobile-previous]').forEach(button => button.addEventListener('click', () => showSpread(current - 1)));
 const mobileToolbar = query<HTMLElement>('.book-toolbar');
@@ -158,11 +160,6 @@ book.addEventListener('touchend', event => {
   const dy = event.changedTouches[0].clientY - touchY;
   if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.4) showSpread(current + (dx < 0 ? 1 : -1));
 }, { passive: true });
-const resumeIndex = spreads.findIndex(spread => spread.dataset.spreadId === saved.spreadId);
-if (resumeIndex > 0 && !saved.finished) {
-  query('[data-resume]').hidden = false;
-  query('[data-resume-go]').addEventListener('click', () => showSpread(resumeIndex));
-}
 function renderSaved() {
   all('[data-save]').forEach(button => button.setAttribute('aria-pressed', String(Boolean(saved.saved))));
   query('[data-save-label]').textContent = saved.saved ? 'Guardado' : 'Guardar';

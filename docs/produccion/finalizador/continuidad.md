@@ -23,3 +23,5 @@ Gregorio puede reparar muchas cosas, pero no decidir por otra persona qué neces
 ## Archivos
 
 Los 13 encargos visuales específicos y sus referencias a personajes y texto viven en `metadata/finalizador/cuentos/la-cancion-de-nora/ilustraciones/`. Sus imágenes WebP están en la subcarpeta `imagenes/` de ese mismo cuento. Los primeros bocetos están apartados en `docs/referencias/finalizador/exploracion-inicial/`.
+
+El tratamiento reutilizable de música, onomatopeyas y movimiento está definido en `docs/produccion/finalizador/lenguaje-grafico.md`.

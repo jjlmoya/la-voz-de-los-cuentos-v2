@@ -196,7 +196,7 @@
         },
         {
           "kind": "narration",
-          "text": "Se le quedaba el arco quietecito.",
+          "text": "se le quedaba el arco quietecito.",
           "id": "la-cancion-12"
         },
         {
@@ -293,12 +293,12 @@
         },
         {
           "kind": "narration",
-          "text": "Gregorio bajó el embudo. Miró las herramientas esparcidas por el suelo. Luego miró a Nora.",
+          "text": "Gregorio dejó el embudo en el suelo, junto a la regla.",
           "id": "los-intentos-15"
         },
         {
           "kind": "narration",
-          "text": "Había preguntado a una hoja, a una regla y hasta a un embudo. A Nora, todavía no.",
+          "text": "Esta vez dejó las manos en los bolsillos y miró a Nora.",
           "id": "los-intentos-16"
         },
         {
@@ -380,7 +380,7 @@
         {
           "kind": "dialogue",
           "speaker": "finalizador:personaje:gregorio",
-          "text": "—Pues ya sabemos que peor que el taburete no va a sonar.",
+          "text": "—Bueno, el taburete ya ha tocado su parte.",
           "id": "escuchar-08"
         },
         {
@@ -459,7 +459,7 @@
         },
         {
           "kind": "narration",
-          "text": "Desde la panadería sonaron unas palmadas.",
+          "text": "Desde el otro lado de la plaza sonaron unas palmadas.",
           "id": "escuchar-23"
         },
         {
@@ -523,7 +523,7 @@
         {
           "kind": "dialogue",
           "speaker": "finalizador:personaje:ines",
-          "text": "—¡Claro! Te estábamos guardando el mejor sitio.",
+          "text": "—¡Claro! —dijo Inés—. Desde aquí te oímos de maravilla.",
           "id": "el-final-06"
         },
         {
@@ -543,7 +543,7 @@
         },
         {
           "kind": "narration",
-          "text": "Después hizo una reverencia tan grande que una trenza le tapó un ojo.",
+          "text": "Después hizo una reverencia tan exagerada que el gorrión dio un salto de sorpresa.",
           "id": "el-final-10"
         },
         {
@@ -554,7 +554,7 @@
         {
           "kind": "dialogue",
           "speaker": "finalizador:personaje:nora",
-          "text": "—¡Ahora sí es mi canción entera!",
+          "text": "—¿Habéis oído la nota del pato? —preguntó Nora, todavía sonriendo.",
           "id": "el-final-12"
         },
         {
@@ -586,7 +586,7 @@
         },
         {
           "kind": "narration",
-          "text": "Aquella noche, entre farolillos y migas de galleta, volvió a sonar la canción de Nora. Gregorio la escuchó hasta el final. No le faltaba nada.",
+          "text": "Nora dejó su galleta en el banco y volvió a tocar, esta vez por puro gusto. Bajo los farolillos, Gregorio e Inés se quedaron a escuchar hasta la última nota.",
           "id": "el-final-18"
         }
       ],

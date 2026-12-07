@@ -6,8 +6,8 @@
   "version": 1,
   "language": "es-ES",
   "file": "metadata/finalizador/cuentos/la-cancion-de-nora/imagenes/12-el-aplauso.webp",
-  "alt": "Nora hace una reverencia bajo los farolillos mientras Gregorio e Inés aplauden desde el banco.",
-  "promptBrief": "Nora hace una reverencia final con una trenza tapándole un ojo; Gregorio e Inés aplauden desde el banco completo; farolillos cálidos al anochecer.",
+  "alt": "Nora hace una reverencia después de tocar; Gregorio e Inés aplauden y el gorrión se sobresalta.",
+  "promptBrief": "En la misma plaza con farolillos, Nora hace una reverencia pequeña; Inés y Gregorio aplauden, y el gorrión da un salto. Mantener arquitectura y banco. Sin trenza larga ni desproporcionada.",
   "usedByBlocks": [
     "el-final-08",
     "el-final-09",
@@ -45,7 +45,7 @@
     },
     {
       "relation": "lugar",
-      "id": "finalizador:lugar:villa-a-medias"
+      "id": "finalizador:lugar:plaza"
     }
   ]
 }
