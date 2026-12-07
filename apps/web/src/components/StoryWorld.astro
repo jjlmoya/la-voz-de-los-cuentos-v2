@@ -1,0 +1,21 @@
+---
+import { Image } from 'astro:assets';
+import { catalog, illustration } from '../lib/catalog';
+import { worldHref } from '../lib/discovery';
+const { world, place } = Astro.props;
+const map = catalog.get(world.map);
+const worldArt = illustration(map.artwork);
+const placeArtId = place.mapIcon ?? place.references.find(reference => reference.relation === 'ilustracion-mapa')?.id;
+const placeArt = placeArtId ? illustration(placeArtId) : undefined;
+---
+<section class="universe-section story-world" id="universo" aria-labelledby="world-title">
+  <p class="eyebrow">UN LUGAR AL QUE VOLVER</p>
+  <div class="story-world-overview">
+    <a class="story-world-map" href={worldHref(world)} tabindex="-1" aria-hidden="true"><Image src={worldArt.image} alt="" widths={[400, 640, 960]} sizes="(max-width: 600px) 85vw, 360px" format="webp"/></a>
+    <div><h2 id="world-title">{world.title}</h2><p>{world.readerDescription}</p><a class="text-link" href={worldHref(world)}>Explorar {world.title}</a></div>
+  </div>
+  <div class="story-world-place">
+    {placeArt && <Image src={placeArt.image} alt="" width={120} format="webp"/>}
+    <div><p class="story-world-place-context">En {world.title}, este cuento nos lleva a…</p><h3>{place.title}</h3><p>{place.readerDescription}</p></div>
+  </div>
+</section>
