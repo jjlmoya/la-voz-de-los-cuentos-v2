@@ -4,12 +4,12 @@ import { catalog, illustration } from '../lib/catalog';
 import { worldHref } from '../lib/discovery';
 const { world, place } = Astro.props;
 const map = catalog.get(world.map);
-const worldArt = illustration(map.artwork);
+const worldArt = map.artwork ? illustration(map.artwork) : undefined;
 const placeArtId = place.mapIcon ?? place.references.find(reference => reference.relation === 'ilustracion-mapa')?.id;
 const placeArt = placeArtId ? illustration(placeArtId) : undefined;
-const location = map.points.find(point => point.place === place.id);
+const location = map.points.find(point => point.place === place.id && point.x !== undefined && point.y !== undefined);
 ---
-<section class="universe-section story-world" id="universo" aria-labelledby="world-title">
+{worldArt && <section class="universe-section story-world" id="universo" aria-labelledby="world-title" style={`--world-aspect-ratio:${worldArt.image.width} / ${worldArt.image.height}`}>
   <header class="story-world-heading"><p class="eyebrow">UN LUGAR AL QUE VOLVER</p><h2 id="world-title">{world.title}</h2><span class="world-heading-flourish" aria-hidden="true">✦</span></header>
   <a class="story-world-scene" href={worldHref(world)} aria-label={`Explorar ${world.title}, el mundo de ${place.title}`}>
     <div class="story-world-atlas">
@@ -22,4 +22,4 @@ const location = map.points.find(point => point.place === place.id);
     {!location && <h3 class="story-world-unmapped-place">{place.title}</h3>}
     <span class="story-world-enter">Entrar en {world.title}<span aria-hidden="true">✦</span></span>
   </a>
-</section>
+</section>}

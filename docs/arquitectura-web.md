@@ -16,17 +16,17 @@ Las rutas de detalle se generan desde el catálogo. Las plantillas no contienen 
 
 `metadata/<saga>/saga.json` declara `presentation`: ilustración de portada, mundo, invitación y descripción pública. Sus referencias cruzadas deben incluir mundo e ilustración. Para publicar una saga debe existir al menos un cuento.
 
-El mundo tiene `slug`, `readerDescription`, párrafos `about` y `map`. El mapa es una entidad `mapa`, con referencias al mundo y a sus lugares. Cada punto declara un lugar, coordenadas porcentuales y símbolo. El componente dibuja los caminos desde la plaza o el primer punto. Los lugares conservan su propia descripción e identificador para otros cuentos y producciones.
+El mundo tiene `slug`, `readerDescription`, párrafos `about` y `map`. El mapa es una entidad `mapa`, con referencias al mundo y a sus lugares. Cada punto declara un lugar, coordenadas normalizadas entre 0 y 1 y los cuentos que lo descubren. X e Y se declaran juntas o quedan ambas pendientes; nunca se inventa una posición. Los lugares conservan su propia descripción e identificador para otros cuentos y producciones.
 
-El mapa de Villa a Medias es una distribución editorial imaginada, sin escala; el texto no fija todavía distancias ni orientaciones. Esa decisión queda explícita en metadata. No se convierte en una afirmación geográfica sobre ilustraciones anteriores.
+El mapamundi y los mapas interiores son entidades distintas. El mundo conoce su mapa principal; cada localidad puede declarar un mapa interior. Los detalles de Pendaria, el ecuador y Villa a Medias pertenecen a su metadata y a su biblia de mundo, no a las plantillas.
 
 Los cuentos mantienen la saga en referencias, el escenario en `setting`, el reparto en `cast` y el texto en una única fuente. Las ilustraciones permanecen dentro de la carpeta de su cuento. Música, audio y vídeo mantienen sus referencias, sin publicar intentos descartados ni generar reproductores vacíos.
 
 ## Diseño compartido
 
-`SiteLayout`: cabecera, navegación, pie, temas globales y contenido accesible. `StoryCard`, `SagaCard`, `CharacterCard`, `DiscoveryHeading`, `WorldMap` y `BookReader` se reutilizan entre páginas. `lib/discovery.ts` resuelve pertenencia, colecciones y enlaces.
+`SiteLayout`: cabecera, navegación, pie, temas globales y contenido accesible. `StoryPage`, `StoryCard`, `SagaCard`, `CharacterCard`, `DiscoveryHeading`, `StoryWorld`, `MapExplorer` y `BookReader` se reutilizan entre páginas. `lib/discovery.ts` resuelve pertenencia, colecciones y enlaces.
 
-Los tres temas son globales y persistentes. Los colores de los mapas, tarjetas y entradas siguen los mismos tokens. El mapa conserva acceso a los lugares mediante enlaces grandes bajo la imagen para móviles y teclado. No necesita JavaScript.
+Los tres temas son globales y persistentes. Las superficies y controles comparten tokens; la pintura del mundo conserva sus colores originales. `StoryWorld` obtiene la proporción del archivo real, la posición de la localidad y su ilustración del catálogo. No muestra la invitación gráfica de un mapa todavía sin arte ni coloca marcadores sin coordenadas. El visor inmersivo usa Leaflet y el registro de `packages/maps`, con controles táctiles y destinos accesibles mediante teclado.
 
 ## Referencias visuales
 
@@ -42,3 +42,11 @@ Las referencias en `docs/referencias/2026-12-07/` orientan la composición: gran
 ## Validación
 
 Se comprueban referencias, tipos de destino, pertenencia de mundo y lugares, slugs duplicados, puntos del mapa y límites de coordenadas. El lector conserva la validación del orden completo del texto, ilustraciones propias y archivos WebP reales.
+
+La prueba de varias sagas crea una segunda saga solo en memoria: comprueba que sus rutas, mundos, escenarios, reparto y referencias inversas permanecen independientes. No añade cuentos ficticios al catálogo público. Otra prueba rechaza escenarios de un mundo distinto al del cuento.
+
+## Alcance de la escalabilidad
+
+El catálogo editorial compartido vive en la raíz y la web está en `apps/web`: audio, música y vídeo pueden consumir las mismas identidades sin depender del HTML. Las rutas Astro se generan al compilar; «dinámico» significa alimentado por datos, no que exista un servidor o base de datos en cada lectura.
+
+La comprobación con dos sagas demuestra aislamiento del catálogo, no rendimiento con cientos de sagas ni cobertura visual de todos sus diseños. Antes de ampliar la publicación hay que unificar los estados editoriales y el filtrado de contenido público, explicitar la selección de destacados de portada y medir el coste de compilación y optimización de imágenes. Los campos narrativos extensibles no constituyen todavía un contrato cerrado para todas las producciones.

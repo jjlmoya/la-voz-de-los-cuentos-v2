@@ -5,6 +5,41 @@ import { createCatalog, readCatalog, paginateStory } from './index.mjs';
 const source = await readCatalog();
 const copy = () => structuredClone(source.entities);
 
+function secondSaga() {
+  const entities = JSON.parse(JSON.stringify(source.entities).replaceAll('finalizador:', 'segunda:'));
+  for (const entity of entities) if (entity.slug) entity.slug = `segunda-${entity.slug}`;
+  return entities;
+}
+
+test('dos sagas comparten catálogo conservando mundos, reparto y rutas independientes', () => {
+  const entities = [...copy(), ...secondSaga()];
+  const catalog = createCatalog(entities);
+  assert.equal(catalog.stories.length, 2);
+  for (const story of catalog.stories) {
+    const prefix = story.id.split(':')[0] + ':';
+    assert.ok(story.cast.every(id => id.startsWith(prefix)));
+    assert.ok(story.world.startsWith(prefix));
+    assert.equal(catalog.get(story.setting).world, story.world);
+    assert.ok(catalog.related(story.id).every(link => link.entity.id.startsWith(prefix)));
+  }
+});
+
+test('el catálogo rechaza un escenario situado en un mundo distinto al del cuento', () => {
+  const entities = [...copy(), ...secondSaga()];
+  entities.find(entity => entity.kind === 'cuento').world = 'segunda:mundo:principal';
+  assert.throws(() => createCatalog(entities), /el escenario pertenece a otro mundo/);
+});
+
+test('las posiciones editoriales usan coordenadas normalizadas completas', () => {
+  const entities = copy();
+  const point = entities.find(entity => entity.kind === 'mapa' && entity.points.length).points[0];
+  point.x = 33.4;
+  assert.throws(() => createCatalog(entities));
+  point.x = .334;
+  delete point.y;
+  assert.throws(() => createCatalog(entities), /X e Y juntas/);
+});
+
 test('el catálogo real conecta cuento, personajes, arte y producciones en ambas direcciones', () => {
   const story = source.stories[0];
   const related = source.related(story.id).map(link => link.entity.kind);

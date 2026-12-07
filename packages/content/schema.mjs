@@ -1,6 +1,12 @@
 import { z } from 'zod';
 
 const text = z.string().min(1);
+const slug = z.string().regex(/^[a-z0-9-]+$/);
+const unit = z.number().min(0).max(1);
+const mapPoint = z.object({
+  place: text, x: unit.optional(), y: unit.optional(),
+  discoveredBy: z.array(z.object({ story: text, scene: text })).min(1),
+}).refine(point => (point.x === undefined) === (point.y === undefined), 'Las coordenadas necesitan X e Y juntas');
 
 const reference = z.object({ relation: text, id: text }).strict();
 
@@ -40,7 +46,7 @@ export const entitySchema = base.superRefine((entity, context) => {
 
       slug: z.string().regex(/^[a-z0-9-]+$/), order: z.number().int().positive(),
 
-      subtitle: text, description: text, cast: z.array(text).min(1), setting: text, hero: text,
+      subtitle: text, description: text, cast: z.array(text).min(1), setting: text, world: text, hero: text,
 
       closure: z.object({ type: z.literal('conclusivo'), resolution: text, sequelRequired: z.literal(false) }),
 
@@ -62,16 +68,16 @@ export const entitySchema = base.superRefine((entity, context) => {
 
       slug: z.string().regex(/^[a-z0-9-]+$/), portrait: text, facePortrait: text, tagline: text,
 
-      description: text, appearance: z.object({}).passthrough(), voice: z.object({ direction: text }),
+      description: text, readerDescription: text, appearance: z.object({}).passthrough(), voice: z.object({ direction: text }),
 
     }),
 
-    mundo: z.object({ name: text, slug: text, description: text, readerDescription: text, map: text, rules: z.array(text).min(1) }),
-    mapa: z.object({ fog: z.object({artwork:text,opacity:z.number().min(0).max(1),revealRadius:z.number().min(.02).max(.4),feather:z.number().min(.01).max(.3)}).optional(), artwork: text.optional(), artworkVersion: z.number().int().positive().optional(), equator: z.number().min(0).max(1).optional(), world: text, scope: text, description: text, publication: z.enum(['no-publicar', 'publicar']), points: z.array(z.object({ place: text, x: z.number().min(0).max(100).optional(), y: z.number().min(0).max(100).optional(), discoveredBy: z.array(z.object({ story: text, scene: text })).min(1) })).min(1) }),
+    mundo: z.object({ name: text, slug, description: text, readerDescription: text, map: text, rules: z.array(text).min(1) }),
+    mapa: z.object({ fog: z.object({artwork:text,opacity:unit,revealRadius:z.number().min(.02).max(.4),feather:z.number().min(.01).max(.3)}).optional(), artwork: text.optional(), artworkVersion: z.number().int().positive().optional(), equator: unit.optional(), world: text, scope: text, description: text, publication: z.enum(['no-publicar', 'publicar']), points: z.array(mapPoint).min(1) }),
 
     saga: z.object({ presentation: z.object({ hero: text, world: text, invitation: text, description: text }), slug: text, logline: text, audience: z.object({ ageMin: z.number(), ageMax: z.number(), description: text }) }),
 
-    lugar: z.object({ description: text, rules: z.array(text).min(1) }),
+    lugar: z.object({ slug, world: text, parent: text.nullable().optional(), mapIcon: text.optional(), description: text, readerDescription: text, rules: z.array(text).min(1) }),
 
     estilo: z.object({ medium: text, palette: z.record(z.string(), text), visualRules: z.array(text).min(1) }),
 

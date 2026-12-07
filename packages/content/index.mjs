@@ -190,6 +190,8 @@ export function createCatalog(input) {
     slugs.add(entity.slug);
 
     requireKind(entity.setting, 'lugar', entity.id);
+    requireKind(entity.world, 'mundo', entity.id);
+    if (byId.get(entity.setting).world !== entity.world) throw new Error(`${entity.id}: el escenario pertenece a otro mundo`);
 
     requireKind(entity.hero, 'ilustracion', entity.id);
 
