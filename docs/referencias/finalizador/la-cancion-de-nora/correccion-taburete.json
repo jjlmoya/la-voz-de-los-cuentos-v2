@@ -1,0 +1,7 @@
+{
+  "asset": "finalizador:ilustracion:08-el-taburete",
+  "tool": "image_gen",
+  "mode": "edit",
+  "issue": "Nora aparece con tres brazos y tres manos en la escena del taburete.",
+  "prompt": "Edit target: the existing children's book illustration 08-el-taburete.webp. Make a strictly localized anatomical correction to Nora at the left side. Exactly two arms and two hands: one arm hangs naturally with its hand against her trouser thigh; the other hand holds her violin and bow together against her torso. Completely remove the extra raised hand and forearm next to her chin, reconstructing the cream blouse and red overall bib. Preserve her laughing face, freckles, two braids with teal ribbons, outfit, scale and position. Preserve Gregorio on the stool, Ines, the bakery, villagers hanging lanterns, bird, brass funnel, bag, cobblestones, camera framing, warm colorful gouache texture and portrait aspect ratio. No text. No additional arms, hands or fingers."
+}
