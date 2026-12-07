@@ -1,0 +1,51 @@
+{
+  "id": "finalizador:ilustracion:07-la-pregunta",
+  "kind": "ilustracion",
+  "title": "La pregunta importante",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/finalizador/cuentos/la-cancion-de-nora/imagenes/07-la-pregunta.webp",
+  "alt": "Gregorio deja de buscar en su mochila y le pregunta a Nora qué siente cuando se detiene.",
+  "promptBrief": "Gregorio arrodillado escucha con calma a Nora, que abraza el violín; mochila ya cerrada a un lado; Inés permanece cerca de la panadería. Gesto de confianza y pausa.",
+  "usedByBlocks": [
+    "los-intentos-17",
+    "los-intentos-18",
+    "los-intentos-19",
+    "los-intentos-20",
+    "los-intentos-21",
+    "escuchar-01",
+    "escuchar-02",
+    "escuchar-03"
+  ],
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "finalizador:cuento:la-cancion-de-nora"
+    },
+    {
+      "relation": "personaje",
+      "id": "finalizador:personaje:gregorio"
+    },
+    {
+      "relation": "personaje",
+      "id": "finalizador:personaje:nora"
+    },
+    {
+      "relation": "personaje",
+      "id": "finalizador:personaje:ines"
+    },
+    {
+      "relation": "lugar",
+      "id": "finalizador:lugar:villa-a-medias"
+    }
+  ]
+}

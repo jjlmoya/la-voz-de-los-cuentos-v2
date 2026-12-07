@@ -1,0 +1,94 @@
+import { z } from 'zod';
+
+const text = z.string().min(1);
+
+const reference = z.object({ relation: text, id: text }).strict();
+
+const base = z.object({
+
+  id: z.string().regex(/^[a-z0-9-]+(?::[a-z0-9-]+)+$/),
+
+  kind: z.enum(['saga', 'personaje', 'lugar', 'estilo', 'cuento', 'ilustracion', 'musica', 'audio', 'video', 'mapa', 'mundo']),
+
+  title: text,
+
+  status: z.enum(['propuesta', 'borrador', 'pendiente', 'aprobado']),
+
+  version: z.number().int().positive(),
+
+  language: z.literal('es-ES'),
+
+  references: z.array(reference).min(1),
+
+}).passthrough();
+
+const block = z.discriminatedUnion('kind', [
+
+  z.object({ id: text, kind: z.literal('narration'), text }),
+
+  z.object({ id: text, kind: z.literal('dialogue'), text, speaker: text }),
+
+  z.object({ id: text, kind: z.literal('sound'), text, cue: text }),
+
+]);
+
+export const entitySchema = base.superRefine((entity, context) => {
+
+  const schemas = {
+
+    cuento: z.object({
+
+      slug: z.string().regex(/^[a-z0-9-]+$/), order: z.number().int().positive(),
+
+      subtitle: text, description: text, cast: z.array(text).min(1), setting: text, hero: text,
+
+      closure: z.object({ type: z.literal('conclusivo'), resolution: text, sequelRequired: z.literal(false) }),
+
+      book: z.object({
+
+        format: z.literal('libro-ilustrado'),
+
+        spreads: z.array(z.object({ id: text, illustration: text, blocks: z.array(text).min(1) })).min(1),
+
+      }),
+
+      scenes: z.array(z.object({ id: text, title: text, blocks: z.array(block).min(1) })).min(1),
+
+    }),
+
+    ilustracion: z.object({ file: text, alt: text }),
+
+    personaje: z.object({
+
+      slug: z.string().regex(/^[a-z0-9-]+$/), portrait: text, tagline: text,
+
+      description: text, appearance: z.object({}).passthrough(), voice: z.object({ direction: text }),
+
+    }),
+
+    mundo: z.object({ name: text, slug: text, description: text, readerDescription: text, map: text, rules: z.array(text).min(1) }),
+    mapa: z.object({ fog: z.object({artwork:text,opacity:z.number().min(0).max(1),revealRadius:z.number().min(.02).max(.4),feather:z.number().min(.01).max(.3)}).optional(), artwork: text.optional(), artworkVersion: z.number().int().positive().optional(), equator: z.number().min(0).max(1).optional(), world: text, scope: text, description: text, publication: z.enum(['no-publicar', 'publicar']), points: z.array(z.object({ place: text, x: z.number().min(0).max(100).optional(), y: z.number().min(0).max(100).optional(), discoveredBy: z.array(z.object({ story: text, scene: text })).min(1) })).min(1) }),
+
+    saga: z.object({ presentation: z.object({ hero: text, world: text, invitation: text, description: text }), slug: text, logline: text, audience: z.object({ ageMin: z.number(), ageMax: z.number(), description: text }) }),
+
+    lugar: z.object({ description: text, rules: z.array(text).min(1) }),
+
+    estilo: z.object({ medium: text, palette: z.record(z.string(), text), visualRules: z.array(text).min(1) }),
+
+    musica: z.object({ format: text, brief: text }),
+
+    audio: z.object({ format: text, brief: text }),
+
+    video: z.object({ format: text, brief: text }),
+
+  };
+
+  const result = schemas[entity.kind].safeParse(entity);
+
+  if (!result.success) {
+
+    for (const issue of result.error.issues) context.addIssue({ code: 'custom', path: issue.path, message: issue.message });
+
+  }
+
+});

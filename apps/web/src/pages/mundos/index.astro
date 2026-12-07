@@ -1,0 +1,8 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import DiscoveryHeading from '../../components/DiscoveryHeading.astro';
+import { sagaOf, worlds, worldHref } from '../../lib/discovery';
+import { Image } from 'astro:assets';
+import { illustration } from '../../lib/catalog';
+---
+<SiteLayout title="Los mundos" description="Lugares donde viven nuestros cuentos."><DiscoveryHeading eyebrow="SIGUE TU CURIOSIDAD" title="Por aquí empiezan las aventuras" description="Hay plazas donde suena un violín y caminos que todavía no conoces."/><section class="discovery-section"><div class="saga-grid">{worlds.map((world,index) => <article class="discovery-card"><a class="card-art" href={worldHref(world)} tabindex="-1" aria-hidden="true"><Image src={illustration(sagaOf(world).presentation.hero).image} alt="" widths={[480,800,1200]} sizes="(max-width:700px) 90vw, 650px" format="webp"/></a><div class="card-copy"><p class="eyebrow">{sagaOf(world).title}</p><h2><a href={worldHref(world)}>{world.title}</a></h2><p>{world.readerDescription}</p><a class="text-link" href={worldHref(world)}>Explorar el mundo ↗</a></div></article>)}</div></section></SiteLayout>

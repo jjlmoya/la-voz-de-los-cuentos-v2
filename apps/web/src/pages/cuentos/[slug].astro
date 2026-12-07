@@ -1,0 +1,10 @@
+---
+import StoryPage from '../../components/StoryPage.astro';
+import { catalog } from '../../lib/catalog';
+
+export function getStaticPaths() {
+  return catalog.stories.map(story => ({ params: { slug: story.slug }, props: { story } }));
+}
+const { story } = Astro.props;
+---
+<StoryPage story={story} />

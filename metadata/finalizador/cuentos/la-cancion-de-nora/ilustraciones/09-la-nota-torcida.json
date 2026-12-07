@@ -1,0 +1,50 @@
+{
+  "id": "finalizador:ilustracion:09-la-nota-torcida",
+  "kind": "ilustracion",
+  "title": "La nota torcida",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/finalizador/cuentos/la-cancion-de-nora/imagenes/09-la-nota-torcida.webp",
+  "alt": "Nora toca una nota inesperadamente torcida y mira a Gregorio, que la escucha sin juzgarla; Inés acompaña desde la puerta.",
+  "promptBrief": "Nora toca una nota con una sonrisa sorprendida; Gregorio escucha sentado en el taburete con manos quietas sobre las rodillas; Inés observa desde la panadería. Humor amable, sin texto ni símbolos musicales flotantes.",
+  "usedByBlocks": [
+    "escuchar-12",
+    "escuchar-13",
+    "escuchar-14",
+    "escuchar-15",
+    "escuchar-16",
+    "escuchar-17",
+    "escuchar-18"
+  ],
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "finalizador:cuento:la-cancion-de-nora"
+    },
+    {
+      "relation": "personaje",
+      "id": "finalizador:personaje:nora"
+    },
+    {
+      "relation": "personaje",
+      "id": "finalizador:personaje:gregorio"
+    },
+    {
+      "relation": "personaje",
+      "id": "finalizador:personaje:ines"
+    },
+    {
+      "relation": "lugar",
+      "id": "finalizador:lugar:villa-a-medias"
+    }
+  ]
+}

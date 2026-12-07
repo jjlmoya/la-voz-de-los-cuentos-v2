@@ -1,0 +1,52 @@
+{
+  "id": "finalizador:mundo:principal",
+  "kind": "mundo",
+  "title": "Pendaria",
+  "name": "Pendaria",
+  "slug": "pendaria",
+  "status": "borrador",
+  "version": 2,
+  "language": "es-ES",
+  "description": "Pendaria es el planeta de El Finalizador: un mundo donde las cosas se quedan sin terminar. Gregorio nació con el don excepcional de acabarlas.",
+  "readerDescription": "Un mundo lleno de comienzos y de cosas por terminar. Gregorio lo recorre con un don que nadie más tiene: acabar las cosas.",
+  "map": "finalizador:mapa:mundo",
+  "rules": [
+    "Gregorio viaja dentro de un mismo mundo y puede regresar a lugares conocidos.",
+    "Las cosas se quedan sin terminar en todo Pendaria; no es una peculiaridad exclusiva de Villa a Medias.",
+    "Gregorio nació con el don de acabar las cosas. Es una excepción entre los habitantes de Pendaria; no se explica únicamente por su oficio ni por sus herramientas.",
+    "Cada cuento concluye su conflicto y conserva sus cambios en la continuidad.",
+    "El mapamundi representa la geografía completa de Pendaria. Solo las localidades con cuentos disponibles tienen zonas interactivas; Villa a Medias es un punto pequeño dentro del planeta.",
+    "La geografía completa se diseña como propuesta de mundo; elegir una referencia fijará el relieve y los continentes. No se inventan nombres ni asentamientos de futuros cuentos para rellenarlo."
+  ],
+  "about": [
+    "El viaje de Gregorio empieza para nosotros en Villa a Medias. Allí conocemos a Nora, a Inés y una plaza que se llena de farolillos.",
+    "Podemos quedarnos a explorar un pueblo o seguir las historias del viajero. Los caminos nuevos aparecerán cuando lleguen sus cuentos."
+  ],
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "mapa",
+      "id": "finalizador:mapa:mundo"
+    },
+    {
+      "relation": "lugar",
+      "id": "finalizador:lugar:villa-a-medias"
+    }
+  ],
+  "geography": {
+    "planet": "Pendaria",
+    "equator": {
+      "latitude": 0,
+      "knownLocation": "finalizador:lugar:villa-a-medias",
+      "knownSettlementHemisphere": "sur"
+    },
+    "undecided": [
+      "Forma y número de continentes.",
+      "Océanos y relieve global.",
+      "Distribución y nombres de futuras localidades."
+    ]
+  }
+}

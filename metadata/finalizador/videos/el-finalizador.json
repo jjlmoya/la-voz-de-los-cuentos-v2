@@ -1,0 +1,96 @@
+{
+  "id": "finalizador:video:el-finalizador",
+  "kind": "video",
+  "title": "La canción de Nora · Cuento ilustrado",
+  "status": "pendiente",
+  "version": 1,
+  "language": "es-ES",
+  "format": "cuento-youtube",
+  "brief": "Futura adaptación audiovisual. Derivar guion, voces, personajes e imágenes de las mismas entidades; no duplicar el texto del cuento.",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "cuento",
+      "id": "finalizador:cuento:la-cancion-de-nora"
+    },
+    {
+      "relation": "audio",
+      "id": "finalizador:audio:el-finalizador"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
+      "relation": "referencia-visual",
+      "id": "finalizador:ilustracion:personaje-gregorio"
+    },
+    {
+      "relation": "referencia-visual",
+      "id": "finalizador:ilustracion:personaje-nora"
+    },
+    {
+      "relation": "referencia-visual",
+      "id": "finalizador:ilustracion:personaje-ines"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "finalizador:ilustracion:01-las-campanas"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "finalizador:ilustracion:02-el-cartel"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "finalizador:ilustracion:03-una-musica-pequenita"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "finalizador:ilustracion:04-la-cancion-a-medias"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "finalizador:ilustracion:05-la-regla-y-las-pinzas"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "finalizador:ilustracion:06-el-embudo"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "finalizador:ilustracion:07-la-pregunta"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "finalizador:ilustracion:08-el-taburete"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "finalizador:ilustracion:09-la-nota-torcida"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "finalizador:ilustracion:10-la-cancion-entera"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "finalizador:ilustracion:11-el-banco-y-los-farolillos"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "finalizador:ilustracion:12-el-aplauso"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "finalizador:ilustracion:13-la-ultima-nota"
+    },
+    {
+      "relation": "musica-original",
+      "id": "finalizador:musica:cancion-de-nora"
+    }
+  ]
+}

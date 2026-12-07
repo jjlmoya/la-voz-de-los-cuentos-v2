@@ -1,0 +1,47 @@
+{
+  "id": "finalizador:ilustracion:01-las-campanas",
+  "kind": "ilustracion",
+  "title": "Las campanas de Villa a Medias",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/finalizador/cuentos/la-cancion-de-nora/imagenes/01-las-campanas.webp",
+  "alt": "Gregorio llega a la panadería de Inés; el cartel ovalado conserva el mismo tamaño y solo le faltan las dos últimas letras de CALIENTE.",
+  "promptBrief": "Primera parte de una pareja de ilustraciones consecutivas: placa ovalada idéntica en ambas, centrada sobre la misma puerta, mismo tamaño y encuadre. Dice PAN CALIEN, dejando espacio final para dos letras. Gregorio llega con mochila abierta; Inés asoma. Sin Nora. Reloj marcando las doce.",
+  "usedByBlocks": [
+    "la-llegada-01",
+    "la-llegada-02",
+    "la-llegada-03",
+    "la-llegada-04",
+    "la-llegada-05",
+    "la-llegada-07",
+    "la-llegada-08",
+    "la-llegada-09"
+  ],
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "finalizador:cuento:la-cancion-de-nora"
+    },
+    {
+      "relation": "personaje",
+      "id": "finalizador:personaje:gregorio"
+    },
+    {
+      "relation": "personaje",
+      "id": "finalizador:personaje:ines"
+    },
+    {
+      "relation": "lugar",
+      "id": "finalizador:lugar:villa-a-medias"
+    }
+  ]
+}

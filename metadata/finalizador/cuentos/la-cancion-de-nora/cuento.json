@@ -1,0 +1,905 @@
+{
+  "id": "finalizador:cuento:la-cancion-de-nora",
+  "kind": "cuento",
+  "title": "La canción de Nora",
+  "status": "borrador",
+  "version": 3,
+  "language": "es-ES",
+  "slug": "la-cancion-de-nora",
+  "order": 1,
+  "subtitle": "Una nota pequeña puede ser una gran aventura.",
+  "description": "En Villa a Medias todo se queda a medias. Hasta la canción de Nora. ¿Encontrará Gregorio la herramienta que le falta?",
+  "origin": {
+    "title": "Una mochila, un violín y un final por encontrar",
+    "source": "Texto original facilitado por el autor en este chat.",
+    "approach": "Reescritura mediante un encargo concreto, humor y escenas dialogadas."
+  },
+  "cast": [
+    "finalizador:personaje:gregorio",
+    "finalizador:personaje:nora",
+    "finalizador:personaje:ines"
+  ],
+  "setting": "finalizador:lugar:villa-a-medias",
+  "hero": "finalizador:ilustracion:03-una-musica-pequenita",
+  "scenes": [
+    {
+      "id": "la-llegada",
+      "title": "¡Aquí falta algo!",
+      "blocks": [
+        {
+          "kind": "narration",
+          "text": "En Villa a Medias, hasta las campanas se quedaban a la mitad.",
+          "id": "la-llegada-01"
+        },
+        {
+          "kind": "narration",
+          "text": "Daban las doce: ¡dong, dong, dong! Pero en la última…",
+          "id": "la-llegada-02"
+        },
+        {
+          "kind": "narration",
+          "text": "—¿Don?",
+          "id": "la-llegada-03"
+        },
+        {
+          "kind": "narration",
+          "text": "Y se callaban.",
+          "id": "la-llegada-04"
+        },
+        {
+          "kind": "narration",
+          "text": "Gregorio llegó al pueblo una mañana con las botas llenas de polvo y una mochila que hacía clin, clan, clonc a cada paso.",
+          "id": "la-llegada-05"
+        },
+        {
+          "kind": "sound",
+          "cue": "mochila",
+          "text": "Tintineo juguetón de herramientas dentro de la mochila.",
+          "id": "la-llegada-06"
+        },
+        {
+          "kind": "narration",
+          "text": "Se paró frente a la panadería. En el cartel ponía: «PAN CALIEN».",
+          "id": "la-llegada-07"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "finalizador:personaje:gregorio",
+          "text": "—A ese pan le faltan dos letras.",
+          "id": "la-llegada-08"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "finalizador:personaje:ines",
+          "text": "—Y un ratito de horno —dijo la panadera, asomando la nariz.",
+          "id": "la-llegada-09"
+        },
+        {
+          "kind": "narration",
+          "text": "Gregorio abrió la mochila. Metió la mano hasta el codo. Después, hasta el hombro.",
+          "id": "la-llegada-10"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "finalizador:personaje:gregorio",
+          "text": "—Una cuchara… un calcetín… ¡Ajá!",
+          "id": "la-llegada-11"
+        },
+        {
+          "kind": "narration",
+          "text": "Sacó un pincel y pintó las letras que faltaban. PAN CALIENTE.",
+          "id": "la-llegada-12"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "finalizador:personaje:ines",
+          "text": "—¡Qué apañado! Yo soy Inés. ¿Y tú?",
+          "id": "la-llegada-13"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "finalizador:personaje:gregorio",
+          "text": "—Gregorio. Pero me llaman el Finalizador.",
+          "id": "la-llegada-14"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "finalizador:personaje:ines",
+          "text": "—¿El Fina… qué?",
+          "id": "la-llegada-15"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "finalizador:personaje:gregorio",
+          "text": "—El que encuentra cómo terminar las cosas.",
+          "id": "la-llegada-16"
+        },
+        {
+          "kind": "narration",
+          "text": "Inés miró la fuente sin caño y el banco sin asiento.",
+          "id": "la-llegada-17"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "finalizador:personaje:ines",
+          "text": "—Pues ponte cómodo. Aquí vas a tener trabajo.",
+          "id": "la-llegada-18"
+        }
+      ],
+      "places": [
+        "finalizador:lugar:panaderia"
+      ]
+    },
+    {
+      "id": "la-cancion",
+      "title": "Una canción muy tímida",
+      "blocks": [
+        {
+          "kind": "narration",
+          "text": "Entonces, desde la plaza, llegó una música pequeñita.",
+          "id": "la-cancion-01"
+        },
+        {
+          "kind": "narration",
+          "text": "Tres notas subían, dos bajaban… y nada más.",
+          "id": "la-cancion-02"
+        },
+        {
+          "kind": "sound",
+          "cue": "violin-incompleto",
+          "text": "Motivo breve de violín: tres notas ascendentes y dos descendentes. Queda sin resolver.",
+          "id": "la-cancion-03"
+        },
+        {
+          "kind": "narration",
+          "text": "Gregorio siguió el sonido. Una niña sujetaba un violín casi tan grande como su mochila.",
+          "id": "la-cancion-04"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "finalizador:personaje:gregorio",
+          "text": "—Hola. ¿Se ha escondido el resto de la canción?",
+          "id": "la-cancion-05"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "finalizador:personaje:nora",
+          "text": "—No. Está aquí.",
+          "id": "la-cancion-06"
+        },
+        {
+          "kind": "narration",
+          "text": "La niña señaló una hoja llena de notas.",
+          "id": "la-cancion-07"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "finalizador:personaje:gregorio",
+          "text": "—¿Y por qué no sale?",
+          "id": "la-cancion-08"
+        },
+        {
+          "kind": "narration",
+          "text": "Ella encogió los hombros.",
+          "id": "la-cancion-09"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "finalizador:personaje:nora",
+          "text": "—No sé.",
+          "id": "la-cancion-10"
+        },
+        {
+          "kind": "narration",
+          "text": "Se llamaba Nora. Había inventado aquella canción para la fiesta de los farolillos. En su habitación la tocaba entera. Pero en cuanto alguien se acercaba a escuchar…",
+          "id": "la-cancion-11"
+        },
+        {
+          "kind": "narration",
+          "text": "Se le quedaba el arco quietecito.",
+          "id": "la-cancion-12"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "finalizador:personaje:gregorio",
+          "text": "—¡Una canción a medias! —Gregorio se frotó las manos—. Menos mal que he venido.",
+          "id": "la-cancion-13"
+        }
+      ],
+      "places": [
+        "finalizador:lugar:plaza"
+      ]
+    },
+    {
+      "id": "los-intentos",
+      "title": "¿Dónde se habrá metido el final?",
+      "blocks": [
+        {
+          "kind": "narration",
+          "text": "Primero sacó una regla.",
+          "id": "los-intentos-01"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "finalizador:personaje:gregorio",
+          "text": "—A ver si le falta un trocito.",
+          "id": "los-intentos-02"
+        },
+        {
+          "kind": "narration",
+          "text": "Midió la hoja por arriba. La midió por abajo. Hasta la midió en diagonal.",
+          "id": "los-intentos-03"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "finalizador:personaje:gregorio",
+          "text": "—De tamaño está estupenda.",
+          "id": "los-intentos-04"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "finalizador:personaje:nora",
+          "text": "—Es que no es eso.",
+          "id": "los-intentos-05"
+        },
+        {
+          "kind": "narration",
+          "text": "Después encontró cuatro pinzas y sujetó la partitura.",
+          "id": "los-intentos-06"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "finalizador:personaje:gregorio",
+          "text": "—¡Ahora no se escapará ni una nota!",
+          "id": "los-intentos-07"
+        },
+        {
+          "kind": "narration",
+          "text": "Nora volvió a tocar. Tres notas arriba, dos abajo… y paró.",
+          "id": "los-intentos-08"
+        },
+        {
+          "kind": "narration",
+          "text": "Gregorio rebuscó otra vez. Sacó un embudo enorme.",
+          "id": "los-intentos-09"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "finalizador:personaje:nora",
+          "text": "—¿Vas a regar la canción?",
+          "id": "los-intentos-10"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "finalizador:personaje:gregorio",
+          "text": "—Todavía estoy pensando.",
+          "id": "los-intentos-11"
+        },
+        {
+          "kind": "narration",
+          "text": "Se puso el embudo junto a la oreja.",
+          "id": "los-intentos-12"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "finalizador:personaje:gregorio",
+          "text": "—¡Final de la canción! ¿Estás ahí?",
+          "id": "los-intentos-13"
+        },
+        {
+          "kind": "narration",
+          "text": "Nora se rio tan fuerte que un gorrión dio un saltito sobre el taburete.",
+          "id": "los-intentos-14"
+        },
+        {
+          "kind": "narration",
+          "text": "Gregorio bajó el embudo. Miró las herramientas esparcidas por el suelo. Luego miró a Nora.",
+          "id": "los-intentos-15"
+        },
+        {
+          "kind": "narration",
+          "text": "Había preguntado a una hoja, a una regla y hasta a un embudo. A Nora, todavía no.",
+          "id": "los-intentos-16"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "finalizador:personaje:gregorio",
+          "text": "—Oye… ¿qué pasa cuando dejas de tocar?",
+          "id": "los-intentos-17"
+        },
+        {
+          "kind": "narration",
+          "text": "Nora apretó el violín contra el pecho.",
+          "id": "los-intentos-18"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "finalizador:personaje:nora",
+          "text": "—Que pienso: «Ahora me voy a equivocar».",
+          "id": "los-intentos-19"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "finalizador:personaje:gregorio",
+          "text": "—¿Y te equivocas?",
+          "id": "los-intentos-20"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "finalizador:personaje:nora",
+          "text": "—No llego a saberlo. Paro antes.",
+          "id": "los-intentos-21"
+        }
+      ],
+      "places": [
+        "finalizador:lugar:plaza"
+      ]
+    },
+    {
+      "id": "escuchar",
+      "title": "La nota que salió torcida",
+      "blocks": [
+        {
+          "kind": "narration",
+          "text": "Esta vez, Gregorio cerró la mochila.",
+          "id": "escuchar-01"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "finalizador:personaje:gregorio",
+          "text": "—¿Te apetece probar conmigo?",
+          "id": "escuchar-02"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "finalizador:personaje:nora",
+          "text": "—¿Y si hace un ruido feísimo?",
+          "id": "escuchar-03"
+        },
+        {
+          "kind": "narration",
+          "text": "Gregorio arrastró el taburete para sentarse.",
+          "id": "escuchar-04"
+        },
+        {
+          "kind": "narration",
+          "text": "¡GRIIIIIC!",
+          "id": "escuchar-05"
+        },
+        {
+          "kind": "sound",
+          "cue": "taburete",
+          "text": "Chirrido corto y cómico, sin estridencias.",
+          "id": "escuchar-06"
+        },
+        {
+          "kind": "narration",
+          "text": "Los dos se quedaron mirándolo.",
+          "id": "escuchar-07"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "finalizador:personaje:gregorio",
+          "text": "—Pues ya sabemos que peor que el taburete no va a sonar.",
+          "id": "escuchar-08"
+        },
+        {
+          "kind": "narration",
+          "text": "Nora soltó una carcajada.",
+          "id": "escuchar-09"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "finalizador:personaje:nora",
+          "text": "—Vale. Pero no te vayas.",
+          "id": "escuchar-10"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "finalizador:personaje:gregorio",
+          "text": "—No me muevo. Ni para buscar el embudo.",
+          "id": "escuchar-11"
+        },
+        {
+          "kind": "narration",
+          "text": "Nora levantó el arco.",
+          "id": "escuchar-12"
+        },
+        {
+          "kind": "narration",
+          "text": "Tres notas subieron. Dos bajaron.",
+          "id": "escuchar-13"
+        },
+        {
+          "kind": "narration",
+          "text": "Llegó la parte difícil. Se le apretaron un poquito los dedos.",
+          "id": "escuchar-14"
+        },
+        {
+          "kind": "narration",
+          "text": "Gregorio esperó.",
+          "id": "escuchar-15"
+        },
+        {
+          "kind": "narration",
+          "text": "Y Nora tocó la siguiente nota.",
+          "id": "escuchar-16"
+        },
+        {
+          "kind": "narration",
+          "text": "Salió torcida. Torcidísima. Como un pato que hubiera pisado un charco frío.",
+          "id": "escuchar-17"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "finalizador:personaje:nora",
+          "text": "—Uy.",
+          "id": "escuchar-18"
+        },
+        {
+          "kind": "narration",
+          "text": "Miró a Gregorio. Él seguía escuchando, con las manos quietas sobre las rodillas.",
+          "id": "escuchar-19"
+        },
+        {
+          "kind": "narration",
+          "text": "Así que Nora tocó otra nota. Y otra más.",
+          "id": "escuchar-20"
+        },
+        {
+          "kind": "narration",
+          "text": "La canción dio una vueltecita, bajó despacio… y llegó al final.",
+          "id": "escuchar-21"
+        },
+        {
+          "kind": "sound",
+          "cue": "violin-completo",
+          "text": "El motivo de Nora se completa con un final cálido. Dejar un pequeño silencio.",
+          "id": "escuchar-22"
+        },
+        {
+          "kind": "narration",
+          "text": "Desde la panadería sonaron unas palmadas.",
+          "id": "escuchar-23"
+        },
+        {
+          "kind": "narration",
+          "text": "¡Paf, paf!",
+          "id": "escuchar-24"
+        },
+        {
+          "kind": "narration",
+          "text": "Inés había aplaudido con las manos llenas de harina. Ahora parecía que tenía una nube por sombrero.",
+          "id": "escuchar-25"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "finalizador:personaje:nora",
+          "text": "—¡La he terminado!",
+          "id": "escuchar-26"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "finalizador:personaje:gregorio",
+          "text": "—¡Y yo he podido escuchar lo que venía después!",
+          "id": "escuchar-27"
+        }
+      ],
+      "places": [
+        "finalizador:lugar:plaza"
+      ]
+    },
+    {
+      "id": "el-final",
+      "title": "La fiesta de los farolillos",
+      "blocks": [
+        {
+          "kind": "narration",
+          "text": "Antes de que empezara la fiesta, Gregorio terminó el banco de la plaza. Le puso un asiento ancho, lijó las esquinas y lo probó dando tres botecitos.",
+          "id": "el-final-01"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "finalizador:personaje:gregorio",
+          "text": "—¡Este ya está!",
+          "id": "el-final-02"
+        },
+        {
+          "kind": "narration",
+          "text": "Inés salió con una bandeja de galletas. Se sentó a su lado y, entre los dos, dejaron un hueco para la mochila.",
+          "id": "el-final-03"
+        },
+        {
+          "kind": "narration",
+          "text": "Al encenderse los farolillos, Nora se acercó con su violín.",
+          "id": "el-final-04"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "finalizador:personaje:nora",
+          "text": "—¿Puedo tocar aquí?",
+          "id": "el-final-05"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "finalizador:personaje:ines",
+          "text": "—¡Claro! Te estábamos guardando el mejor sitio.",
+          "id": "el-final-06"
+        },
+        {
+          "kind": "narration",
+          "text": "Nora se colocó frente al banco. Miró a Inés, miró a Gregorio y empezó.",
+          "id": "el-final-07"
+        },
+        {
+          "kind": "narration",
+          "text": "Las notas subieron y bajaron por la plaza. Una salió un poco rara. Nora sonrió y siguió, hasta tocar la última.",
+          "id": "el-final-08"
+        },
+        {
+          "kind": "narration",
+          "text": "Esta vez fue ella quien se quedó un instante quieta, saboreando el final.",
+          "id": "el-final-09"
+        },
+        {
+          "kind": "narration",
+          "text": "Después hizo una reverencia tan grande que una trenza le tapó un ojo.",
+          "id": "el-final-10"
+        },
+        {
+          "kind": "narration",
+          "text": "Inés y Gregorio aplaudieron. El gorrión dio dos saltitos sobre el banco, como si también quisiera participar.",
+          "id": "el-final-11"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "finalizador:personaje:nora",
+          "text": "—¡Ahora sí es mi canción entera!",
+          "id": "el-final-12"
+        },
+        {
+          "kind": "narration",
+          "text": "Gregorio le ofreció una galleta.",
+          "id": "el-final-13"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "finalizador:personaje:gregorio",
+          "text": "—¿Sabes qué? He traído una mochila llena de herramientas…",
+          "id": "el-final-14"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "finalizador:personaje:nora",
+          "text": "—Y al final solo te hacía falta sentarte.",
+          "id": "el-final-15"
+        },
+        {
+          "kind": "narration",
+          "text": "Los dos se rieron.",
+          "id": "el-final-16"
+        },
+        {
+          "kind": "narration",
+          "text": "Gregorio guardó el embudo, la regla y las pinzas. Cerró la mochila y la dejó bajo el banco.",
+          "id": "el-final-17"
+        },
+        {
+          "kind": "narration",
+          "text": "Aquella noche, entre farolillos y migas de galleta, volvió a sonar la canción de Nora. Gregorio la escuchó hasta el final. No le faltaba nada.",
+          "id": "el-final-18"
+        }
+      ],
+      "places": [
+        "finalizador:lugar:plaza"
+      ]
+    }
+  ],
+  "continuity": {
+    "introduced": [
+      "Gregorio llega por primera vez a Villa a Medias.",
+      "Su mochila parece no tener fondo y contiene herramientas y objetos inesperados.",
+      "Conoce a Inés y a Nora.",
+      "Nora termina su canción ante Gregorio y después junto a la panadería."
+    ],
+    "changes": [
+      "El cartel de la panadería queda terminado.",
+      "El banco recibe su asiento y queda terminado.",
+      "Nora toca su canción completa en la fiesta de los farolillos.",
+      "El conflicto del cuento queda resuelto: no hay continuación pendiente."
+    ],
+    "openQuestions": []
+  },
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
+      "relation": "personaje",
+      "id": "finalizador:personaje:gregorio"
+    },
+    {
+      "relation": "personaje",
+      "id": "finalizador:personaje:nora"
+    },
+    {
+      "relation": "personaje",
+      "id": "finalizador:personaje:ines"
+    },
+    {
+      "relation": "lugar",
+      "id": "finalizador:lugar:villa-a-medias"
+    },
+    {
+      "relation": "cancion",
+      "id": "finalizador:musica:cancion-de-nora"
+    },
+    {
+      "relation": "banda-sonora",
+      "id": "finalizador:musica:tema-de-gregorio"
+    },
+    {
+      "relation": "narracion",
+      "id": "finalizador:audio:el-finalizador"
+    },
+    {
+      "relation": "video",
+      "id": "finalizador:video:el-finalizador"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "finalizador:ilustracion:01-las-campanas"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "finalizador:ilustracion:02-el-cartel"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "finalizador:ilustracion:03-una-musica-pequenita"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "finalizador:ilustracion:04-la-cancion-a-medias"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "finalizador:ilustracion:05-la-regla-y-las-pinzas"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "finalizador:ilustracion:06-el-embudo"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "finalizador:ilustracion:07-la-pregunta"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "finalizador:ilustracion:08-el-taburete"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "finalizador:ilustracion:09-la-nota-torcida"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "finalizador:ilustracion:10-la-cancion-entera"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "finalizador:ilustracion:11-el-banco-y-los-farolillos"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "finalizador:ilustracion:12-el-aplauso"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "finalizador:ilustracion:13-la-ultima-nota"
+    },
+    {
+      "relation": "mundo",
+      "id": "finalizador:mundo:principal"
+    },
+    {
+      "relation": "escenario",
+      "id": "finalizador:lugar:panaderia"
+    },
+    {
+      "relation": "escenario",
+      "id": "finalizador:lugar:plaza"
+    }
+  ],
+  "book": {
+    "format": "libro-ilustrado",
+    "spreads": [
+      {
+        "id": "01-las-campanas",
+        "illustration": "finalizador:ilustracion:01-las-campanas",
+        "blocks": [
+          "la-llegada-01",
+          "la-llegada-02",
+          "la-llegada-03",
+          "la-llegada-04",
+          "la-llegada-05",
+          "la-llegada-07",
+          "la-llegada-08",
+          "la-llegada-09"
+        ]
+      },
+      {
+        "id": "02-el-cartel",
+        "illustration": "finalizador:ilustracion:02-el-cartel",
+        "blocks": [
+          "la-llegada-10",
+          "la-llegada-11",
+          "la-llegada-12",
+          "la-llegada-13",
+          "la-llegada-14",
+          "la-llegada-15",
+          "la-llegada-16",
+          "la-llegada-17",
+          "la-llegada-18"
+        ]
+      },
+      {
+        "id": "03-una-musica-pequenita",
+        "illustration": "finalizador:ilustracion:03-una-musica-pequenita",
+        "blocks": [
+          "la-cancion-01",
+          "la-cancion-02",
+          "la-cancion-04",
+          "la-cancion-05",
+          "la-cancion-06",
+          "la-cancion-07",
+          "la-cancion-08",
+          "la-cancion-09",
+          "la-cancion-10"
+        ]
+      },
+      {
+        "id": "04-la-cancion-a-medias",
+        "illustration": "finalizador:ilustracion:04-la-cancion-a-medias",
+        "blocks": [
+          "la-cancion-11",
+          "la-cancion-12",
+          "la-cancion-13"
+        ]
+      },
+      {
+        "id": "05-la-regla-y-las-pinzas",
+        "illustration": "finalizador:ilustracion:05-la-regla-y-las-pinzas",
+        "blocks": [
+          "los-intentos-01",
+          "los-intentos-02",
+          "los-intentos-03",
+          "los-intentos-04",
+          "los-intentos-05",
+          "los-intentos-06",
+          "los-intentos-07",
+          "los-intentos-08"
+        ]
+      },
+      {
+        "id": "06-el-embudo",
+        "illustration": "finalizador:ilustracion:06-el-embudo",
+        "blocks": [
+          "los-intentos-09",
+          "los-intentos-10",
+          "los-intentos-11",
+          "los-intentos-12",
+          "los-intentos-13",
+          "los-intentos-14",
+          "los-intentos-15",
+          "los-intentos-16"
+        ]
+      },
+      {
+        "id": "07-la-pregunta",
+        "illustration": "finalizador:ilustracion:07-la-pregunta",
+        "blocks": [
+          "los-intentos-17",
+          "los-intentos-18",
+          "los-intentos-19",
+          "los-intentos-20",
+          "los-intentos-21",
+          "escuchar-01",
+          "escuchar-02",
+          "escuchar-03"
+        ]
+      },
+      {
+        "id": "08-el-taburete",
+        "illustration": "finalizador:ilustracion:08-el-taburete",
+        "blocks": [
+          "escuchar-04",
+          "escuchar-05",
+          "escuchar-07",
+          "escuchar-08",
+          "escuchar-09",
+          "escuchar-10",
+          "escuchar-11"
+        ]
+      },
+      {
+        "id": "09-la-nota-torcida",
+        "illustration": "finalizador:ilustracion:09-la-nota-torcida",
+        "blocks": [
+          "escuchar-12",
+          "escuchar-13",
+          "escuchar-14",
+          "escuchar-15",
+          "escuchar-16",
+          "escuchar-17",
+          "escuchar-18"
+        ]
+      },
+      {
+        "id": "10-la-cancion-entera",
+        "illustration": "finalizador:ilustracion:10-la-cancion-entera",
+        "blocks": [
+          "escuchar-19",
+          "escuchar-20",
+          "escuchar-21",
+          "escuchar-23",
+          "escuchar-24",
+          "escuchar-25",
+          "escuchar-26",
+          "escuchar-27"
+        ]
+      },
+      {
+        "id": "11-el-banco-y-los-farolillos",
+        "illustration": "finalizador:ilustracion:11-el-banco-y-los-farolillos",
+        "blocks": [
+          "el-final-01",
+          "el-final-02",
+          "el-final-03",
+          "el-final-04",
+          "el-final-05",
+          "el-final-06",
+          "el-final-07"
+        ]
+      },
+      {
+        "id": "12-el-aplauso",
+        "illustration": "finalizador:ilustracion:12-el-aplauso",
+        "blocks": [
+          "el-final-08",
+          "el-final-09",
+          "el-final-10",
+          "el-final-11",
+          "el-final-12",
+          "el-final-13",
+          "el-final-14",
+          "el-final-15"
+        ]
+      },
+      {
+        "id": "13-la-ultima-nota",
+        "illustration": "finalizador:ilustracion:13-la-ultima-nota",
+        "blocks": [
+          "el-final-16",
+          "el-final-17",
+          "el-final-18"
+        ]
+      }
+    ]
+  },
+  "closure": {
+    "resolution": "Nora toca su canción completa en la fiesta. Gregorio termina el banco y comparte el momento con ella e Inés.",
+    "type": "conclusivo",
+    "sequelRequired": false
+  },
+  "world": "finalizador:mundo:principal",
+  "locations": [
+    "finalizador:lugar:panaderia",
+    "finalizador:lugar:plaza"
+  ]
+}

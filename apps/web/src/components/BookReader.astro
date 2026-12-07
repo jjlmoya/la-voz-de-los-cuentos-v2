@@ -1,0 +1,46 @@
+---
+import { Image } from 'astro:assets';
+import { paginateStory } from '@cuentos/content';
+import { illustration } from '../lib/catalog';
+import Icon from './Icon.astro';
+
+const { story, saga } = Astro.props;
+const spreads = paginateStory(story);
+---
+<section class="reading-area" id="lectura" aria-label="Libro ilustrado">
+  <aside class="story-sidebar" aria-label="El mundo de este cuento">
+    <div class="sidebar-book"><span class="sidebar-emblem"><Icon name="book" size={29} /></span><p class="eyebrow">LA SAGA</p><h2><a href={`/sagas/${saga.slug}/`}>{saga.title}</a></h2><p>{saga.readerTagline}</p></div>
+    <nav class="sidebar-links" aria-label="Descubre el cuento"><a href="#lectura" class="selected"><Icon name="book" size={17} />El cuento</a><a href="#personajes"><Icon name="leaf" size={17} />Los personajes</a><a href="#universo"><Icon name="leaf" size={17} />Su mundo</a></nav>
+    <span class="sidebar-star" aria-hidden="true">✦</span><p class="sidebar-note">Busca un sitio cómodo.<br />La historia es tuya.</p>
+  </aside>
+  <div class="reader-column">
+    <div class="book-toolbar">
+      <div class="mobile-page-controls" role="group" aria-label="Cambiar de hoja">
+        <button data-mobile-previous aria-label="Volver a la hoja anterior" disabled><Icon name="arrow-left" size={18} /><span>Volver</span></button>
+        <button data-mobile-next aria-label="Pasar a la hoja siguiente"><span data-mobile-next-label>Siguiente</span><Icon name="arrow-right" size={18} /></button>
+      </div>
+      <div class="tools-right"><button class="quiet-button" data-focus aria-pressed="false" aria-label="Ver solo el libro"><Icon name="focus" size={18} /></button><button class="quiet-button" data-settings aria-haspopup="dialog" aria-label="Ajustar letra y luz"><span class="type-icon">Aa</span></button></div>
+    </div>
+    <div class="resume-note" data-resume hidden><span>Te hemos guardado la página.</span><button data-resume-go>Seguir donde lo dejé</button></div>
+    <div class="storybook" data-book tabindex="0" aria-label={`${story.title}, libro ilustrado`}>
+      {spreads.map((spread, index) => {
+        const art = illustration(spread.illustration);
+        return <article class="book-spread" data-spread={index} data-spread-id={spread.id} data-active={index === 0 ? '' : undefined} aria-label={`Páginas ${index * 2 + 1} y ${index * 2 + 2}`}>
+          <figure class="book-picture">
+            <Image src={art.image} alt={art.entity.alt} widths={[480, 720, 1024]} sizes="(max-width: 700px) 100vw, (max-width: 1100px) 45vw, 470px" format="webp" quality={85} loading={index === 0 ? 'eager' : 'lazy'} fetchpriority={index === 0 ? 'high' : undefined} />
+            <span class="picture-corner" aria-hidden="true">✦</span>
+          </figure>
+          <div class="book-copy story-prose"><div class="page-text">
+            {spread.blocks.map((block, blockIndex) => <p id={block.id} class:list={['story-line', { dialogue: block.kind === 'dialogue', 'drop-cap': index === 0 && blockIndex === 0, 'sound-word': /^(¡[A-Z]|Clin,)/.test(block.text) }]}>{block.text}</p>)}
+            {index === spreads.length - 1 && <div class="printed-end"><span aria-hidden="true">✦</span><p>Fin</p></div>}
+          </div></div>
+        </article>;
+      })}
+      <button class="book-corner previous-corner" data-previous aria-label="Volver a la hoja anterior" disabled><span class="fold" aria-hidden="true"></span></button>
+      <button class="book-corner next-corner" data-next aria-label="Pasar la hoja"><span class="fold" aria-hidden="true"></span><span class="corner-star" aria-hidden="true">✦</span></button>
+    </div>
+    <p class="sr-only" aria-live="polite" data-page-announcement></p>
+    <div class="book-end" data-book-end hidden><button class="finish-button" data-finish aria-pressed="false"><Icon name="check" size={17} /><span data-finish-label>Lo hemos leído</span></button><p class="finish-note" data-finish-note>Un cuento más para guardar juntos.</p><button class="restart-book" data-restart>Volver a empezar</button></div>
+    <noscript><style>.book-toolbar,.book-corner{display:none!important}.book-spread:not([data-active]){display:grid!important}.book-spread{margin-bottom:24px}</style></noscript>
+  </div>
+</section>

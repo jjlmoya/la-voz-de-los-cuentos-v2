@@ -1,0 +1,36 @@
+{
+  "id": "finalizador:ilustracion:llegada",
+  "kind": "ilustracion",
+  "title": "Gregorio llega a Villa a Medias",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/finalizador/cuentos/la-cancion-de-nora/imagenes/llegada.webp",
+  "alt": "Gregorio busca entre los objetos de su mochila al llegar a la panadería de Inés.",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "finalizador:cuento:la-cancion-de-nora"
+    },
+    {
+      "relation": "personaje",
+      "id": "finalizador:personaje:gregorio"
+    },
+    {
+      "relation": "personaje",
+      "id": "finalizador:personaje:nora"
+    },
+    {
+      "relation": "lugar",
+      "id": "finalizador:lugar:villa-a-medias"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "finalizador:ilustracion:mapamundi-referencia-01",
+  "kind": "ilustracion",
+  "title": "Pendaria · Referencia 1",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "purpose": "mapa",
+  "file": "metadata/finalizador/mundo/imagenes/mapamundi/01-gouache-luminoso.webp",
+  "alt": "Referencia 1 del mapamundi ilustrado completo de Pendaria, sin texto ni marcadores.",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "mundo",
+      "id": "finalizador:mundo:principal"
+    },
+    {
+      "relation": "mapa",
+      "id": "finalizador:mapa:mundo"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    }
+  ]
+}

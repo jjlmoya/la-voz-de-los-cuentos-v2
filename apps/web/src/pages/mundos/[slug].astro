@@ -1,0 +1,22 @@
+---
+import { getImage } from 'astro:assets';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import MapExplorer from '../../components/MapExplorer.astro';
+import { compileMapRegistry } from '@cuentos/maps/catalog';
+import { catalog, illustration } from '../../lib/catalog';
+import { worlds } from '../../lib/discovery';
+export function getStaticPaths() { return worlds.map(world => ({params:{slug:world.slug},props:{world}})); }
+const { world } = Astro.props;
+const rootMap = catalog.get(world.map);
+const preview = rootMap.publication !== 'publicar';
+const maps = await compileMapRegistry(catalog,world.map,async id => {
+  const art = illustration(id);
+  const image = await getImage({src:art.image,width:['mapa','mapa-atmosfera'].includes(art.entity.purpose) ? art.image.width : Math.min(640,art.image.width),format:'webp',quality:90});
+  return {src:image.src,width:art.image.width,height:art.image.height,alt:art.entity.alt};
+},{preview});
+if (!maps.length) return Astro.redirect('/mundos/');
+---
+<SiteLayout immersive={true} title={world.title} description={world.description}>
+  {preview && <Fragment slot="head"><meta name="robots" content="noindex,nofollow"/></Fragment>}
+  <div class="world-atlas-page"><MapExplorer maps={maps} root={world.map}/></div>
+</SiteLayout>

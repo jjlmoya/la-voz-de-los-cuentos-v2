@@ -1,0 +1,24 @@
+{
+  "id": "finalizador:ilustracion:personaje-nora",
+  "kind": "ilustracion",
+  "title": "Retrato de Nora",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/finalizador/personajes/nora/imagenes/retrato.webp",
+  "alt": "Retrato individual de Nora con su violín.",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "personaje",
+      "id": "finalizador:personaje:nora"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    }
+  ]
+}

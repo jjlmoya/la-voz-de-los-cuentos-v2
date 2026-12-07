@@ -1,0 +1,7 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import DiscoveryHeading from '../../components/DiscoveryHeading.astro';
+import StoryCard from '../../components/StoryCard.astro';
+import { catalog } from '../../lib/catalog';
+---
+<SiteLayout title="Los cuentos" description="Historias ilustradas para leer y compartir en familia."><DiscoveryHeading eyebrow="ÉRASE UNA VEZ" title="¿Qué leemos hoy?" description="Una aventura empieza con una hoja. Elige la tuya."/><section class="discovery-section"><div class="discovery-grid">{catalog.stories.map(story => <StoryCard story={story}/>)}</div></section></SiteLayout>

@@ -1,0 +1,10 @@
+---
+import { Image } from 'astro:assets';
+import { illustration } from '../lib/catalog';
+const { character } = Astro.props;
+const portrait = illustration(character.portrait);
+---
+<a class="character-card" href={`/personajes/${character.slug}/`}>
+  <div class="individual-portrait"><Image src={portrait.image} alt={portrait.entity.alt} widths={[240, 400, 640]} sizes="(max-width: 600px) 140px, 240px" format="webp" loading="lazy" /></div>
+  <div class="character-card-copy"><span class="character-role">{character.tagline}</span><h3>{character.title}</h3><p>{character.readerDescription}</p><span class="character-link">Conoce a {character.title}</span></div>
+</a>

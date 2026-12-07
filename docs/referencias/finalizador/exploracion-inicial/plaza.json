@@ -1,0 +1,38 @@
+{
+  "id": "finalizador:ilustracion:plaza",
+  "kind": "ilustracion",
+  "title": "Gregorio escucha a Nora",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/finalizador/cuentos/la-cancion-de-nora/imagenes/plaza.webp",
+  "alt": "Gregorio, con abrigo mostaza y bufanda verde, escucha a Nora con su violín en una plaza de casas cálidas y farolillos.",
+  "purpose": "Cabecera del primer cuento.",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "finalizador:cuento:la-cancion-de-nora"
+    },
+    {
+      "relation": "personaje",
+      "id": "finalizador:personaje:gregorio"
+    },
+    {
+      "relation": "personaje",
+      "id": "finalizador:personaje:nora"
+    },
+    {
+      "relation": "lugar",
+      "id": "finalizador:lugar:villa-a-medias"
+    }
+  ],
+  "caption": "Bienvenidos a Villa a Medias. ¡Cuidado con el banco!"
+}

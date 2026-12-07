@@ -1,0 +1,24 @@
+{
+  "id": "finalizador:ilustracion:personaje-gregorio",
+  "kind": "ilustracion",
+  "title": "Retrato de Gregorio",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/finalizador/personajes/gregorio/imagenes/retrato.webp",
+  "alt": "Retrato individual de Gregorio con su mochila de herramientas.",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "personaje",
+      "id": "finalizador:personaje:gregorio"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    }
+  ]
+}

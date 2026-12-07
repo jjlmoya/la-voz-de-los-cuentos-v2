@@ -1,0 +1,61 @@
+{
+  "id": "finalizador:mapa:villa-a-medias",
+  "kind": "mapa",
+  "title": "Los caminos de Villa a Medias",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "world": "finalizador:mundo:principal",
+  "description": "Sigue los caminos y descubre los rincones del pueblo.",
+  "layout": "mapa-ilustrado-de-lugares",
+  "scale": "sin-escala",
+  "spatialStatus": "Mapa interior opcional. Sin distribución geográfica aprobada ni ilustración publicable.",
+  "points": [
+    {
+      "place": "finalizador:lugar:panaderia",
+      "discoveredBy": [
+        {
+          "story": "finalizador:cuento:la-cancion-de-nora",
+          "scene": "la-llegada"
+        }
+      ]
+    },
+    {
+      "place": "finalizador:lugar:plaza",
+      "discoveredBy": [
+        {
+          "story": "finalizador:cuento:la-cancion-de-nora",
+          "scene": "la-cancion"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "lugar",
+      "id": "finalizador:lugar:plaza"
+    },
+    {
+      "relation": "lugar",
+      "id": "finalizador:lugar:panaderia"
+    },
+    {
+      "relation": "cuento",
+      "id": "finalizador:cuento:la-cancion-de-nora"
+    },
+    {
+      "relation": "mundo",
+      "id": "finalizador:mundo:principal"
+    },
+    {
+      "relation": "ambito",
+      "id": "finalizador:lugar:villa-a-medias"
+    }
+  ],
+  "publication": "no-publicar",
+  "scope": "finalizador:lugar:villa-a-medias"
+}

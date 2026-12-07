@@ -1,0 +1,66 @@
+{
+  "id": "finalizador:mapa:mundo",
+  "kind": "mapa",
+  "title": "Pendaria",
+  "status": "propuesta",
+  "version": 2,
+  "language": "es-ES",
+  "world": "finalizador:mundo:principal",
+  "scope": "finalizador:mundo:principal",
+  "publication": "no-publicar",
+  "description": "Mapamundi completo de Pendaria con destinos interactivos vinculados a sus cuentos.",
+  "spatialStatus": "Cinco propuestas de ilustración; geografía y posición definitiva pendientes de elección.",
+  "points": [
+    {
+      "place": "finalizador:lugar:villa-a-medias",
+      "discoveredBy": [
+        {
+          "story": "finalizador:cuento:la-cancion-de-nora",
+          "scene": "la-llegada"
+        }
+      ],
+      "x": 0.334,
+      "y": 0.5
+    }
+  ],
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "mundo",
+      "id": "finalizador:mundo:principal"
+    },
+    {
+      "relation": "lugar",
+      "id": "finalizador:lugar:villa-a-medias"
+    },
+    {
+      "relation": "cuento",
+      "id": "finalizador:cuento:la-cancion-de-nora"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "finalizador:ilustracion:mapamundi-referencia-01"
+    },
+    {
+      "relation": "niebla",
+      "id": "finalizador:ilustracion:niebla-mapa"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "finalizador:ilustracion:pendaria-inacabada-v2"
+    }
+  ],
+  "artwork": "finalizador:ilustracion:pendaria-inacabada-v2",
+  "artworkVersion": 2,
+  "equator": 0.5,
+  "fog": {
+    "artwork": "finalizador:ilustracion:niebla-mapa",
+    "opacity": 0.78,
+    "revealRadius": 0.14,
+    "feather": 0.085
+  },
+  "visualTreatment": "Norte esbozado y a medio construir; sur pintado. Niebla independiente para zonas sin descubrir."
+}

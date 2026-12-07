@@ -1,0 +1,69 @@
+{
+  "id": "finalizador:lugar:villa-a-medias",
+  "kind": "lugar",
+  "title": "Villa a Medias",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "description": "Un pueblo acogedor de calles empedradas, una panadería con el horno siempre encendido y una plaza llena de cosas que sus vecinos arreglan juntos.",
+  "landmarks": [
+    "La plaza y su banco sin asiento.",
+    "La panadería de Inés.",
+    "La fuente sin caño.",
+    "Un puente con una parte de la barandilla sin terminar."
+  ],
+  "rules": [
+    "Las cosas inacabadas producen situaciones divertidas, no peligros constantes.",
+    "Cada vecino tiene sus propios motivos; el pueblo no se presenta como perezoso.",
+    "Los avances y cambios de cada cuento se conservan en la continuidad.",
+    "La plaza y los objetos conservan su forma y posición entre escenas consecutivas.",
+    "Las herramientas ayudan a reparar cosas; las personas deciden por sí mismas lo que necesitan.",
+    "Villa a Medias recibe su nombre también de su posición junto al ecuador: solo se construyó la mitad situada a un lado de él."
+  ],
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
+      "relation": "mapa",
+      "id": "finalizador:mapa:villa-a-medias"
+    },
+    {
+      "relation": "mundo",
+      "id": "finalizador:mundo:principal"
+    },
+    {
+      "relation": "ilustracion-mapa",
+      "id": "finalizador:ilustracion:mapa-villa-icono"
+    }
+  ],
+  "readerDescription": "Aquí las campanas se quedan cortas, a los bancos les falta una pieza y nunca se sabe qué aparecerá en el bolsillo de Gregorio. ¿Nos quedamos un ratito?",
+  "slug": "villa-a-medias",
+  "map": "finalizador:mapa:villa-a-medias",
+  "about": [
+    "En Villa a Medias, las campanas pueden quedarse en un «don» y un cartel puede perder sus últimas letras. Nunca falta alguien con una pregunta, una herramienta o una galleta que compartir.",
+    "Sus calles llevan a una plaza donde cabe una fiesta entera. Aquí vive Nora, Inés enciende su horno y Gregorio encuentra más de una sorpresa."
+  ],
+  "world": "finalizador:mundo:principal",
+  "locationType": "localidad",
+  "parent": null,
+  "geography": {
+    "equatorRelation": "La villa llega al ecuador desde un solo hemisferio.",
+    "builtHemisphere": "sur",
+    "builtFraction": 0.5,
+    "unfinishedHalf": "La mitad prevista al otro lado del ecuador nunca se construyó.",
+    "mapConstraints": [
+      "Toda la edificación de la villa queda en un solo lado del ecuador.",
+      "La villa no se reparte entre los dos hemisferios.",
+      "No atribuir al ecuador una barrera física o mágica sin decisión editorial.",
+      "No cortar a la mitad cada edificio existente: lo inacabado es el conjunto del asentamiento.",
+      "Toda la villa construida está al sur del ecuador y llega hasta él; al norte queda la mitad sin construir."
+    ]
+  },
+  "mapIcon": "finalizador:ilustracion:mapa-villa-icono"
+}

@@ -1,0 +1,29 @@
+{
+  "id": "finalizador:ilustracion:modelos",
+  "kind": "ilustracion",
+  "title": "Modelos de Gregorio y Nora",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/finalizador/referencias/personajes/gregorio-y-nora.webp",
+  "alt": "Hoja de modelos con distintas vistas de Gregorio y Nora, su vestuario y sus expresiones.",
+  "purpose": "Referencia visual provisional para futuras ilustraciones.",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
+      "relation": "personaje",
+      "id": "finalizador:personaje:gregorio"
+    },
+    {
+      "relation": "personaje",
+      "id": "finalizador:personaje:nora"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "id": "finalizador:saga",
+  "kind": "saga",
+  "title": "El Finalizador",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "slug": "finalizador",
+  "logline": "En Pendaria las cosas se quedan sin terminar. Gregorio nació con el don de acabarlas y viaja para descubrir cómo ayudar con él.",
+  "audience": {
+    "ageMin": 6,
+    "ageMax": 9,
+    "description": "Infantil, para leer o escuchar en familia."
+  },
+  "principles": [
+    "Un problema concreto por cuento.",
+    "Humor visual y diálogos breves.",
+    "Las emociones se muestran en acciones.",
+    "No todo debe terminarse: abandonar o cambiar de idea también puede ser una buena decisión.",
+    "Cada cuento es autónomo y conclusivo: resuelve su conflicto y no termina en una continuación pendiente."
+  ],
+  "references": [
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
+      "relation": "protagonista",
+      "id": "finalizador:personaje:gregorio"
+    },
+    {
+      "relation": "cuento",
+      "id": "finalizador:cuento:la-cancion-de-nora"
+    },
+    {
+      "relation": "portada",
+      "id": "finalizador:ilustracion:11-el-banco-y-los-farolillos"
+    },
+    {
+      "relation": "mundo",
+      "id": "finalizador:mundo:principal"
+    },
+    {
+      "relation": "localidad",
+      "id": "finalizador:lugar:villa-a-medias"
+    }
+  ],
+  "readerTagline": "Un pueblo donde todo se queda a medias.",
+  "presentation": {
+    "hero": "finalizador:ilustracion:11-el-banco-y-los-farolillos",
+    "world": "finalizador:mundo:principal",
+    "invitation": "Hay finales que caben en una mochila. Y otros que empiezan cuando alguien se sienta a escuchar.",
+    "description": "Acompaña a Gregorio por Villa a Medias: un pueblo de herramientas inesperadas, vecinos divertidos y pequeñas grandes aventuras."
+  }
+}

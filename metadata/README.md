@@ -1,0 +1,39 @@
+# Catálogo compartido
+
+`metadata/` es la fuente editorial común del repositorio. La web, las canciones, los audiocuentos y los vídeos consumen las mismas identidades y relaciones.
+
+## Saga, cuento y personaje
+
+**El Finalizador** es la saga. **La canción de Nora** es el cuento. Cada personaje tiene una carpeta, una ficha y un retrato individual; no se usan fichas ni retratos conjuntos.
+
+Cada cuento tiene su propia carpeta `cuentos/<slug>/`, con `cuento.json`, `imagenes/*.webp` e `ilustraciones/*.json`. Las referencias comunes de un personaje viven en `personajes/<slug>/`. El tema y la ambientación de la web pertenecen a `apps/web/src/theme/`, no al mundo narrativo.
+
+## Identidad y enlaces
+
+Cada JSON describe una entidad con `id` estable, `kind`, `title`, `status`, `version`, `language` y `references`. Un enlace tiene la forma `{ "relation": "personaje", "id": "finalizador:personaje:gregorio" }`. Cada entidad, excepto la saga, incluye una referencia `saga`.
+
+El cargador deriva también los enlaces entrantes: permite consultar qué cuentos, imágenes o producciones utilizan un personaje sin duplicar listados manuales. Las relaciones gráficas se validan antes del build.
+
+Los estados editoriales `propuesta`, `borrador`, `pendiente` y `aprobado` se conservan para el trabajo del autor; no se muestran como avisos de prueba al público. Una producción pendiente no se presenta en la web como un botón o reproductor disponible.
+
+## Texto y libro ilustrado
+
+El texto vive una sola vez en `scenes[].blocks[]`. Cada bloque tiene un `id` y puede ser narración, diálogo con `speaker`, o indicación de sonido para la grabación del autor.
+
+`book.spreads[]` define las aperturas del libro mediante identificadores de bloques y una ilustración propia. El validador exige conservar todo el texto, en orden y sin repetirlo. La ilustración de cada apertura debe ser distinta. Las divisiones internas de producción no se muestran como títulos intermedios en la lectura.
+
+Cada ficha de ilustración incluye el archivo WebP, el texto alternativo, los personajes, el lugar, el estilo, los bloques a los que acompaña y su encargo visual. Las imágenes finales están organizadas por cuento. Las primeras exploraciones se conservan aparte en `docs/referencias/`; no se mezclan con la producción activa.
+
+`continuity` registra cambios y el desenlace. Cada cuento resuelve su conflicto y no requiere una continuación para entender el final. Los objetos que cambian entre dos dibujos deben conservar su diseño: el cartel no cambia de tamaño ni de formato cuando Gregorio añade dos letras.
+
+## Audio, música y vídeo
+
+Las fichas de producción enlazan al cuento y a sus personajes. El audiocuento lo narra el autor. La música de Nora pertenece al relato y la interpreta con su violín dentro de la ficción. Su producción con Suno y las futuras bandas sonoras conservan las mismas referencias.
+
+No se crea voz automática ni se simula la existencia de archivos que todavía no se han producido. Las publicaciones anteriores y la hoja de cálculo no se modifican por preparar esta versión.
+
+## Validación
+
+`npm run validate` comprueba la estructura, identidades, enlaces, reparto, archivos y continuidad de la maquetación. `npm test` comprueba también casos de referencias rotas, duplicaciones y pérdida de texto. `npm run build` valida antes de generar la web.
+
+El esquema está en `packages/content/schema.mjs`; el grafo y su consulta inversa, en `packages/content/index.mjs`.

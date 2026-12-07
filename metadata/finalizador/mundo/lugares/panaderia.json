@@ -1,0 +1,32 @@
+{
+  "id": "finalizador:lugar:panaderia",
+  "kind": "lugar",
+  "title": "La panadería de Inés",
+  "status": "borrador",
+  "version": 1,
+  "language": "es-ES",
+  "slug": "panaderia",
+  "description": "Inés siempre tiene harina en las manos y alguna respuesta divertida. En la puerta, Gregorio encontró un cartel al que le faltaban dos letras.",
+  "readerDescription": "Inés siempre tiene harina en las manos y alguna respuesta divertida. En la puerta, Gregorio encontró un cartel al que le faltaban dos letras.",
+  "tagline": "Por aquí huele a pan",
+  "rules": [
+    "Mantener la continuidad de los cambios en cada cuento."
+  ],
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "mundo",
+      "id": "finalizador:mundo:principal"
+    },
+    {
+      "relation": "lugar-padre",
+      "id": "finalizador:lugar:villa-a-medias"
+    }
+  ],
+  "world": "finalizador:mundo:principal",
+  "parent": "finalizador:lugar:villa-a-medias",
+  "locationType": "escenario"
+}

@@ -1,0 +1,51 @@
+{
+  "id": "finalizador:ilustracion:10-la-cancion-entera",
+  "kind": "ilustracion",
+  "title": "La canción entera",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/finalizador/cuentos/la-cancion-de-nora/imagenes/10-la-cancion-entera.webp",
+  "alt": "Nora llega al final de la melodía; Gregorio aplaude y a Inés se le levanta una nubecita de harina.",
+  "promptBrief": "Nora termina su canción; Gregorio aplaude sentado en el taburete y Inés aplaude desde la panadería, levantando una nubecita de harina. Luz más clara, alegría espontánea.",
+  "usedByBlocks": [
+    "escuchar-19",
+    "escuchar-20",
+    "escuchar-21",
+    "escuchar-23",
+    "escuchar-24",
+    "escuchar-25",
+    "escuchar-26",
+    "escuchar-27"
+  ],
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "finalizador:cuento:la-cancion-de-nora"
+    },
+    {
+      "relation": "personaje",
+      "id": "finalizador:personaje:nora"
+    },
+    {
+      "relation": "personaje",
+      "id": "finalizador:personaje:gregorio"
+    },
+    {
+      "relation": "personaje",
+      "id": "finalizador:personaje:ines"
+    },
+    {
+      "relation": "lugar",
+      "id": "finalizador:lugar:villa-a-medias"
+    }
+  ]
+}

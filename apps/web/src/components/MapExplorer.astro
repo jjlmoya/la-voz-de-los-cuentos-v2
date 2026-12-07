@@ -1,0 +1,21 @@
+---
+import { parseMapRegistry } from '@cuentos/maps/model';
+import Icon from './Icon.astro';
+import '../styles/maps.css';
+const { maps, root = maps[0].id } = Astro.props;
+const registry = parseMapRegistry(maps);
+if (!registry.has(root)) throw new Error('Mapa raíz desconocido');
+const data = JSON.stringify({ maps, root }).replaceAll('<', '\u003c');
+---
+<section class="map-explorer" data-map-explorer aria-label="Explorar el mundo">
+  <img class="atlas-underlay" data-atlas-underlay src={registry.get(root).image.src} alt="" aria-hidden="true" loading="eager" fetchpriority="high"/>
+  <div class="atlas-canvas" data-atlas-canvas aria-label="Mapa ilustrado. Puedes desplazarte y acercarte para descubrir sus lugares."></div>
+  <header class="atlas-heading"><a class="atlas-library" href="/" aria-label="Volver a la biblioteca"><Icon name="book" size={22}/><span>Biblioteca</span></a><h1 data-atlas-title>{registry.get(root).title}</h1><button class="atlas-back" type="button" data-atlas-back hidden>← Volver al mundo</button></header>
+  <div class="atlas-camera" role="group" aria-label="Explorar el mapa"><button type="button" data-atlas-in aria-label="Acercar el mapa">+</button><button type="button" data-atlas-out aria-label="Alejar el mapa">−</button><button class="atlas-home" type="button" data-atlas-home aria-label="Volver a la vista inicial"><Icon name="focus" size={23}/></button></div>
+  <nav class="sr-only" data-atlas-destinations aria-label="Lugares con historias"></nav>
+  <p class="sr-only" role="status" data-atlas-status></p>
+  <p class="atlas-error" data-atlas-error hidden>El mapa se nos ha escondido. <button data-atlas-retry type="button">Volver a buscarlo</button></p>
+  <script type="application/json" data-atlas-config set:html={data}/>
+  <noscript><img src={registry.get(root).image.src} alt={registry.get(root).image.alt}/>{registry.get(root).spots.filter(spot => spot.target?.kind === 'story').map(spot => <a href={spot.target.href}>{spot.label}</a>)}</noscript>
+</section>
+<script src="../scripts/map-explorer.ts"></script>

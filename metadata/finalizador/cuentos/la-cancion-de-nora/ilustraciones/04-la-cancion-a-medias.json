@@ -1,0 +1,38 @@
+{
+  "id": "finalizador:ilustracion:04-la-cancion-a-medias",
+  "kind": "ilustracion",
+  "title": "La canción a medias",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/finalizador/cuentos/la-cancion-de-nora/imagenes/04-la-cancion-a-medias.webp",
+  "alt": "Nora practica sola en su cuarto, concentrada con el violín y la partitura.",
+  "promptBrief": "Nora, sola en su dormitorio acogedor, practica su violín frente a una partitura manuscrita; gesto concentrado, luz de ventana suave y tono íntimo.",
+  "usedByBlocks": [
+    "la-cancion-11",
+    "la-cancion-12",
+    "la-cancion-13"
+  ],
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "finalizador:cuento:la-cancion-de-nora"
+    },
+    {
+      "relation": "personaje",
+      "id": "finalizador:personaje:nora"
+    },
+    {
+      "relation": "lugar",
+      "id": "finalizador:lugar:villa-a-medias"
+    }
+  ]
+}

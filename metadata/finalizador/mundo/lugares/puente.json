@@ -1,0 +1,32 @@
+{
+  "id": "finalizador:lugar:puente",
+  "kind": "lugar",
+  "title": "El puente",
+  "status": "borrador",
+  "version": 1,
+  "language": "es-ES",
+  "slug": "puente",
+  "description": "Parte de su barandilla se ha quedado sin terminar. En Villa a Medias, hasta un paseo puede esconder una pequeña tarea.",
+  "readerDescription": "Parte de su barandilla se ha quedado sin terminar. En Villa a Medias, hasta un paseo puede esconder una pequeña tarea.",
+  "tagline": "Al otro lado del camino",
+  "rules": [
+    "Mantener la continuidad de los cambios en cada cuento."
+  ],
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "mundo",
+      "id": "finalizador:mundo:principal"
+    },
+    {
+      "relation": "lugar-padre",
+      "id": "finalizador:lugar:villa-a-medias"
+    }
+  ],
+  "world": "finalizador:mundo:principal",
+  "parent": "finalizador:lugar:villa-a-medias",
+  "locationType": "escenario"
+}

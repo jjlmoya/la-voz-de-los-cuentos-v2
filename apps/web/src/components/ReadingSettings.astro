@@ -1,0 +1,11 @@
+---
+import Icon from './Icon.astro';
+---
+<button class="exit-focus" data-exit-focus hidden><Icon name="close" size={16} /> Salir de solo lectura</button>
+<dialog class="settings-dialog" data-settings-dialog aria-labelledby="settings-title">
+  <div class="dialog-header"><div><p class="eyebrow">PONTE CÓMODO</p><h2 id="settings-title">A tu manera</h2></div><button class="icon-button" data-close-settings aria-label="Cerrar ajustes"><Icon name="close" /></button></div>
+  <fieldset><legend>Tamaño del texto</legend><div class="font-controls"><button data-font="-1" aria-label="Reducir tamaño del texto">A−</button><output data-font-label>Normal</output><button data-font="1" aria-label="Aumentar tamaño del texto">A+</button></div></fieldset>
+  <fieldset><legend>Tema de toda la página</legend><div class="theme-options"><button data-theme-choice="light" aria-pressed="true"><Icon name="sun" />Blanco</button><button data-theme-choice="warm" aria-pressed="false"><Icon name="sun" />Sepia</button><button data-theme-choice="dark" aria-pressed="false"><Icon name="moon" />Oscuro</button></div></fieldset>
+  <p class="settings-hint">El tema se aplica a todo el cuento y se guarda en este dispositivo.</p>
+</dialog>
+<div class="toast" role="status" aria-live="polite" data-toast></div>

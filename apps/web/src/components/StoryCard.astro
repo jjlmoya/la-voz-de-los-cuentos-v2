@@ -1,0 +1,13 @@
+---
+import { Image } from 'astro:assets';
+import { readingMinutes } from '@cuentos/content';
+import { illustration } from '../lib/catalog';
+import { sagaOf, sagaHref, storyHref } from '../lib/discovery';
+const { story } = Astro.props;
+const art = illustration(story.hero);
+const saga = sagaOf(story);
+---
+<article class="discovery-card story-card" data-library-id={story.id}>
+  <a class="card-art" href={storyHref(story)} tabindex="-1" aria-hidden="true"><Image src={art.image} alt="" widths={[400, 640, 960]} sizes="(max-width: 700px) 90vw, 420px" format="webp" /></a>
+  <div class="card-copy"><a class="eyebrow" href={sagaHref(saga)}>{saga.title}</a><h3><a href={storyHref(story)}>{story.title}</a></h3><p>{story.description}</p><a class="text-link" href={storyHref(story)}>Abrir el cuento <span aria-hidden="true">↗</span></a><span class="reading-length">{readingMinutes(story)} min para leer juntos</span></div>
+</article>

@@ -1,0 +1,51 @@
+{
+  "id": "finalizador:ilustracion:05-la-regla-y-las-pinzas",
+  "kind": "ilustracion",
+  "title": "La regla y las pinzas",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/finalizador/cuentos/la-cancion-de-nora/imagenes/05-la-regla-y-las-pinzas.webp",
+  "alt": "Gregorio mide la partitura y la sujeta con pinzas; Nora sabe que a la canción no le faltan centímetros.",
+  "promptBrief": "Gregorio mide la partitura con una regla y la sujeta con cuatro pinzas; Nora lo mira con duda divertida; Inés aparece al fondo de la calle.",
+  "usedByBlocks": [
+    "los-intentos-01",
+    "los-intentos-02",
+    "los-intentos-03",
+    "los-intentos-04",
+    "los-intentos-05",
+    "los-intentos-06",
+    "los-intentos-07",
+    "los-intentos-08"
+  ],
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "finalizador:cuento:la-cancion-de-nora"
+    },
+    {
+      "relation": "personaje",
+      "id": "finalizador:personaje:gregorio"
+    },
+    {
+      "relation": "personaje",
+      "id": "finalizador:personaje:nora"
+    },
+    {
+      "relation": "personaje",
+      "id": "finalizador:personaje:ines"
+    },
+    {
+      "relation": "lugar",
+      "id": "finalizador:lugar:villa-a-medias"
+    }
+  ]
+}

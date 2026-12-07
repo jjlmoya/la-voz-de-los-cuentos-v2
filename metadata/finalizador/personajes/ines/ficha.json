@@ -1,0 +1,46 @@
+{
+  "id": "finalizador:personaje:ines",
+  "kind": "personaje",
+  "title": "Inés",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "role": "secundario",
+  "description": "Panadera de Villa a Medias, práctica y con humor seco. Recibe a Gregorio y escucha a Nora.",
+  "appearance": {
+    "build": "Mujer adulta de constitución robusta.",
+    "hair": "Pelo oscuro recogido en un moño.",
+    "clothes": [
+      "Camisa crema, delantal terracota y pañuelo verde salvia."
+    ]
+  },
+  "voice": {
+    "direction": "Ágil, cotidiana y sonriente."
+  },
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
+      "relation": "lugar",
+      "id": "finalizador:lugar:villa-a-medias"
+    },
+    {
+      "relation": "retrato",
+      "id": "finalizador:ilustracion:personaje-ines"
+    }
+  ],
+  "slug": "ines",
+  "portrait": "finalizador:ilustracion:personaje-ines",
+  "tagline": "LA PANADERA DE VILLA A MEDIAS",
+  "readerDescription": "Siempre tiene harina en las manos, una respuesta divertida y alguna galleta para compartir.",
+  "about": [
+    "Inés es la panadera de Villa a Medias. Su horno calienta el pan y su puerta está abierta a las pequeñas sorpresas del pueblo.",
+    "Recibe a Gregorio, escucha la canción de Nora y aplaude tan contenta que se rodea de una nube de harina. Para la fiesta prepara una bandeja de galletas."
+  ]
+}

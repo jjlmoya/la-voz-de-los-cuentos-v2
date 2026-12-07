@@ -1,0 +1,55 @@
+{
+  "id": "finalizador:personaje:gregorio",
+  "kind": "personaje",
+  "title": "Gregorio",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "role": "protagonista",
+  "description": "Reparador viajero amable, curioso y algo impaciente. A veces busca una herramienta antes de escuchar a quien necesita ayuda.",
+  "appearance": {
+    "build": "Hombre de mediana edad, bajo y robusto; nariz redondeada.",
+    "hair": "Pelo corto ondulado castaño con canas en las sienes y bigote corto.",
+    "clothes": [
+      "Gafas redondas de latón.",
+      "Abrigo corto mostaza con dos grandes bolsillos remendados.",
+      "Bufanda verde azulado oscuro.",
+      "Camisa crema, pantalón teja y botas marrones redondeadas.",
+      "Bandolera de lona tostada con regla de madera y carrete de hilo."
+    ]
+  },
+  "voice": {
+    "direction": "Cálida, curiosa, con humor; nunca solemne ni paternalista."
+  },
+  "abilities": [
+    "Nació con el don excepcional de acabar las cosas en Pendaria, donde las cosas se quedan sin terminar.",
+    "Detecta qué pieza falta y sabe reparar o fabricar muchas cosas.",
+    "Su mochila parece no tener fondo: caben herramientas y objetos inesperados."
+  ],
+  "limits": [
+    "No puede decidir ni actuar en lugar de otra persona.",
+    "Puede equivocarse y necesita escuchar."
+  ],
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
+      "relation": "retrato",
+      "id": "finalizador:ilustracion:personaje-gregorio"
+    }
+  ],
+  "tagline": "EL SEÑOR DE LOS MIL BOLSILLOS",
+  "readerDescription": "Lleva una solución para casi todo en su mochila. A veces también lleva un calcetín. No sabe muy bien por qué.",
+  "slug": "gregorio",
+  "portrait": "finalizador:ilustracion:personaje-gregorio",
+  "about": [
+    "Gregorio viaja con una mochila llena de herramientas y objetos inesperados. Le encanta encontrar la pieza que falta y ponerse manos a la obra.",
+    "Es tan entusiasta que a veces busca una solución antes de escuchar la pregunta. Con Nora descubre que algunas ayudas no caben en ningún bolsillo."
+  ]
+}

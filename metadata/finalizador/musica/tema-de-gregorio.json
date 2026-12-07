@@ -1,0 +1,33 @@
+{
+  "id": "finalizador:musica:tema-de-gregorio",
+  "kind": "musica",
+  "title": "Un bolsillo por llenar",
+  "status": "pendiente",
+  "version": 1,
+  "language": "es-ES",
+  "format": "banda-sonora",
+  "brief": "Tema instrumental recurrente de Gregorio. Curioso, cálido y ligeramente juguetón. Debe poder reducirse para acompañar una narración.",
+  "instruments": [
+    "Clarinete suave.",
+    "Pizzicato de cuerda.",
+    "Percusión de madera muy discreta."
+  ],
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "cuento",
+      "id": "finalizador:cuento:la-cancion-de-nora"
+    },
+    {
+      "relation": "personaje",
+      "id": "finalizador:personaje:gregorio"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    }
+  ]
+}

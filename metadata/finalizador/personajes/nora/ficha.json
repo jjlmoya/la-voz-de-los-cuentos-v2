@@ -1,0 +1,45 @@
+{
+  "id": "finalizador:personaje:nora",
+  "kind": "personaje",
+  "title": "Nora",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "role": "personaje-del-cuento",
+  "description": "Niña de ocho años que inventa melodías. Tiene sentido del humor y le preocupa equivocarse cuando alguien la escucha.",
+  "appearance": {
+    "build": "Niña de ocho años, piel morena media.",
+    "hair": "Dos trenzas cortas castaño oscuro con lazos verde azulado.",
+    "clothes": [
+      "Camisa crema.",
+      "Peto rojo coral.",
+      "Botines marrones."
+    ],
+    "signatureProp": "Violín pequeño de madera."
+  },
+  "voice": {
+    "direction": "Natural y expresiva; al principio dubitativa, sin exagerar una voz de bebé."
+  },
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
+      "relation": "retrato",
+      "id": "finalizador:ilustracion:personaje-nora"
+    }
+  ],
+  "readerDescription": "Inventa canciones, hace preguntas y se ríe de los embudos. Hoy tiene una nota difícil esperándola.",
+  "tagline": "UNA PEQUEÑA GRAN VIOLINISTA",
+  "slug": "nora",
+  "portrait": "finalizador:ilustracion:personaje-nora",
+  "about": [
+    "Nora tiene ocho años y un violín de madera. En su habitación inventa melodías que suben, bajan y dan pequeñas vueltas.",
+    "A veces le preocupa que una nota salga mal cuando alguien la escucha. Su canción le enseña que puede equivocarse y seguir tocando."
+  ]
+}

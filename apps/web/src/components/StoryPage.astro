@@ -1,0 +1,20 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import Icon from './Icon.astro';
+import BookReader from './BookReader.astro';
+import CharacterCard from './CharacterCard.astro';
+import ReadingSettings from './ReadingSettings.astro';
+import { catalog } from '../lib/catalog';
+import { sagaHref, worldHref } from '../lib/discovery';
+const { story } = Astro.props;
+const saga = catalog.get(story.references.find(reference => reference.relation === 'saga').id);
+const place = catalog.get(story.setting);
+const characters = story.cast.map(id => catalog.get(id));
+---
+<SiteLayout title={story.title} description={story.description} story={story}>
+  <section class="story-opening" aria-labelledby="story-title"><div class="breadcrumb"><a href={sagaHref(saga)}>{saga.title}</a></div><h1 id="story-title">{story.title}</h1><p class="story-subtitle">{story.subtitle}</p></section>
+  <BookReader story={story} saga={saga} />
+  <section class="world-section" id="personajes" aria-labelledby="characters-title"><div class="section-heading"><p class="eyebrow">COMPAÑEROS DE AVENTURA</p><h2 id="characters-title">Los personajes de esta historia</h2></div><div class="character-grid individual-characters">{characters.map(character => <CharacterCard character={character} />)}</div></section>
+  <section class="universe-section" id="universo" aria-labelledby="world-title"><div class="world-intro"><span class="world-symbol"><Icon name="leaf" size={32} /></span><div><p class="eyebrow">UN LUGAR AL QUE VOLVER</p><h2 id="world-title">{place.title}</h2><p>{place.readerDescription}</p><a class="text-link" href={worldHref(place)}>Descubrir su mundo ↗</a></div></div></section>
+  <Fragment slot="overlays"><ReadingSettings /><script src="../scripts/reader.ts"></script></Fragment>
+</SiteLayout>

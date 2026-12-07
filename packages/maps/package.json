@@ -1,0 +1,13 @@
+{
+  "name": "@cuentos/maps",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./model": "./model.mjs",
+    "./catalog": "./catalog.mjs"
+  },
+  "dependencies": {
+    "zod": "4.6.7"
+  }
+}

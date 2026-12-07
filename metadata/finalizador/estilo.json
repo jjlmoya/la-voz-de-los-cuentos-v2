@@ -1,0 +1,56 @@
+{
+  "id": "finalizador:estilo:principal",
+  "kind": "estilo",
+  "title": "Álbum ilustrado cálido",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "medium": "Gouache mate y lápiz de color con textura de papel suave.",
+  "palette": {
+    "sage": "#b4c6a0",
+    "ink": "#20354e",
+    "terracotta": "#d67652",
+    "ochre": "#e2ae42",
+    "teal": "#25837c",
+    "paper": "#fff5e3"
+  },
+  "visualRules": [
+    "Formas redondeadas y siluetas legibles.",
+    "Luz de día cálida; gestos claros y escenarios acogedores.",
+    "Mantener prendas, proporciones y colores de las fichas.",
+    "El cuento se entiende sin necesitar las ilustraciones.",
+    "La panadería mantiene una placa ovalada de madera del mismo tamaño y lugar; solo aparecen las letras que faltaban. Gregorio usa un pincel corriente.",
+    "El embudo de Gregorio es de latón cálido y conserva el mismo color entre escenas.",
+    "Nora, Gregorio e Inés mantienen vestuario, proporciones y rasgos de sus retratos individuales."
+  ],
+  "avoid": [
+    "Fotorrealismo o plástico 3D.",
+    "Oscuridad amenazante.",
+    "Adornos que dificulten leer.",
+    "Cambios de vestuario sin motivo narrativo."
+  ],
+  "audioRules": [
+    "Narrador cercano, frases cortas y ritmo tranquilo.",
+    "Tres personajes con voz como máximo en este episodio.",
+    "Efectos breves y reconocibles, nunca sobresaltos.",
+    "La música deja espacio a las voces; una melodía identificable para Nora."
+  ],
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "referencia-visual",
+      "id": "finalizador:ilustracion:personaje-gregorio"
+    },
+    {
+      "relation": "referencia-visual",
+      "id": "finalizador:ilustracion:personaje-nora"
+    },
+    {
+      "relation": "referencia-visual",
+      "id": "finalizador:ilustracion:personaje-ines"
+    }
+  ]
+}

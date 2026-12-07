@@ -1,0 +1,42 @@
+{
+  "id": "finalizador:audio:el-finalizador",
+  "kind": "audio",
+  "title": "La canción de Nora · Audiocuento",
+  "status": "pendiente",
+  "version": 1,
+  "language": "es-ES",
+  "format": "audiocuento",
+  "brief": "El autor graba la narración e interpreta los diálogos. Las escenas incluyen indicaciones sonoras para el montaje. No utilizar síntesis de voz.",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "cuento",
+      "id": "finalizador:cuento:la-cancion-de-nora"
+    },
+    {
+      "relation": "personaje",
+      "id": "finalizador:personaje:gregorio"
+    },
+    {
+      "relation": "personaje",
+      "id": "finalizador:personaje:nora"
+    },
+    {
+      "relation": "personaje",
+      "id": "finalizador:personaje:ines"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
+      "relation": "motivo-musical",
+      "id": "finalizador:musica:cancion-de-nora"
+    }
+  ],
+  "narrator": "autor",
+  "production": "grabación humana"
+}

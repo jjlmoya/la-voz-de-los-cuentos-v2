@@ -1,0 +1,51 @@
+{
+  "id": "finalizador:ilustracion:06-el-embudo",
+  "kind": "ilustracion",
+  "title": "El embudo",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/finalizador/cuentos/la-cancion-de-nora/imagenes/06-el-embudo.webp",
+  "alt": "Gregorio escucha un embudo de latón; Nora se ríe y un gorrión salta sobre el taburete.",
+  "promptBrief": "Gregorio prueba a escuchar un embudo grande de latón junto a la oreja; Nora se ríe; al fondo Inés sonríe y un gorrión da un saltito sobre el taburete. Regla y pinzas en el suelo.",
+  "usedByBlocks": [
+    "los-intentos-09",
+    "los-intentos-10",
+    "los-intentos-11",
+    "los-intentos-12",
+    "los-intentos-13",
+    "los-intentos-14",
+    "los-intentos-15",
+    "los-intentos-16"
+  ],
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "finalizador:cuento:la-cancion-de-nora"
+    },
+    {
+      "relation": "personaje",
+      "id": "finalizador:personaje:gregorio"
+    },
+    {
+      "relation": "personaje",
+      "id": "finalizador:personaje:nora"
+    },
+    {
+      "relation": "personaje",
+      "id": "finalizador:personaje:ines"
+    },
+    {
+      "relation": "lugar",
+      "id": "finalizador:lugar:villa-a-medias"
+    }
+  ]
+}

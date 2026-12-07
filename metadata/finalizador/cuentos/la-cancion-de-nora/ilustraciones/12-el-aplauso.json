@@ -1,0 +1,51 @@
+{
+  "id": "finalizador:ilustracion:12-el-aplauso",
+  "kind": "ilustracion",
+  "title": "El aplauso",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/finalizador/cuentos/la-cancion-de-nora/imagenes/12-el-aplauso.webp",
+  "alt": "Nora hace una reverencia bajo los farolillos mientras Gregorio e Inés aplauden desde el banco.",
+  "promptBrief": "Nora hace una reverencia final con una trenza tapándole un ojo; Gregorio e Inés aplauden desde el banco completo; farolillos cálidos al anochecer.",
+  "usedByBlocks": [
+    "el-final-08",
+    "el-final-09",
+    "el-final-10",
+    "el-final-11",
+    "el-final-12",
+    "el-final-13",
+    "el-final-14",
+    "el-final-15"
+  ],
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "finalizador:cuento:la-cancion-de-nora"
+    },
+    {
+      "relation": "personaje",
+      "id": "finalizador:personaje:nora"
+    },
+    {
+      "relation": "personaje",
+      "id": "finalizador:personaje:gregorio"
+    },
+    {
+      "relation": "personaje",
+      "id": "finalizador:personaje:ines"
+    },
+    {
+      "relation": "lugar",
+      "id": "finalizador:lugar:villa-a-medias"
+    }
+  ]
+}

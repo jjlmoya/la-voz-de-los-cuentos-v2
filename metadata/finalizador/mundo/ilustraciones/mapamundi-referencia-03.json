@@ -1,0 +1,29 @@
+{
+  "id": "finalizador:ilustracion:mapamundi-referencia-03",
+  "kind": "ilustracion",
+  "title": "Pendaria · Referencia 3",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "purpose": "mapa",
+  "file": "metadata/finalizador/mundo/imagenes/mapamundi/03-mundo-de-maqueta-pintada.webp",
+  "alt": "Referencia 3 del mapamundi ilustrado completo de Pendaria, sin texto ni marcadores.",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "mundo",
+      "id": "finalizador:mundo:principal"
+    },
+    {
+      "relation": "mapa",
+      "id": "finalizador:mapa:mundo"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    }
+  ]
+}

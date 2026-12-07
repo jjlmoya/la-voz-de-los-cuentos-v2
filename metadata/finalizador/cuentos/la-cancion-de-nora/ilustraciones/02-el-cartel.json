@@ -1,0 +1,48 @@
+{
+  "id": "finalizador:ilustracion:02-el-cartel",
+  "kind": "ilustracion",
+  "title": "El cartel de la panadería",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/finalizador/cuentos/la-cancion-de-nora/imagenes/02-el-cartel.webp",
+  "alt": "Con la misma placa ovalada, puerta y encuadre, Gregorio añade con un pincel corriente las dos letras que faltaban: TE.",
+  "promptBrief": "Continuación exacta de 01: reutilizar misma placa ovalada, medidas, ubicación, puerta, encuadre, luz y personajes. La placa ahora dice PAN CALIENTE. Gregorio con un pincel común pinta únicamente TE. Inés en la misma entrada, mochila en el suelo. Nada cambia de tamaño ni forma.",
+  "usedByBlocks": [
+    "la-llegada-10",
+    "la-llegada-11",
+    "la-llegada-12",
+    "la-llegada-13",
+    "la-llegada-14",
+    "la-llegada-15",
+    "la-llegada-16",
+    "la-llegada-17",
+    "la-llegada-18"
+  ],
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "finalizador:cuento:la-cancion-de-nora"
+    },
+    {
+      "relation": "personaje",
+      "id": "finalizador:personaje:gregorio"
+    },
+    {
+      "relation": "personaje",
+      "id": "finalizador:personaje:ines"
+    },
+    {
+      "relation": "lugar",
+      "id": "finalizador:lugar:villa-a-medias"
+    }
+  ]
+}

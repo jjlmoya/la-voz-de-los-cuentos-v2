@@ -1,0 +1,100 @@
+{
+  "id": "finalizador:musica:cancion-de-nora",
+  "kind": "musica",
+  "title": "La canción de Nora",
+  "status": "borrador",
+  "version": 3,
+  "language": "es-ES",
+  "format": "cancion-infantil-con-violin-protagonista",
+  "brief": "Canción infantil para la fiesta de los farolillos de Villa a Medias, con humor sobre las cosas que se quedan sin terminar. Solo voz de niña y un violín acústico. Interpretación pequeña, espontánea y sin pulir.",
+  "motif": "El violín presenta tres notas ascendentes y dos descendentes, primero sin resolver; vuelve como hilo conductor y cierra con una resolución cálida y completa.",
+  "instruments": [
+    "Un único violín acústico, protagonista melódico; sin otros instrumentos.",
+    "Una única voz infantil de niña, natural y sin pulir; sin coros ni doblajes."
+  ],
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "cuento",
+      "id": "finalizador:cuento:la-cancion-de-nora"
+    },
+    {
+      "relation": "personaje",
+      "id": "finalizador:personaje:nora"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    }
+  ],
+  "inWorldPerformer": "finalizador:personaje:nora",
+  "generation": {
+    "prompt": "ONLY TWO SOUND SOURCES: ONE acoustic solo violin and ONE young girl singing in Spanish. Unaccompanied child voice with a single violin, intimate home recording, small village lantern celebration. The girl is an ordinary amateur child, not a trained singer: light small voice, natural breaths, slightly uneven timing and pitch, shy playful delivery, a tiny amused smile at the jokes, no belting, no vibrato, no polished adult pop vocals, no vocal doubles or choir. Violin leads the melody and answers between lines, simple three rising notes then two falling. Gentle bouncing 6/8, dotted-quarter 88 BPM. Keep ALL accompaniment to that one violin only. NO guitar, piano, bass, drums, claps, percussion, strings section, pads, orchestra or sound effects. Sing exact supplied lyrics, pause briefly at the unfinished proclamation and cake joke. Short two-bar violin intro, brief violin break, complete resolved ending. Around 75-90 seconds.",
+    "instrumental": false,
+    "provider": "Suno",
+    "status": "generado-pendiente-de-escucha",
+    "notes": "Generadas dos tomas con la letra v3, voz infantil sin pulir y un único violín solicitados. Exclusiones explícitas en el campo de Suno. Pendientes de escucha: no se afirma que Suno haya cumplido auditivamente las restricciones.",
+    "rejectedAttempts": [
+      {
+        "url": "https://suno.com/song/d04eb15b-667b-47ea-a883-7351e445ad8c",
+        "reason": "Letra autorreferencial rechazada por el autor."
+      },
+      {
+        "url": "https://suno.com/song/ff1f5468-2574-43c3-bcec-43f6adcd2ded",
+        "reason": "Letra autorreferencial rechazada por el autor."
+      },
+      {
+        "url": "https://suno.com/song/c52ea499-fdc3-4c94-9432-66baedfe0665",
+        "reason": "Rechazada: instrumentación y voz demasiado producidas; faltan metachistes de Villa a Medias."
+      },
+      {
+        "url": "https://suno.com/song/1c1f78c6-4f64-423a-871e-5f1fbc4bcfa6",
+        "reason": "Rechazada: instrumentación y voz demasiado producidas; faltan metachistes de Villa a Medias."
+      },
+      {
+        "url": "https://suno.com/song/09daf7f0-0e92-4c6e-8953-a50cd27d97ab",
+        "reason": "Intento técnico descartado: el editor conservó la letra anterior. No usar."
+      },
+      {
+        "url": "https://suno.com/song/3dc7edce-58a6-47d4-aad1-eede5f593bfc",
+        "reason": "Intento técnico descartado: el editor conservó la letra anterior. No usar."
+      }
+    ],
+    "takes": [
+      {
+        "url": "https://suno.com/song/6f7078de-8d4e-477d-a55d-6af39f85cc1f",
+        "status": "generado-pendiente-de-escucha"
+      },
+      {
+        "url": "https://suno.com/song/2a08c995-ad32-430a-be15-b045016d77ad",
+        "status": "generado-pendiente-de-escucha"
+      }
+    ],
+    "excludedStyles": "guitar, piano, bass, drums, percussion, claps, orchestra, string ensemble, synths, adult vocals, choir, backing vocals, autotune"
+  },
+  "uses": [
+    "Canción de la fiesta de los farolillos, interpretada por Nora con su violín.",
+    "Usar el motivo de violín de la toma elegida en los intentos y en el desenlace del audiocuento.",
+    "Versión cantada para la web y el vídeo musical, manteniendo el tema del violín."
+  ],
+  "songwriting": {
+    "title": "Queda mucho por bailar",
+    "audience": "Infantil y familiar; canción de fiesta que existe dentro del mundo del cuento.",
+    "meter": "Versos octosílabos con sinalefas naturales y compensación de finales agudos. Cuartetas breves, rima asonante en versos pares. 6/8 ligero a 88 pulsos de negra con puntillo. Dejar una pequeña pausa cómica tras «¡Viva…!» y tras la pregunta de la tarta.",
+    "structure": [
+      "Introducción breve de violín",
+      "Estrofa 1",
+      "Estribillo",
+      "Estrofa 2",
+      "Estribillo",
+      "Interludio de violín",
+      "Estribillo final",
+      "Coda resuelta de violín"
+    ],
+    "lyric": "[Intro: one solo acoustic violin, two bars]\n\n[Verse 1]\nLa campana va a dar doce,\npero se quedó en un don.\nEl pregón decía: «¡Viva…!»\n¡Y hasta ahí llegó el pregón!\n\n[Chorus]\nFarolillos, farolillos,\nya podemos empezar;\nsi se queda a medias todo,\n¡queda mucho por bailar!\n\n[Verse 2]\nNos trajeron media tarta.\n¿Quién se comió la mitad?\nAlguien mira para el techo,\ncon las migas… ¡qué casual!\n\n[Chorus]\nFarolillos, farolillos,\nya podemos empezar;\nsi se queda a medias todo,\n¡queda mucho por bailar!\n\n[Short solo violin interlude]\n\n[Final Chorus]\nFarolillos, farolillos,\nya podemos empezar;\nsi se queda a medias todo,\n¡queda mucho por bailar!\n\n[Outro: one solo violin, warm complete ending]",
+    "continuity": "Canción de fiesta dentro del mundo, sin resumir el cuento ni mencionar a Nora o su miedo. Metachistes: campanada incompleta, pregón truncado y media tarta con culpable disimulado. El pregón y la tarta son pequeños detalles nuevos de la fiesta. Farolillos colgados. El único acompañamiento es un violín; la voz es la de una niña aficionada, no una cantante adulta o profesional. La pieza termina musicalmente de forma completa."
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "finalizador:ilustracion:personaje-ines",
+  "kind": "ilustracion",
+  "title": "Retrato de Inés",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/finalizador/personajes/ines/imagenes/retrato.webp",
+  "alt": "Retrato individual de Inés, la panadera.",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "personaje",
+      "id": "finalizador:personaje:ines"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    }
+  ]
+}

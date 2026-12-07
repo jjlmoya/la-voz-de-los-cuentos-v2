@@ -1,0 +1,7 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import DiscoveryHeading from '../../components/DiscoveryHeading.astro';
+import SagaCard from '../../components/SagaCard.astro';
+import { sagas } from '../../lib/discovery';
+---
+<SiteLayout title="Las sagas" description="Personajes que vuelven, nuevos caminos y cuentos que comparten un mundo."><DiscoveryHeading eyebrow="AVENTURAS QUE COMPARTEN UN MUNDO" title="Las sagas" description="Cada cuento tiene su final. Y cada mundo, muchas puertas."/><section class="discovery-section"><div class="saga-grid">{sagas.map(saga => <SagaCard saga={saga}/>)}</div></section></SiteLayout>

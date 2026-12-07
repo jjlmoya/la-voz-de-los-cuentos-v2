@@ -1,0 +1,22 @@
+---
+import { Image } from 'astro:assets';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { catalog, illustration } from '../../lib/catalog';
+import Icon from '../../components/Icon.astro';
+
+export function getStaticPaths() {
+  return catalog.entities.filter(entity => entity.kind === 'personaje').map(character => ({ params: { slug: character.slug }, props: { character } }));
+}
+const { character } = Astro.props;
+const portrait = illustration(character.portrait);
+const saga = catalog.get(character.references.find(reference => reference.relation === 'saga').id);
+const stories = catalog.related(character.id).filter(link => link.entity.kind === 'cuento').map(link => link.entity);
+const backHref = stories.length ? `/cuentos/${stories[0].slug}/` : '/';
+---
+<SiteLayout title={character.title} description={character.readerDescription} backHref={backHref}>
+  <section class="character-sheet" id="ficha" aria-labelledby="character-name">
+    <div class="sheet-portrait"><Image src={portrait.image} alt={portrait.entity.alt} widths={[400, 640, 960]} sizes="(max-width: 700px) 80vw, 360px" format="webp" loading="eager" /></div>
+    <div class="sheet-copy"><a class="sheet-saga" href={`/sagas/${saga.slug}/`}>{saga.title}</a><p class="eyebrow">{character.tagline}</p><h1 id="character-name">{character.title}</h1><p class="sheet-intro">{character.readerDescription}</p>{character.about.map(paragraph => <p>{paragraph}</p>)}<a class="sheet-back" href={backHref}><Icon name="book" size={19} /> Volver al cuento</a></div>
+  </section>
+  <section class="character-stories" aria-labelledby="character-stories-title"><h2 id="character-stories-title">Una historia con {character.title}</h2><div class="story-link-grid">{stories.map(story => <a class="related-story" href={`/cuentos/${story.slug}/`}><Image src={illustration(story.hero).image} alt={illustration(story.hero).entity.alt} width={280} format="webp" loading="lazy" /><div><span class="eyebrow">{saga.title}</span><h3>{story.title}</h3><p>{story.description}</p></div></a>)}</div></section>
+</SiteLayout>

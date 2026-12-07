@@ -1,0 +1,9 @@
+---
+import { Image } from 'astro:assets';
+import { illustration, catalog } from '../lib/catalog';
+import { sagaHref, worldHref } from '../lib/discovery';
+const { saga } = Astro.props;
+const art = illustration(saga.presentation.hero);
+const world = catalog.get(saga.presentation.world);
+---
+<article class="discovery-card saga-card"><a class="card-art" href={sagaHref(saga)} tabindex="-1" aria-hidden="true"><Image src={art.image} alt="" widths={[480, 800, 1200]} sizes="(max-width: 700px) 90vw, 650px" format="webp" /></a><div class="card-copy"><p class="eyebrow">UN MUNDO DE CUENTOS</p><h3><a href={sagaHref(saga)}>{saga.title}</a></h3><p>{saga.presentation.description}</p><div class="card-links"><a class="text-link" href={sagaHref(saga)}>Descubrir la saga ↗</a><a href={worldHref(world)}>Explorar {world.title}</a></div></div></article>

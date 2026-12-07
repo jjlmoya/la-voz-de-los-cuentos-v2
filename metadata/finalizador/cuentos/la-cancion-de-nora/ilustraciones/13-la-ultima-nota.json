@@ -1,0 +1,46 @@
+{
+  "id": "finalizador:ilustracion:13-la-ultima-nota",
+  "kind": "ilustracion",
+  "title": "La última nota",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/finalizador/cuentos/la-cancion-de-nora/imagenes/13-la-ultima-nota.webp",
+  "alt": "Nora toca tranquila su canción junto al banco; Gregorio e Inés la escuchan con galletas y la mochila cerrada a sus pies.",
+  "promptBrief": "Cierre quieto: Nora toca relajada bajo los farolillos; Gregorio e Inés escuchan sentados con galletas; mochila cerrada bajo el banco. Mismo escenario del aplauso, sensación de resolución y silencio acogedor.",
+  "usedByBlocks": [
+    "el-final-16",
+    "el-final-17",
+    "el-final-18"
+  ],
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "finalizador:cuento:la-cancion-de-nora"
+    },
+    {
+      "relation": "personaje",
+      "id": "finalizador:personaje:nora"
+    },
+    {
+      "relation": "personaje",
+      "id": "finalizador:personaje:gregorio"
+    },
+    {
+      "relation": "personaje",
+      "id": "finalizador:personaje:ines"
+    },
+    {
+      "relation": "lugar",
+      "id": "finalizador:lugar:villa-a-medias"
+    }
+  ]
+}
