@@ -45,6 +45,16 @@ Se comprueban referencias, tipos de destino, pertenencia de mundo y lugares, slu
 
 La prueba de varias sagas crea una segunda saga solo en memoria: comprueba que sus rutas, mundos, escenarios, reparto y referencias inversas permanecen independientes. No añade cuentos ficticios al catálogo público. Otra prueba rechaza escenarios de un mundo distinto al del cuento.
 
+## Fichas y álbumes de personajes
+
+`CharacterLifeAlbum` muestra etapas de vida, cumpleaños sin año y color favorito; `CharacterNotebook` muestra curiosidades y preguntas con respuestas del propio personaje. Ambos consumen datos opcionales de la ficha, sin nombres ni edades incrustados en las plantillas. Las novedades creativas llevan `editorialStatus: propuesta` hasta su revisión editorial; ese estado no se presenta como una etiqueta de desarrollo al niño.
+
+El cuaderno se explora como un juego finito: una tarjeta por curiosidad, un descubrimiento breve en diálogo y una estrella por tarjeta nueva. No se repiten recompensas por abrir la misma tarjeta. El progreso se conserva por personaje y versión; al completar la colección aparece una celebración y una opción explícita para volver a jugar. Las preguntas sorpresa utilizan respuestas breves, sin mostrar un listado largo. La colección no bloquea cuentos ni contenido, no tiene temporizadores y respeta movimiento reducido. No se crean imágenes para representar cada dato: el juego utiliza maquetación, color y animación, conservando las caras únicamente en el álbum.
+
+Cada etapa usa una ilustración individual propia, con referencias a personaje, estilo y retrato de identidad. Deben cambiar edad, peinado y accesorios de forma verosímil: conservar identidad facial no significa conservar siempre las mismas gafas y el mismo pelo. Las etapas avanzan en edad y no pueden compartir ilustración. La cara actual se muestra una sola vez en el álbum, sin repetirla en cabeceras ni respuestas.
+
+El texto visible de cada ficha se centra en su personaje. No incorpora menciones a otros personajes en biografía, curiosidades ni respuestas. `CharacterAppearances` muestra los cuentos en cuyo `cast` está el personaje, con portada y título, sin las descripciones que introducirían a otros personajes. Sustituye el botón «Volver al cuento»; no presupone que haya un único cuento de origen. No se inventan familiares: un árbol genealógico solo se añadirá si hay parentescos definidos y es útil para esa ficha.
+
 ## Alcance de la escalabilidad
 
 El catálogo editorial compartido vive en la raíz y la web está en `apps/web`: audio, música y vídeo pueden consumir las mismas identidades sin depender del HTML. Las rutas Astro se generan al compilar; «dinámico» significa alimentado por datos, no que exista un servidor o base de datos en cada lectura.

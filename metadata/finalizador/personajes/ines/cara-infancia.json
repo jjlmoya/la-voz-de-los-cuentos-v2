@@ -1,0 +1,31 @@
+{
+  "id": "finalizador:ilustracion:ines-infancia",
+  "kind": "ilustracion",
+  "title": "Inés a los 8 años",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "purpose": "cara-etapa-vida",
+  "characterAge": 8,
+  "file": "metadata/finalizador/personajes/ines/imagenes/cara-infancia.webp",
+  "alt": "Cara de Inés a los 8 años, mirando de frente.",
+  "promptBrief": "Melena corta de rizos sueltos y una horquilla, sin pañuelo ni moño. Cabeza completa, frontal, fondo transparente, sin cuello ni cuerpo. Conservar rasgos identificativos; cambiar peinado y accesorios con la etapa. Ilustración original, no recorte.",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "personaje",
+      "id": "finalizador:personaje:ines"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
+      "relation": "referencia-visual",
+      "id": "finalizador:ilustracion:cara-ines"
+    }
+  ]
+}

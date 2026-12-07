@@ -1,0 +1,57 @@
+{
+  "tool": "image_gen",
+  "status": "propuesta editorial",
+  "referenceRole": "Solo identidad facial y estilo. Peinados y gafas cambian con la etapa. No repetir imágenes ni recortar el retrato actual.",
+  "transparentBackground": true,
+  "commonPrompt": "Generate a NEW character head for a children's life-stage album. Reference is ONLY the current person's facial identity and textured gouache style; hairstyle and accessories MUST CHANGE exactly as specified. Do NOT reproduce the same haircut or glasses at every age. Perfectly frontal, upright, looking directly at viewer, both eyes equally visible. HEAD ONLY: include complete hair silhouette, ears, cheeks, chin. NO neck, shoulders, body, clothes below chin, hands, props, writing, numbers, circular badge or frame. Genuinely TRANSPARENT background. Warm richly colored hand-painted gouache children's book illustration with tactile texture, expressive friendly face, generous transparent padding around whole silhouette. Square composition.",
+  "jobs": [
+    {
+      "character": "gregorio",
+      "stage": "infancia",
+      "age": 9,
+      "promptSuffix": "AGE NINE, boy. NO GLASSES at all: naked eyes, no frames. NO MUSTACHE or beard, NO gray hair. DIFFERENT HAIRSTYLE from adult: short dark brown wavy hair combed with a visible SIDE PART, close-cropped sides, one little cowlick, NOT the adult's big curls. Round child cheeks, smaller round nose, warm brown eyes, joyful grin with a gap between front teeth. Preserve recognizable identity through eyebrows, eyes, ears and nose, not accessories.",
+      "reference": "metadata/finalizador/personajes/gregorio/imagenes/cara-frontal.webp",
+      "output": "metadata/finalizador/personajes/gregorio/imagenes/cara-infancia.webp"
+    },
+    {
+      "character": "gregorio",
+      "stage": "juventud",
+      "age": 23,
+      "promptSuffix": "AGE TWENTY-THREE, young man. DIFFERENT GLASSES MODEL: narrow RECTANGULAR dark brown frames, absolutely NOT round or brass. DIFFERENT HAIRSTYLE: long dark brown hair swept back and tied in a LOW PONYTAIL visible behind one ear, no gray hair, not the adult's short curly cut. Small fine dark mustache, slimmer youthful cheeks, familiar round nose and warm brown eyes. Confident playful half smile. Preserve identity despite new haircut and eyewear.",
+      "reference": "metadata/finalizador/personajes/gregorio/imagenes/cara-frontal.webp",
+      "output": "metadata/finalizador/personajes/gregorio/imagenes/cara-juventud.webp"
+    },
+    {
+      "character": "ines",
+      "stage": "infancia",
+      "age": 8,
+      "promptSuffix": "AGE EIGHT, girl. DIFFERENT HAIRSTYLE: loose short dark curly BOB ending at her ears, with a tiny hairclip on one side. NO BUN, NO HEADSCARF, no adult hair accessories. Soft round child cheeks, brown eyes, warm tan skin, small familiar rounded nose, broad happy grin with small teeth. Clearly a CHILD, recognizable as younger version through facial features.",
+      "reference": "metadata/finalizador/personajes/ines/imagenes/cara-frontal.webp",
+      "output": "metadata/finalizador/personajes/ines/imagenes/cara-infancia.webp"
+    },
+    {
+      "character": "ines",
+      "stage": "juventud",
+      "age": 20,
+      "promptSuffix": "AGE TWENTY, young woman. DIFFERENT HAIRSTYLE: thick dark curly hair in a HIGH PONYTAIL with a small NAVY BLUE ribbon, wispy curls on forehead. NO BUN, NO GREEN HEADSCARF. Youthful slimmer cheeks, warm tan skin, familiar brown eyes and rounded nose. Lively laughing smile, clearly young adult. Preserve identity through facial structure.",
+      "reference": "metadata/finalizador/personajes/ines/imagenes/cara-frontal.webp",
+      "output": "metadata/finalizador/personajes/ines/imagenes/cara-juventud.webp"
+    },
+    {
+      "character": "nora",
+      "stage": "infancia",
+      "age": 5,
+      "promptSuffix": "AGE FIVE, little girl. DIFFERENT HAIRSTYLE from current age eight: chestnut chin-length BOB with a blunt playful fringe and a thin MUSTARD YELLOW HEADBAND. NO BRAIDS, NO PIGTAILS, NO TEAL BOWS. Rounder younger cheeks and smaller nose, big brown eyes, warm medium skin and light freckles. Mischievous open smile showing one missing milk tooth. Clearly younger than current age eight, preserve identity through eyes, freckles, nose and smile.",
+      "reference": "metadata/finalizador/personajes/nora/imagenes/cara-frontal.webp",
+      "output": "metadata/finalizador/personajes/nora/imagenes/cara-infancia.webp"
+    }
+  ],
+  "additionalSelectedAsset": {
+    "character": "nora",
+    "stage": "primeros-pasos",
+    "age": 2,
+    "prompt": "Create a NEW illustrated portrait for a children's character life album, using the attached CURRENT face ONLY as the identity/style reference. NEW life stage, not a crop and not a repeat of the reference. FRONT FACING, upright, looking directly at the viewer, both eyes equally visible. HEAD ONLY: complete hair, ears, cheeks and chin; no neck, shoulders, torso, clothes below chin, hands, props, captions, number, frame or circle. GENUINELY TRANSPARENT background. Warm colorful highly textured gouache illustration matching the reference's hand-painted storybook quality. Generous clear padding around the complete head/hair silhouette, square composition. A TWO-YEAR-OLD TODDLER version of the referenced eight-year-old girl. Round baby cheeks, tiny nose, big brown eyes, warm medium skin, a few faint freckles. Short soft chestnut curls and two tiny side tufts tied with little teal ribbons, too short for braids. Happy gentle smile with just a few small baby teeth visible. Clearly toddler proportions.",
+    "reference": "metadata/finalizador/personajes/nora/imagenes/cara-frontal.webp",
+    "output": "metadata/finalizador/personajes/nora/imagenes/cara-primeros-pasos.webp"
+  }
+}

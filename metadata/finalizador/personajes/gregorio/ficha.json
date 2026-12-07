@@ -3,7 +3,7 @@
   "kind": "personaje",
   "title": "Gregorio",
   "status": "propuesta",
-  "version": 1,
+  "version": 2,
   "language": "es-ES",
   "role": "protagonista",
   "description": "Reparador viajero amable, curioso y algo impaciente. A veces busca una herramienta antes de escuchar a quien necesita ayuda.",
@@ -46,6 +46,14 @@
     {
       "relation": "cara",
       "id": "finalizador:ilustracion:cara-gregorio"
+    },
+    {
+      "relation": "etapa-vida",
+      "id": "finalizador:ilustracion:gregorio-infancia"
+    },
+    {
+      "relation": "etapa-vida",
+      "id": "finalizador:ilustracion:gregorio-juventud"
     }
   ],
   "tagline": "EL SEÑOR DE LOS MIL BOLSILLOS",
@@ -53,8 +61,124 @@
   "slug": "gregorio",
   "portrait": "finalizador:ilustracion:personaje-gregorio",
   "about": [
-    "Gregorio viaja con una mochila llena de herramientas y objetos inesperados. Le encanta encontrar la pieza que falta y ponerse manos a la obra.",
-    "Es tan entusiasta que a veces busca una solución antes de escuchar la pregunta. Con Nora descubre que algunas ayudas no caben en ningún bolsillo."
+    "Nació con el don excepcional de acabar las cosas y recorre Pendaria con su mochila.",
+    "A veces se entusiasma tanto con una solución que necesita pararse y escuchar primero."
   ],
-  "facePortrait": "finalizador:ilustracion:cara-gregorio"
+  "facePortrait": "finalizador:ilustracion:cara-gregorio",
+  "notebook": {
+    "editorialStatus": "propuesta",
+    "facts": [
+      {
+        "id": "merienda",
+        "label": "Merienda favorita",
+        "value": "Pan tostado con aceite y una pizca de sal."
+      },
+      {
+        "id": "bolsillo",
+        "label": "En el bolsillo pequeño",
+        "value": "Un botón azul. No tiene el abrigo al que pertenece."
+      },
+      {
+        "id": "ruido",
+        "label": "Su ruido favorito",
+        "value": "El clac de una caja que cierra bien."
+      },
+      {
+        "id": "lujo",
+        "label": "Su pequeño lujo",
+        "value": "Ponerse calcetines secos después de caminar."
+      },
+      {
+        "id": "olor",
+        "label": "El olor que lo hace parar",
+        "value": "Pan calentándose. Aunque acabe de desayunar."
+      },
+      {
+        "id": "manias",
+        "label": "Una manía",
+        "value": "Alinea los zapatos antes de meterse en la cama."
+      }
+    ],
+    "questions": [
+      {
+        "id": "calcetin",
+        "question": "¿De quién es el calcetín de tu mochila?",
+        "answer": "Mío, creo. Lo curioso es que siempre encuentro el mismo y nunca el otro. A este ya le conozco bastante. Al otro, nada.",
+        "shortAnswer": "Mío, creo. Siempre encuentro el mismo y nunca el otro. A este ya le conozco bastante."
+      },
+      {
+        "id": "inventario",
+        "question": "¿Sabes todo lo que llevas dentro?",
+        "answer": "Casi todo. Una vez hice una lista. Metí la lista en la mochila para no perderla. Fue una decisión muy poco útil.",
+        "shortAnswer": "Hice una lista. La guardé dentro para no perderla. Ahora tampoco encuentro la lista."
+      },
+      {
+        "id": "boton",
+        "question": "¿Para qué guardas un botón que no necesitas?",
+        "answer": "Todavía no lo necesito. Es distinto. Además, tiene un azul muy bonito y no ocupa el sitio de una cuchara. Lo he comprobado.",
+        "shortAnswer": "Todavía no lo necesito. Es distinto. Además, tiene un azul muy bonito."
+      },
+      {
+        "id": "gafas",
+        "question": "¿Has buscado las gafas mientras las llevabas puestas?",
+        "answer": "Sí. Miré debajo del banco, dentro de una bota y en el bolsillo del abrigo. Lo vi todo clarísimo. Esa debería haber sido una pista.",
+        "shortAnswer": "Sí. Lo busqué todo viéndolo clarísimo. Esa debería haber sido una pista."
+      },
+      {
+        "id": "botas",
+        "question": "¿Qué bota te pones primero?",
+        "answer": "La derecha. Si por despiste me pongo primero la izquierda, no la saco. Tampoco vamos a discutir con una bota a esas horas.",
+        "shortAnswer": "La derecha. Si me equivoco, no discuto con la izquierda. Todavía es muy temprano."
+      },
+      {
+        "id": "don",
+        "question": "¿Naciste sabiendo arreglarlo todo?",
+        "answer": "Nací con el don de acabar las cosas. Aprender a no golpearme el pulgar con el martillo vino después. Y algunos días lo sigo repasando.",
+        "shortAnswer": "Nací con el don de acabar las cosas. Aprender a no golpearme el pulgar vino después."
+      },
+      {
+        "id": "lluvia",
+        "question": "¿Qué haces cuando llueve durante un viaje?",
+        "answer": "Me refugio donde puedo y cuento las gotas que caen de la punta de mi nariz. Mi récord es siete. En la octava estornudé.",
+        "shortAnswer": "Cuento las gotas que caen de mi nariz. Mi récord es siete. En la octava estornudé."
+      },
+      {
+        "id": "descanso",
+        "question": "¿Puedes estar un rato sin hacer nada?",
+        "answer": "Por supuesto. Me siento, estiro las piernas y descanso. Si el banco cojea, primero le pongo algo debajo. Pero después descanso.",
+        "shortAnswer": "Claro. Primero compruebo que el banco no cojea. Y después descanso. Casi siempre."
+      }
+    ]
+  },
+  "lifeAlbum": {
+    "editorialStatus": "propuesta",
+    "birthday": {
+      "day": 17,
+      "month": 9
+    },
+    "favoriteColor": {
+      "name": "Amarillo mostaza",
+      "hex": "#cf973b"
+    },
+    "stages": [
+      {
+        "id": "infancia",
+        "label": "De pequeño",
+        "age": 9,
+        "illustration": "finalizador:ilustracion:gregorio-infancia"
+      },
+      {
+        "id": "juventud",
+        "label": "En sus primeros viajes",
+        "age": 23,
+        "illustration": "finalizador:ilustracion:gregorio-juventud"
+      },
+      {
+        "id": "actual",
+        "label": "Ahora",
+        "age": 47,
+        "illustration": "finalizador:ilustracion:cara-gregorio"
+      }
+    ]
+  }
 }

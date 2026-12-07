@@ -1,0 +1,19 @@
+---
+import { Image } from 'astro:assets';
+import { illustration } from '../lib/catalog';
+import { storyHref } from '../lib/discovery';
+const { stories } = Astro.props;
+const seen = new Set();
+const appearances = stories.map(story => {
+  const art = seen.has(story.hero) ? undefined : illustration(story.hero);
+  seen.add(story.hero);
+  return { story, art };
+});
+---
+{appearances.length > 0 && <section class="character-appearances" aria-labelledby="appearances-title">
+  <h2 id="appearances-title">Los cuentos donde aparezco</h2>
+  <div class="appearance-shelf">{appearances.map(({story,art}) => <a class="appearance-book" href={storyHref(story)}>
+    {art && <Image src={art.image} alt="" widths={[240,400,640]} sizes="(max-width:600px) 100px, 160px" format="webp" loading="lazy"/>}
+    <div><h3>{story.title}</h3><span>Abrir el cuento</span></div>
+  </a>)}</div>
+</section>}

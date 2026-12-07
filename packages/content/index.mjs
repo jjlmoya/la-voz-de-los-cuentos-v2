@@ -180,6 +180,21 @@ export function createCatalog(input) {
         const subjects = portrait.references.filter(reference => reference.relation === 'personaje');
         if (subjects.length !== 1 || subjects[0].id !== entity.id) throw new Error(`${entity.id}: el retrato debe ser individual`);
       }
+      if (entity.lifeAlbum) {
+        const ids = new Set();
+        const images = new Set();
+        let previousAge = -1;
+        for (const stage of entity.lifeAlbum.stages) {
+          if (ids.has(stage.id) || images.has(stage.illustration)) throw new Error(`${entity.id}: etapas o imágenes repetidas en el álbum`);
+          if (stage.age <= previousAge) throw new Error(`${entity.id}: las etapas deben avanzar en edad`);
+          ids.add(stage.id); images.add(stage.illustration); previousAge = stage.age;
+          requireKind(stage.illustration, 'ilustracion', entity.id);
+          const art = byId.get(stage.illustration);
+          const subjects = art.references.filter(ref=>ref.relation==='personaje');
+          if (subjects.length!==1 || subjects[0].id!==entity.id) throw new Error(`${entity.id}: etapa de otro personaje`);
+          if (!entity.references.some(ref=>ref.id===stage.illustration)) throw new Error(`${entity.id}: etapa sin referencia cruzada`);
+        }
+      }
 
     }
 

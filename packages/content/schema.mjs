@@ -69,6 +69,17 @@ export const entitySchema = base.superRefine((entity, context) => {
       slug: z.string().regex(/^[a-z0-9-]+$/), portrait: text, facePortrait: text, tagline: text,
 
       description: text, readerDescription: text, appearance: z.object({}).passthrough(), voice: z.object({ direction: text }),
+      notebook: z.object({
+        editorialStatus: z.enum(['propuesta', 'aprobado']),
+        facts: z.array(z.object({ id: slug, label: text, value: text })).min(1),
+        questions: z.array(z.object({ id: slug, question: text, answer: text, shortAnswer: z.string().min(1).max(180).optional() })).min(1),
+      }).refine(notebook => new Set(notebook.facts.map(fact=>fact.id)).size === notebook.facts.length && new Set(notebook.questions.map(question=>question.id)).size === notebook.questions.length,'Secretos o preguntas con identificadores repetidos').optional(),
+      lifeAlbum: z.object({
+        editorialStatus: z.enum(['propuesta','aprobado']),
+        birthday: z.object({day:z.number().int().min(1).max(31),month:z.number().int().min(1).max(12)}).refine(date=>new Date(Date.UTC(2000,date.month-1,date.day)).getUTCMonth()===date.month-1,'Cumpleaños imposible'),
+        favoriteColor: z.object({name:text,hex:z.string().regex(/^#[0-9a-f]{6}$/i)}),
+        stages: z.array(z.object({id:slug,label:text,age:z.number().int().nonnegative(),illustration:text})).min(1),
+      }).optional(),
 
     }),
 

@@ -89,6 +89,31 @@ test('la cara de una tarjeta debe pertenecer a ese personaje y ser individual', 
   assert.throws(() => createCatalog(entities), /el retrato debe ser individual/);
 });
 
+test('el álbum no admite reutilizar una imagen ni retroceder en edad', () => {
+  const entities = copy();
+  const character = entities.find(entity => entity.kind === 'personaje' && entity.lifeAlbum);
+  const stages = character.lifeAlbum.stages;
+  const originalArt = stages[1].illustration;
+  stages[1].illustration = stages[0].illustration;
+  assert.throws(() => createCatalog(entities), /imágenes repetidas/);
+  stages[1].illustration = originalArt;
+  stages[1].age = stages[0].age;
+  assert.throws(() => createCatalog(entities), /avanzar en edad/);
+});
+
+test('los cumpleaños deben existir en el calendario', () => {
+  const entities = copy();
+  entities.find(entity => entity.kind === 'personaje' && entity.lifeAlbum).lifeAlbum.birthday = { day: 31, month: 2 };
+  assert.throws(() => createCatalog(entities), /Cumpleaños imposible/);
+});
+
+test('cada secreto tiene identidad propia para poder completar la colección', () => {
+  const entities = copy();
+  const notebook = entities.find(entity => entity.kind === 'personaje' && entity.notebook).notebook;
+  notebook.facts[1].id = notebook.facts[0].id;
+  assert.throws(() => createCatalog(entities), /identificadores repetidos/);
+});
+
 test('las indicaciones sonoras no pueden sustituir el texto de un diálogo', () => {
   const entities = copy();
   const story = entities.find(entity => entity.kind === 'cuento');

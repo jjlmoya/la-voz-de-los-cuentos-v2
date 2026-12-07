@@ -1,0 +1,31 @@
+{
+  "id": "finalizador:ilustracion:gregorio-juventud",
+  "kind": "ilustracion",
+  "title": "Gregorio a los 23 años",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "purpose": "cara-etapa-vida",
+  "characterAge": 23,
+  "file": "metadata/finalizador/personajes/gregorio/imagenes/cara-juventud.webp",
+  "alt": "Cara de Gregorio a los 23 años, mirando de frente.",
+  "promptBrief": "Gafas rectangulares de montura marrón, pelo largo recogido en una coleta baja y bigote fino. Cabeza completa, frontal, fondo transparente, sin cuello ni cuerpo. Conservar rasgos identificativos; cambiar peinado y accesorios con la etapa. Ilustración original, no recorte.",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "personaje",
+      "id": "finalizador:personaje:gregorio"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
+      "relation": "referencia-visual",
+      "id": "finalizador:ilustracion:cara-gregorio"
+    }
+  ]
+}

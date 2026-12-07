@@ -3,7 +3,7 @@
   "kind": "personaje",
   "title": "Nora",
   "status": "propuesta",
-  "version": 1,
+  "version": 2,
   "language": "es-ES",
   "role": "personaje-del-cuento",
   "description": "Niña de ocho años que inventa melodías. Tiene sentido del humor y le preocupa equivocarse cuando alguien la escucha.",
@@ -36,6 +36,14 @@
     {
       "relation": "cara",
       "id": "finalizador:ilustracion:cara-nora"
+    },
+    {
+      "relation": "etapa-vida",
+      "id": "finalizador:ilustracion:nora-primeros-pasos"
+    },
+    {
+      "relation": "etapa-vida",
+      "id": "finalizador:ilustracion:nora-infancia"
     }
   ],
   "readerDescription": "Inventa canciones, hace preguntas y se ríe de los embudos. Hoy tiene una nota difícil esperándola.",
@@ -46,5 +54,121 @@
     "Nora tiene ocho años y un violín de madera. En su habitación inventa melodías que suben, bajan y dan pequeñas vueltas.",
     "A veces le preocupa que una nota salga mal cuando alguien la escucha. Su canción le enseña que puede equivocarse y seguir tocando."
   ],
-  "facePortrait": "finalizador:ilustracion:cara-nora"
+  "facePortrait": "finalizador:ilustracion:cara-nora",
+  "notebook": {
+    "editorialStatus": "propuesta",
+    "facts": [
+      {
+        "id": "edad",
+        "label": "Mi edad",
+        "value": "Ocho años. Y muchas preguntas."
+      },
+      {
+        "id": "merienda",
+        "label": "Merienda favorita",
+        "value": "Una rebanada de pan con miel, cortada en cuatro."
+      },
+      {
+        "id": "ensayo",
+        "label": "Antes de tocar",
+        "value": "Da dos golpecitos con la punta del pie."
+      },
+      {
+        "id": "lazos",
+        "label": "El lazo más rebelde",
+        "value": "El de su derecha. Se afloja antes que el otro."
+      },
+      {
+        "id": "bolsillo",
+        "label": "En un bolsillo del peto",
+        "value": "Una piedra lisa que cabe justo en su mano."
+      },
+      {
+        "id": "sonido",
+        "label": "Un sonido que le hace gracia",
+        "value": "El borboteo del agua al vaciar una botella."
+      }
+    ],
+    "questions": [
+      {
+        "id": "violin",
+        "question": "¿Tu violín tiene nombre?",
+        "answer": "Se llama Violín. Pensé en ponerle uno larguísimo, pero, si lo tenía que llamar para ensayar, iba a gastar toda la tarde.",
+        "shortAnswer": "Violín. Pensé en un nombre larguísimo, pero iba a gastar toda la tarde en llamarlo."
+      },
+      {
+        "id": "cuatro",
+        "question": "¿Por qué cortas el pan en cuatro?",
+        "answer": "Porque así tengo cuatro meriendas pequeñas. Hay quien dice que sigue siendo una. Yo digo que me dejen contar tranquila.",
+        "shortAnswer": "Así tengo cuatro meriendas pequeñas. Las he contado. Son cuatro."
+      },
+      {
+        "id": "piedra",
+        "question": "¿La piedra de tu bolsillo es mágica?",
+        "answer": "No. Es lisa. Por un lado tiene una rayita y, si la giras, parece una patata diminuta. Eso ya está bastante bien.",
+        "shortAnswer": "No. Es lisa y parece una patata diminuta. Eso ya está bastante bien."
+      },
+      {
+        "id": "lazo",
+        "question": "¿Quién te hace las trenzas?",
+        "answer": "Yo las intento. Una me sale más gorda y la otra se enfada. Cuando consigo que se parezcan, el lazo de la derecha se escapa.",
+        "shortAnswer": "Yo las intento. Cuando consigo que se parezcan, se escapa un lazo."
+      },
+      {
+        "id": "equivocarse",
+        "question": "¿Los músicos buenos nunca se equivocan?",
+        "answer": "Pues como no se equivoquen nunca, no sé de qué se ríen cuando ensayan. Yo ya tengo unas cuantas notas que me dan risa.",
+        "shortAnswer": "Espero que sí. Si no, no sé de qué se ríen cuando ensayan."
+      },
+      {
+        "id": "cosquillas",
+        "question": "¿El violín tiene cosquillas?",
+        "answer": "No lo sé. Yo sí, debajo de la barbilla. Una vez me coloqué el violín y me salió una risa antes que la canción.",
+        "shortAnswer": "Yo sí, debajo de la barbilla. A veces me sale una risa antes que la canción."
+      },
+      {
+        "id": "noche",
+        "question": "¿Ensayas cuando todo el mundo duerme?",
+        "answer": "Con el violín, no. Muevo los dedos en el aire. Hace muy poquito ruido, salvo cuando me doy con la pata de la cama.",
+        "shortAnswer": "Muevo los dedos en el aire. No suena nada. Salvo si me doy con la cama."
+      },
+      {
+        "id": "escuchar",
+        "question": "¿Qué te gusta que haga la gente mientras tocas?",
+        "answer": "Que escuche. Y que no ponga cara de estar esperando a que me equivoque. Si luego quiere una galleta, ya somos dos.",
+        "shortAnswer": "Que escuche sin poner cara de estar esperando un fallo. Y que deje alguna galleta."
+      }
+    ]
+  },
+  "lifeAlbum": {
+    "editorialStatus": "propuesta",
+    "birthday": {
+      "day": 21,
+      "month": 6
+    },
+    "favoriteColor": {
+      "name": "Verde azulado",
+      "hex": "#3b9b95"
+    },
+    "stages": [
+      {
+        "id": "primeros-pasos",
+        "label": "Con pasitos pequeños",
+        "age": 2,
+        "illustration": "finalizador:ilustracion:nora-primeros-pasos"
+      },
+      {
+        "id": "infancia",
+        "label": "Con un diente menos",
+        "age": 5,
+        "illustration": "finalizador:ilustracion:nora-infancia"
+      },
+      {
+        "id": "actual",
+        "label": "Ahora",
+        "age": 8,
+        "illustration": "finalizador:ilustracion:cara-nora"
+      }
+    ]
+  }
 }

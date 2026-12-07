@@ -3,10 +3,10 @@
   "kind": "personaje",
   "title": "Inés",
   "status": "propuesta",
-  "version": 1,
+  "version": 2,
   "language": "es-ES",
   "role": "secundario",
-  "description": "Panadera de Villa a Medias, práctica y con humor seco. Recibe a Gregorio y escucha a Nora.",
+  "description": "Panadera de Villa a Medias, práctica, cotidiana y con humor seco.",
   "appearance": {
     "build": "Mujer adulta de constitución robusta.",
     "hair": "Pelo oscuro recogido en un moño.",
@@ -37,6 +37,14 @@
     {
       "relation": "cara",
       "id": "finalizador:ilustracion:cara-ines"
+    },
+    {
+      "relation": "etapa-vida",
+      "id": "finalizador:ilustracion:ines-infancia"
+    },
+    {
+      "relation": "etapa-vida",
+      "id": "finalizador:ilustracion:ines-juventud"
     }
   ],
   "slug": "ines",
@@ -44,8 +52,124 @@
   "tagline": "LA PANADERA DE VILLA A MEDIAS",
   "readerDescription": "Siempre tiene harina en las manos, una respuesta divertida y alguna galleta para compartir.",
   "about": [
-    "Inés es la panadera de Villa a Medias. Su horno calienta el pan y su puerta está abierta a las pequeñas sorpresas del pueblo.",
-    "Recibe a Gregorio, escucha la canción de Nora y aplaude tan contenta que se rodea de una nube de harina. Para la fiesta prepara una bandeja de galletas."
+    "Su horno huele a pan y su puerta está abierta a las pequeñas sorpresas del pueblo.",
+    "Le gusta compartir una bandeja de galletas, escuchar música y reírse de las cosas pequeñas."
   ],
-  "facePortrait": "finalizador:ilustracion:cara-ines"
+  "facePortrait": "finalizador:ilustracion:cara-ines",
+  "notebook": {
+    "editorialStatus": "propuesta",
+    "facts": [
+      {
+        "id": "galleta",
+        "label": "La galleta que escogería",
+        "value": "La que tenga más pepitas, aunque sea la más pequeña."
+      },
+      {
+        "id": "delantal",
+        "label": "En el bolsillo del delantal",
+        "value": "Un lápiz cortito y tres migas que no estaban antes."
+      },
+      {
+        "id": "harina",
+        "label": "Siempre aparece harina",
+        "value": "En su ceja izquierda. No sabe cómo llega hasta allí."
+      },
+      {
+        "id": "sonido",
+        "label": "Su sonido favorito",
+        "value": "El crujido de una corteza de pan."
+      },
+      {
+        "id": "descanso",
+        "label": "Su ratito favorito",
+        "value": "Apoyarse en la puerta con una taza entre las manos."
+      },
+      {
+        "id": "cuentas",
+        "label": "Hace las cuentas",
+        "value": "En papel. Las sumas dichas de carrerilla le dan desconfianza."
+      }
+    ],
+    "questions": [
+      {
+        "id": "ceja",
+        "question": "¿Por qué tienes harina en la ceja?",
+        "answer": "Eso me gustaría saber. Me lavo las manos, sacudo el delantal y, al rato, ahí está. Yo sospecho del pañuelo, pero no tengo pruebas.",
+        "shortAnswer": "Me lavo, me sacudo… y ahí vuelve. Sospecho del pañuelo, pero no tengo pruebas."
+      },
+      {
+        "id": "rota",
+        "question": "¿Qué haces con una galleta rota?",
+        "answer": "La pruebo. Por si al romperse le ha cambiado el sabor. De momento saben igual, pero conviene seguir comprobándolo.",
+        "shortAnswer": "La pruebo, por si cambia el sabor. De momento saben igual. Seguiré comprobándolo."
+      },
+      {
+        "id": "receta",
+        "question": "¿Dónde guardas las recetas?",
+        "answer": "En una lata que pone BOTONES. Los botones están en una caja que pone TÉ. El té está donde tiene que estar, que tampoco hay que complicarlo todo.",
+        "shortAnswer": "En una lata que pone BOTONES. Los botones están en una caja que pone TÉ."
+      },
+      {
+        "id": "migas",
+        "question": "¿Cuentas las galletas de la bandeja?",
+        "answer": "Sí. Luego pasa alguien y tengo que volver a contar. Siempre hay quien dice que solo estaba mirando. En esta panadería se mira con mucho apetito.",
+        "shortAnswer": "Sí. Luego pasa alguien y tengo que volver a contar. Aquí se mira con mucho apetito."
+      },
+      {
+        "id": "lapiz",
+        "question": "¿Por qué tu lápiz es tan pequeño?",
+        "answer": "Porque escribe todavía. Cuando deje de escribir, hablaremos. Ya hemos hecho bastantes cuentas juntos como para echarlo por bajito.",
+        "shortAnswer": "Porque todavía escribe. No voy a echarlo por bajito."
+      },
+      {
+        "id": "harina-nieve",
+        "question": "¿La harina parece nieve?",
+        "answer": "Desde lejos, sí. Desde dentro de la nariz, muchísimo menos. Por eso en mi panadería no hacemos guerras de nieve.",
+        "shortAnswer": "Desde lejos, sí. Desde dentro de la nariz, muchísimo menos."
+      },
+      {
+        "id": "olor",
+        "question": "¿No te cansas de oler a pan?",
+        "answer": "No. De encontrar migas dentro de los zapatos, un poco. Hay días que me quito uno y parece que acabo de servir una merienda.",
+        "shortAnswer": "Del olor, no. De las migas dentro de los zapatos, un poco."
+      },
+      {
+        "id": "aplausos",
+        "question": "¿Por qué aplaudes con las manos llenas de harina?",
+        "answer": "Porque a veces una canción me pilla con las manos en la masa. Y no voy a dejarla sin aplauso por una cuestión de limpieza.",
+        "shortAnswer": "Porque la canción me pilla con las manos en la masa. ¡Y hay que aplaudir!"
+      }
+    ]
+  },
+  "lifeAlbum": {
+    "editorialStatus": "propuesta",
+    "birthday": {
+      "day": 6,
+      "month": 2
+    },
+    "favoriteColor": {
+      "name": "Verde salvia",
+      "hex": "#789b70"
+    },
+    "stages": [
+      {
+        "id": "infancia",
+        "label": "De pequeña",
+        "age": 8,
+        "illustration": "finalizador:ilustracion:ines-infancia"
+      },
+      {
+        "id": "juventud",
+        "label": "Recién estrenado el delantal",
+        "age": 20,
+        "illustration": "finalizador:ilustracion:ines-juventud"
+      },
+      {
+        "id": "actual",
+        "label": "Ahora",
+        "age": 42,
+        "illustration": "finalizador:ilustracion:cara-ines"
+      }
+    ]
+  }
 }
