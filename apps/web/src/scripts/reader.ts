@@ -52,6 +52,7 @@ async function showSpread(index: number, persist = true) {
     const clone = (element: Element) => {
       const copy = element.cloneNode(true) as HTMLElement;
       copy.removeAttribute('id');
+      copy.removeAttribute('hidden');
       copy.querySelectorAll('[id]').forEach(child => child.removeAttribute('id'));
       copy.setAttribute('aria-hidden', 'true');
       copy.inert = true;
@@ -77,7 +78,6 @@ async function showSpread(index: number, persist = true) {
       book.append(stationary);
     }
     leaf.append(front, back);
-    book.style.minHeight = book.offsetHeight + 'px';
     book.append(leaf);
     book.dataset.turning = '';
     book.setAttribute('aria-busy', 'true');
@@ -94,8 +94,6 @@ async function showSpread(index: number, persist = true) {
   const last = current === spreads.length - 1;
   all<HTMLButtonElement>('[data-previous], [data-mobile-previous]').forEach(button => { button.disabled = first; });
   all<HTMLButtonElement>('[data-next], [data-mobile-next]').forEach(button => { button.disabled = last; });
-  const mobileNext = document.querySelector<HTMLElement>('[data-mobile-next-label]');
-  if (mobileNext) mobileNext.textContent = last ? 'Fin' : 'Siguiente';
   query('[data-book-end]').hidden = !last;
   query('[data-page-announcement]').textContent = last ? 'Última hoja. Fin del cuento.' : 'Hoja ' + (current + 1);
   if (persist) {
@@ -117,9 +115,14 @@ async function showSpread(index: number, persist = true) {
       stationary?.remove();
       delete book.dataset.turning;
       book.removeAttribute('aria-busy');
-      book.style.minHeight = '';
       turning = false;
     }
+  }
+  if (last && !saved.finished) {
+    saved.finished = true;
+    saved.saved = true;
+    writeStorage(storageKey, saved);
+    renderSaved();
   }
 }
 const requestedSpread = new URLSearchParams(location.search).get('hoja');
@@ -128,11 +131,10 @@ showSpread(initialSpread >= 0 ? initialSpread : 0, false);
 all('[data-next], [data-mobile-next]').forEach(button => button.addEventListener('click', () => showSpread(current + 1)));
 all('[data-previous], [data-mobile-previous]').forEach(button => button.addEventListener('click', () => showSpread(current - 1)));
 const mobileToolbar = query<HTMLElement>('.book-toolbar');
-const readingArea = query<HTMLElement>('#lectura');
 if ('IntersectionObserver' in window) {
   new IntersectionObserver(([entry]) => {
     mobileToolbar.classList.toggle('outside-reading', !entry.isIntersecting);
-  }, { threshold: 0 }).observe(readingArea);
+  }, { threshold: 0, rootMargin: '0px 0px -80px 0px' }).observe(book);
 }
 query('[data-restart]').addEventListener('click', async () => {
   await showSpread(0);
@@ -164,21 +166,13 @@ if (resumeIndex > 0 && !saved.finished) {
 function renderSaved() {
   all('[data-save]').forEach(button => button.setAttribute('aria-pressed', String(Boolean(saved.saved))));
   query('[data-save-label]').textContent = saved.saved ? 'Guardado' : 'Guardar';
-  query('[data-finish]').setAttribute('aria-pressed', String(Boolean(saved.finished)));
-  query('[data-finish-label]').textContent = saved.finished ? '¡Un cuento más!' : 'Lo hemos leído';
-  query('[data-finish-note]').textContent = saved.finished ? 'Ya forma parte de vuestra pequeña biblioteca.' : 'Un cuento más para guardar juntos.';
+  query('[data-read-badge]').hidden = !saved.finished;
 }
 renderSaved();
 all('[data-save]').forEach(button => button.addEventListener('click', () => {
   saved.saved = !saved.saved; writeStorage(storageKey, saved); renderSaved();
   toast(saved.saved ? 'Guardado para volver cuando quieras.' : 'Cuento retirado de los guardados.');
 }));
-query('[data-finish]').addEventListener('click', () => {
-  saved.finished = !saved.finished;
-  if (saved.finished) saved.saved = true;
-  writeStorage(storageKey, saved); renderSaved();
-  toast(saved.finished ? '¡Una historia para recordar!' : 'Listo para volver a leer.');
-});
 all('[data-settings]').forEach(button => button.addEventListener('click', () => settings.showModal()));
 query('[data-close-settings]').addEventListener('click', () => settings.close());
 settings.addEventListener('click', event => {

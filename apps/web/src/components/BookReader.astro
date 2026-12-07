@@ -6,18 +6,20 @@ import Icon from './Icon.astro';
 
 const { story, saga } = Astro.props;
 const spreads = paginateStory(story);
+const sagaArt = illustration(saga.presentation.hero);
 ---
 <section class="reading-area" id="lectura" aria-label="Libro ilustrado">
   <aside class="story-sidebar" aria-label="El mundo de este cuento">
-    <div class="sidebar-book"><span class="sidebar-emblem"><Icon name="book" size={29} /></span><p class="eyebrow">LA SAGA</p><h2><a href={`/sagas/${saga.slug}/`}>{saga.title}</a></h2><p>{saga.readerTagline}</p></div>
+    <a class="sidebar-saga-picture" href={`/sagas/${saga.slug}/`} tabindex="-1" aria-hidden="true"><Image src={sagaArt.image} alt="" width={220} format="webp"/></a>
+    <div class="sidebar-book"><h2><a href={`/sagas/${saga.slug}/`}>{saga.title}</a></h2><span class="sidebar-read" data-read-badge hidden><Icon name="check" size={18}/><span class="sr-only">Cuento leído</span></span></div>
     <nav class="sidebar-links" aria-label="Descubre el cuento"><a href="#lectura" class="selected"><Icon name="book" size={17} />El cuento</a><a href="#personajes"><Icon name="leaf" size={17} />Los personajes</a><a href="#universo"><Icon name="leaf" size={17} />Su mundo</a></nav>
     <span class="sidebar-star" aria-hidden="true">✦</span><p class="sidebar-note">Busca un sitio cómodo.<br />La historia es tuya.</p>
   </aside>
   <div class="reader-column">
     <div class="book-toolbar">
       <div class="mobile-page-controls" role="group" aria-label="Cambiar de hoja">
-        <button data-mobile-previous aria-label="Volver a la hoja anterior" disabled><Icon name="arrow-left" size={18} /><span>Volver</span></button>
-        <button data-mobile-next aria-label="Pasar a la hoja siguiente"><span data-mobile-next-label>Siguiente</span><Icon name="arrow-right" size={18} /></button>
+        <button data-mobile-previous aria-label="Volver a la hoja anterior" disabled><Icon name="arrow-left" size={28} /></button>
+        <button data-mobile-next aria-label="Pasar a la hoja siguiente"><Icon name="arrow-right" size={28} /></button>
       </div>
       <div class="tools-right"><button class="quiet-button" data-focus aria-pressed="false" aria-label="Ver solo el libro"><Icon name="focus" size={18} /></button><button class="quiet-button" data-settings aria-haspopup="dialog" aria-label="Ajustar letra y luz"><span class="type-icon">Aa</span></button></div>
     </div>
@@ -40,7 +42,7 @@ const spreads = paginateStory(story);
       <button class="book-corner next-corner" data-next aria-label="Pasar la hoja"><span class="fold" aria-hidden="true"></span><span class="corner-star" aria-hidden="true">✦</span></button>
     </div>
     <p class="sr-only" aria-live="polite" data-page-announcement></p>
-    <div class="book-end" data-book-end hidden><button class="finish-button" data-finish aria-pressed="false"><Icon name="check" size={17} /><span data-finish-label>Lo hemos leído</span></button><p class="finish-note" data-finish-note>Un cuento más para guardar juntos.</p><button class="restart-book" data-restart>Volver a empezar</button></div>
-    <noscript><style>.book-toolbar,.book-corner{display:none!important}.book-spread:not([data-active]){display:grid!important}.book-spread{margin-bottom:24px}</style></noscript>
+    <div class="book-end" data-book-end hidden><p class="reading-complete" role="status"><Icon name="check" size={24} /><span>Cuento leído</span></p><p class="finish-note">Guardado en tu pequeña biblioteca.</p><button class="restart-book" data-restart>Volver a empezar</button></div>
+    <noscript><style>.book-toolbar,.book-corner{display:none!important}.storybook{display:block}.storybook>.book-spread:not([data-active]){visibility:visible;pointer-events:auto}.book-spread{margin-bottom:24px}</style></noscript>
   </div>
 </section>
