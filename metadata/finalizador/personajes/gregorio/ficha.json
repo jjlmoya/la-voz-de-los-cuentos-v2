@@ -42,6 +42,10 @@
     {
       "relation": "retrato",
       "id": "finalizador:ilustracion:personaje-gregorio"
+    },
+    {
+      "relation": "cara",
+      "id": "finalizador:ilustracion:cara-gregorio"
     }
   ],
   "tagline": "EL SEÑOR DE LOS MIL BOLSILLOS",
@@ -51,5 +55,6 @@
   "about": [
     "Gregorio viaja con una mochila llena de herramientas y objetos inesperados. Le encanta encontrar la pieza que falta y ponerse manos a la obra.",
     "Es tan entusiasta que a veces busca una solución antes de escuchar la pregunta. Con Nora descubre que algunas ayudas no caben en ningún bolsillo."
-  ]
+  ],
+  "facePortrait": "finalizador:ilustracion:cara-gregorio"
 }

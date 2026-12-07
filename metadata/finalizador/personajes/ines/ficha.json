@@ -33,6 +33,10 @@
     {
       "relation": "retrato",
       "id": "finalizador:ilustracion:personaje-ines"
+    },
+    {
+      "relation": "cara",
+      "id": "finalizador:ilustracion:cara-ines"
     }
   ],
   "slug": "ines",
@@ -42,5 +46,6 @@
   "about": [
     "Inés es la panadera de Villa a Medias. Su horno calienta el pan y su puerta está abierta a las pequeñas sorpresas del pueblo.",
     "Recibe a Gregorio, escucha la canción de Nora y aplaude tan contenta que se rodea de una nube de harina. Para la fiesta prepara una bandeja de galletas."
-  ]
+  ],
+  "facePortrait": "finalizador:ilustracion:cara-ines"
 }

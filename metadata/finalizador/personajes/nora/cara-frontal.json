@@ -1,0 +1,29 @@
+{
+  "id": "finalizador:ilustracion:cara-nora",
+  "kind": "ilustracion",
+  "title": "Cara de Nora, de frente",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/finalizador/personajes/nora/imagenes/cara-frontal.webp",
+  "alt": "Cara de Nora sonriendo y mirando de frente.",
+  "promptBrief": "Cabeza completa, frontal y mirando al lector, sin cuello, hombros ni cuerpo. Fondo transparente. Mantener rasgos y estilo pictórico del retrato de referencia; crear una ilustración nueva, no un recorte.",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "personaje",
+      "id": "finalizador:personaje:nora"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
+      "relation": "referencia-visual",
+      "id": "finalizador:ilustracion:personaje-nora"
+    }
+  ]
+}

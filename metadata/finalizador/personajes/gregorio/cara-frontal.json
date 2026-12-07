@@ -1,0 +1,29 @@
+{
+  "id": "finalizador:ilustracion:cara-gregorio",
+  "kind": "ilustracion",
+  "title": "Cara de Gregorio, de frente",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/finalizador/personajes/gregorio/imagenes/cara-frontal.webp",
+  "alt": "Cara de Gregorio sonriendo y mirando de frente.",
+  "promptBrief": "Cabeza completa, frontal y mirando al lector, sin cuello, hombros ni cuerpo. Fondo transparente. Mantener rasgos y estilo pictórico del retrato de referencia; crear una ilustración nueva, no un recorte.",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "personaje",
+      "id": "finalizador:personaje:gregorio"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
+      "relation": "referencia-visual",
+      "id": "finalizador:ilustracion:personaje-gregorio"
+    }
+  ]
+}

@@ -35,7 +35,7 @@ Las referencias en `docs/referencias/2026-12-07/` orientan la composición: gran
 ## Incorporar otra saga
 
 1. Crear su saga, estilo, mundo, mapa y lugares en metadata con identificadores estables.
-2. Incorporar personajes con retratos individuales y el primer cuento con todas sus ilustraciones WebP.
+2. Incorporar personajes con retratos individuales y el primer cuento con todas sus ilustraciones WebP. Cada personaje declara `portrait` para su ficha y `facePortrait` para las tarjetas compartidas. Este último es una ilustración propia: cara frontal completa, mirando al lector, sin cuello ni cuerpo y con fondo transparente; nunca un recorte del retrato de cuerpo entero. Ambos recursos viven en su carpeta de personaje y mantienen referencias individuales al mismo personaje.
 3. Declarar portada, mundo y referencias de presentación en la saga.
 4. Ejecutar `npm run validate` y `npm run build`. El catálogo, los índices y las rutas se generan desde esos datos.
 

@@ -1,0 +1,26 @@
+{
+  "tool": "image_gen",
+  "transparentBackground": true,
+  "referenceRole": "Each existing full-body portrait supplies identity and painterly style only. Generate a new frontal head, never crop the full-body image.",
+  "commonPrompt": "Generate a NEW standalone character face asset using the attached full-body illustration ONLY as the identity and painterly style reference. Do NOT crop or merely zoom the reference. Redraw the character looking STRAIGHT FORWARD directly at the viewer, perfectly frontal, both eyes equally visible, head upright, warm welcoming smile. HEAD ONLY: include complete hair silhouette, ears, cheeks and chin. NO NECK, NO SHOULDERS, NO TORSO, NO CLOTHING below the chin, no hands, no props, no badge, no circle or frame. Floating illustrated head with genuinely transparent background. Match the cozy richly textured hand-painted colorful gouache children's book style, soft dimensional lighting, detailed expressive face. Leave generous transparent padding around the complete head/hair silhouette so nothing is cut off. Square composition.",
+  "characters": [
+    {
+      "character": "finalizador:personaje:gregorio",
+      "reference": "metadata/finalizador/personajes/gregorio/imagenes/retrato.webp",
+      "output": "metadata/finalizador/personajes/gregorio/imagenes/cara-frontal.webp",
+      "promptSuffix": "Gregorio is the middle-aged man from reference: curly dark brown hair with gray temples, round thin brass glasses, large friendly round nose, dark brown mustache, rosy cheeks. Preserve age, head proportions and identity. No scarf, jacket, hat or tools."
+    },
+    {
+      "character": "finalizador:personaje:nora",
+      "reference": "metadata/finalizador/personajes/nora/imagenes/retrato.webp",
+      "output": "metadata/finalizador/personajes/nora/imagenes/cara-frontal.webp",
+      "promptSuffix": "Nora is the eight-year-old girl from reference: warm medium skin, brown eyes, freckles, chestnut brown hair with TWO short braids ending in teal ribbon bows. Include both complete braids and ribbons to the sides of the head, not a long neckline. Preserve her CHILD age and identity, cheerful natural smile. No violin or overalls."
+    },
+    {
+      "character": "finalizador:personaje:ines",
+      "reference": "metadata/finalizador/personajes/ines/imagenes/retrato.webp",
+      "output": "metadata/finalizador/personajes/ines/imagenes/cara-frontal.webp",
+      "promptSuffix": "Ines is the friendly adult baker woman from reference: warm tan rosy skin, brown eyes, dark curly hair in a bun under a sage green headscarf tied around her hair. Preserve her round cheerful face and head proportions, complete scarf and bun silhouette. Frontal direct gaze, warm smile. No apron, blouse, cookies or hands."
+    }
+  ]
+}

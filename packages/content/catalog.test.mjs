@@ -46,6 +46,14 @@ test('dos entidades no pueden compartir identidad', () => {
   assert.throws(() => createCatalog(entities), /Identificador duplicado/);
 });
 
+test('la cara de una tarjeta debe pertenecer a ese personaje y ser individual', () => {
+  const entities = copy();
+  const nora = entities.find(entity => entity.id === 'finalizador:personaje:nora');
+  const gregorio = entities.find(entity => entity.id === 'finalizador:personaje:gregorio');
+  nora.facePortrait = gregorio.facePortrait;
+  assert.throws(() => createCatalog(entities), /el retrato debe ser individual/);
+});
+
 test('las indicaciones sonoras no pueden sustituir el texto de un diálogo', () => {
   const entities = copy();
   const story = entities.find(entity => entity.kind === 'cuento');

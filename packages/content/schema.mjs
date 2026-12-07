@@ -60,7 +60,7 @@ export const entitySchema = base.superRefine((entity, context) => {
 
     personaje: z.object({
 
-      slug: z.string().regex(/^[a-z0-9-]+$/), portrait: text, tagline: text,
+      slug: z.string().regex(/^[a-z0-9-]+$/), portrait: text, facePortrait: text, tagline: text,
 
       description: text, appearance: z.object({}).passthrough(), voice: z.object({ direction: text }),
 

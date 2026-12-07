@@ -142,8 +142,8 @@ h1 { font: 400 clamp(2.6rem, 4vw, 3.8rem)/1.15 var(--font-display); letter-spaci
 .character-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 26px; margin-top: 30px; }
 .character-card { display: flex; flex-direction: column; align-items: center; padding: 8px 10px 20px; border-radius: 12px; text-align: center; transition: background-color .2s, transform .2s; }
 .character-card:hover { background: var(--surface-alt); transform: translateY(-3px); }
-.individual-portrait { width: 100%; height: 210px; overflow: hidden; background: var(--surface-alt); border-radius: 50% 50% 12px 12px; }
-.individual-portrait img { width: 100%; height: 100%; object-fit: contain; object-position: center bottom; }
+.individual-portrait { width: min(100%, 190px); aspect-ratio: 1; flex-shrink: 0; }
+.individual-portrait img { width: 100%; height: 100%; object-fit: contain; }
 .character-card-copy { margin-top: 15px; }
 .character-role { color: var(--accent); font-size: .62rem; font-weight: 700; letter-spacing: .06em; }
 .character-card h3 { margin: 7px 0 12px; font: 1.8rem var(--font-display); }
@@ -216,7 +216,7 @@ body.focus-mode .book-toolbar { visibility: hidden; }
   .character-sheet, .character-stories { width: calc(100% - 44px); }
   .character-sheet { grid-template-columns: 240px minmax(0,1fr); gap: 25px; padding: 28px; }
   .character-grid { gap: 15px; }
-  .individual-portrait { height: 170px; }
+  .individual-portrait { width: min(100%, 170px); }
 }
 @media (max-width: 600px) {
   .site-header { min-height: 66px; gap: 10px; padding: 0 18px; }
@@ -254,7 +254,7 @@ body.focus-mode .book-toolbar { visibility: hidden; }
   .section-heading h2, .world-intro h2 { font-size: 1.7rem; }
   .character-grid { grid-template-columns: 1fr; gap: 30px; }
   .character-card { flex-direction: row; gap: 17px; padding: 0; text-align: left; }
-  .individual-portrait { width: 110px; height: 160px; flex: 0 0 110px; }
+  .individual-portrait { width: 96px; height: 96px; flex: 0 0 96px; }
   .character-card-copy { margin-top: 0; }
   .character-card h3 { font-size: 1.55rem; }
   .character-role { font-size: .55rem; }

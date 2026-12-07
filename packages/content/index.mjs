@@ -174,13 +174,12 @@ export function createCatalog(input) {
 
       portraitSlugs.add(entity.slug);
 
-      requireKind(entity.portrait, 'ilustracion', entity.id);
-
-      const portrait = byId.get(entity.portrait);
-
-      const subjects = portrait.references.filter(reference => reference.relation === 'personaje');
-
-      if (subjects.length !== 1 || subjects[0].id !== entity.id) throw new Error(`${entity.id}: el retrato debe ser individual`);
+      for (const illustrationId of [entity.portrait, entity.facePortrait]) {
+        requireKind(illustrationId, 'ilustracion', entity.id);
+        const portrait = byId.get(illustrationId);
+        const subjects = portrait.references.filter(reference => reference.relation === 'personaje');
+        if (subjects.length !== 1 || subjects[0].id !== entity.id) throw new Error(`${entity.id}: el retrato debe ser individual`);
+      }
 
     }
 
