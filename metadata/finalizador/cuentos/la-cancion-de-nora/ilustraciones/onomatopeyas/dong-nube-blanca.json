@@ -1,0 +1,29 @@
+{
+  "id": "finalizador:ilustracion:onomatopeya-dong-nube",
+  "kind": "ilustracion",
+  "title": "Onomatopeya de campana: dong de nube",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/finalizador/cuentos/la-cancion-de-nora/imagenes/efectos/dong-nube-blanca.webp",
+  "alt": "La palabra dong en letras amarillas sobre una pequeña nube blanca de sonido.",
+  "promptBrief": "Una única palabra dong en letras amarillas sobre una nube blanca y azul muy pálido, plana y acogedora. Recurso individual sin campana dibujada ni paisaje; las ondas de eco se generan aparte desde el origen del sonido.",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "finalizador:cuento:la-cancion-de-nora"
+    },
+    {
+      "relation": "ilustracion-de-escena",
+      "id": "finalizador:ilustracion:01-las-campanas"
+    }
+  ]
+}

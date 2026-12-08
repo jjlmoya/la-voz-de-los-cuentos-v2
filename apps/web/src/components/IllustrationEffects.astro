@@ -1,18 +1,31 @@
 ---
-const { effect } = Astro.props;
-const position = effect ? `--effect-left:${effect.position.left * 100}%;--effect-top:${effect.position.top * 100}%;--effect-width:${effect.position.width * 100}%;` : '';
-const x = effect?.position.left * 1000;
-const y = effect?.position.top * 1250;
-const flight = `M ${x} ${y} C ${x+210} ${y-120}, ${x-310} ${y-240}, ${x-180} ${y-380} S ${x+160} ${y-470}, ${x-30} ${y-650}`;
+import { catalog, illustrationImage } from '../lib/catalog';
+import { Image } from 'astro:assets';
+const { layers = [], image, sceneId = 'scene' } = Astro.props;
+const musicPath = layer => { const x=layer.position.left*1000, y=layer.position.top*1250; return `M ${x} ${y} C ${x+210} ${y-120}, ${x-310} ${y-240}, ${x-180} ${y-380} S ${x+160} ${y-470}, ${x-30} ${y-650}`; };
+const laughSyllables = layer => { const profile = catalog.get(layer.character).laughter; return [...(profile.start ? [profile.start.replace(/^[¡¿]/, '')] : []), ...Array.from({ length: layer.repeats ?? profile.defaultRepeats }, () => profile.repeat)]; };
 ---
-{effect?.type === 'music' && <div class:list={['music-magic', `music-magic--${effect.style}`]} aria-hidden="true">
-  <svg viewBox="0 0 1000 1250" preserveAspectRatio="none">
-    <path class="music-aura" d={flight}/>
-    <path class="music-ribbon" d={flight}/>
-    {Array.from({length: 7}, (_, i) => <g class="music-flight" style={`offset-path:path('${flight}');--flight-delay:${i * -.83}s;--note-color:${['#fff2a3','#8ff5e3','#ffc7df'][i % 3]};`}>
-      <g class="music-note-shape"><ellipse cx="-10" cy="4" rx="12" ry="8" transform="rotate(-22)"/><path d="M0 2 V-43 Q27 -35 15 -13 Q23 -31 0 -33"/></g>
-    </g>)}
-    {Array.from({length: 18}, (_, i) => <g class="music-dust" style={`offset-path:path('${flight}');--flight-delay:${i * -.31}s;--dust-shift:${(i % 3 - 1) * 24}px;`}><path d="M0 -7 Q1 -1 7 0 Q1 1 0 7 Q-1 1 -7 0 Q-1 -1 0 -7"/></g>)}
+<div class="illustration-layers" aria-hidden="true">
+{layers.map((layer, layerIndex) => {
+const rippleId = `sound-ripple-${sceneId}-${layerIndex}`;
+return <div class="illustration-layer" data-layer={layer.type}>
+{layer.type === 'music' && <div class:list={['music-magic', `music-magic--${layer.style}`]} style={`--music-bpm:${layer.bpm ?? 0};--music-focus-x:${layer.position.left*100}%;--music-focus-y:${layer.position.top*100}%;`} data-zoom={layer.bpm >= 60 ? 'pulse' : undefined}>
+  <svg viewBox="0 0 1000 1250" preserveAspectRatio="none"><path class="music-aura" d={musicPath(layer)}/><path class="music-ribbon" d={musicPath(layer)}/>
+    {Array.from({length: 7}, (_, i) => <g class="music-flight" style={`offset-path:path('${musicPath(layer)}');--flight-delay:${i * -.83}s;--note-color:${['#fff2a3','#8ff5e3','#ffc7df'][i % 3]};`}><g class="music-note-shape"><ellipse cx="-10" cy="4" rx="12" ry="8"/><path d="M0 2 V-43 Q27 -35 15 -13 Q23 -31 0 -33"/></g></g>)}
   </svg>
 </div>}
-{effect?.type === 'onomatopoeia' && <div class:list={['illustration-effect', 'sound-burst', `sound-burst--${effect.style}`]} style={position} aria-hidden="true"><span>{effect.text}</span></div>}
+{layer.type === 'laugh' && <div class="character-laugh" style={`left:${layer.position.left*100}%;top:${layer.position.top*100}%;width:${layer.position.width*100}%;`}>{laughSyllables(layer).map((syllable, index) => <span class="laugh-syllable" style={`--syllable-index:${index};--syllable-drift:${index * (layer.deviation ?? 1.2)}cqi;`}>{syllable}</span>)}</div>}
+{layer.type === 'onomatopoeia' && <>
+  {layer.origin && <>
+    <svg class="sound-distortion-defs" aria-hidden="true"><defs><filter id={`${rippleId}-filter`} x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".024 .036" numOctaves="1" seed="5" result="sound-texture" /><feDisplacementMap in="SourceGraphic" in2="sound-texture" scale="36" xChannelSelector="R" yChannelSelector="G" /></filter></defs></svg>
+    <div class="sound-distortion" style={`--sound-x:${layer.origin.left*100}%;--sound-y:${layer.origin.top*100}%;--sound-filter:url(#${rippleId}-filter);`}><img src={image} alt="" /></div>
+    <div class="sound-origin" style={`left:${layer.origin.left*100}%;top:${layer.origin.top*100}%;`}>{Array.from({ length: 3 }, (_, index) => <span class="sound-origin-wave" style={`--sound-delay:${.2 + index * .24}s;`} />)}</div>
+  </>}
+  {Array.from({ length: layer.repeats }, (_, index) => <div class:list={['sound-burst', `sound-burst--${layer.motion}`, { 'sound-burst--illustrated': layer.artwork }]} style={`left:${(layer.position.left + index * (layer.position.width + layer.spacing)) * 100}%;top:${(layer.position.top - index * layer.rise) * 100}%;width:${layer.position.width * 100}%;--sound-delay:${index * layer.rhythm}s;`}>
+    {layer.artwork ? <Image src={illustrationImage(layer.artwork)} alt="" class="sound-burst-art" /> : [...layer.text].map((letter, letterIndex) => <span class="comic-letter" style={`--letter-index:${letterIndex};--letter-delay:${letterIndex * .13}s;`}>{letter}</span>)}
+  </div>)}
+</>}
+{layer.type === 'atmosphere' && <div class="illustration-atmosphere"><span class="illustration-light"/>{Array.from({length:20},(_,i)=><span class="ambient-mote" style={`--mote-x:${8+(i*37)%84}%;--mote-y:${15+(i*23)%75}%;--mote-delay:${i*-.43}s;--mote-size:${8+(i%4)*5}px;`}/>)}</div>}
+</div>;
+})}
+</div>

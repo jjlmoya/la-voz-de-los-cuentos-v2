@@ -170,5 +170,10 @@
         "illustration": "finalizador:ilustracion:cara-nora"
       }
     ]
+  },
+  "laughter": {
+    "start": "¡A",
+    "repeat": "ha",
+    "defaultRepeats": 3
   }
 }

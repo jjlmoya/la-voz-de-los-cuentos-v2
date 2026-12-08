@@ -1,0 +1,29 @@
+{
+  "id": "finalizador:ilustracion:onomatopeya-grriic-madera",
+  "kind": "ilustracion",
+  "title": "Onomatopeya de madera: GRIIIIIC",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/finalizador/cuentos/la-cancion-de-nora/imagenes/efectos/grriic-madera.webp",
+  "alt": "La onomatopeya ¡GRIIIIIC! tallada en letras de madera dorada sobre una placa de madera oscura.",
+  "promptBrief": "Recurso tipográfico autónomo reutilizable: ¡GRIIIIIC! tallado en madera dorada sobre una base de madera oscura con fondo exterior transparente. Sin taburete, personajes, mobiliario ni elementos de escena.",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "finalizador:cuento:la-cancion-de-nora"
+    },
+    {
+      "relation": "ilustracion-de-escena",
+      "id": "finalizador:ilustracion:08-el-taburete"
+    }
+  ]
+}

@@ -17,9 +17,9 @@ La estela ocupa cielo, pared o espacio vacío alrededor de quien toca. Nunca cru
 
 ## Onomatopeyas
 
-La palabra se toma literalmente del cuento, con la misma escritura y puntuación. El movimiento anima la propia viñeta con una breve sacudida, impacto o balanceo. No se añaden rayas ni dibujos a la imagen. La letra es cálida, grande y juguetona, sin bocadillo ni caja que la separe de la ilustración.
+La palabra se toma literalmente del cuento, con la misma escritura y puntuación. Cuando hay una ilustración tipográfica dibujada, se registra como una entidad visual con su propio archivo WebP y se coloca en la viñeta mediante una capa. El arte lleva su propio fondo de contraste y mantiene transparente el exterior, para seguir leyéndose sobre cualquier ilustración. No se dibuja un bocadillo de diálogo ni un objeto de la escena dentro del efecto.
 
-En el taburete, «¡GRIIIIIC!» aparece con un rebote al mismo tiempo que la ilustración se sacude lateralmente y recupera su posición. No cubre a Gregorio, Nora, el gorrión ni el taburete. Si la escena ya usa una palabra sonora en el texto, el adorno no inventa otra.
+En el taburete, «¡GRIIIIIC!» aparece tallado en letras de madera dorada sobre una placa oscura, sin representar el taburete. La pieza entra con un rebote a la vez que la ilustración se sacude lateralmente y recupera su posición. La posición de la capa se ajusta al hueco de la viñeta y no tapa las caras ni la acción. Si la escena ya usa una palabra sonora en el texto, el adorno no inventa otra.
 
 ## Reutilización y continuidad
 
@@ -42,7 +42,9 @@ Las otras ilustraciones no llevan adornos sonoros si la acción no está sonando
 
 ## Contrato reutilizable
 
-`IllustrationEffects` recibe `visualEffect` de la ilustración. `type: music` usa `position.left` y `position.top` como origen normalizado del instrumento; el recorrido se adapta al tamaño de la viñeta. `type: onomatopoeia` sitúa únicamente la palabra y activa el movimiento de la imagen mediante `data-motion`. `squeak` produce una sacudida lateral, `impact` un golpe vertical y `wobble` un balanceo. Cada ráfaga dura aproximadamente 1,6 segundos y deja reposo hasta el siguiente ciclo de siete segundos.
+`IllustrationEffects` recibe una lista de capas de la ilustración. `type: music` usa `position.left` y `position.top` como origen normalizado del instrumento; el recorrido se adapta al tamaño de la viñeta. `type: onomatopoeia` puede referenciar una pieza gráfica, repetirla con `repeats` y escalonar cada aparición con `rhythm`, `spacing` y `rise`. `motion` separa los movimientos juguetones de los ecos distantes. `origin` fija la fuente del sonido, dibuja ondas concéntricas y crea una copia refractada de la ilustración en una máscara circular expansiva. `sceneMotion` elige la respuesta del encuadre: `squeak`, `impact`, `wobble` o `vibration`. Las capas de una misma fuente deben compartir duración y retardo para que la palabra, las ondas y la refracción suenen como un único efecto.
+
+En «Las campanas de Villa a Medias», un único «dong» en nube blanca y letras amarillas aparece sobre la torre y vuelve a sonar a un ritmo pausado. Las ondas y la refracción nacen del campanario; el encuadre acompaña cada toque con un pulso casi imperceptible. La nube no incluye campana ni ondas: así se puede reutilizar la pieza y ajustar el origen y el ritmo desde los datos de cada ilustración.
 
 El criterio de activación es la acción visible de la ilustración: mencionar música en el párrafo no basta. Si el personaje sostiene el instrumento sin tocar, habla, señala una partitura o recibe aplausos, no hay notas. Las capas no se graban en los originales. Las animaciones solo se activan en la hoja visible y respetan reducir movimiento.
 
@@ -51,3 +53,11 @@ El criterio de activación es la acción visible de la ilustración: mencionar m
 La atmósfera combina acercamiento, balanceo, una oleada de luz cada cuatro segundos y estrellas que ascienden y se desvanecen. Es independiente del sonido: cualquier ilustración puede declarar `atmosphere: { style: "enchanted", intensity: "soft" }`. `gentle` reduce las partículas; `lively` aumenta ligeramente el recorrido del encuadre. El componente `IllustrationAtmosphere` aporta luz cálida móvil y motas flotantes. La capa `illustration-scene` mueve juntos imagen y efectos para mantener el origen musical unido al instrumento. El encuadre realiza un acercamiento y regreso visibles en un ciclo de cinco segundos, con un giro inferior a medio grado, sin cambiar las dimensiones del libro. Solo se anima la hoja visible; reducir movimiento deja el encuadre quieto y elimina partículas.
 
 Nora: cuarto con atmósfera suave, nota torcida con energía algo mayor y cierre bajo farolillos con luz y movimiento suaves. No animar todas las escenas por defecto: elegir según su intención narrativa.
+
+## Risa de personaje
+
+Cada ficha de personaje define `laughter`: `start` opcional, `repeat` obligatorio y `defaultRepeats`. La capa `laugh` referencia al personaje por su identificador, marca su posición y puede ajustar repeticiones. Ejemplos: Gregorio «¡Jo-jo-jo!», Nora «ji-ji-ji!» e Inés «¡Je-je-je!». La composición reutilizable genera el texto y aplica un rebote alegre; los datos de voz permanecen en la ficha del personaje.
+
+La capa de risa admite `deviation` para inclinar gradualmente la subida de las sílabas (valor positivo hacia la derecha y negativo hacia la izquierda), manteniendo el origen junto a la boca.
+
+Las capas musicales pueden declarar `bpm` (30–240). A partir de 60 BPM el encuadre pulsa en ciclos de dos tiempos (120/BPM segundos), centrado en `position.left/top`, que representa el origen de la música. La amplitud crece gradualmente con el tempo, con un máximo moderado; por debajo de 60 BPM no hay zoom. Si falta BPM, la imagen conserva su escala.

@@ -8,10 +8,14 @@ const mapPoint = z.object({
   discoveredBy: z.array(z.object({ story: text, scene: text })).min(1),
 }).refine(point => (point.x === undefined) === (point.y === undefined), 'Las coordenadas necesitan X e Y juntas');
 
-const visualEffectPosition = z.object({ left: unit, top: unit, width: z.number().min(.12).max(.8) });
-const visualEffect = z.discriminatedUnion('type', [
-  z.object({ type: z.literal('music'), style: z.enum(['incomplete', 'crooked', 'complete', 'quiet']), position: visualEffectPosition }),
-  z.object({ type: z.literal('onomatopoeia'), style: z.enum(['squeak', 'impact', 'wobble']), text, position: visualEffectPosition }),
+const effectPosition = z.object({ left: unit, top: unit, width: z.number().min(.12).max(1) });
+const onomatopoeiaPosition = z.object({ left: unit, top: unit, width: z.number().min(.04).max(1) });
+const soundOrigin = z.object({ left: unit, top: unit });
+const illustrationLayer = z.discriminatedUnion('type', [
+  z.object({ type: z.literal('music'), style: z.enum(['incomplete', 'crooked', 'complete', 'quiet']), position: effectPosition, bpm: z.number().int().min(30).max(240).optional() }),
+  z.object({ type: z.literal('onomatopoeia'), text, artwork: text.optional(), position: onomatopoeiaPosition, sceneMotion: z.enum(['squeak', 'impact', 'wobble', 'vibration']).optional(), motion: z.enum(['playful', 'distant']).default('playful'), repeats: z.number().int().min(1).max(8).default(1), rhythm: z.number().min(.2).max(2).default(.7), spacing: z.number().min(0).max(.2).default(.04), rise: z.number().min(0).max(.1).default(.012), origin: soundOrigin.optional() }),
+  z.object({ type: z.literal('atmosphere'), style: z.enum(['enchanted', 'gentle']), intensity: z.enum(['soft', 'lively']) }),
+  z.object({ type: z.literal('laugh'), character: text, position: effectPosition, repeats: z.number().int().min(1).max(12).default(3), deviation: z.number().min(-4).max(4).default(1.2) }),
 ]);
 
 const reference = z.object({ relation: text, id: text }).strict();
@@ -68,11 +72,11 @@ export const entitySchema = base.superRefine((entity, context) => {
 
     }),
 
-    ilustracion: z.object({ file: text, alt: text, visualEffect: visualEffect.optional(), atmosphere: z.object({ style: z.enum(['enchanted', 'gentle']), intensity: z.enum(['soft', 'lively']) }).optional() }),
+    ilustracion: z.object({ file: text, alt: text, layers: z.array(illustrationLayer).default([]) }),
 
     personaje: z.object({
 
-      slug: z.string().regex(/^[a-z0-9-]+$/), portrait: text, facePortrait: text, tagline: text,
+      slug: z.string().regex(/^[a-z0-9-]+$/), laughter: z.object({ start: text.optional(), repeat: text, defaultRepeats: z.number().int().min(1).max(12) }), portrait: text, facePortrait: text, tagline: text,
 
       description: text, readerDescription: text, appearance: z.object({}).passthrough(), voice: z.object({ direction: text }),
       notebook: z.object({

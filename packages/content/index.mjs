@@ -70,6 +70,16 @@ export function createCatalog(input) {
 
     }
 
+    if (entity.kind === 'ilustracion') {
+      for (const layer of entity.layers ?? []) {
+        if (layer.type !== 'onomatopoeia' || !layer.artwork) continue;
+        requireKind(layer.artwork, 'ilustracion', entity.id);
+        if (!entity.references.some(reference => reference.relation === 'efecto-visual' && reference.id === layer.artwork)) {
+          throw new Error(`${entity.id}: falta referencia cruzada al efecto ${layer.artwork}`);
+        }
+      }
+    }
+
     if (entity.kind !== 'saga') {
 
       const parents = entity.references.filter(reference => reference.relation === 'saga');

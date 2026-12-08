@@ -15,3 +15,7 @@ export function illustration(id: string) {
   if (!image) throw new Error(`Ilustración sin importar: ${entity.file}`);
   return { entity, image };
 }
+
+export function illustrationImage(id: string) {
+  return illustration(id).image;
+}

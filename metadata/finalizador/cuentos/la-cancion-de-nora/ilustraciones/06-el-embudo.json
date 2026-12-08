@@ -43,5 +43,17 @@
       "relation": "lugar",
       "id": "finalizador:lugar:plaza"
     }
+  ],
+  "layers": [
+    {
+      "type": "laugh",
+      "character": "finalizador:personaje:nora",
+      "position": {
+        "left": 0.77,
+        "top": 0.27,
+        "width": 0.34
+      },
+      "deviation": 1.35
+    }
   ]
 }

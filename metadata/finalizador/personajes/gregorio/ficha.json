@@ -180,5 +180,10 @@
         "illustration": "finalizador:ilustracion:cara-gregorio"
       }
     ]
+  },
+  "laughter": {
+    "start": "¡Jo",
+    "repeat": "jo",
+    "defaultRepeats": 3
   }
 }

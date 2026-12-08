@@ -43,17 +43,21 @@
       "id": "finalizador:lugar:plaza"
     }
   ],
-  "visualEffect": {
-    "type": "music",
-    "style": "quiet",
-    "position": {
-      "left": 0.79,
-      "top": 0.54,
-      "width": 0.6
+  "layers": [
+    {
+      "type": "music",
+      "style": "quiet",
+      "position": {
+        "left": 0.79,
+        "top": 0.54,
+        "width": 0.6
+      },
+      "bpm": 96
+    },
+    {
+      "type": "atmosphere",
+      "style": "enchanted",
+      "intensity": "soft"
     }
-  },
-  "atmosphere": {
-    "style": "enchanted",
-    "intensity": "soft"
-  }
+  ]
 }

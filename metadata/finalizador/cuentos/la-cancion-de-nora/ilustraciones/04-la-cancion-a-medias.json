@@ -35,17 +35,21 @@
       "id": "finalizador:lugar:villa-a-medias"
     }
   ],
-  "visualEffect": {
-    "type": "music",
-    "style": "complete",
-    "position": {
-      "left": 0.65,
-      "top": 0.58,
-      "width": 0.6
+  "layers": [
+    {
+      "type": "music",
+      "style": "complete",
+      "position": {
+        "left": 0.65,
+        "top": 0.58,
+        "width": 0.6
+      },
+      "bpm": 96
+    },
+    {
+      "type": "atmosphere",
+      "style": "gentle",
+      "intensity": "soft"
     }
-  },
-  "atmosphere": {
-    "style": "gentle",
-    "intensity": "soft"
-  }
+  ]
 }

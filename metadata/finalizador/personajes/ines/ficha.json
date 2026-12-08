@@ -171,5 +171,10 @@
         "illustration": "finalizador:ilustracion:cara-ines"
       }
     ]
+  },
+  "laughter": {
+    "start": "¡Je",
+    "repeat": "je",
+    "defaultRepeats": 3
   }
 }
