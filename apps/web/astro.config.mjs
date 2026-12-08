@@ -33,5 +33,5 @@ export default defineConfig({
   output: 'static',
   devToolbar: { enabled: false },
   server: { port: 4321 },
-  vite: { plugins: [sharedMetadataReload()] },
+  vite: { plugins: [sharedMetadataReload()], optimizeDeps: { exclude: ['@gamebob/nora-violin'] } },
 });

@@ -24,7 +24,7 @@ const base = z.object({
 
   id: z.string().regex(/^[a-z0-9-]+(?::[a-z0-9-]+)+$/),
 
-  kind: z.enum(['saga', 'personaje', 'lugar', 'estilo', 'cuento', 'ilustracion', 'musica', 'audio', 'video', 'mapa', 'mundo']),
+  kind: z.enum(['saga', 'personaje', 'lugar', 'estilo', 'cuento', 'ilustracion', 'musica', 'audio', 'video', 'mapa', 'mundo', 'juego']),
 
   title: text,
 
@@ -107,6 +107,7 @@ export const entitySchema = base.superRefine((entity, context) => {
     audio: z.object({ format: text, brief: text }),
 
     video: z.object({ format: text, brief: text }),
+    juego: z.object({ slug, runtime: slug, package: text, packageVersion: text, story: text, poster: text, description: text, languages: z.tuple([z.literal('es'), z.literal('en')]) }),
 
   };
 

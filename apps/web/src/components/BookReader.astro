@@ -4,18 +4,12 @@ import { paginateStory } from '@cuentos/content';
 import { illustration } from '../lib/catalog';
 import Icon from './Icon.astro';
 import IllustrationEffects from './IllustrationEffects.astro';
+import BookCompletion from './BookCompletion.astro';
 
-const { story, saga } = Astro.props;
+const { story } = Astro.props;
 const spreads = paginateStory(story);
-const sagaArt = illustration(saga.presentation.hero);
 ---
 <section class="reading-area" id="lectura" aria-label="Libro ilustrado">
-  <aside class="story-sidebar" aria-label="El mundo de este cuento">
-    <a class="sidebar-saga-picture" href={`/sagas/${saga.slug}/`} tabindex="-1" aria-hidden="true"><Image src={sagaArt.image} alt="" width={220} format="webp"/></a>
-    <div class="sidebar-book"><h2><a href={`/sagas/${saga.slug}/`}>{saga.title}</a></h2><span class="sidebar-read" data-read-badge hidden><Icon name="check" size={18}/><span class="sr-only">Cuento leído</span></span></div>
-    <nav class="sidebar-links" aria-label="Descubre el cuento"><a href="#lectura" class="selected"><Icon name="book" size={17} />El cuento</a><a href="#personajes"><Icon name="leaf" size={17} />Los personajes</a><a href="#universo"><Icon name="leaf" size={17} />Su mundo</a></nav>
-    <span class="sidebar-star" aria-hidden="true">✦</span><p class="sidebar-note">Busca un sitio cómodo.<br />La historia es tuya.</p>
-  </aside>
   <div class="reader-column">
     <div class="book-toolbar">
       <div class="mobile-page-controls" role="group" aria-label="Cambiar de hoja">
@@ -50,7 +44,7 @@ const sagaArt = illustration(saga.presentation.hero);
       <button class="book-corner next-corner" data-next aria-label="Pasar la hoja"><span class="fold" aria-hidden="true"></span><span class="corner-star" aria-hidden="true">✦</span></button>
     </div>
     <p class="sr-only" aria-live="polite" data-page-announcement></p>
-    <div class="book-end" data-book-end hidden><p class="reading-complete" role="status"><Icon name="check" size={24} /><span>Cuento leído</span></p><p class="finish-note">Guardado en tu pequeña biblioteca.</p><button class="restart-book" data-restart>Volver a empezar</button></div>
+    <BookCompletion />
     <noscript><style>.book-toolbar,.book-corner{display:none!important}.storybook{display:block}.storybook>.book-spread:not([data-active]){visibility:visible;pointer-events:auto}.book-spread{margin-bottom:24px}</style></noscript>
   </div>
 </section>

@@ -1,0 +1,17 @@
+# __SLUG__
+
+Juego independiente con librería ESM y demo web. Inglés y castellano obligatorios.
+
+```sh
+npm install
+npm run check
+npm run build
+npm run pack:check
+npm run dev
+```
+
+La demo consume `packages/game/dist`. Después de editar el runtime, ejecuta `npm run build --workspace @gamebob/__SLUG__` para refrescarlo. Para integrarlo, instala el paquete, importa `createGame` y `@gamebob/__SLUG__/styles.css`, y pásale un contenedor, `locale`, `progressKey` y un adaptador de almacenamiento. Destruye la instancia al salir. No publiques el paquete hasta decidir licencia, identidad y recursos definitivos.
+
+`createGame` no modifica el documento anfitrión al importarse. El anfitrión elige idioma y controla el guardado. `pause`, `resume`, `setMuted` y `destroy` constituyen el contrato inicial; `onComplete` entrega el resultado de cada ensayo.
+
+El preset `violin` usa un sonido sintetizado de ensayo y una secuencia reemplazable. No contiene una grabación de violín real ni la canción oficial de ningún cuento. El juego admite `notes` y `bpm`; una canción grabada requerirá su propio transporte de audio y mapa de notas verificado.

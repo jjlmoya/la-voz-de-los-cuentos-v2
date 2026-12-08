@@ -1,0 +1,17 @@
+---
+import Icon from './Icon.astro';
+---
+<section class="book-completion" data-book-end hidden aria-label="Final del cuento">
+  <div class="completion-medal" aria-hidden="true">
+    <span class="completion-spark completion-spark--one">✦</span>
+    <span class="completion-spark completion-spark--two">✧</span>
+    <span class="completion-spark completion-spark--three">✦</span>
+    <span class="completion-medal-core"><Icon name="check" size={34} /></span>
+  </div>
+  <div class="completion-copy">
+    <p class="completion-kicker">FIN DE LA HISTORIA</p>
+    <p class="completion-title" role="status">¡Cuento terminado!</p>
+    <p class="completion-note">Ya está en tu biblioteca.</p>
+  </div>
+  <button class="completion-restart" data-restart><Icon name="book" size={19} /><span>Leer otra vez</span></button>
+</section>

@@ -1,0 +1,5 @@
+{
+  "name": "game-demo", "private": true, "type": "module",
+  "scripts": { "dev": "vite --host 127.0.0.1", "build": "vite build" },
+  "dependencies": { "@gamebob/__SLUG__": "0.1.0" }
+}

@@ -1,0 +1,10 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import StoryGame from '../../components/StoryGame.astro';
+import { catalog } from '../../lib/catalog';
+export function getStaticPaths() {
+  return catalog.entities.filter(entity => entity.kind === 'juego').map(game => ({ params: { slug: game.slug }, props: { game } }));
+}
+const { game } = Astro.props;
+---
+<SiteLayout title={game.title} description={game.description}><StoryGame game={game} standalone /></SiteLayout>

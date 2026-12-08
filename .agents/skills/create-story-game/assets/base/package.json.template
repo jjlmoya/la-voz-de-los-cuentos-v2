@@ -1,0 +1,14 @@
+{
+  "name": "__SLUG__-workspace",
+  "private": true,
+  "type": "module",
+  "workspaces": ["packages/*", "apps/*"],
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "npm run build --workspace @gamebob/__SLUG__ && npm run dev --workspace game-demo",
+    "check": "npm run build --workspace @gamebob/__SLUG__ && tsc --noEmit",
+    "build": "npm run build --workspace @gamebob/__SLUG__ && npm run build --workspace game-demo",
+    "pack:check": "npm pack --dry-run --workspace @gamebob/__SLUG__"
+  },
+  "devDependencies": { "typescript": "5.9.3", "vite": "6.4.6" }
+}

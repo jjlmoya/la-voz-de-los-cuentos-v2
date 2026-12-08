@@ -1,0 +1,23 @@
+import { createGame, type Locale } from '@gamebob/__SLUG__';
+import '@gamebob/__SLUG__/styles.css';
+import './page.css';
+
+const language = new URLSearchParams(location.search).get('lang');
+const locale: Locale = language === 'en' ? 'en' : 'es';
+document.documentElement.lang = locale;
+const root = document.querySelector<HTMLElement>('#game-root')!;
+const game = createGame({ root, locale, title: __NAME_JSON__, mode: '__MODE__',
+  progressKey: '__SLUG__:practice:v1',
+  storage: {
+    load(key) { try { return JSON.parse(localStorage.getItem(key) ?? 'null'); } catch { return null; } },
+    save(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} },
+  },
+});
+const select = document.createElement('select');
+select.setAttribute('aria-label', locale === 'es' ? 'Idioma' : 'Language');
+select.innerHTML = '<option value="es">Castellano</option><option value="en">English</option>';
+select.value = locale;
+select.addEventListener('change', () => { const url = new URL(location.href); url.searchParams.set('lang', select.value); location.href = url.href; });
+document.body.prepend(select);
+document.title = __NAME_JSON__;
+window.addEventListener('pagehide', () => game.destroy(), { once: true });

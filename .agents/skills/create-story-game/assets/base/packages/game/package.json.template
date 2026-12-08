@@ -1,0 +1,9 @@
+{
+  "name": "@gamebob/__SLUG__", "version": "0.1.0", "type": "module",
+  "files": ["dist"], "sideEffects": ["**/*.css"],
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/game.js" },
+    "./styles.css": "./dist/style.css"
+  },
+  "scripts": { "build": "vite build && tsc -p tsconfig.build.json" }
+}

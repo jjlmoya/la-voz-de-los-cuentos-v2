@@ -5,6 +5,22 @@ import { createCatalog, readCatalog, paginateStory } from './index.mjs';
 const source = await readCatalog();
 const copy = () => structuredClone(source.entities);
 
+test('un juego enlaza su cuento en ambas direcciones y exige ambos idiomas', () => {
+  const game = source.entities.find(entity => entity.kind === 'juego');
+  assert.ok(game);
+  assert.ok(source.related(game.story).some(link => link.entity.id === game.id));
+  const entities = copy();
+  entities.find(entity => entity.id === game.id).languages = ['es'];
+  assert.throws(() => createCatalog(entities));
+});
+
+test('un juego no puede usar una ficha de personaje como ilustración de portada', () => {
+  const entities = copy();
+  const game = entities.find(entity => entity.kind === 'juego');
+  game.poster = 'finalizador:personaje:nora';
+  assert.throws(() => createCatalog(entities), /debe ser ilustracion/);
+});
+
 function secondSaga() {
   const entities = JSON.parse(JSON.stringify(source.entities).replaceAll('finalizador:', 'segunda:'));
   for (const entity of entities) if (entity.slug) entity.slug = `segunda-${entity.slug}`;

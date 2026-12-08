@@ -1,0 +1,4 @@
+interface:
+  display_name: "Crear juego de cuento"
+  short_description: "Juegos independientes, integrables y bilingües"
+  default_prompt: "Usa $create-story-game para crear el repositorio de un juego asociado a un cuento."

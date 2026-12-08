@@ -189,7 +189,8 @@ book.addEventListener('touchend', event => {
 function renderSaved() {
   all('[data-save]').forEach(button => button.setAttribute('aria-pressed', String(Boolean(saved.saved))));
   query('[data-save-label]').textContent = saved.saved ? 'Guardado' : 'Guardar';
-  query('[data-read-badge]').hidden = !saved.finished;
+  const readBadge = document.querySelector<HTMLElement>('[data-read-badge]');
+  if (readBadge) readBadge.hidden = !saved.finished;
 }
 renderSaved();
 all('[data-save]').forEach(button => button.addEventListener('click', () => {

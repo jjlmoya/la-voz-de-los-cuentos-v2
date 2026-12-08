@@ -70,6 +70,17 @@ export function createCatalog(input) {
 
     }
 
+    if (entity.kind === 'juego') {
+      requireKind(entity.story, 'cuento', entity.id);
+      requireKind(entity.poster, 'ilustracion', entity.id);
+      for (const id of [entity.story, entity.poster]) {
+        if (!entity.references.some(reference => reference.id === id)) throw new Error(`${entity.id}: falta referencia cruzada a ${id}`);
+      }
+      const story = byId.get(entity.story);
+      const sagaId = entity.references.find(reference => reference.relation === 'saga')?.id;
+      if (!story.references.some(reference => reference.relation === 'saga' && reference.id === sagaId)) throw new Error(`${entity.id}: cuento de otra saga`);
+    }
+
     if (entity.kind === 'ilustracion') {
       for (const layer of entity.layers ?? []) {
         if (layer.type !== 'onomatopoeia' || !layer.artwork) continue;

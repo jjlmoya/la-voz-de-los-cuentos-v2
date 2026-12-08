@@ -1,0 +1,2 @@
+body { margin: 0; padding: 28px 16px; background: #e8eee8; font-family: system-ui, sans-serif; }
+body > select { display: block; margin: 0 auto 18px; padding: 10px 18px; font: inherit; border-radius: 20px; }

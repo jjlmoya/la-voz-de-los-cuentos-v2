@@ -46,6 +46,16 @@ La web se genera en `apps/web/dist/`. Las imágenes son WebP, las fuentes se sir
 
 Consulta [el catálogo compartido](metadata/README.md), [el tema de la web](docs/tema-web.md) y [la dirección editorial](docs/vision.md).
 
+## Juegos de los cuentos
+
+Los juegos tienen repositorios independientes, una librería integrable y demo web bilingüe. La [arquitectura de juegos](docs/arquitectura-juegos.md) y la [skill create-story-game](.agents/skills/create-story-game/SKILL.md) documentan el proceso. Para generar otro repositorio:
+
+```sh
+npm run game:create -- --slug mi-juego --name "Mi juego" --directory ../mi-juego
+```
+
+Primer juego: `../nora-violin`, ensayo de violín de Nora. Ejecuta `npm run dev` dentro de ese repo para abrir su demo independiente.
+
 ## Mapas ilustrados
 
 [Arquitectura y guía para otras sagas](docs/arquitectura-mapas.md). El [mapa de Pendaria](http://127.0.0.1:4321/mundos/pendaria/) usa un visor ilustrado inmersivo con Leaflet 1.9.4. Las imágenes, los rótulos y las interacciones son capas independientes. Toda la configuración se realiza en código y metadata; no hay panel de administración.
