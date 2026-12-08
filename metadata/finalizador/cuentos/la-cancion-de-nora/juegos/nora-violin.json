@@ -5,21 +5,42 @@
   "status": "borrador",
   "version": 1,
   "language": "es-ES",
-  "languages": ["es", "en"],
+  "languages": [
+    "es",
+    "en"
+  ],
   "slug": "el-violin-de-nora",
   "runtime": "nora-violin",
   "package": "@gamebob/nora-violin",
-  "packageVersion": "0.3.8",
+  "packageVersion": "0.3.92",
   "repository": "https://github.com/jjlmoya/nora-violin",
   "story": "finalizador:cuento:la-cancion-de-nora",
   "poster": "finalizador:ilustracion:03-una-musica-pequenita",
   "description": "Ensaya con Nora: mueve el arco, descubre el violín y enciende los farolillos de la plaza.",
   "references": [
-    { "relation": "saga", "id": "finalizador:saga" },
-    { "relation": "cuento", "id": "finalizador:cuento:la-cancion-de-nora" },
-    { "relation": "personaje", "id": "finalizador:personaje:nora" },
-    { "relation": "musica", "id": "finalizador:musica:cancion-de-nora" },
-    { "relation": "estilo", "id": "finalizador:estilo:principal" },
-    { "relation": "ilustracion", "id": "finalizador:ilustracion:03-una-musica-pequenita" }
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "cuento",
+      "id": "finalizador:cuento:la-cancion-de-nora"
+    },
+    {
+      "relation": "personaje",
+      "id": "finalizador:personaje:nora"
+    },
+    {
+      "relation": "musica",
+      "id": "finalizador:musica:cancion-de-nora"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "finalizador:ilustracion:03-una-musica-pequenita"
+    }
   ]
 }

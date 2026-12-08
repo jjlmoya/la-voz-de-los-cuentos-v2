@@ -22,7 +22,7 @@ document.querySelectorAll<HTMLElement>('[data-story-game]').forEach(portal => {
       save(key: string, value: unknown) { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} },
     }, onLocaleChange(next) { locale = next; try { localStorage.setItem('cuentos:juegos:idioma', next); } catch {} mountGame(runtime); } });
   };
-  const close = () => { token++; game?.destroy(); game = undefined; content.hidden = true; invitation.hidden = false; launch.disabled = false; launch.focus({ preventScroll: true }); };
+  const close = () => { token++; game?.destroy(); game = undefined; document.body.classList.remove('story-game-open'); content.hidden = true; invitation.hidden = false; launch.disabled = false; launch.focus({ preventScroll: true }); };
   launch.addEventListener('click', async () => {
     const attempt = ++token; launch.disabled = true; status.textContent = 'Preparando el juego…';
     try {
@@ -30,11 +30,11 @@ document.querySelectorAll<HTMLElement>('[data-story-game]').forEach(portal => {
       if (!loader) throw new Error('Unsupported game');
       const runtime = await loader();
       if (attempt !== token) return;
-      invitation.hidden = true; content.hidden = false;
+      invitation.hidden = true; content.hidden = false; document.body.classList.add('story-game-open');
       mountGame(runtime);
       status.textContent = ''; portal.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    } catch { game?.destroy(); game = undefined; content.hidden = true; invitation.hidden = false; status.textContent = 'No se ha podido abrir. Puedes intentarlo otra vez.'; launch.disabled = false; }
+    } catch { game?.destroy(); game = undefined; document.body.classList.remove('story-game-open'); content.hidden = true; invitation.hidden = false; status.textContent = 'No se ha podido abrir. Puedes intentarlo otra vez.'; launch.disabled = false; }
   });
   portal.querySelector('[data-game-close]')!.addEventListener('click', close);
-  window.addEventListener('pagehide', () => { token++; game?.destroy(); }, { once: true });
+  window.addEventListener('pagehide', () => { token++; game?.destroy(); document.body.classList.remove('story-game-open'); }, { once: true });
 });
