@@ -12,7 +12,7 @@
   "slug": "el-violin-de-nora",
   "runtime": "nora-violin",
   "package": "@gamebob/nora-violin",
-  "packageVersion": "0.3.92",
+  "packageVersion": "0.3.93",
   "repository": "https://github.com/jjlmoya/nora-violin",
   "story": "finalizador:cuento:la-cancion-de-nora",
   "poster": "finalizador:ilustracion:03-una-musica-pequenita",
