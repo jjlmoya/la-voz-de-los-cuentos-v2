@@ -35,6 +35,31 @@ function prepareIllustrations(index: number) {
     });
   }
 }
+function syncMusicFocalPoints() {
+  for (const zoom of all<HTMLElement>('.illustration-zoom[data-zoom="pulse"][data-music-source-x]')) {
+    const image = zoom.querySelector<HTMLImageElement>(':scope > img');
+    const width = zoom.clientWidth;
+    const height = zoom.clientHeight;
+    const sourceX = Number(zoom.dataset.musicSourceX);
+    const sourceY = Number(zoom.dataset.musicSourceY);
+    if (!image?.naturalWidth || !image.naturalHeight || !width || !height || !Number.isFinite(sourceX) || !Number.isFinite(sourceY)) continue;
+    const coverScale = Math.max(width / image.naturalWidth, height / image.naturalHeight);
+    const renderedWidth = image.naturalWidth * coverScale;
+    const renderedHeight = image.naturalHeight * coverScale;
+    const cropX = (renderedWidth - width) / 2;
+    const cropY = (renderedHeight - height) / 2;
+    const focusX = Math.min(1, Math.max(0, (sourceX * renderedWidth - cropX) / width));
+    const focusY = Math.min(1, Math.max(0, (sourceY * renderedHeight - cropY) / height));
+    zoom.style.setProperty('--music-focus-x', focusX * 100 + '%');
+    zoom.style.setProperty('--music-focus-y', focusY * 100 + '%');
+  }
+}
+const musicResizeObserver = new ResizeObserver(syncMusicFocalPoints);
+for (const zoom of all<HTMLElement>('.illustration-zoom[data-zoom="pulse"][data-music-source-x]')) {
+  musicResizeObserver.observe(zoom);
+  zoom.querySelector(':scope > img')?.addEventListener('load', syncMusicFocalPoints);
+}
+window.addEventListener('resize', syncMusicFocalPoints, { passive: true });
 async function showSpread(index: number, persist = true) {
   if (turning) return;
   const previous = current;
@@ -90,6 +115,7 @@ async function showSpread(index: number, persist = true) {
     if (position === current) spread.dataset.active = '';
     else delete spread.dataset.active;
   });
+  syncMusicFocalPoints();
   const first = current === 0;
   const last = current === spreads.length - 1;
   all<HTMLButtonElement>('[data-previous], [data-mobile-previous]').forEach(button => { button.disabled = first; });

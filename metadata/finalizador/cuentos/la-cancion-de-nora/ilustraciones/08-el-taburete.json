@@ -53,6 +53,11 @@
       "sceneMotion": "squeak",
       "text": "¡GRIIIIIC!",
       "artwork": "finalizador:ilustracion:onomatopeya-grriic-madera",
+      "motion": "playful",
+      "repeats": 1,
+      "rhythm": 0.7,
+      "spacing": 0,
+      "rise": 0,
       "position": {
         "left": 0.2,
         "top": 0.78,

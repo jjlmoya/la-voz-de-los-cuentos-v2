@@ -160,7 +160,7 @@ h1 { font: 400 clamp(2.6rem, 4vw, 3.8rem)/1.15 var(--font-display); letter-spaci
 .book-spread[data-active] .book-picture[data-motion="impact"] .illustration-zoom > img { animation-name: scene-impact; }
 .book-spread[data-active] .book-picture[data-motion="wobble"] .illustration-zoom > img { animation-name: scene-wobble; }
 .book-spread[data-active] .book-picture[data-motion="vibration"] .illustration-zoom { transform-origin:var(--sound-origin-x, 50%) var(--sound-origin-y, 50%); animation:scene-bell-tick 3.6s .2s ease-in-out infinite; }
- .book-spread[data-active] .illustration-scene[data-laugh] { animation: scene-laugh-jump 1.7s linear infinite; transform-origin: 50% 80%; }
+ .book-spread[data-active] .illustration-scene[data-laugh] { transform-origin:var(--laugh-focus-x, 50%) var(--laugh-focus-y, 50%); animation:scene-laugh-zoom 1.7s linear infinite; }
 @keyframes music-rise { 0% { offset-distance: 0%; opacity: 0; scale: .35; } 12% { opacity: 1; scale: .9; } 65% { opacity: 1; scale: 1.15; } 100% { offset-distance: 100%; opacity: 0; scale: .6; } }
 @keyframes music-flow { to { stroke-dashoffset: -228; } }
 @keyframes note-stumble { to { rotate: -22deg; translate: 10px 0; } }
@@ -174,7 +174,7 @@ h1 { font: 400 clamp(2.6rem, 4vw, 3.8rem)/1.15 var(--font-display); letter-spaci
 @keyframes scene-squeak { 0%, 23%, 100% { transform: scale(1.035); } 4% { transform: scale(1.035) translateX(-6px) rotate(-.6deg); } 8% { transform: scale(1.035) translateX(5px) rotate(.5deg); } 12% { transform: scale(1.035) translateX(-4px) rotate(-.35deg); } 16% { transform: scale(1.035) translateX(2px); } }
 @keyframes scene-impact { 0%, 22%, 100% { transform: scale(1.035); } 4% { transform: scale(1.06) translateY(6px); } 8% { transform: scale(1.035) translateY(-4px); } 13% { transform: scale(1.035) translateY(2px); } }
 @keyframes scene-wobble { 0%, 25%, 100% { transform: scale(1.035); } 5% { transform: scale(1.035) rotate(-1deg); } 10% { transform: scale(1.035) rotate(.8deg); } 16% { transform: scale(1.035) rotate(-.4deg); } }
-@media (prefers-reduced-motion: reduce) { .laugh-syllable { opacity:1; animation:none; } .music-flight { opacity: .8; offset-distance: 40%; } .music-flight:nth-of-type(even), .music-dust { display: none; } .sound-burst { opacity:1; animation:none; transform:none; } .sound-origin-wave { opacity:.2; animation:none; transform:scale(1.4); } .comic-letter { opacity:1; transform:none; animation:none; } }
+@media (prefers-reduced-motion: reduce) { .illustration-scene[data-laugh] { animation:none; } .laugh-syllable { opacity:1; animation:none; } .music-flight { opacity: .8; offset-distance: 40%; } .music-flight:nth-of-type(even), .music-dust { display: none; } .sound-burst { opacity:1; animation:none; transform:none; } .sound-origin-wave { opacity:.2; animation:none; transform:scale(1.4); } .comic-letter { opacity:1; transform:none; animation:none; } }
 .printed-page-number { position: absolute; z-index: 4; bottom: 12px; display: grid; width: 30px; height: 30px; place-items: center; border-radius: 50%; color: var(--page-ink); background: color-mix(in srgb, var(--page) 88%, transparent); font: 600 13px/1 var(--font-story); box-shadow: 0 1px 5px #392b251f; }
 .printed-page-number--art { left: 50%; transform: translateX(-50%); }
 .printed-page-number--text { left: 50%; transform: translateX(-50%); }
@@ -490,10 +490,9 @@ body.focus-mode .book-toolbar { visibility: hidden; }
 
 .character-laugh { position:absolute; z-index:5; height:1px; transform:translateX(-50%); pointer-events:none; }
 .laugh-syllable { position:absolute; left:50%; bottom:0; transform:translateX(-50%); color:#fff1b6; font:800 clamp(20px,7cqw,42px)/1 var(--font-display); -webkit-text-stroke:3px #783c31; paint-order:stroke; text-shadow:0 3px #783c31,0 0 15px #fff3c9; white-space:nowrap; opacity:0; }
-.book-spread[data-active] .laugh-syllable { animation: syllable-rise 1.7s calc(var(--syllable-index) * .27s) ease-out infinite; }
+ .book-spread[data-active] .laugh-syllable { animation: syllable-rise 1.7s calc(var(--syllable-index) * .27s) ease-out infinite; }
 @keyframes syllable-rise { 0% { opacity:0; transform:translate(calc(-50% + var(--syllable-drift)),10px) scale(.55) rotate(-8deg); } 14% { opacity:1; } 45% { opacity:1; transform:translate(calc(-50% + var(--syllable-drift) + 2px),-38px) scale(1.12) rotate(5deg); } 100% { opacity:0; transform:translate(calc(-50% + var(--syllable-drift) + 4px),-95px) scale(1.2) rotate(12deg); } }
-
-@keyframes scene-laugh-jump { 0%,100% { transform:translateY(0) rotate(0); } 9% { transform:translateY(-10px) rotate(-.35deg); } 18% { transform:translateY(0) rotate(0); } 31% { transform:translateY(-8px) rotate(.3deg); } 41% { transform:translateY(0) rotate(0); } 54% { transform:translateY(-10px) rotate(-.25deg); } 64% { transform:translateY(0) rotate(0); } 77% { transform:translateY(-7px) rotate(.2deg); } 87% { transform:translateY(0) rotate(0); } }
+@keyframes scene-laugh-zoom { 0%,12%,19%,28%,35%,44%,51%,60%,67%,100% { transform:scale(1); } 15%,31%,47%,63% { transform:scale(1.014); } }
 
 @keyframes music-zoom-pulse { 0%,100% { transform:scale(1); } 50% { transform:scale(var(--music-zoom,1.08)); } }
 @media (prefers-reduced-motion: reduce) { .illustration-zoom { animation:none !important; transform:none !important; } }
