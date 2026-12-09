@@ -19,3 +19,9 @@ export function illustration(id: string) {
 export function illustrationImage(id: string) {
   return illustration(id).image;
 }
+
+export function catalogAsset(path: string) {
+  const image = images[`../../../../${path}`];
+  if (!image) throw new Error(`Recurso de catálogo sin importar: ${path}`);
+  return image;
+}

@@ -1,0 +1,264 @@
+.nora-game-invitation {
+  display: grid;
+  grid-template-columns: minmax(270px, 0.9fr) minmax(0, 1fr);
+  min-height: 430px;
+  overflow: hidden;
+  border: 1px solid #d6bd8b;
+  border-radius: 30px;
+  background:
+    radial-gradient(ellipse at 17% 40%, #fff8df 0 24%, transparent 58%),
+    radial-gradient(ellipse at 92% 8%, #d9eee5 0 0.4%, transparent 45%),
+    #f7e9c9;
+  box-shadow: 0 12px 34px #45351d18;
+}
+
+.nora-game-art {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  min-height: 430px;
+  place-items: center;
+  isolation: isolate;
+}
+
+.nora-game-art::before,
+.nora-game-art::after {
+  position: absolute;
+  z-index: -1;
+  content: "";
+  border-radius: 50%;
+  background: #e8c77d66;
+}
+
+.nora-game-art::before {
+  width: 280px;
+  height: 280px;
+  transform: translate(-13px, 6px);
+}
+
+.nora-game-art::after {
+  width: 340px;
+  height: 340px;
+  border: 1px dashed #aa7a3d8c;
+  background: transparent;
+  transform: translate(-13px, 6px) rotate(-17deg);
+}
+
+.nora-game-art svg {
+  display: block;
+  width: min(94%, 390px);
+  height: 420px;
+  overflow: visible;
+  filter: drop-shadow(0 11px 12px #50351f38);
+}
+
+.nora-game-art__scene {
+  transform-origin: 50% 50%;
+  animation: nora-plaza-breathe 7s ease-in-out infinite;
+}
+
+.nora-game-art__nora {
+  transform-origin: 58% 64%;
+  animation: nora-bow-practice 2.4s ease-in-out infinite;
+}
+
+.nora-game-art__violin {
+  filter: drop-shadow(0 2px 2px #fff3c780);
+}
+
+.nora-game-art__bow {
+  transform-origin: 490px 632px;
+  animation: nora-card-bow 2.4s ease-in-out infinite;
+}
+
+.nora-game-art__notes {
+  animation: nora-card-notes 3.2s ease-out infinite;
+}
+
+.nora-game-art__spark {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  border-radius: 50% 50% 50% 0;
+  background: #fff3bb;
+  box-shadow: 0 0 0 5px #fff3bb40, 0 0 18px #f6c965b5;
+  animation: nora-card-spark 2.7s ease-in-out infinite;
+}
+
+.nora-game-art__spark--one {
+  top: 16%;
+  right: 12%;
+}
+
+.nora-game-art__spark--two {
+  bottom: 20%;
+  left: 15%;
+  width: 10px;
+  height: 10px;
+  animation-delay: -1.3s;
+}
+
+.nora-game-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: clamp(24px, 4vw, 52px);
+  color: #35584c;
+}
+
+.nora-game-copy__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #8d5b22;
+  font-size: 0.82rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.nora-game-copy h2 {
+  margin: 15px 0 12px;
+  color: #284f47;
+  font: 800 clamp(2.2rem, 4.5vw, 3.7rem)/0.98 var(--font-display);
+  letter-spacing: -0.035em;
+}
+
+.nora-game-copy p {
+  max-width: 31rem;
+  margin: 0;
+  color: #526457;
+  font-size: clamp(1.05rem, 1.5vw, 1.28rem);
+  line-height: 1.55;
+}
+
+.nora-game-copy__hint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 22px 0 3px;
+  color: #526457;
+  font-size: 0.95rem;
+  font-weight: 750;
+}
+
+.nora-game-copy__gesture {
+  display: grid;
+  width: 31px;
+  height: 31px;
+  place-items: center;
+  border: 1px solid #d9b866;
+  border-radius: 50%;
+  background: #fff3cf;
+  color: #795629;
+}
+
+.nora-game-copy__gesture svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.nora-game-copy__launch {
+  display: inline-flex;
+  min-height: 59px;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  margin-top: 21px;
+  padding: 12px 24px;
+  border: 0;
+  border-radius: 22px 22px 22px 9px;
+  background: #e89745;
+  box-shadow: 0 4px 0 #b86b2e;
+  color: #fffdf5;
+  font: 800 1.12rem/1.1 var(--font-ui);
+  cursor: pointer;
+  transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+
+.nora-game-copy__launch:hover {
+  transform: translateY(-2px);
+  background: #da8034;
+  box-shadow: 0 6px 0 #b86b2e;
+}
+
+.nora-game-copy__launch:focus-visible {
+  outline: 3px solid #315d50;
+  outline-offset: 4px;
+}
+
+.nora-game-copy__signature {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 25px;
+  color: #84745d;
+  font: 700 0.82rem/1.2 var(--font-display);
+}
+
+.nora-game-copy__signature span {
+  color: #d6913d;
+  font-size: 1.15rem;
+}
+
+@keyframes nora-plaza-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.012); }
+}
+
+@keyframes nora-bow-practice {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(3px, -2px); }
+}
+
+@keyframes nora-card-bow {
+  0%, 100% { transform: translateX(-8px) rotate(-0.4deg); }
+  50% { transform: translateX(8px) rotate(0.4deg); }
+}
+
+@keyframes nora-card-notes {
+  0%, 30% { opacity: 0; transform: translateY(10px) scale(0.9); }
+  50%, 70% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-24px) scale(1.1); }
+}
+
+@keyframes nora-card-spark {
+  0%, 100% { opacity: 0.68; transform: scale(0.8) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.12) rotate(45deg); }
+}
+
+@media (max-width: 680px) {
+  .nora-game-invitation {
+    grid-template-columns: 1fr;
+  }
+
+  .nora-game-art {
+    min-height: 310px;
+    padding-top: 8px;
+  }
+
+  .nora-game-art::before { width: 218px; height: 218px; }
+  .nora-game-art::after { width: 266px; height: 266px; }
+  .nora-game-art svg { width: min(78vw, 300px); height: 300px; }
+  .nora-game-copy { padding: 2px 26px 30px; align-items: center; text-align: center; }
+  .nora-game-copy p { max-width: 27rem; }
+  .nora-game-copy__hint { justify-content: center; flex-wrap: wrap; }
+  .nora-game-copy__signature { justify-content: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nora-game-art__scene,
+  .nora-game-art__nora,
+  .nora-game-art__bow,
+  .nora-game-art__notes,
+  .nora-game-art__spark { animation: none; }
+
+  .nora-game-copy__launch { transition: none; }
+}

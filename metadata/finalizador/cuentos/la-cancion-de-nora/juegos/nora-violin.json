@@ -12,10 +12,16 @@
   "slug": "el-violin-de-nora",
   "runtime": "nora-violin",
   "package": "@gamebob/nora-violin",
-  "packageVersion": "0.3.103",
+  "packageVersion": "0.5.0",
   "repository": "https://github.com/jjlmoya/nora-violin",
   "story": "finalizador:cuento:la-cancion-de-nora",
   "poster": "finalizador:ilustracion:03-una-musica-pequenita",
+  "cardArt": {
+    "instrument": "metadata/finalizador/cuentos/la-cancion-de-nora/juegos/nora-violin/assets/nora-violin-card-shape.webp",
+    "bow": "metadata/finalizador/cuentos/la-cancion-de-nora/juegos/nora-violin/assets/nora-violin-card-bow.webp",
+    "character": "metadata/finalizador/cuentos/la-cancion-de-nora/juegos/nora-violin/assets/nora-violin-playing.webp",
+    "world": "metadata/finalizador/cuentos/la-cancion-de-nora/juegos/nora-violin/assets/nora-violin-plaza.webp"
+  },
   "description": "Ensaya con Nora: mueve el arco, descubre el violín y enciende los farolillos de la plaza.",
   "references": [
     {

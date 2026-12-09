@@ -1,0 +1,73 @@
+---
+import { catalogAsset } from '../lib/catalog';
+import Icon from './Icon.astro';
+import '../styles/nora-game-invitation.css';
+
+const { game } = Astro.props;
+const violin = catalogAsset(game.cardArt.instrument);
+const bow = catalogAsset(game.cardArt.bow);
+const noraPlaying = catalogAsset(game.cardArt.character);
+const plaza = catalogAsset(game.cardArt.world);
+const ids = (part: string) => `nora-story-game-${part}`;
+const paint = (part: string) => `url(#${ids(part)})`;
+---
+
+<div class="nora-game-invitation" data-game-invitation>
+  <div class="nora-game-art" aria-hidden="true">
+    <svg viewBox="120 0 890 1070" role="presentation" focusable="false">
+      <defs>
+        <image id={ids('shape')} href={violin.src} width="768" height="1152" transform="translate(168 -48) rotate(16 384 576)" />
+        <filter id={ids('inset')} x="0" y="0" width="1060" height="1070" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+          <feMorphology in="SourceAlpha" operator="erode" radius="16" />
+          <feGaussianBlur stdDeviation="3" />
+        </filter>
+        <mask id={ids('silhouette')} x="0" y="0" width="1060" height="1070" maskUnits="userSpaceOnUse" style="mask-type: alpha">
+          <use href={`#${ids('shape')}`} />
+        </mask>
+        <mask id={ids('aperture')} x="0" y="0" width="1060" height="1070" maskUnits="userSpaceOnUse" style="mask-type: alpha">
+          <use href={`#${ids('shape')}`} filter={paint('inset')} />
+        </mask>
+        <linearGradient id={ids('dusk')} x1="0" y1="620" x2="0" y2="1010" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#263c52" stop-opacity="0" />
+          <stop offset=".52" stop-color="#263c52" stop-opacity=".42" />
+          <stop offset=".86" stop-color="#263c52" stop-opacity=".86" />
+          <stop offset="1" stop-color="#263c52" />
+        </linearGradient>
+        <radialGradient id={ids('light')}>
+          <stop stop-color="#fff4bc" stop-opacity=".82" />
+          <stop offset="1" stop-color="#ffd387" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <use class="nora-game-art__violin" href={`#${ids('shape')}`} />
+      <g class="nora-game-art__scene" mask={paint('aperture')}>
+        <image href={plaza.src} x="164" y="229" width="682" height="969" preserveAspectRatio="xMidYMin slice" />
+        <ellipse cx="642" cy="486" rx="172" ry="146" fill={paint('light')} />
+        <image class="nora-game-art__nora" href={noraPlaying.src} x="339" y="386" width="461" height="516" />
+        <rect width="1060" height="1070" fill={paint('dusk')} />
+      </g>
+      <g transform="translate(490 632) rotate(39)">
+        <g class="nora-game-art__bow">
+          <image href={bow.src} x="-287" y="-15" width="574" height="21" preserveAspectRatio="none" />
+        </g>
+      </g>
+      <g class="nora-game-art__notes" fill="#fff0bd" stroke="#805437" stroke-width="3">
+        <path d="M711 392v-48c11 10 23 10 23 25-4-7-12-10-19-10v33c0 11-11 20-23 20-8 0-13-4-13-10 0-10 15-19 32-19Z" />
+        <path d="M813 496v-39c9 8 19 8 19 20-3-6-10-8-16-8v27c0 9-9 16-19 16-6 0-11-3-11-8 0-8 13-15 27-15Z" />
+      </g>
+    </svg>
+    <span class="nora-game-art__spark nora-game-art__spark--one"></span>
+    <span class="nora-game-art__spark nora-game-art__spark--two"></span>
+  </div>
+  <div class="nora-game-copy">
+    <span class="nora-game-copy__label"><Icon name="music" size={17} /> Un juego del cuento</span>
+    <h2>{game.title}</h2>
+    <p>{game.description}</p>
+    <div class="nora-game-copy__hint"><span class="nora-game-copy__gesture" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20V4m-6 6 6-6 6 6" /></svg></span><span class="nora-game-copy__gesture" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v16m6-6-6 6-6-6" /></svg></span><span>Sigue el arco con el dedo</span></div>
+    <button class="nora-game-copy__launch" type="button" data-game-launch>
+      <Icon name="play" size={22} />
+      <span>Ensayar con Nora</span>
+    </button>
+    <span class="game-launch-status" role="status" data-game-status></span>
+    <span class="nora-game-copy__signature">La Voz de los Cuentos <span aria-hidden="true">✦</span></span>
+  </div>
+</div>
