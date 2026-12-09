@@ -1,0 +1,13 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import StorySongs from '../../components/StorySongs.astro';
+import Icon from '../../components/Icon.astro';
+import { catalog } from '../../lib/catalog';
+const stories = catalog.stories.filter(story => story.references.some(ref => ref.relation === 'cancion'));
+---
+<SiteLayout title="Canciones de los cuentos" description="Las aventuras también se cantan. Descubre la música que vive en cada cuento.">
+  <div class="music-landing">
+    <header class="music-opening"><p class="songbook-kicker">EL RINCÓN DE LAS CANCIONES</p><h1>Érase una vez…<br/><em>música.</em></h1><p>Dale al play. La magia suena.</p></header>
+    {stories.map(story => <StorySongs story={story}/>)}
+  </div>
+</SiteLayout>

@@ -1,15 +1,41 @@
 .nora-game-invitation {
+  --game-card-border: #d6bd8b;
+  --game-card-background:
+    radial-gradient(ellipse at 17% 40%, #fff8df 0 24%, transparent 58%),
+    radial-gradient(ellipse at 92% 8%, #d9eee5 0 0.4%, transparent 45%),
+    #f7e9c9;
+  --game-card-shadow: 0 12px 34px #45351d18;
+  --game-card-ink: #35584c;
+  --game-card-label: #8d5b22;
+  --game-card-title: #284f47;
+  --game-card-copy: #526457;
+  --game-card-gesture-bg: #fff3cf;
+  --game-card-gesture-border: #d9b866;
+  --game-card-gesture-ink: #795629;
   display: grid;
   grid-template-columns: minmax(270px, 0.9fr) minmax(0, 1fr);
   min-height: 430px;
   overflow: hidden;
-  border: 1px solid #d6bd8b;
+  border: 1px solid var(--game-card-border);
   border-radius: 30px;
-  background:
-    radial-gradient(ellipse at 17% 40%, #fff8df 0 24%, transparent 58%),
-    radial-gradient(ellipse at 92% 8%, #d9eee5 0 0.4%, transparent 45%),
-    #f7e9c9;
-  box-shadow: 0 12px 34px #45351d18;
+  background: var(--game-card-background);
+  box-shadow: var(--game-card-shadow);
+}
+
+:root[data-theme='dark'] .nora-game-invitation {
+  --game-card-border: #806b48;
+  --game-card-background:
+    radial-gradient(ellipse at 17% 40%, #284956 0 18%, transparent 60%),
+    radial-gradient(ellipse at 90% 8%, #314e52 0 0.4%, transparent 48%),
+    #142b3e;
+  --game-card-shadow: 0 18px 46px #050e19a8;
+  --game-card-ink: #e9dfc9;
+  --game-card-label: #f1c878;
+  --game-card-title: #fff0cf;
+  --game-card-copy: #d2d7cd;
+  --game-card-gesture-bg: #284657;
+  --game-card-gesture-border: #a68d5e;
+  --game-card-gesture-ink: #f6dfad;
 }
 
 .nora-game-art {
@@ -105,14 +131,14 @@
   justify-content: center;
   align-items: flex-start;
   padding: clamp(24px, 4vw, 52px);
-  color: #35584c;
+  color: var(--game-card-ink);
 }
 
 .nora-game-copy__label {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: #8d5b22;
+  color: var(--game-card-label);
   font-size: 0.82rem;
   font-weight: 900;
   letter-spacing: 0.08em;
@@ -121,7 +147,7 @@
 
 .nora-game-copy h2 {
   margin: 15px 0 12px;
-  color: #284f47;
+  color: var(--game-card-title);
   font: 800 clamp(2.2rem, 4.5vw, 3.7rem)/0.98 var(--font-display);
   letter-spacing: -0.035em;
 }
@@ -129,7 +155,7 @@
 .nora-game-copy p {
   max-width: 31rem;
   margin: 0;
-  color: #526457;
+  color: var(--game-card-copy);
   font-size: clamp(1.05rem, 1.5vw, 1.28rem);
   line-height: 1.55;
 }
@@ -139,7 +165,7 @@
   align-items: center;
   gap: 8px;
   margin: 22px 0 3px;
-  color: #526457;
+  color: var(--game-card-copy);
   font-size: 0.95rem;
   font-weight: 750;
 }
@@ -149,10 +175,10 @@
   width: 31px;
   height: 31px;
   place-items: center;
-  border: 1px solid #d9b866;
+  border: 1px solid var(--game-card-gesture-border);
   border-radius: 50%;
-  background: #fff3cf;
-  color: #795629;
+  background: var(--game-card-gesture-bg);
+  color: var(--game-card-gesture-ink);
 }
 
 .nora-game-copy__gesture svg {
@@ -192,20 +218,6 @@
 .nora-game-copy__launch:focus-visible {
   outline: 3px solid #315d50;
   outline-offset: 4px;
-}
-
-.nora-game-copy__signature {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  margin-top: 25px;
-  color: #84745d;
-  font: 700 0.82rem/1.2 var(--font-display);
-}
-
-.nora-game-copy__signature span {
-  color: #d6913d;
-  font-size: 1.15rem;
 }
 
 @keyframes nora-plaza-breathe {
@@ -250,7 +262,6 @@
   .nora-game-copy { padding: 2px 26px 30px; align-items: center; text-align: center; }
   .nora-game-copy p { max-width: 27rem; }
   .nora-game-copy__hint { justify-content: center; flex-wrap: wrap; }
-  .nora-game-copy__signature { justify-content: center; }
 }
 
 @media (prefers-reduced-motion: reduce) {

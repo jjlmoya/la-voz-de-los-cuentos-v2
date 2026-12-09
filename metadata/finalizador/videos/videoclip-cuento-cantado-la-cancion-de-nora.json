@@ -1,0 +1,33 @@
+{
+  "id": "finalizador:video:videoclip-cuento-cantado-la-cancion-de-nora",
+  "kind": "video",
+  "title": "La canción del cuento · Videoclip",
+  "status": "pendiente",
+  "version": 1,
+  "language": "es-ES",
+  "format": "videoclip-musical-youtube",
+  "brief": "Placeholder para el futuro videoclip de YouTube de la canción que cuenta la historia completa.",
+  "youtube": {
+    "status": "por-producir",
+    "url": null,
+    "previewUrl": "https://www.youtube.com/watch?v=GT07xP6QBXk"
+  },
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "cuento",
+      "id": "finalizador:cuento:la-cancion-de-nora"
+    },
+    {
+      "relation": "musica",
+      "id": "finalizador:musica:cuento-cantado-la-cancion-de-nora"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    }
+  ]
+}

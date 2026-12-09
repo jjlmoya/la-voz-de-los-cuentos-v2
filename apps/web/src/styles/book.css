@@ -231,8 +231,6 @@ h1 { font: 400 clamp(2.6rem, 4vw, 3.8rem)/1.15 var(--font-display); letter-spaci
 .universe-section.story-world { max-width: 1120px; margin: 68px auto 70px; padding: 0 24px; border: 0; background: none; box-shadow: none; }
 .story-world-heading { position: relative; z-index: 1; text-align: center; }
 .story-world-heading h2 { margin-top: 9px; font: 400 clamp(2.8rem,5vw,4rem)/1.1 var(--font-display); }
-.world-heading-flourish { display: block; width: 140px; margin: 13px auto 6px; color: var(--highlight); font-size: 1.1rem; }
-.world-heading-flourish::before,.world-heading-flourish::after { display: inline-block; width: 42px; height: 1px; margin: 0 10px 5px; content: ''; background: var(--line); }
 .story-world-scene { position: relative; display: block; padding-bottom: 24px; border-radius: 32px; }
 .story-world-atlas { position: relative; aspect-ratio: var(--world-aspect-ratio); }
 .story-world-art { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: 28px; mask-image: linear-gradient(transparent,black 9%,black 89%,transparent),linear-gradient(90deg,transparent,black 3%,black 97%,transparent); mask-composite: intersect; }
@@ -241,12 +239,11 @@ h1 { font: 400 clamp(2.6rem, 4vw, 3.8rem)/1.15 var(--font-display); letter-spaci
 .story-world-place-label { position: relative; margin-top: -1px; padding: 10px 20px 12px; color: var(--page-ink); background: var(--page); border-radius: 8px 8px 18px 18px; box-shadow: 0 4px 14px #253c4430; text-align: center; }
 .story-world-place-label > span { display: block; margin-bottom: 4px; color: var(--accent); font-size: .55rem; font-weight: 700; letter-spacing: .09em; }
 .story-world-place-label h3 { font: 400 clamp(1.05rem,2.1vw,1.5rem)/1.15 var(--font-display); }
-.story-world-enter { position: relative; display: flex; width: max-content; max-width: 100%; min-height: 52px; align-items: center; justify-content: center; gap: 18px; margin: 0 auto; padding: 13px 26px; color: var(--page-ink); background: var(--page); border: 1px solid var(--line); border-radius: 28px; box-shadow: 0 5px 18px var(--book-shadow); font: 1.1rem var(--font-display); transition: transform .2s,box-shadow .2s; }
-.story-world-enter > span { color: var(--highlight); }
+.story-world-enter { position: relative; display: flex; width: max-content; max-width: 100%; min-height: 52px; align-items: center; justify-content: center; margin: 24px auto 0; padding: 13px 26px; color: var(--page-ink); background: var(--page); border: 1px solid var(--line); border-radius: 28px; box-shadow: 0 5px 18px var(--book-shadow); font: 1.1rem var(--font-display); transition: transform .2s,box-shadow .2s; }
 .story-world-scene:hover .story-world-enter { transform: translateY(-3px); box-shadow: 0 9px 24px var(--book-shadow); }
 .story-world-scene:hover .story-world-destination > img { transform: translateY(-4px); }
 .story-world-unmapped-place { margin: 12px 0 20px; text-align: center; font: 1.5rem var(--font-display); }
-@media (max-width:600px) { .universe-section.story-world { width: 100%; margin: 48px auto; padding: 0 12px; }.story-world-atlas { margin-top: 8px; }.story-world-destination { top: calc(var(--place-y) - 8px); }.story-world-destination > img { width: 68px; }.story-world-place-label { padding: 8px 10px 10px; }.story-world-place-label > span { font-size: .45rem; }.story-world-enter { margin-top: 46px; font-size: 1rem; }.story-world-scene { padding-bottom: 0; } }
+@media (max-width:600px) { .universe-section.story-world { width: 100%; margin: 48px auto; padding: 0 12px; }.story-world-atlas { margin-top: 8px; }.story-world-destination { top: calc(var(--place-y) - 8px); }.story-world-destination > img { width: 68px; }.story-world-place-label { padding: 8px 10px 10px; }.story-world-place-label > span { font-size: .45rem; }.story-world-enter { margin-top: 22px; font-size: 1rem; }.story-world-scene { padding-bottom: 0; } }
 
 .site-footer { padding: 30px 20px; color: var(--header-ink); background: var(--footer-bg); border-top: 1px solid var(--header-border); text-align: center; }
 .footer-brand { display: inline-flex; align-items: center; gap: 9px; font: 1rem var(--font-display); }

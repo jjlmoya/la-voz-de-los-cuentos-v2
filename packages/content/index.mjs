@@ -70,6 +70,43 @@ export function createCatalog(input) {
 
     }
 
+    if (entity.kind === 'cuento') {
+      for (const reference of entity.references.filter(item => item.relation === 'cancion')) {
+        requireKind(reference.id, 'musica', entity.id);
+        const song = byId.get(reference.id);
+        if (!song.references.some(item => item.relation === 'cuento' && item.id === entity.id)) {
+          throw new Error(`${entity.id}: la canción ${song.id} debe referenciar este cuento`);
+        }
+      }
+    }
+
+    if (entity.kind === 'musica' && entity.format !== 'banda-sonora') {
+      const storyReferences = entity.references.filter(item => item.relation === 'cuento');
+      if (storyReferences.length !== 1) throw new Error(`${entity.id}: una canción debe pertenecer a un cuento`);
+      const story = byId.get(storyReferences[0].id);
+      requireKind(story.id, 'cuento', entity.id);
+      if (!story.references.some(item => item.relation === 'cancion' && item.id === entity.id)) {
+        throw new Error(`${entity.id}: el cuento debe incluir la canción en su lista`);
+      }
+
+      const videoReferences = entity.references.filter(item => item.relation === 'videoclip');
+      if (videoReferences.length !== 1) throw new Error(`${entity.id}: la canción necesita un videoclip asociado`);
+      requireKind(videoReferences[0].id, 'video', entity.id);
+      const video = byId.get(videoReferences[0].id);
+      if (!video.references.some(item => item.relation === 'musica' && item.id === entity.id)
+        || !video.references.some(item => item.relation === 'cuento' && item.id === story.id)) {
+        throw new Error(`${video.id}: el videoclip debe enlazar su canción y su cuento`);
+      }
+    }
+
+    if (entity.kind === 'video' && entity.format === 'videoclip-musical-youtube') {
+      const song = entity.references.find(item => item.relation === 'musica');
+      const story = entity.references.find(item => item.relation === 'cuento');
+      if (!song || !story) throw new Error(`${entity.id}: el videoclip necesita canción y cuento`);
+      requireKind(song.id, 'musica', entity.id);
+      requireKind(story.id, 'cuento', entity.id);
+    }
+
     if (entity.kind === 'juego') {
       requireKind(entity.story, 'cuento', entity.id);
       requireKind(entity.poster, 'ilustracion', entity.id);

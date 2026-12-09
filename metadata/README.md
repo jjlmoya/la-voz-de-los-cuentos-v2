@@ -30,7 +30,13 @@ Cada ficha de ilustración incluye el archivo WebP, el texto alternativo, los pe
 
 ## Audio, música y vídeo
 
-Las fichas de producción enlazan al cuento y a sus personajes. El audiocuento lo narra el autor. La música de Nora pertenece al relato y la interpreta con su violín dentro de la ficción. Su producción con Suno y las futuras bandas sonoras conservan las mismas referencias.
+Cada cuento es el grupo de sus canciones: en `cuento.json`, cada canción se enlaza con una referencia `cancion`. La ficha de música referencia de vuelta al cuento y declara sus relaciones de personaje o estilo cuando corresponda. Un cuento puede tener tantas canciones como necesite.
+
+Cada videoclip vive como una entidad `video` independiente y enlaza tanto al cuento como a su canción mediante `musica`. La canción incluye la referencia de vuelta `videoclip`. El enlace de YouTube se incorpora en `youtube.url` cuando el vídeo esté publicado; mientras esté pendiente, la web muestra una tarjeta visual de próximamente sin simular que existe un reproductor. Las bandas sonoras usan la relación `banda-sonora` y no se mezclan con la lista de canciones del cuento.
+
+En `La canción de Nora`, la página agrupa dos canciones: la canción que cuenta toda la historia y «Queda mucho por bailar», la canción que Nora canta dentro del cuento. Cada una tiene su propia entidad de videoclip de YouTube pendiente. El tema instrumental de Gregorio sigue registrado aparte como banda sonora.
+
+El audiocuento lo narra el autor. La música de Nora pertenece al relato y la interpreta con su violín dentro de la ficción. Su producción con Suno y las futuras bandas sonoras conservan las mismas referencias.
 
 No se crea voz automática ni se simula la existencia de archivos que todavía no se han producido. Las publicaciones anteriores y la hoja de cálculo no se modifican por preparar esta versión.
 

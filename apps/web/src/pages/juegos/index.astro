@@ -1,0 +1,15 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import DiscoveryHeading from '../../components/DiscoveryHeading.astro';
+import StoryGame from '../../components/StoryGame.astro';
+import { catalog } from '../../lib/catalog';
+
+const games = catalog.entities.filter(entity => entity.kind === 'juego');
+---
+
+<SiteLayout title="Juegos de los cuentos" description="Entra en las historias y juega con sus personajes.">
+  <DiscoveryHeading eyebrow="AHORA TE TOCA A TI" title="Juega dentro del cuento" description="Cada juego abre una puerta distinta al mundo de la historia." />
+  <section class="discovery-section game-library" aria-label="Juegos de los cuentos">
+    {games.map(game => <StoryGame game={game} />)}
+  </section>
+</SiteLayout>

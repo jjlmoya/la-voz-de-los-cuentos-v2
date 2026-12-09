@@ -28,6 +28,10 @@
     {
       "relation": "estilo",
       "id": "finalizador:estilo:principal"
+    },
+    {
+      "relation": "videoclip",
+      "id": "finalizador:video:videoclip-la-cancion-de-nora"
     }
   ],
   "inWorldPerformer": "finalizador:personaje:nora",
@@ -96,5 +100,12 @@
     ],
     "lyric": "[Intro: one solo acoustic violin, two bars]\n\n[Verse 1]\nLa campana va a dar doce,\npero se quedó en un don.\nEl pregón decía: «¡Viva…!»\n¡Y hasta ahí llegó el pregón!\n\n[Chorus]\nFarolillos, farolillos,\nya podemos empezar;\nsi se queda a medias todo,\n¡queda mucho por bailar!\n\n[Verse 2]\nNos trajeron media tarta.\n¿Quién se comió la mitad?\nAlguien mira para el techo,\ncon las migas… ¡qué casual!\n\n[Chorus]\nFarolillos, farolillos,\nya podemos empezar;\nsi se queda a medias todo,\n¡queda mucho por bailar!\n\n[Short solo violin interlude]\n\n[Final Chorus]\nFarolillos, farolillos,\nya podemos empezar;\nsi se queda a medias todo,\n¡queda mucho por bailar!\n\n[Outro: one solo violin, warm complete ending]",
     "continuity": "Canción de fiesta dentro del mundo, sin resumir el cuento ni mencionar a Nora o su miedo. Metachistes: campanada incompleta, pregón truncado y media tarta con culpable disimulado. El pregón y la tarta son pequeños detalles nuevos de la fiesta. Farolillos colgados. El único acompañamiento es un violín; la voz es la de una niña aficionada, no una cantante adulta o profesional. La pieza termina musicalmente de forma completa."
-  }
+  },
+  "playback": {
+    "provider": "suno",
+    "selection": "Toma marcada con Me gusta por el autor, comprobada en Suno el 2026-12-09.",
+    "url": "https://suno.com/song/d5614344-3641-4f14-a106-52da314d46ea",
+    "embedUrl": "https://suno.com/embed/d5614344-3641-4f14-a106-52da314d46ea"
+  },
+  "artwork": "finalizador:ilustracion:10-la-cancion-entera"
 }

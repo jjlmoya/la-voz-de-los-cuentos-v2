@@ -1,0 +1,37 @@
+{
+  "id": "finalizador:video:videoclip-la-cancion-de-nora",
+  "kind": "video",
+  "title": "La canción de Nora · Videoclip",
+  "status": "pendiente",
+  "version": 1,
+  "language": "es-ES",
+  "format": "videoclip-musical-youtube",
+  "brief": "Placeholder para el futuro videoclip de YouTube de la canción que Nora canta durante la fiesta.",
+  "youtube": {
+    "status": "por-producir",
+    "url": null,
+    "previewUrl": "https://www.youtube.com/watch?v=GT07xP6QBXk"
+  },
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "cuento",
+      "id": "finalizador:cuento:la-cancion-de-nora"
+    },
+    {
+      "relation": "musica",
+      "id": "finalizador:musica:cancion-de-nora"
+    },
+    {
+      "relation": "personaje",
+      "id": "finalizador:personaje:nora"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "id": "finalizador:musica:cuento-cantado-la-cancion-de-nora",
+  "kind": "musica",
+  "title": "La canción del cuento",
+  "status": "pendiente",
+  "version": 1,
+  "language": "es-ES",
+  "format": "cancion-narrativa",
+  "brief": "Canción que cuenta la historia completa de La canción de Nora. La composición y su videoclip de YouTube están pendientes.",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "cuento",
+      "id": "finalizador:cuento:la-cancion-de-nora"
+    },
+    {
+      "relation": "personaje",
+      "id": "finalizador:personaje:nora"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
+      "relation": "videoclip",
+      "id": "finalizador:video:videoclip-cuento-cantado-la-cancion-de-nora"
+    }
+  ],
+  "playback": {
+    "provider": "suno",
+    "embedUrl": "https://suno.com/embed/d5614344-3641-4f14-a106-52da314d46ea",
+    "status": "mock",
+    "notes": "Audio de Nora utilizado provisionalmente como muestra de maqueta."
+  }
+}

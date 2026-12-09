@@ -5,6 +5,7 @@ import CharacterCard from './CharacterCard.astro';
 import ReadingSettings from './ReadingSettings.astro';
 import StoryWorld from './StoryWorld.astro';
 import StoryGame from './StoryGame.astro';
+import StorySongs from './StorySongs.astro';
 import { catalog } from '../lib/catalog';
 import { sagaHref } from '../lib/discovery';
 const { story } = Astro.props;
@@ -17,6 +18,7 @@ const games = catalog.entities.filter(entity => entity.kind === 'juego' && entit
 <SiteLayout title={story.title} description={story.description} story={story}>
   <section class="story-opening" aria-labelledby="story-title"><div class="breadcrumb"><a href={sagaHref(saga)}>{saga.title}</a></div><h1 id="story-title">{story.title}</h1><p class="story-subtitle">{story.subtitle}</p></section>
   <BookReader story={story} saga={saga} />
+  <StorySongs story={story} inStory />
   {games.map(game => <StoryGame game={game} />)}
   <section class="world-section" id="personajes" aria-labelledby="characters-title"><div class="section-heading"><p class="eyebrow">COMPAÑEROS DE AVENTURA</p><h2 id="characters-title">Los personajes de esta historia</h2></div><div class="character-grid individual-characters">{characters.map(character => <CharacterCard character={character} />)}</div></section>
   <StoryWorld world={world} place={place} />

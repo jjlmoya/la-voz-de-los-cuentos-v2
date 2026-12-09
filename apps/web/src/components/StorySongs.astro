@@ -1,0 +1,31 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import SongAudio from './SongAudio.astro';
+import { catalog, illustration } from '../lib/catalog';
+import { storyHref } from '../lib/discovery';
+import '../styles/music-library.css';
+const { story, inStory = false } = Astro.props;
+const songs = story.references.filter(ref => ref.relation === 'cancion').map(ref => catalog.get(ref.id));
+const art = illustration(story.hero);
+---
+{songs.length > 0 && <section class="songbook" aria-label={`Las canciones de ${story.title}`}>
+  <header class="songbook-heading">
+    <span class="songbook-story-tag" aria-label={`Cuento ${story.order}`}><span aria-hidden="true">{story.order}</span></span>
+    <Image class="songbook-story-portrait" src={art.image} alt="" width={160} height={160} format="webp"/>
+    <div class="songbook-heading-copy"><p class="songbook-kicker">LAS CANCIONES DE ESTE CUENTO</p></div>
+    {!inStory && <a href={storyHref(story)} class="songbook-read"><Icon name="book" size={24}/><span>Leer el cuento</span></a>}
+  </header>
+  <div class="songbook-videos">{songs.map(song => {
+    const ref = song.references.find(ref => ref.relation === 'videoclip');
+    const video = ref ? catalog.get(ref.id) : null;
+    const youtube = video?.youtube?.url ?? video?.youtube?.previewUrl;
+    const title = song.songwriting?.title ?? song.title;
+    const embed = youtube ? `https://www.youtube-nocookie.com/embed/${new URL(youtube).searchParams.get('v')}?rel=0` : null;
+    return <article class="songbook-video-card">
+      <header class="songbook-song-title"><div><p class="songbook-kicker">{song.format === 'cancion-narrativa' ? 'EL CUENTO CANTADO' : 'LA CANCIÓN DE NORA'}</p><h3>{title}</h3></div></header>
+      <div class="songbook-video-stage">{embed ? <iframe src={embed} title={`Videoclip: ${title}`} allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen loading="lazy"/> : <div class="songbook-video-pending"><Icon name="music" size={40}/><span>Videoclip en camino</span></div>}</div>
+      <SongAudio song={song} />
+    </article>;
+  })}</div>
+</section>}

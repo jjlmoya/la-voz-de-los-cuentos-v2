@@ -10,7 +10,7 @@ const placeArt = placeArtId ? illustration(placeArtId) : undefined;
 const location = map.points.find(point => point.place === place.id && point.x !== undefined && point.y !== undefined);
 ---
 {worldArt && <section class="universe-section story-world" id="universo" aria-labelledby="world-title" style={`--world-aspect-ratio:${worldArt.image.width} / ${worldArt.image.height}`}>
-  <header class="story-world-heading"><p class="eyebrow">UN LUGAR AL QUE VOLVER</p><h2 id="world-title">{world.title}</h2><span class="world-heading-flourish" aria-hidden="true">✦</span></header>
+  <header class="story-world-heading"><p class="eyebrow">UN LUGAR AL QUE VOLVER</p><h2 id="world-title">{world.title}</h2></header>
   <a class="story-world-scene" href={worldHref(world)} aria-label={`Explorar ${world.title}, el mundo de ${place.title}`}>
     <div class="story-world-atlas">
       <Image class="story-world-art" src={worldArt.image} alt="" widths={[640, 960, 1440]} sizes="(max-width: 600px) 95vw, 1080px" format="webp"/>
@@ -20,6 +20,6 @@ const location = map.points.find(point => point.place === place.id && point.x !=
       </div>}
     </div>
     {!location && <h3 class="story-world-unmapped-place">{place.title}</h3>}
-    <span class="story-world-enter">Entrar en {world.title}<span aria-hidden="true">✦</span></span>
+    <span class="story-world-enter">Entrar en {world.title}</span>
   </a>
 </section>}

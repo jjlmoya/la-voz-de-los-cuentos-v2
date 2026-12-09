@@ -12,6 +12,8 @@ El repositorio contiene el catálogo editorial y todas sus producciones. La web 
 
 Las rutas de detalle se generan desde el catálogo. Las plantillas no contienen identificadores de El Finalizador. La antigua URL del cuento se conserva como redirección.
 
+La página `/canciones/` agrupa primero por cuento y luego muestra todas las canciones enlazadas mediante `relation: cancion`. Las bandas sonoras son relaciones separadas. Cada canción puede tener su propia ficha `video` para YouTube; la tarjeta de vídeo solo se convierte en enlace cuando el vídeo tiene una URL publicada y está aprobado. La estructura permite una o muchas canciones por cuento sin duplicar la historia en la plantilla.
+
 ## Datos de una saga
 
 `metadata/<saga>/saga.json` declara `presentation`: ilustración de portada, mundo, invitación y descripción pública. Sus referencias cruzadas deben incluir mundo e ilustración. Para publicar una saga debe existir al menos un cuento.
