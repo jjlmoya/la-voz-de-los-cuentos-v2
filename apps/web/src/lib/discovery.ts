@@ -1,7 +1,7 @@
 import { catalog } from './catalog';
 
 export const sagas = catalog.entities.filter(entity => entity.kind === 'saga');
-export const worlds = sagas.map(saga => catalog.get(saga.presentation.world));
+export const worlds = [...new Set(sagas.map(saga => saga.presentation.world))].map(id => catalog.get(id));
 export function sagaOf(entity) {
   return entity.kind === 'saga' ? entity : catalog.get(entity.references.find(ref => ref.relation === 'saga').id);
 }

@@ -1,0 +1,23 @@
+---
+import { Image } from 'astro:assets';
+import WorldExploreInvitation from './WorldExploreInvitation.astro';
+import { catalog, illustration } from '../lib/catalog';
+import { sagas, sagaHref, worldHref } from '../lib/discovery';
+import '../styles/world-library.css';
+const { world } = Astro.props;
+const worldSagas = sagas.filter(saga => saga.presentation.world === world.id);
+const map = catalog.get(world.map);
+const art = illustration(map.artwork);
+---
+<article class="world-portal">
+  <a class="world-portal-link" href={worldHref(world)} aria-label={`Explorar ${world.title}`}>
+    <div class="world-portal-landscape"><Image src={art.image} alt={art.entity.alt} widths={[640, 1000, 1440, 1920]} sizes="(max-width: 700px) 100vw, 1250px" format="webp"/><span class="world-portal-light" aria-hidden="true"></span></div>
+    <div class="world-portal-caption"><div><h2>{world.title}</h2></div><WorldExploreInvitation /></div>
+  </a>
+  {worldSagas.length > 0 && <section class="world-portal-sagas" aria-label={`Sagas de ${world.title}`}>
+    <div class="world-portal-saga-list">{worldSagas.map(saga => {
+      const cover = illustration(saga.presentation.hero);
+      return <a class="world-portal-saga" href={sagaHref(saga)}><Image src={cover.image} alt="" widths={[100, 200]} sizes="90px" format="webp"/><span>{saga.title}</span></a>;
+    })}</div>
+  </section>}
+</article>
