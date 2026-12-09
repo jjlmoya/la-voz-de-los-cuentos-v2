@@ -132,13 +132,30 @@ export function createCatalog(input) {
 
       const parents = entity.references.filter(reference => reference.relation === 'saga');
 
-      if (parents.length !== 1) throw new Error(`${entity.id}: debe pertenecer a una saga`);
+      const sharedWorld = entity.kind === 'mundo';
 
-      requireKind(parents[0].id, 'saga', entity.id);
+      if (sharedWorld ? parents.length < 1 : parents.length !== 1) {
+        throw new Error(`${entity.id}: ${sharedWorld ? 'debe estar vinculado a una saga' : 'debe pertenecer a una saga'}`);
+      }
 
-      const prefix = parents[0].id.split(':')[0] + ':';
+      const parentIds = new Set();
+      for (const parent of parents) {
+        requireKind(parent.id, 'saga', entity.id);
+        if (parentIds.has(parent.id)) throw new Error(`${entity.id}: duplicate saga link ${parent.id}`);
+        parentIds.add(parent.id);
+      }
 
-      if (!entity.id.startsWith(prefix)) throw new Error(`${entity.id}: saga incorrecta`);
+      const belongsToNamespace = parents.some(parent => entity.id.startsWith(`${parent.id.split(':')[0]}:`));
+
+      if (!belongsToNamespace) throw new Error(`${entity.id}: saga incorrecta`);
+
+      if (sharedWorld) {
+        for (const parent of parents) {
+          if (byId.get(parent.id).presentation.world !== entity.id) {
+            throw new Error(`${entity.id}: saga ${parent.id} does not present this world`);
+          }
+        }
+      }
 
     }
 
@@ -265,6 +282,11 @@ export function createCatalog(input) {
     requireKind(entity.setting, 'lugar', entity.id);
     requireKind(entity.world, 'mundo', entity.id);
     if (byId.get(entity.setting).world !== entity.world) throw new Error(`${entity.id}: el escenario pertenece a otro mundo`);
+
+    const storySagaId = entity.references.find(reference => reference.relation === 'saga').id;
+    if (!byId.get(entity.world).references.some(reference => reference.relation === 'saga' && reference.id === storySagaId)) {
+      throw new Error(`${entity.id}: story saga is not linked to its world`);
+    }
 
     requireKind(entity.hero, 'ilustracion', entity.id);
 

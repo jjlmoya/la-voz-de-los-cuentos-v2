@@ -40,6 +40,48 @@ test('dos sagas comparten catálogo conservando mundos, reparto y rutas independ
   }
 });
 
+test('multiple sagas can share one world and its established locations', () => {
+  const entities = copy();
+  const originalStory = source.stories[0];
+  const world = entities.find(entity => entity.id === originalStory.world);
+  const secondSaga = structuredClone(entities.find(entity => entity.kind === 'saga'));
+  const secondStory = structuredClone(originalStory);
+
+  secondSaga.id = 'segunda:saga';
+  secondSaga.slug = 'segunda-saga';
+  secondSaga.title = 'Second Saga';
+  secondSaga.presentation.world = world.id;
+  secondSaga.references = secondSaga.references.map(reference => reference.relation === 'cuento'
+    ? { ...reference, id: 'segunda:cuento:la-cancion-de-nora' }
+    : reference);
+
+  secondStory.id = 'segunda:cuento:la-cancion-de-nora';
+  secondStory.slug = 'segunda-la-cancion-de-nora';
+  secondStory.title = 'A Story in the Shared World';
+  secondStory.order = 2;
+  const storyReferences = new Map([
+    ['saga', { relation: 'saga', id: secondSaga.id }],
+    ['world', { relation: 'mundo', id: world.id }],
+    ['setting', { relation: 'escenario', id: secondStory.setting }],
+    ...secondStory.cast.map(id => [id, { relation: 'personaje', id }]),
+    [secondStory.hero, { relation: 'ilustracion', id: secondStory.hero }],
+    ...secondStory.book.spreads.map(spread => [spread.illustration, { relation: 'ilustracion', id: spread.illustration }]),
+  ]);
+  secondStory.references = [...storyReferences.values()];
+
+  world.references.push({ relation: 'saga', id: secondSaga.id });
+  entities.push(secondSaga, secondStory);
+
+  const catalog = createCatalog(entities);
+  assert.equal(catalog.get(secondSaga.id).presentation.world, world.id);
+  assert.equal(catalog.get(secondStory.id).world, world.id);
+  assert.equal(catalog.get(secondStory.id).setting, originalStory.setting);
+  assert.deepEqual(
+    catalog.get(world.id).references.filter(reference => reference.relation === 'saga').map(reference => reference.id).sort(),
+    ['finalizador:saga', secondSaga.id].sort(),
+  );
+});
+
 test('el catálogo rechaza un escenario situado en un mundo distinto al del cuento', () => {
   const entities = [...copy(), ...secondSaga()];
   entities.find(entity => entity.kind === 'cuento').world = 'segunda:mundo:principal';

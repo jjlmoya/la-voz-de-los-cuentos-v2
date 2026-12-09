@@ -8,4 +8,5 @@ build/
 dist/
 coverage/
 .astro/
-output/qa-build/
+output/
+vendor/*.tgz

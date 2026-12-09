@@ -10,7 +10,7 @@ Cada cuento tiene su propia carpeta `cuentos/<slug>/`, con `cuento.json`, `image
 
 ## Identidad y enlaces
 
-Cada JSON describe una entidad con `id` estable, `kind`, `title`, `status`, `version`, `language` y `references`. Un enlace tiene la forma `{ "relation": "personaje", "id": "finalizador:personaje:gregorio" }`. Cada entidad, excepto la saga, incluye una referencia `saga`.
+Cada JSON describe una entidad con `id` estable, `kind`, `title`, `status`, `version`, `language` y `references`. Un enlace tiene la forma `{ "relation": "personaje", "id": "finalizador:personaje:gregorio" }`. Cada entidad, excepto la saga, incluye una referencia `saga`. Un mundo puede enlazar varias sagas: comparten su geografía y lugares sin duplicar la entidad del mundo.
 
 El cargador deriva también los enlaces entrantes: permite consultar qué cuentos, imágenes o producciones utilizan un personaje sin duplicar listados manuales. Las relaciones gráficas se validan antes del build.
 

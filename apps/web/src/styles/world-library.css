@@ -17,7 +17,7 @@
 .world-portal-link:focus-visible{outline:4px solid var(--highlight);outline-offset:6px}
 @media(max-width:700px){.world-library{padding:27px 14px 40px}.world-library-heading{margin-bottom:25px}.world-library-heading h1{font-size:2.2rem}.world-portal-link{border-radius:22px}.world-portal-caption{position:relative;padding:16px 21px 23px;align-items:center;gap:18px;background:linear-gradient(#154e67,#123b50)}.world-portal-caption h2{font-size:2.7rem}.world-portal-caption p{font-size:.6rem;letter-spacing:.1em}.world-portal-landscape{aspect-ratio:2/1}.world-portal-light{background:linear-gradient(0deg,#154e6755,transparent 25%)}}
 @media(max-width:380px){.world-portal-caption{flex-wrap:wrap}.world-portal-caption h2{font-size:2.8rem}}
-@media(prefers-reduced-motion:reduce){.world-portal-landscape>img,}
+@media(prefers-reduced-motion:reduce){.world-portal-landscape>img,.world-portal-link:hover .world-portal-landscape>img{transition:none;transform:none}}
 .world-portal{position:relative}
 .world-portal-sagas{position:absolute;z-index:2;top:17%;right:12%;max-width:65%;pointer-events:none}
 .world-portal-saga-list{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:22px}

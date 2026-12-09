@@ -18,6 +18,8 @@ La página `/canciones/` agrupa primero por cuento y luego muestra todas las can
 
 `metadata/<saga>/saga.json` declara `presentation`: ilustración de portada, mundo, invitación y descripción pública. Sus referencias cruzadas deben incluir mundo e ilustración. Para publicar una saga debe existir al menos un cuento.
 
+Un mundo puede estar vinculado a varias sagas. Cada saga conserva su propia identidad, cuentos y producciones, y apunta al mismo registro de mundo cuando comparte su geografía. El identificador y la carpeta existente del mundo se conservan; no se crea una copia por saga. Los cuentos pueden usar lugares de ese mundo. Las relaciones de personajes siguen el modelo existente y no se deducen automáticamente de compartir mundo.
+
 El mundo tiene `slug`, `readerDescription`, párrafos `about` y `map`. El mapa es una entidad `mapa`, con referencias al mundo y a sus lugares. Cada punto declara un lugar, coordenadas normalizadas entre 0 y 1 y los cuentos que lo descubren. X e Y se declaran juntas o quedan ambas pendientes; nunca se inventa una posición. Los lugares conservan su propia descripción e identificador para otros cuentos y producciones.
 
 El mapamundi y los mapas interiores son entidades distintas. El mundo conoce su mapa principal; cada localidad puede declarar un mapa interior. Los detalles de Pendaria, el ecuador y Villa a Medias pertenecen a su metadata y a su biblia de mundo, no a las plantillas.
