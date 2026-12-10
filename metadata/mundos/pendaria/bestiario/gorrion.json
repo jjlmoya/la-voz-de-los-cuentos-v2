@@ -1,0 +1,37 @@
+{
+  "id": "pendaria:especie:gorrion",
+  "kind": "especie",
+  "slug": "gorrion",
+  "title": "Gorrión común",
+  "status": "aprobado",
+  "version": 1,
+  "language": "es-ES",
+  "category": "fauna",
+  "featureLabel": "El pico",
+  "description": "La parte de abajo del pico se le quedó un poquito corta. Incluso cuando lo cierra, queda una rendija.",
+  "observation": "Es pequeño y de plumaje pardo. Anda a saltitos y se encuentra por toda Pendaria.",
+  "file": "metadata/mundos/pendaria/bestiario/gorrion.webp",
+  "alt": "Boceto a lápiz y acuarela de un gorrión dando un salto. La parte de abajo de su pico es más corta y deja una pequeña abertura.",
+  "sightings": [
+    {
+      "story": "finalizador:cuento:la-cancion-de-nora",
+      "block": "los-intentos-14",
+      "target": { "x": 0.075, "y": 0.574, "width": 0.132, "height": 0.115 }
+    },
+    {
+      "story": "finalizador:cuento:la-cancion-de-nora",
+      "block": "escuchar-11",
+      "target": { "x": 0.115, "y": 0.843, "width": 0.124, "height": 0.09 }
+    },
+    {
+      "story": "finalizador:cuento:la-cancion-de-nora",
+      "block": "el-final-10",
+      "target": { "x": 0.289, "y": 0.394, "width": 0.092, "height": 0.075 }
+    }
+  ],
+  "references": [
+    { "relation": "mundo", "id": "finalizador:mundo:principal" },
+    { "relation": "lugar", "id": "finalizador:lugar:plaza" },
+    { "relation": "cuento", "id": "finalizador:cuento:la-cancion-de-nora" }
+  ]
+}

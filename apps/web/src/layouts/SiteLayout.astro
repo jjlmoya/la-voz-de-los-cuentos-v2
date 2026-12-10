@@ -12,7 +12,7 @@ const { title, description, story, backHref = '/', immersive = false } = Astro.p
 const backdrop = await getImage({ src: readingRoom, width: 1920, format: 'webp', quality: 85 });
 const brandFavicon = await getImage({ src: brandEmblem, width: 128, format: 'png' });
 const path = Astro.url.pathname;
-const links = [{ href: '/', label: 'Inicio' }, { href: '/cuentos/', label: 'Cuentos' }, { href: '/sagas/', label: 'Sagas' }, { href: '/mundos/', label: 'Mundos' }, { href: '/personajes/', label: 'Personajes' }, { href: '/juegos/', label: 'Juegos' }, { href: '/canciones/', label: 'Canciones' }];
+const links = [{ href: '/', label: 'Inicio' }, { href: '/cuentos/', label: 'Cuentos' }, { href: '/sagas/', label: 'Sagas' }, { href: '/mundos/', label: 'Mundos' }, { href: '/bestiario/', label: 'Bestiario' }, { href: '/personajes/', label: 'Personajes' }, { href: '/juegos/', label: 'Juegos' }, { href: '/canciones/', label: 'Canciones' }];
 ---
 <!doctype html>
 <html lang="es" data-theme="light">

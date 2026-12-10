@@ -5,6 +5,7 @@ import MapExplorer from '../../components/MapExplorer.astro';
 import { compileMapRegistry } from '@cuentos/maps/catalog';
 import { catalog, illustration } from '../../lib/catalog';
 import { worlds } from '../../lib/discovery';
+import { bestiaryHref } from '../../lib/bestiary';
 export function getStaticPaths() { return worlds.map(world => ({params:{slug:world.slug},props:{world}})); }
 const { world } = Astro.props;
 const rootMap = catalog.get(world.map);
@@ -18,5 +19,5 @@ if (!maps.length) return Astro.redirect('/mundos/');
 ---
 <SiteLayout immersive={true} title={world.title} description={world.description}>
   {preview && <Fragment slot="head"><meta name="robots" content="noindex,nofollow"/></Fragment>}
-  <div class="world-atlas-page"><MapExplorer maps={maps} root={world.map}/></div>
+  <div class="world-atlas-page"><MapExplorer maps={maps} root={world.map} bestiaryUrl={bestiaryHref(world)}/></div>
 </SiteLayout>

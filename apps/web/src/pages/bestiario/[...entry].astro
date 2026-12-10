@@ -1,0 +1,24 @@
+---
+import Bestiary from '../../components/Bestiary.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { bestiaryWorlds, speciesInWorld } from '../../lib/bestiary';
+
+export function getStaticPaths() {
+  return [
+    { params: { entry: undefined }, props: {} },
+    ...bestiaryWorlds.flatMap(world => [
+      { params: { entry: world.slug }, props: { world } },
+      ...speciesInWorld(world.id).map(species => ({
+        params: { entry: `${world.slug}/${species.slug}` },
+        props: { world, species },
+      })),
+    ]),
+  ];
+}
+
+const { world, species } = Astro.props;
+const title = [world?.title, 'Bestiario'].filter(Boolean).join(' · ');
+---
+<SiteLayout title={title} description="El registro de flora y fauna de los mundos, escrito por la bióloga Almendra.">
+  <Bestiary world={world} selectedSpecies={species} />
+</SiteLayout>

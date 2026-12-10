@@ -1,0 +1,153 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { catalog, catalogAsset, illustrationImage } from '../lib/catalog';
+import { bestiaryHref, bestiaryWorlds, speciesInWorld, speciesWorld } from '../lib/bestiary';
+import { storyHref } from '../lib/discovery';
+import '../styles/bestiary.css';
+
+const { world, selectedSpecies } = Astro.props;
+const entries = (world ? [world] : bestiaryWorlds).flatMap(item => speciesInWorld(item.id));
+const specimen = selectedSpecies;
+const categories = [
+  { id: 'fauna', title: 'Fauna' },
+  { id: 'flora', title: 'Flora' },
+];
+const category = categories.find(item => item.id === specimen?.category);
+const storyIds = new Set<string>(specimen?.sightings.map(sighting => sighting.story) ?? []);
+const appearances = [...storyIds].map(id => catalog.get(id));
+---
+<section class="bestiary" aria-label="Bestiario">
+  <nav class="bestiary-worlds" aria-label="Mundos del bestiario">
+    {bestiaryWorlds.map(item => {
+      const species = speciesInWorld(item.id).map(entry => entry.id);
+      return <a href={bestiaryHref(item)} aria-current={(world?.id ?? (bestiaryWorlds.length === 1 ? item.id : undefined)) === item.id ? 'true' : undefined}>
+        <span class="bestiary-world-name">{item.title}</span>
+        <span class="bestiary-count" data-count-species={JSON.stringify(species)}>0/{species.length}</span>
+      </a>;
+    })}
+  </nav>
+
+  <div class:list={['bestiary-browser', { 'bestiary-browser--empty': entries.length === 0 }]}>
+    {entries.length > 0 && <div class="bestiary-catalog" data-species-catalog>
+      {entries.length >= 12 && <label class="bestiary-search" hidden data-species-search>
+        <span>Buscar por nombre</span>
+        <input type="search" placeholder="Buscar por nombre" autocomplete="off" />
+      </label>}
+      <nav class="bestiary-index" aria-label="Índice de especies">
+        {categories.map(group => {
+          const species = entries.filter(entry => entry.category === group.id);
+          return species.length > 0 && <section class="bestiary-index-group" data-category={group.id} aria-labelledby={`bestiary-index-${group.id}`}>
+          <h2 id={`bestiary-index-${group.id}`}>{group.title}</h2>
+          <ul>{species.map(entry => <li data-species-name={entry.title} data-sticker-species={entry.id} data-discovered="false">
+            <a href={bestiaryHref(speciesWorld(entry), entry)} aria-label="Especie por descubrir"
+              aria-current={entry.id === specimen?.id ? 'page' : undefined}>
+              <Image src={catalogAsset(entry.file)} alt="" width={144} height={144} fit="contain" format="webp" loading="lazy" />
+            </a>
+          </li>)}</ul>
+        </section>;
+        })}
+        <p class="bestiary-no-match" data-species-no-match hidden role="status">No hay especies con ese nombre.</p>
+      </nav>
+    </div>}
+    {specimen ? <>
+    <article class="bestiary-entry" aria-labelledby="bestiary-species-name" data-found-entry={specimen.id} hidden>
+      <div class="bestiary-display">
+        <Image class="bestiary-plate" src={catalogAsset(specimen.file)} alt={specimen.alt}
+          widths={[480, 720, 1080]} sizes="(max-width: 700px) 90vw, (max-width: 1200px) 65vw, 600px" format="webp" loading="eager" />
+      </div>
+      <div class="bestiary-information">
+        <header>
+          <p class="bestiary-kind" data-category={specimen.category}>{category.title}</p>
+          <h1 id="bestiary-species-name">{specimen.title}</h1>
+        </header>
+        <p class="bestiary-observation">{specimen.observation}</p>
+        <section class="bestiary-trait">
+          <h2>{specimen.featureLabel ?? 'En qué fijarse'}</h2>
+          <p>{specimen.description}</p>
+        </section>
+        <section class="bestiary-appearances" aria-labelledby="bestiary-story-heading">
+          <h2 id="bestiary-story-heading">Aparece en</h2>
+          <ul>{appearances.map(story => <li><a href={storyHref(story)}>
+            <Image src={illustrationImage(story.hero)} alt="" width={112} height={112} fit="cover" format="webp" loading="lazy" />
+            <span>{story.title}</span>
+            <Icon name="book" size={20} />
+          </a></li>)}</ul>
+        </section>
+      </div>
+    </article>
+    <article class="bestiary-locked" data-locked-entry>
+      <Image class="bestiary-silhouette" src={catalogAsset(specimen.file)} alt=""
+        widths={[320, 480, 720]} sizes="(max-width: 700px) 65vw, 430px" format="webp" loading="lazy" />
+      <h1>Especie por descubrir</h1>
+      <p>Busca entre las ilustraciones de los cuentos. Cuando la encuentres, tócala.</p>
+      <a href="/cuentos/"><Icon name="book" size={21} />Explorar los cuentos</a>
+    </article>
+    </> : <article class="bestiary-intro" aria-labelledby="bestiary-title">
+      <header class="bestiary-bookplate">
+        <span class="bestiary-bookplate-emblem" aria-hidden="true"><Icon name="book" size={44} /></span>
+        <h1 id="bestiary-title">Bestiario de los mundos</h1>
+        <p>Por Almendra, bióloga</p>
+      </header>
+      <p>Busca animales y plantas en las ilustraciones de los cuentos. Cuando encuentres uno, tócalo para guardar su ficha.</p>
+      <a href="/cuentos/"><Icon name="book" size={21} />Explorar los cuentos</a>
+    </article>}
+  </div>
+</section>
+<script>
+  import { hasDiscoveredSpecies } from '../scripts/species-progress';
+
+  function showDiscoveries() {
+    for (const counter of document.querySelectorAll<HTMLElement>('[data-count-species]')) {
+      const ids: string[] = JSON.parse(counter.dataset.countSpecies ?? '[]');
+      const found = ids.filter(hasDiscoveredSpecies).length;
+      counter.textContent = `${found}/${ids.length}`;
+      counter.setAttribute('aria-label', `${found} de ${ids.length} especies descubiertas`);
+    }
+
+    for (const item of document.querySelectorAll<HTMLElement>('[data-sticker-species]')) {
+      const found = hasDiscoveredSpecies(item.dataset.stickerSpecies ?? '');
+      item.dataset.discovered = String(found);
+      item.querySelector('a')?.setAttribute('aria-label', found ? item.dataset.speciesName ?? '' : 'Especie por descubrir');
+    }
+
+    const entry = document.querySelector<HTMLElement>('[data-found-entry]');
+    const locked = document.querySelector<HTMLElement>('[data-locked-entry]');
+    if (entry && locked) {
+      const found = hasDiscoveredSpecies(entry.dataset.foundEntry ?? '');
+      entry.hidden = !found;
+      locked.hidden = found;
+    }
+  }
+  showDiscoveries();
+  window.addEventListener('pageshow', showDiscoveries);
+  window.addEventListener('storage', showDiscoveries);
+
+  const index = document.querySelector<HTMLElement>('.bestiary-index');
+  const selected = index?.querySelector('[aria-current]');
+  if (index && selected) {
+    const viewport = index.getBoundingClientRect();
+    const sticker = selected.getBoundingClientRect();
+    const bottomOverflow = sticker.bottom - viewport.bottom;
+    const rightOverflow = sticker.right - viewport.right;
+    if (bottomOverflow > 0) index.scrollTop += bottomOverflow + 10;
+    if (rightOverflow > 0) index.scrollLeft += rightOverflow + 10;
+  }
+
+  const search = document.querySelector<HTMLElement>('[data-species-search]');
+  const input = search?.querySelector('input');
+  const catalog = search?.closest('[data-species-catalog]');
+  if (search && input && catalog) {
+    const stickers = [...catalog.querySelectorAll<HTMLElement>('[data-sticker-species]')];
+    const empty = catalog.querySelector<HTMLElement>('[data-species-no-match]');
+    const normalize = (value: string) => value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLocaleLowerCase('es');
+    search.hidden = false;
+    input.addEventListener('input', () => {
+      const query = normalize(input.value.trim());
+      for (const sticker of stickers) {
+        sticker.hidden = Boolean(query) && (sticker.dataset.discovered !== 'true' || !normalize(sticker.dataset.speciesName ?? '').includes(query));
+      }
+      if (empty) empty.hidden = stickers.some(sticker => !sticker.hidden);
+    });
+  }
+</script>

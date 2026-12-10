@@ -1,0 +1,29 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { bestiaryHref, speciesWorld } from '../lib/bestiary';
+import { catalogAsset } from '../lib/catalog';
+import '../styles/species-discovery.css';
+
+const { targets, aspectRatio } = Astro.props;
+---
+<div class="species-target-plane" style={`--species-art-ratio:${aspectRatio}`} data-species-scene>
+  {targets.map(({ species, position }) => <button
+    type="button" class="species-target" hidden aria-label="Examinar este hallazgo"
+    data-species-target={species.id} data-species-title={species.title}
+    data-species-href={bestiaryHref(speciesWorld(species), species)}
+    data-marker-side={position.x > .72 ? 'left' : 'right'}
+    style={`--target-x:${position.x * 100}%;--target-y:${position.y * 100}%;--target-width:${position.width * 100}%;--target-height:${position.height * 100}%`}>
+    <span class="species-marker" aria-hidden="true"><Icon name="search" size={16}/><Icon name="check" size={17}/></span>
+    <template><Image src={catalogAsset(species.file)} alt="" width={136} height={136} fit="contain" format="webp" /></template>
+  </button>)}
+  <div class="species-reward" hidden data-species-reward>
+    <div class="species-reward-portrait" data-species-portrait aria-hidden="true"></div>
+    <div class="species-reward-copy">
+      <div role="status"><p class="species-reward-stamp" data-species-message></p><p class="species-reward-title" data-species-name></p></div>
+      <a data-species-open><Icon name="book" size={18} /> Ver ficha</a>
+    </div>
+    <button type="button" data-species-close aria-label="Cerrar el hallazgo"><Icon name="close" size={19} /></button>
+  </div>
+</div>
+<script src="../scripts/species-discovery.ts"></script>

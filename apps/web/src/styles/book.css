@@ -85,7 +85,8 @@ h1 { font: 400 clamp(2.6rem, 4vw, 3.8rem)/1.15 var(--font-display); letter-spaci
 .book-spread { position: relative; grid-area: 1 / 1; display: grid; min-height: 565px; grid-template-columns: 1fr 1fr; overflow: hidden; background: var(--page); border-radius: 4px; animation: none; }
 .storybook > .book-spread:not([data-active]), .storybook > .book-spread[hidden] { display: grid !important; visibility: hidden; pointer-events: none; }
 .book-picture { position: relative; min-width: 0; min-height: 565px; overflow: hidden; background: var(--surface-alt); container-type: inline-size; }
-.book-picture .illustration-zoom > img { position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.illustration-artwork { position: absolute; inset: 0; }
+.book-picture .illustration-artwork > img { position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .book-picture .sound-burst-art { position: relative; width: 100%; height: auto; object-fit: contain; }
 .picture-corner { position: absolute; top: 19px; left: 20px; color: #fff0bd; filter: drop-shadow(0 1px 3px #684a27); font-size: 1.5rem; }
 .illustration-effect { position: absolute; z-index: 2; left: var(--effect-left); top: var(--effect-top); width: var(--effect-width); overflow: visible; pointer-events: none; user-select: none; }
@@ -141,9 +142,9 @@ h1 { font: 400 clamp(2.6rem, 4vw, 3.8rem)/1.15 var(--font-display); letter-spaci
 .sound-origin-wave { position:absolute; left:-4.25cqw; top:-4.25cqw; width:8.5cqw; aspect-ratio:1; border:2px solid #f0c85e; border-radius:50%; opacity:0; }
 .book-spread[data-active] .sound-origin-wave { animation:bell-echo 3.6s var(--sound-delay, 0s) ease-out infinite both; }
 .book-spread[data-active] .comic-letter { animation: comic-letter 7s calc(.65s + var(--letter-delay)) steps(1,end) infinite; }
-.book-spread[data-active] .book-picture[data-motion]:not([data-motion="vibration"]) .illustration-zoom > img { transform-origin: 50% 75%; animation: scene-squeak 7s .65s infinite both; }
-.book-spread[data-active] .book-picture[data-motion="impact"] .illustration-zoom > img { animation-name: scene-impact; }
-.book-spread[data-active] .book-picture[data-motion="wobble"] .illustration-zoom > img { animation-name: scene-wobble; }
+.book-spread[data-active] .book-picture[data-motion]:not([data-motion="vibration"]) .illustration-artwork { transform-origin: 50% 75%; animation: scene-squeak 7s .65s infinite both; }
+.book-spread[data-active] .book-picture[data-motion="impact"] .illustration-artwork { animation-name: scene-impact; }
+.book-spread[data-active] .book-picture[data-motion="wobble"] .illustration-artwork { animation-name: scene-wobble; }
 .book-spread[data-active] .book-picture[data-motion="vibration"] .illustration-zoom { transform-origin:var(--sound-origin-x, 50%) var(--sound-origin-y, 50%); animation:scene-bell-tick 3.6s .2s ease-in-out infinite; }
  .book-spread[data-active] .illustration-scene[data-laugh] { transform-origin:var(--laugh-focus-x, 50%) var(--laugh-focus-y, 50%); animation:scene-laugh-zoom 1.7s linear infinite; }
 @keyframes music-rise { 0% { offset-distance: 0%; opacity: 0; scale: .35; } 12% { opacity: 1; scale: .9; } 65% { opacity: 1; scale: 1.15; } 100% { offset-distance: 100%; opacity: 0; scale: .6; } }

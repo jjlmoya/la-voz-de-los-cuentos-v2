@@ -5,9 +5,12 @@ import { illustration } from '../lib/catalog';
 import Icon from './Icon.astro';
 import IllustrationEffects from './IllustrationEffects.astro';
 import BookCompletion from './BookCompletion.astro';
+import SpeciesDiscovery from './SpeciesDiscovery.astro';
+import { speciesTargetsBySpread } from '../lib/bestiary';
 
 const { story } = Astro.props;
 const spreads = paginateStory(story);
+const speciesTargets = speciesTargetsBySpread(story);
 ---
 <section class="reading-area" id="lectura" aria-label="Libro ilustrado">
   <div class="reader-column">
@@ -23,11 +26,15 @@ const spreads = paginateStory(story);
         const art = illustration(spread.illustration);
         const sound = art.entity.layers?.find(layer => layer.type === 'onomatopoeia');
         const laughter = art.entity.layers?.find(layer => layer.type === 'laugh');
+        const targets = speciesTargets.get(spread.id);
         return <article class="book-spread" data-spread={index} data-spread-id={spread.id} data-active={index === 0 ? '' : undefined} aria-label={`Páginas ${index * 2 + 1} y ${index * 2 + 2}`}>
           <figure class="book-picture" data-motion={sound?.sceneMotion} style={sound?.origin ? `--sound-origin-x:${sound.origin.left * 100}%;--sound-origin-y:${sound.origin.top * 100}%;` : undefined}>
             <div class="illustration-scene" data-laugh={laughter ? '' : undefined} style={laughter ? `--laugh-focus-x:${laughter.position.left * 100}%;--laugh-focus-y:${laughter.position.top * 100}%;` : undefined}>
             <div class="illustration-zoom" data-zoom={art.entity.layers?.find(layer => layer.type === 'music' && layer.bpm >= 60) ? 'pulse' : undefined} data-music-source-x={art.entity.layers?.find(layer => layer.type === 'music')?.position.left} data-music-source-y={art.entity.layers?.find(layer => layer.type === 'music')?.position.top} style={(() => { const music = art.entity.layers?.find(layer => layer.type === 'music'); const bpm = music?.bpm ?? 0; const focus = music?.position; const zoom = bpm >= 60 ? Math.min(1.13, 1 + (bpm - 40) * .0014) : 1; return `--music-bpm:${bpm};--music-zoom:${zoom};--music-focus-x:${(focus?.left ?? .5) * 100}%;--music-focus-y:${(focus?.top ?? .5) * 100}%;`; })()}>
-            <Image src={art.image} alt={art.entity.alt} widths={[480, 720, 1024]} sizes="(max-width: 700px) 100vw, (max-width: 1100px) 45vw, 470px" format="webp" quality={85} loading={index === 0 ? 'eager' : 'lazy'} fetchpriority={index === 0 ? 'high' : undefined} />
+            <div class:list={['illustration-artwork', { 'illustration-artwork--search': targets }]}>
+              <Image src={art.image} alt={art.entity.alt} widths={[480, 720, 1024]} sizes="(max-width: 700px) 100vw, (max-width: 1100px) 45vw, 470px" format="webp" quality={85} loading={index === 0 ? 'eager' : 'lazy'} fetchpriority={index === 0 ? 'high' : undefined} />
+              {targets && <SpeciesDiscovery targets={targets} aspectRatio={art.image.width / art.image.height} />}
+            </div>
             <IllustrationEffects layers={art.entity.layers} image={art.image.src} sceneId={`spread-${index}`} />
             </div>
             </div>

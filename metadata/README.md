@@ -14,6 +14,12 @@ Cada JSON describe una entidad con `id` estable, `kind`, `title`, `status`, `ver
 
 El cargador deriva también los enlaces entrantes: permite consultar qué cuentos, imágenes o producciones utilizan un personaje sin duplicar listados manuales. Las relaciones gráficas se validan antes del build.
 
+## Descubrimientos del bestiario
+
+Cada especie registra los avistamientos en `sightings`. Un avistamiento interactivo enlaza un cuento y su bloque de texto e incluye `target` con `x`, `y`, `width` y `height`. Las coordenadas se miden sobre la ilustración original, de 0 a 1. `x` e `y` indican el centro del área que se puede pulsar. Para que la especie se pueda descubrir en más de un cuento, declara un avistamiento con sus propias coordenadas en cada viñeta.
+
+El bestiario comienza con las fichas ocultas y guarda el hallazgo en el navegador cuando el lector toca la figura en el cuento. Usa el mismo identificador de especie para conservar el hallazgo aunque cambien el dibujo o sus coordenadas.
+
 Los estados editoriales `propuesta`, `borrador`, `pendiente` y `aprobado` se conservan para el trabajo del autor; no se muestran como avisos de prueba al público. Una producción pendiente no se presenta en la web como un botón o reproductor disponible.
 
 La identidad global de La Voz de los Cuentos está documentada en [`identidad/guia-visual.md`](identidad/guia-visual.md). Su emblema ilustrado maestro, compartido por la web, el audio y el vídeo, está en [`identidad/imagenes/emblema-voz-principal.webp`](identidad/imagenes/emblema-voz-principal.webp).

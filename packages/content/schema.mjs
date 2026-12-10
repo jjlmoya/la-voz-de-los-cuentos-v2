@@ -24,7 +24,7 @@ const base = z.object({
 
   id: z.string().regex(/^[a-z0-9-]+(?::[a-z0-9-]+)+$/),
 
-  kind: z.enum(['saga', 'personaje', 'lugar', 'estilo', 'cuento', 'ilustracion', 'musica', 'audio', 'video', 'mapa', 'mundo', 'juego']),
+  kind: z.enum(['saga', 'personaje', 'lugar', 'estilo', 'cuento', 'ilustracion', 'musica', 'audio', 'video', 'mapa', 'mundo', 'juego', 'especie']),
 
   title: text,
 
@@ -94,6 +94,15 @@ export const entitySchema = base.superRefine((entity, context) => {
     }),
 
     mundo: z.object({ name: text, slug, description: text, readerDescription: text, map: text, rules: z.array(text).min(1) }),
+    especie: z.object({
+      slug, category: z.enum(['flora', 'fauna']), description: text, observation: text,
+      file: text.regex(/\.webp$/), alt: text,
+      featureLabel: text.optional(),
+      sightings: z.array(z.object({
+        story: text, block: text,
+        target: z.object({ x: unit, y: unit, width: z.number().positive().max(1), height: z.number().positive().max(1) }).optional(),
+      })).min(1).refine(sightings => sightings.some(sighting => sighting.target), 'A species needs at least one discovery target'),
+    }),
     mapa: z.object({ fog: z.object({artwork:text,opacity:unit,revealRadius:z.number().min(.02).max(.4),feather:z.number().min(.01).max(.3)}).optional(), artwork: text.optional(), artworkVersion: z.number().int().positive().optional(), equator: unit.optional(), world: text, scope: text, description: text, publication: z.enum(['no-publicar', 'publicar']), points: z.array(mapPoint).min(1) }),
 
     saga: z.object({ presentation: z.object({ hero: text, world: text, invitation: text, description: text }), slug: text, logline: text, audience: z.object({ ageMin: z.number(), ageMax: z.number(), description: text }) }),

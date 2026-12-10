@@ -2,7 +2,7 @@
 import { parseMapRegistry } from '@cuentos/maps/model';
 import Icon from './Icon.astro';
 import '../styles/maps.css';
-const { maps, root = maps[0].id } = Astro.props;
+const { maps, root = maps[0].id, bestiaryUrl } = Astro.props;
 const registry = parseMapRegistry(maps);
 if (!registry.has(root)) throw new Error('Mapa raíz desconocido');
 const data = JSON.stringify({ maps, root }).replaceAll('<', '\u003c');
@@ -12,6 +12,7 @@ const data = JSON.stringify({ maps, root }).replaceAll('<', '\u003c');
   <div class="atlas-canvas" data-atlas-canvas aria-label="Mapa ilustrado. Puedes desplazarte y acercarte para descubrir sus lugares."></div>
   <header class="atlas-heading"><a class="atlas-library" href="/" aria-label="Volver a la biblioteca"><Icon name="book" size={22}/><span>Biblioteca</span></a><h1 data-atlas-title>{registry.get(root).title}</h1><button class="atlas-back" type="button" data-atlas-back hidden>Volver al mundo</button></header>
   <div class="atlas-camera" role="group" aria-label="Explorar el mapa"><button type="button" data-atlas-in aria-label="Acercar el mapa">+</button><button type="button" data-atlas-out aria-label="Alejar el mapa">−</button><button class="atlas-home" type="button" data-atlas-home aria-label="Volver a la vista inicial"><Icon name="focus" size={23}/></button></div>
+  {bestiaryUrl && <a class="atlas-bestiary" href={bestiaryUrl}><Icon name="feather" size={21}/><span>Bestiario</span></a>}
   <nav class="sr-only" data-atlas-destinations aria-label="Lugares con historias"></nav>
   <p class="sr-only" role="status" data-atlas-status></p>
   <p class="atlas-error" data-atlas-error hidden>El mapa se nos ha escondido. <button data-atlas-retry type="button">Volver a buscarlo</button></p>
@@ -19,3 +20,25 @@ const data = JSON.stringify({ maps, root }).replaceAll('<', '\u003c');
   <noscript><img src={registry.get(root).image.src} alt={registry.get(root).image.alt}/>{registry.get(root).spots.filter(spot => spot.target?.kind === 'story').map(spot => <a href={spot.target.href}>{spot.label}</a>)}</noscript>
 </section>
 <script src="../scripts/map-explorer.ts"></script>
+<style>
+  .atlas-bestiary {
+    position: absolute;
+    z-index: 500;
+    top: 25px;
+    right: 25px;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    min-height: 48px;
+    padding: .6rem 1rem;
+    border-radius: 28px;
+    color: #27555f;
+    background: #fff5d9;
+    font: 700 .95rem var(--font-ui);
+  }
+  @media (max-width: 600px) {
+    .atlas-bestiary { top: 18px; right: 14px; min-height: 46px; }
+    .atlas-bestiary span { position: absolute; clip-path: inset(50%); }
+    .atlas-bestiary { padding: .6rem .8rem; }
+  }
+</style>

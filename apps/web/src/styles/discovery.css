@@ -71,6 +71,7 @@
 @media (prefers-reduced-motion:reduce) {.storybook-button,.card-art img,.map-place {transition:none;}}
 
 .site-header .main-nav {display:flex;}
+.site-header .main-nav {flex-wrap:wrap;column-gap:clamp(12px, 2vw, 24px);row-gap:0;}
 .color-picker {position:relative;flex-shrink:0;z-index:40;}
 .color-picker summary {display:flex;align-items:center;justify-content:center;min-width:48px;min-height:48px;border-radius:50%;cursor:pointer;list-style:none;}
 .color-picker summary::-webkit-details-marker {display:none;}

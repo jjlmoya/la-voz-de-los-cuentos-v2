@@ -54,10 +54,11 @@ export function createCatalog(input) {
 
   const portraitSlugs = new Set();
   const publicSlugs = new Set();
+  const speciesSlugs = new Set();
 
   for (const entity of entities) {
 
-    if (entity.slug) {
+    if (entity.slug && entity.kind !== 'especie') {
       const routeKey = `${entity.kind}:${entity.slug}`;
       if (publicSlugs.has(routeKey)) throw new Error(`Ruta duplicada: ${routeKey}`);
       publicSlugs.add(routeKey);
@@ -128,7 +129,40 @@ export function createCatalog(input) {
       }
     }
 
-    if (entity.kind !== 'saga') {
+    if (entity.kind === 'especie') {
+      const worlds = entity.references.filter(reference => reference.relation === 'mundo');
+      if (worlds.length !== 1) throw new Error(`${entity.id}: a species requires one world`);
+      const worldId = worlds[0].id;
+      requireKind(worldId, 'mundo', entity.id);
+
+      const routeKey = `${worldId}:${entity.slug}`;
+      if (speciesSlugs.has(routeKey)) throw new Error(`${entity.id}: duplicate species slug in world`);
+      speciesSlugs.add(routeKey);
+
+      for (const reference of entity.references) {
+        if (reference.relation !== 'lugar' && reference.relation !== 'cuento') continue;
+        requireKind(reference.id, reference.relation, entity.id);
+        if (byId.get(reference.id).world !== worldId) {
+          throw new Error(`${entity.id}: reference ${reference.id} belongs to another world`);
+        }
+      }
+
+      for (const sighting of entity.sightings) {
+        const linked = entity.references.some(ref => ref.relation === 'cuento' && ref.id === sighting.story);
+        const story = byId.get(sighting.story);
+        if (!linked || !story?.book?.spreads.some(spread => spread.blocks.includes(sighting.block))) {
+          throw new Error(`${entity.id}: sighting must point to a block in a linked story`);
+        }
+        if (sighting.target) {
+          const { x, y, width, height } = sighting.target;
+          if (x < width / 2 || x > 1 - width / 2 || y < height / 2 || y > 1 - height / 2) {
+            throw new Error(`${entity.id}: discovery target must fit within its illustration`);
+          }
+        }
+      }
+    }
+
+    if (entity.kind !== 'saga' && entity.kind !== 'especie') {
 
       const parents = entity.references.filter(reference => reference.relation === 'saga');
 
@@ -414,7 +448,7 @@ export async function readCatalog(root = repositoryRoot) {
 
     catch { throw new Error(`${entity.id}: falta el archivo ${entity.file}`); }
 
-    if (entity.kind === 'ilustracion') {
+    if (entity.kind === 'ilustracion' || entity.kind === 'especie') {
 
       if (imageFiles.has(entity.file)) throw new Error(`${entity.id}: comparte el archivo con ${imageFiles.get(entity.file)}`);
 
