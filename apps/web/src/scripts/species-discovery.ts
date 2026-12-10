@@ -33,6 +33,7 @@ for (const scene of document.querySelectorAll<HTMLElement>('[data-species-scene]
     target.addEventListener('click', () => {
       const firstFind = discoverSpecies(id);
       markers.forEach(mark => mark());
+      if (firstFind) window.dispatchEvent(new CustomEvent('cuentos:species-discovered', { detail: { id } }));
       activeTarget = target;
       link.href = href;
       portrait.replaceChildren(artwork.content.cloneNode(true));

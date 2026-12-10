@@ -36,7 +36,7 @@ const storiesWithSongs = stories.filter(story => story.references.some(ref => re
       <a class="saga-door saga-door--people" href={`/personajes/?saga=${saga.slug}`}><span class="door-label">Personajes</span></a>
     </section>
 
-    <section class="saga-showcase-section saga-stories" aria-labelledby="saga-stories-title"><div class="saga-section-heading"><span>ABRE UN CUENTO</span><h2 id="saga-stories-title">Aventuras completas</h2></div><div class="discovery-grid">{stories.map(story => <StoryCard story={story} />)}</div></section>
+    <section class="saga-showcase-section saga-stories" aria-labelledby="saga-stories-title"><div class="saga-section-heading"><span>ABRE UN CUENTO</span><h2 id="saga-stories-title">Aventuras completas</h2></div><div class:list={['discovery-grid', stories.length === 1 && 'discovery-grid--single']}>{stories.map(story => <StoryCard story={story} />)}</div></section>
 
     {storiesWithSongs.length > 0 && <section class="saga-showcase-section saga-songs" aria-label="Canciones de los cuentos">{storiesWithSongs.map(story => <StorySongs story={story} inStory />)}</section>}
 

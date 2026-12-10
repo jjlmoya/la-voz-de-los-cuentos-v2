@@ -1,4 +1,4 @@
-type SavedReading = { saved?: boolean; finished?: boolean; spreadId?: string };
+type SavedReading = { saved?: boolean; finished?: boolean; spreadId?: string; furthestSpread?: number };
 const query = <T extends HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
 const all = <T extends HTMLElement>(selector: string) => Array.from(document.querySelectorAll<T>(selector));
 function readStorage<T>(key: string, fallback: T): T {
@@ -7,6 +7,9 @@ function readStorage<T>(key: string, fallback: T): T {
 }
 function writeStorage(key: string, value: unknown) {
   try { localStorage.setItem(key, JSON.stringify(value)); } catch {}
+}
+function notifyReadingProgress() {
+  window.dispatchEvent(new CustomEvent('cuentos:reading-progress'));
 }
 function saveFontPreference(fontSize: number) {
   const latest = readStorage<{ theme?: string; font?: number }>('cuentos:preferencias', {});
@@ -124,7 +127,9 @@ async function showSpread(index: number, persist = true) {
   query('[data-page-announcement]').textContent = last ? 'Última hoja. Fin del cuento.' : 'Hoja ' + (current + 1);
   if (persist) {
     saved.spreadId = spreads[current].dataset.spreadId;
+    saved.furthestSpread = Math.max(saved.furthestSpread ?? 0, current);
     writeStorage(storageKey, saved);
+    notifyReadingProgress();
   }
   if (leaf) {
     const direction = forward ? -1 : 1;
@@ -147,6 +152,7 @@ async function showSpread(index: number, persist = true) {
     saved.finished = true;
     saved.saved = true;
     writeStorage(storageKey, saved);
+    notifyReadingProgress();
     renderSaved();
   }
 }
@@ -155,7 +161,9 @@ const initialSpread = spreads.findIndex(spread => spread.dataset.spreadId === re
 const savedSpread = spreads.findIndex(spread => spread.dataset.spreadId === saved.spreadId);
 showSpread(initialSpread >= 0 ? initialSpread : Math.max(0, savedSpread), false);
 saved.spreadId = spreads[current].dataset.spreadId;
+saved.furthestSpread = Math.max(saved.furthestSpread ?? 0, current);
 writeStorage(storageKey, saved);
+notifyReadingProgress();
 all('[data-next], [data-mobile-next]').forEach(button => button.addEventListener('click', () => showSpread(current + 1)));
 all('[data-previous], [data-mobile-previous]').forEach(button => button.addEventListener('click', () => showSpread(current - 1)));
 const mobileToolbar = query<HTMLElement>('.book-toolbar');

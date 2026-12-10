@@ -32,7 +32,7 @@
 .saga-section-heading {margin-bottom:26px;}
 .saga-section-heading>span {color:var(--highlight);}
 .saga-section-heading h2 {margin:.28em 0 0;font:clamp(2rem,4vw,3.4rem)/1.05 var(--font-display);color:var(--saga-ink);}
-.saga-stories .discovery-grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));}
+.saga-stories .discovery-grid {grid-template-columns:repeat(3,minmax(0,1fr));}
 .saga-songs .songbook {max-width:none;margin:0 0 24px;background:var(--saga-paper);color:var(--saga-ink);}
 .saga-songs .songbook-heading {min-height:104px;padding:12px 22px 12px 102px;}
 .saga-songs .songbook-story-tag {width:52px;height:80px;}
@@ -73,4 +73,6 @@
   .saga-songs .songbook-kicker{font-size:.58rem;}
   .saga-games{padding:24px 0;}
 }
+@media(max-width:900px){.saga-stories .discovery-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:600px){.saga-stories .discovery-grid{grid-template-columns:1fr;}}
 @media(prefers-reduced-motion:reduce){.saga-showcase-glimmer{animation:none}.saga-door,.saga-enter{transition:none}}

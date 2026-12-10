@@ -4,5 +4,5 @@ import DiscoveryHeading from '../../components/DiscoveryHeading.astro';
 import StoryCard from '../../components/StoryCard.astro';
 import { catalog } from '../../lib/catalog';
 ---
-<SiteLayout title="Los cuentos" description="Historias ilustradas para leer y compartir en familia."><DiscoveryHeading eyebrow="ÉRASE UNA VEZ" title="¿Qué leemos hoy?" description="Una aventura empieza con una hoja. Elige la tuya."/><section class="discovery-section"><div class="discovery-grid">{catalog.stories.map(story => <StoryCard story={story}/>)}</div></section></SiteLayout>
+<SiteLayout title="Los cuentos" description="Historias ilustradas para leer y compartir en familia."><DiscoveryHeading eyebrow="ÉRASE UNA VEZ" title="¿Qué leemos hoy?" description="Una aventura empieza con una hoja. Elige la tuya."/><section class="discovery-section"><div class:list={['discovery-grid', catalog.stories.length === 1 && 'discovery-grid--single']}>{catalog.stories.map(story => <StoryCard story={story}/>)}</div></section></SiteLayout>
 <script>import { applySagaFilter } from '../../scripts/saga-filter'; applySagaFilter('.story-card[data-saga]');</script>
