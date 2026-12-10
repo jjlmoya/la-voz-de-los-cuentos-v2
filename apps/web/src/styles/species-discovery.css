@@ -1,12 +1,12 @@
 .illustration-artwork--search { container-type: size; }
-.book-picture .illustration-artwork--search > img { object-fit: contain; }
+.book-picture .illustration-artwork--search > img { object-fit: cover; }
 .species-target-plane {
   position: absolute;
   z-index: 3;
   left: 50%;
   top: 50%;
-  width: min(100cqw, calc(100cqh * var(--species-art-ratio)));
-  height: min(100cqh, calc(100cqw / var(--species-art-ratio)));
+  width: max(100cqw, calc(100cqh * var(--species-art-ratio)));
+  height: max(100cqh, calc(100cqw / var(--species-art-ratio)));
   transform: translate(-50%, -50%);
   pointer-events: none;
 }

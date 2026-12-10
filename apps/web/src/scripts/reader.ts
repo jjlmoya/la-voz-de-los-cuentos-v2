@@ -70,10 +70,10 @@ async function showSpread(index: number, persist = true) {
   if (persist && target === current) return;
   const animate = persist && target !== previous && !matchMedia('(prefers-reduced-motion: reduce)').matches;
   const forward = target > previous;
-  const mobile = matchMedia('(max-width: 600px)').matches;
+  const mobile = matchMedia('(max-width: 850px)').matches;
   let leaf: HTMLElement | null = null;
   let stationary: HTMLElement | null = null;
-  if (animate) {
+  if (animate && !mobile) {
     turning = true;
     prepareIllustrations(target);
     await Promise.all(Array.from(spreads[target].querySelectorAll('img')).map(image => image.decode().catch(() => {})));
@@ -88,23 +88,18 @@ async function showSpread(index: number, persist = true) {
       return copy;
     };
     leaf = document.createElement('div');
-    leaf.className = 'turn-leaf' + (forward ? '' : ' turn-backwards') + (mobile ? ' turn-mobile' : '');
+    leaf.className = 'turn-leaf' + (forward ? '' : ' turn-backwards');
     leaf.setAttribute('aria-hidden', 'true');
     const front = document.createElement('div');
     front.className = 'turn-face turn-front';
     const back = document.createElement('div');
     back.className = 'turn-face turn-reverse';
-    if (mobile) {
-      front.append(clone(spreads[previous]));
-      back.append(clone(spreads[target]));
-    } else {
-      front.append(clone(spreads[previous].querySelector(forward ? '.book-copy' : '.book-picture')!));
-      back.append(clone(spreads[target].querySelector(forward ? '.book-picture' : '.book-copy')!));
-      stationary = clone(spreads[previous].querySelector(forward ? '.book-picture' : '.book-copy')!);
-      stationary.classList.add('turn-stationary');
-      stationary.style.left = forward ? '0' : '50%';
-      book.append(stationary);
-    }
+    front.append(clone(spreads[previous].querySelector(forward ? '.book-copy' : '.book-picture')!));
+    back.append(clone(spreads[target].querySelector(forward ? '.book-picture' : '.book-copy')!));
+    stationary = clone(spreads[previous].querySelector(forward ? '.book-picture' : '.book-copy')!);
+    stationary.classList.add('turn-stationary');
+    stationary.style.left = forward ? '0' : '50%';
+    book.append(stationary);
     leaf.append(front, back);
     book.append(leaf);
     book.dataset.turning = '';
@@ -125,6 +120,22 @@ async function showSpread(index: number, persist = true) {
   all<HTMLButtonElement>('[data-next], [data-mobile-next]').forEach(button => { button.disabled = last; });
   query('[data-book-end]').hidden = !last;
   query('[data-page-announcement]').textContent = last ? 'Última hoja. Fin del cuento.' : 'Hoja ' + (current + 1);
+  query('[data-reading-progress]').textContent = 'Hoja ' + (current + 1) + ' de ' + spreads.length;
+  query('.book-toolbar').style.setProperty('--reading-progress', ((current + 1) / spreads.length * 100) + '%');
+  if (persist && mobile) {
+    book.scrollIntoView({ behavior: 'instant', block: 'start' });
+    if (animate) {
+      turning = true;
+      try {
+        await spreads[current].animate([
+          { opacity: .35, transform: 'translateX(' + (forward ? 16 : -16) + 'px)' },
+          { opacity: 1, transform: 'translateX(0)' },
+        ], { duration: 280, easing: 'ease-out' }).finished;
+      } finally {
+        turning = false;
+      }
+    }
+  }
   if (persist) {
     saved.spreadId = spreads[current].dataset.spreadId;
     saved.furthestSpread = Math.max(saved.furthestSpread ?? 0, current);
