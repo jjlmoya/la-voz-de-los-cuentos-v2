@@ -34,7 +34,7 @@
     },
     {
       "relation": "portada",
-      "id": "finalizador:ilustracion:11-el-banco-y-los-farolillos"
+      "id": "finalizador:ilustracion:saga-el-finalizador"
     },
     {
       "relation": "mundo",
@@ -47,7 +47,7 @@
   ],
   "readerTagline": "Un pueblo donde todo se queda a medias.",
   "presentation": {
-    "hero": "finalizador:ilustracion:11-el-banco-y-los-farolillos",
+    "hero": "finalizador:ilustracion:saga-el-finalizador",
     "world": "finalizador:mundo:principal",
     "invitation": "Hay finales que caben en una mochila. Y otros que empiezan cuando alguien se sienta a escuchar.",
     "description": "Acompaña a Gregorio por Villa a Medias: un pueblo de herramientas inesperadas, vecinos divertidos y pequeñas grandes aventuras."

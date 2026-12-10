@@ -13,14 +13,14 @@ const art = illustration(story.hero);
   <header class="songbook-heading">
     <span class="songbook-story-tag" aria-label={`Cuento ${story.order}`}><span aria-hidden="true">{story.order}</span></span>
     <Image class="songbook-story-portrait" src={art.image} alt="" width={160} height={160} format="webp"/>
-    <div class="songbook-heading-copy"><p class="songbook-kicker">LAS CANCIONES DE ESTE CUENTO</p></div>
+    <div class="songbook-heading-copy"><p class="songbook-kicker">CANCIONES DEL CUENTO</p><h2>{story.title}</h2></div>
     {!inStory && <a href={storyHref(story)} class="songbook-read"><Icon name="book" size={24}/><span>Leer el cuento</span></a>}
   </header>
   <div class="songbook-videos">{songs.map(song => {
     const ref = song.references.find(ref => ref.relation === 'videoclip');
     const video = ref ? catalog.get(ref.id) : null;
     const youtube = video?.youtube?.url ?? video?.youtube?.previewUrl;
-    const title = song.songwriting?.title ?? song.title;
+    const title = song.format === 'cancion-narrativa' ? song.title : song.songwriting?.title ?? song.title;
     const embed = youtube ? `https://www.youtube-nocookie.com/embed/${new URL(youtube).searchParams.get('v')}?rel=0` : null;
     return <article class="songbook-video-card">
       <header class="songbook-song-title"><div><p class="songbook-kicker">{song.format === 'cancion-narrativa' ? 'EL CUENTO CANTADO' : 'LA CANCIÓN DE NORA'}</p><h3>{title}</h3></div></header>

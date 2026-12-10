@@ -5,3 +5,4 @@ import CharacterCard from '../../components/CharacterCard.astro';
 import { catalog } from '../../lib/catalog';
 ---
 <SiteLayout title="Los personajes" description="Conoce a los habitantes de nuestros cuentos y descubre sus aventuras."><DiscoveryHeading eyebrow="CARAS CON UNA HISTORIA" title="Qué bien encontrarte" description="Cada uno tiene algo que contar. ¿A quién te apetece conocer?"/><section class="discovery-section"><div class="character-grid individual-characters">{catalog.entities.filter(entity => entity.kind === 'personaje').map(character => <CharacterCard character={character}/>)}</div></section></SiteLayout>
+<script>import { applySagaFilter } from '../../scripts/saga-filter'; applySagaFilter('.character-card[data-saga]');</script>

@@ -1,10 +1,12 @@
 ---
 import { Image } from 'astro:assets';
 import { illustration } from '../lib/catalog';
+import { sagaOf } from '../lib/discovery';
 const { character } = Astro.props;
 const portrait = illustration(character.facePortrait);
+const saga = sagaOf(character);
 ---
-<a class="character-card" href={`/personajes/${character.slug}/`}>
+<a class="character-card" data-saga={saga.slug} href={`/personajes/${character.slug}/`}>
   <div class="individual-portrait"><Image src={portrait.image} alt={portrait.entity.alt} widths={[192, 384, 576]} sizes="(max-width: 600px) 96px, 190px" format="webp" loading="lazy" /></div>
   <div class="character-card-copy"><span class="character-role">{character.tagline}</span><h3>{character.title}</h3><p>{character.readerDescription}</p><span class="character-link">Conoce a {character.title}</span></div>
 </a>

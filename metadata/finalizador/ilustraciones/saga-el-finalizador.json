@@ -1,0 +1,16 @@
+{
+  "id": "finalizador:ilustracion:saga-el-finalizador",
+  "kind": "ilustracion",
+  "title": "El camino de las cosas pendientes",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/finalizador/imagenes/sagas/el-finalizador.webp",
+  "alt": "Gregorio camina por Pendaria: el paisaje de colores queda atrás y, hacia delante, el mundo aparece como un dibujo todavía por terminar.",
+  "references": [
+    { "relation": "saga", "id": "finalizador:saga" },
+    { "relation": "personaje", "id": "finalizador:personaje:gregorio" },
+    { "relation": "mundo", "id": "finalizador:mundo:principal" },
+    { "relation": "estilo", "id": "finalizador:estilo:principal" }
+  ]
+}

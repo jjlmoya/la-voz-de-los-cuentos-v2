@@ -170,6 +170,7 @@
   scrollbar-color: #b49a74 transparent;
 }
 .bestiary-index li { display: grid; justify-items: center; }
+.bestiary-index-group.saga-filter-hidden, .bestiary-index li.saga-filter-hidden { display: none; }
 .bestiary-no-match { grid-column: 1 / -1; }
 .bestiary-index a {
   --sticker-angle: -4deg;

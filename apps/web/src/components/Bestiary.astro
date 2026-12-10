@@ -8,6 +8,11 @@ import '../styles/bestiary.css';
 
 const { world, selectedSpecies } = Astro.props;
 const entries = (world ? [world] : bestiaryWorlds).flatMap(item => speciesInWorld(item.id));
+const sagasForSpecies = entry => [...new Set(entry.sightings.map(sighting => {
+  const story = catalog.get(sighting.story);
+  const saga = story.references.find(reference => reference.relation === 'saga');
+  return saga ? catalog.get(saga.id).slug : undefined;
+}).filter(Boolean))];
 const specimen = selectedSpecies;
 const categories = [
   { id: 'fauna', title: 'Fauna' },
@@ -39,7 +44,7 @@ const appearances = [...storyIds].map(id => catalog.get(id));
           const species = entries.filter(entry => entry.category === group.id);
           return species.length > 0 && <section class="bestiary-index-group" data-category={group.id} aria-labelledby={`bestiary-index-${group.id}`}>
           <h2 id={`bestiary-index-${group.id}`}>{group.title}</h2>
-          <ul>{species.map(entry => <li data-species-name={entry.title} data-sticker-species={entry.id} data-discovered="false">
+          <ul>{species.map(entry => <li data-species-name={entry.title} data-sticker-species={entry.id} data-sagas={sagasForSpecies(entry).join(' ')} data-discovered="false">
             <a href={bestiaryHref(speciesWorld(entry), entry)} aria-label="Especie por descubrir"
               aria-current={entry.id === specimen?.id ? 'page' : undefined}>
               <Image src={catalogAsset(entry.file)} alt="" width={144} height={144} fit="contain" format="webp" loading="lazy" />
@@ -120,6 +125,15 @@ const appearances = [...storyIds].map(id => catalog.get(id));
     }
   }
   showDiscoveries();
+  const sagaFilter = new URLSearchParams(location.search).get('saga');
+  if (sagaFilter) {
+    for (const sticker of document.querySelectorAll<HTMLElement>('[data-sticker-species][data-sagas]')) {
+      sticker.classList.toggle('saga-filter-hidden', !sticker.dataset.sagas?.split(' ').includes(sagaFilter));
+    }
+    for (const group of document.querySelectorAll<HTMLElement>('.bestiary-index-group')) {
+      group.classList.toggle('saga-filter-hidden', !group.querySelector('[data-sticker-species]:not(.saga-filter-hidden)'));
+    }
+  }
   window.addEventListener('pageshow', showDiscoveries);
   window.addEventListener('storage', showDiscoveries);
 
