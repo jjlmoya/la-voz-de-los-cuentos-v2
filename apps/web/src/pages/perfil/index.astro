@@ -1,0 +1,82 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { Image, getImage } from 'astro:assets';
+import dayLibrary from '../../theme/imagenes/biblioteca-diurna.png';
+import StoryCard from '../../components/StoryCard.astro';
+import InventoryContents from '../../components/InventoryContents.astro';
+import BackpackMark from '../../components/BackpackMark.astro';
+import Icon from '../../components/Icon.astro';
+import FireflyMark from '../../components/FireflyMark.astro';
+import { catalog, illustration, catalogAsset } from '../../lib/catalog';
+import { bestiaryHref, bestiaryWorlds, speciesInWorld } from '../../lib/bestiary';
+import { sagas, sagaOf, sagaHref } from '../../lib/discovery';
+import '../../styles/profile-journal.css';
+const tabs = [{ id: 'lecturas', label: 'Cuentos', icon: 'book' }, { id: 'bestiarios', label: 'Bestiarios', icon: 'leaf' }, { id: 'inventario', label: 'Inventario', icon: 'backpack' }];
+const dayBackdrop = await getImage({ src: dayLibrary, width: 1920, format: 'webp', quality: 85 });
+---
+<SiteLayout title="Mi perfil" description="Tus cuentos por saga, tus bestiarios por mundo y los objetos de tu mochila.">
+ <div class="profile-sanctuary" style={`--journal-day-backdrop: url('${dayBackdrop.src}')`}>
+  <div class="journal-motes" aria-hidden="true">{Array.from({ length: 12 }, (_, index) => <i style={`--mote-index:${index};--mote-left:${8 + (index * 37) % 87}%;--mote-top:${5 + (index * 23) % 80}%`}></i>)}</div>
+  <section class="reader-profile" aria-labelledby="profile-title">
+    <header class="profile-intro">
+      <span class="profile-emblem" aria-hidden="true"><FireflyMark size={78}/></span>
+      <div><p class="eyebrow">EL CUADERNO DE</p><h1 id="profile-title" data-reader-name data-reader-page-title>Mi perfil</h1><p class="profile-greeting" data-profile-name>Tu aventura continúa aquí.</p></div>
+      <details class="profile-name-editor"><summary data-profile-edit-label>Elegir mi nombre</summary><form data-profile-form><label for="reader-name">¿Cómo te llamas?</label><div><input id="reader-name" name="name" maxlength="32" autocomplete="nickname" placeholder="Tu nombre"/><button type="submit">Guardar</button></div><p data-profile-name-status role="status"></p></form></details>
+    </header>
+    <p class="sr-only" data-profile-status role="status"></p>
+    <div class="profile-layout">
+      <aside class="journal-left-leaf">
+        <div class="journal-bookplate"><span>CUADERNO DE VIAJE</span><p>Tu aventura,<br/>hoja a hoja.</p><svg viewBox="0 0 160 32" aria-hidden="true"><path d="M8 16h48m48 0h48M63 16l17-10 17 10-17 10-17-10Z" fill="none" stroke="currentColor"/><circle cx="80" cy="16" r="3" fill="currentColor"/></svg><small>Hay historias que se quedan contigo.</small></div>
+        <nav class="profile-tabs" aria-label="Secciones de tu perfil" role="tablist" aria-orientation="vertical">
+          {tabs.map((tab, index) => <button id={`profile-tab-${tab.id}`} data-profile-tab={tab.id} role="tab" aria-selected={index === 0 ? 'true' : 'false'} aria-controls={`profile-panel-${tab.id}`} tabindex={index === 0 ? 0 : -1}><span class="journal-tab-number" aria-hidden="true">0{index + 1}</span>{tab.icon === 'backpack' ? <BackpackMark size={24}/> : <Icon name={tab.icon} size={22}/>}<span>{tab.label}</span></button>)}
+        </nav>
+        <div class="profile-summary" aria-label="Tu aventura hasta ahora">
+          <p><strong data-profile-finished>0</strong><span data-profile-reading-label>cuentos leídos</span></p>
+          <p><strong data-profile-bestiaries>0</strong><span data-profile-bestiary-label>bestiarios completos</span></p>
+          <p><strong data-inventory-count>0</strong><span><span data-inventory-unit>objetos</span> en tu mochila</span></p>
+        </div>
+        <div class="journal-owner-mark" aria-hidden="true"><FireflyMark size={35}/><span>La Voz de los Cuentos</span></div>
+      </aside>
+      <div class="profile-panels">
+        <section id="profile-panel-lecturas" data-profile-panel="lecturas" role="tabpanel" aria-labelledby="profile-tab-lecturas" tabindex="0">
+          <p class="journal-chapter">CAPÍTULO I · LAS HISTORIAS</p><h2>Cada saga, un camino</h2><p class="profile-section-copy">Los cuentos que has leído dejan aquí su huella.</p>
+          <div class="profile-collections">{sagas.map(saga => {
+            const stories = catalog.stories.filter(story => sagaOf(story).id === saga.id);
+            const keys = stories.map(story => `cuentos:libro:${story.id}:${story.version}`);
+            const art = illustration(saga.presentation.hero);
+            return <a class="profile-collection" href={sagaHref(saga)} data-saga-progress={JSON.stringify(keys)}>
+              <div class="journal-collection-art"><Image src={art.image} alt="" widths={[480,800,1200]} sizes="(max-width: 700px) 90vw, 760px" format="webp"/><span class="journal-art-label">UNA SAGA PARA VOLVER</span><h3>{saga.title}</h3><span class="journal-picture-corner" aria-hidden="true"></span></div>
+              <div class="journal-collection-note"><div><span class="journal-note-label">LAS HUELLAS DE TUS LECTURAS</span><p data-collection-count>0 de {stories.length} cuentos leídos</p><span class="journal-collection-enter">Volver a la saga<Icon name="book" size={16}/></span></div><div class="journal-progress-seal"><strong class="profile-collection-percent" data-collection-percent>0 %</strong><span>LEÍDO</span></div></div>
+              <progress max={stories.length || 1} value="0" aria-label={`Cuentos leídos de ${saga.title}`} data-collection-progress></progress>
+            </a>;
+          })}</div>
+          <h3 class="profile-reading-heading" data-profile-reading-heading hidden>Vuelve a tus cuentos</h3>
+          <div class="profile-stories">{catalog.stories.map(story => <div data-profile-story hidden><StoryCard story={story}/></div>)}</div>
+          <div class="profile-empty" data-profile-reading-empty><Icon name="book" size={42}/><h3>Una aventura te espera</h3><p>Cuando empieces un cuento, lo encontrarás aquí.</p><a class="profile-action" href="/cuentos/">Elegir un cuento</a></div>
+        </section>
+        <section id="profile-panel-bestiarios" data-profile-panel="bestiarios" role="tabpanel" aria-labelledby="profile-tab-bestiarios" tabindex="0" hidden>
+          <p class="journal-chapter">CAPÍTULO II · CON ALMENDRA</p><h2>Un mundo en cada página</h2><p class="profile-section-copy">Cada especie encontrada completa un poquito más su bestiario.</p>
+          <div class="profile-collections">{bestiaryWorlds.map(world => {
+            const ids = speciesInWorld(world.id).map(species => species.id);
+            const map = catalog.get(world.map);
+            const art = illustration(map.artwork);
+            return <a class="profile-collection" href={bestiaryHref(world)} data-bestiary-progress={JSON.stringify(ids)}>
+              <div class="journal-collection-art"><Image src={art.image} alt="" widths={[480,800,1200]} sizes="(max-width: 700px) 90vw, 760px" format="webp"/><span class="journal-art-label">EL BESTIARIO DE UN MUNDO</span><h3>{world.title}</h3><span class="journal-picture-corner" aria-hidden="true"></span></div>
+              <div class="journal-specimens" aria-hidden="true">{speciesInWorld(world.id).slice(0,5).map(species => <span class="journal-specimen" data-journal-species={species.id}><Image src={catalogAsset(species.file)} alt="" width={90} height={80} fit="contain" format="webp"/></span>)}</div>
+              <div class="journal-collection-note"><div><span class="journal-note-label">ANOTADO CON ALMENDRA</span><p data-collection-count>0 de {ids.length} especies encontradas</p><span class="journal-collection-enter">Abrir el bestiario<Icon name="leaf" size={16}/></span></div><div class="journal-progress-seal"><strong class="profile-collection-percent" data-collection-percent>0 %</strong><span>EXPLORADO</span></div></div>
+              <progress max={ids.length || 1} value="0" aria-label={`Bestiario de ${world.title}`} data-collection-progress></progress>
+            </a>;
+          })}</div>
+        </section>
+        <section id="profile-panel-inventario" data-profile-panel="inventario" role="tabpanel" aria-labelledby="profile-tab-inventario" tabindex="0" hidden>
+          <p class="journal-chapter">CAPÍTULO III · EL EQUIPAJE</p><h2>Lo que viaja contigo</h2><p class="profile-section-copy">Pequeños objetos. Historias que todavía no han terminado.</p><InventoryContents id="profile"/>
+        </section>
+        <div class="journal-page-signature" aria-hidden="true"><span>La aventura sigue al pasar la hoja</span><span data-journal-page-number>I</span></div>
+      </div>
+    </div>
+    <p class="profile-local-note">Tu nombre, tus lecturas y tus hallazgos se guardan en este dispositivo.</p>
+    <noscript><p>Activa JavaScript para consultar tu progreso y tu mochila.</p></noscript>
+  </section>
+ </div>
+</SiteLayout>
+<script src="../../scripts/reader-profile.ts"></script>

@@ -1,0 +1,13 @@
+---
+import BackpackMark from './BackpackMark.astro';
+import InventoryContents from './InventoryContents.astro';
+import Icon from './Icon.astro';
+---
+<button class="backpack-toggle" data-backpack-toggle popovertarget="reader-backpack" aria-haspopup="dialog" aria-expanded="false" aria-controls="reader-backpack" aria-label="Abrir tu mochila, 0 objetos" hidden>
+  <BackpackMark size={46}/><span class="backpack-count" data-inventory-count aria-hidden="true">0</span><span class="backpack-tooltip" aria-hidden="true">Tu mochila</span>
+</button>
+<section id="reader-backpack" class="backpack-panel" popover="auto" role="dialog" aria-labelledby="backpack-heading" tabindex="-1">
+  <header class="backpack-heading"><h2 id="backpack-heading">Tu mochila</h2><span class="backpack-total"><span data-inventory-count>0</span> <span data-inventory-unit>objetos</span></span><button class="backpack-close" popovertarget="reader-backpack" popovertargetaction="hide" aria-label="Cerrar la mochila"><Icon name="close"/></button></header>
+  <InventoryContents/>
+  <a class="backpack-profile-link" href="/perfil/#inventario"><span data-reader-profile-link>Ver mi perfil</span><Icon name="book" size={17}/></a>
+</section>

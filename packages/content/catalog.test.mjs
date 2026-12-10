@@ -22,13 +22,18 @@ test('un juego no puede usar una ficha de personaje como ilustración de portada
 });
 
 function secondSaga() {
-  const entities = JSON.parse(JSON.stringify(source.entities).replaceAll('finalizador:', 'segunda:'));
+  const ids = new Map(source.entities.map(entity => [entity.id, entity.id.startsWith('finalizador:')
+    ? entity.id.replace('finalizador:', 'segunda:')
+    : `segunda:${entity.id}`]));
+  const entities = JSON.parse(JSON.stringify(source.entities), (_key, value) => typeof value === 'string' ? ids.get(value) ?? value : value);
   for (const entity of entities) if (entity.slug) entity.slug = `segunda-${entity.slug}`;
   return entities;
 }
 
 test('dos sagas comparten catálogo conservando mundos, reparto y rutas independientes', () => {
-  const entities = [...copy(), ...secondSaga()];
+  const groups = [copy(), secondSaga()];
+  const identities = groups.map(entities => new Set(entities.map(entity => entity.id)));
+  const entities = groups.flat();
   const catalog = createCatalog(entities);
   assert.equal(catalog.stories.length, 2);
   for (const story of catalog.stories) {
@@ -36,7 +41,8 @@ test('dos sagas comparten catálogo conservando mundos, reparto y rutas independ
     assert.ok(story.cast.every(id => id.startsWith(prefix)));
     assert.ok(story.world.startsWith(prefix));
     assert.equal(catalog.get(story.setting).world, story.world);
-    assert.ok(catalog.related(story.id).every(link => link.entity.id.startsWith(prefix)));
+    const ownIdentities = identities.find(ids => ids.has(story.id));
+    assert.ok(catalog.related(story.id).every(link => ownIdentities.has(link.entity.id)));
   }
 });
 

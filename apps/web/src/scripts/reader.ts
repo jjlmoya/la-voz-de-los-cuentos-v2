@@ -189,7 +189,7 @@ query('[data-restart]').addEventListener('click', async () => {
 });
 const settings = query<HTMLDialogElement>('[data-settings-dialog]');
 document.addEventListener('keydown', event => {
-  if (settings.open || event.altKey || event.ctrlKey || event.metaKey || (event.target as HTMLElement)?.closest('input,textarea,select')) return;
+  if (settings.open || document.querySelector('#reader-backpack:popover-open') || event.altKey || event.ctrlKey || event.metaKey || (event.target as HTMLElement)?.closest('input,textarea,select')) return;
   if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
     event.preventDefault();
     showSpread(current + (event.key === 'ArrowRight' ? 1 : -1));

@@ -1,0 +1,24 @@
+---
+import Icon from './Icon.astro';
+import BackpackMark from './BackpackMark.astro';
+const { id = 'backpack' } = Astro.props;
+---
+<div class="inventory-contents" data-inventory>
+  <div class="inventory-filters" data-inventory-filters hidden>
+    <label class="inventory-search"><Icon name="search" size={18}/><span class="sr-only">Buscar un objeto</span><input type="search" placeholder="Buscar un objeto…" data-inventory-search /></label>
+    <label><span class="sr-only">Filtrar objetos por mundo</span><select data-inventory-world><option value="">Todos los mundos</option></select></label>
+  </div>
+  <div class="inventory-grid" data-inventory-grid role="group" aria-label="Objetos de tu mochila"></div>
+  <div class="inventory-empty" data-inventory-empty>
+    <span class="inventory-empty-mark"><BackpackMark size={72}/></span>
+    <h3>Tu mochila está lista</h3>
+    <p>Aquí guardarás los objetos que encuentres en tus aventuras.</p>
+    <a class="profile-text-link" href="/cuentos/">Explorar los cuentos</a>
+  </div>
+  <p class="inventory-no-match" data-inventory-no-match hidden role="status">No hay objetos con esos filtros.</p>
+  <article class="inventory-detail" data-inventory-detail hidden aria-labelledby={`${id}-item-title`}>
+    <div><h3 id={`${id}-item-title`} data-inventory-title></h3><p data-inventory-description></p><p class="inventory-origin" data-inventory-origin></p></div>
+    <a class="profile-text-link" data-inventory-source hidden>Ver cuento</a>
+  </article>
+  <p class="sr-only" data-inventory-status role="status" aria-live="polite"></p>
+</div>
