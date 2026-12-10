@@ -4,12 +4,14 @@ import Icon from '../components/Icon.astro';
 import BrandMark from '../components/BrandMark.astro';
 import FireflyMark from '../components/FireflyMark.astro';
 import ReaderBackpack from '../components/ReaderBackpack.astro';
+import MobileNavigation from '../components/MobileNavigation.astro';
 import brandEmblem from '../../../../metadata/identidad/imagenes/emblema-voz-principal.webp';
 import readingRoom from '../theme/imagenes/biblioteca-nocturna.webp';
 import '../styles/book.css';
 import '../theme/tokens.css';
 import '../styles/discovery.css';
 import '../styles/reader-profile.css';
+import '../styles/site-navigation.css';
 
 const { title, description, story, backHref = '/', immersive = false } = Astro.props;
 const backdrop = await getImage({ src: readingRoom, width: 1920, format: 'webp', quality: 85 });
@@ -49,6 +51,7 @@ const links = [{ href: '/', label: 'Inicio' }, { href: '/cuentos/', label: 'Cuen
       </details>
       <a class="profile-link" href="/perfil/" aria-current={path.startsWith('/perfil/') ? 'page' : undefined}><span class="profile-link-avatar" aria-hidden="true"><FireflyMark size={30}/></span><span data-reader-name>Mi perfil</span></a>
       {story && <button class="save-button" data-save aria-pressed="false"><Icon name="bookmark" size={18} /><span data-save-label>Guardar</span></button>}
+      <MobileNavigation links={links} path={path} story={story}/>
     </header>}
     <main id="contenido"><slot /></main>
     {!immersive && <footer class="site-footer"><a href="/" class="footer-brand"><BrandMark/><span class="footer-wordmark">La Voz de los Cuentos</span></a><p>Historias para crecer. Mundos para volver.</p></footer>}

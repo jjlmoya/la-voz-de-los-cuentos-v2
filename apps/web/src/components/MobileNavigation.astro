@@ -1,0 +1,17 @@
+---
+import Icon from './Icon.astro';
+const { links, path, story } = Astro.props;
+---
+<button class="mobile-menu-toggle" data-mobile-menu-toggle aria-label="Abrir navegación" aria-haspopup="dialog" aria-controls="mobile-site-menu" aria-expanded="false"><svg class="mobile-menu-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button>
+<dialog id="mobile-site-menu" class="mobile-site-panel" aria-labelledby="mobile-menu-title">
+  <span class="mobile-sheet-handle" aria-hidden="true"></span>
+  <header class="mobile-menu-heading"><h2 id="mobile-menu-title">Explorar</h2><button data-mobile-menu-close aria-label="Cerrar navegación" autofocus><Icon name="close" size={23}/></button></header>
+  <div class="mobile-menu-content">
+  <nav class="mobile-menu-links" aria-label="Navegación móvil">{links.map(link => <a href={link.href} aria-current={(link.href === '/' ? path === '/' : path.startsWith(link.href)) ? 'page' : undefined}>{link.label}</a>)}</nav>
+  <div class="mobile-menu-themes" role="group" aria-label="Colores de toda la web">
+    <div><button data-theme-choice="light" aria-label="Blanco: luz de día" aria-pressed="true"><Icon name="sun" size={23}/><span>Día</span></button><button data-theme-choice="warm" aria-label="Sepia: papel cálido" aria-pressed="false"><Icon name="book" size={23}/><span>Papel</span></button><button data-theme-choice="dark" aria-label="Oscuro: noche" aria-pressed="false"><Icon name="moon" size={23}/><span>Noche</span></button></div>
+  </div>
+  {story && <button class="mobile-menu-save" data-save aria-pressed="false"><Icon name="bookmark" size={20}/><span data-save-label>Guardar</span><span class="mobile-save-context">este cuento</span></button>}
+  </div>
+</dialog>
+<script src="../scripts/mobile-navigation.ts"></script>

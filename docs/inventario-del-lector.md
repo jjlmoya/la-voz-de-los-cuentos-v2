@@ -6,6 +6,8 @@ El nombre guardado sustituye a «Mi perfil» en la cabecera, el título del perf
 
 El perfil se presenta como un cuaderno ilustrado. Los temas usan materiales y luz diferentes: biblioteca diurna y páginas claras en Día, pergamino y tonos ámbar en Papel, biblioteca nocturna y páginas azul oscuro en Noche. El arte diurno está en `apps/web/src/theme/imagenes/biblioteca-diurna.png`; el nocturno reutiliza el recurso existente de la biblioteca. Las animaciones decorativas respetan la preferencia de movimiento reducido.
 
+Hasta 1100 píxeles, la cabecera se reduce al logo, el acceso al perfil y un icono de navegación sin texto visible. Abre un bottom sheet con un diálogo modal nativo: el foco queda dentro, el contenido de fondo queda inerte y se bloquea su desplazamiento. Reúne la navegación, los temas y, durante la lectura, la opción de guardar el cuento. Se cierra al elegir una acción, pulsar Escape, tocar fuera o cambiar al tamaño de escritorio; al cerrar en móvil, el foco vuelve al icono. La animación respeta movimiento reducido.
+
 La mochila está disponible en las páginas con navegación general y durante la lectura, incluido el modo de concentración. En las vistas inmersivas de mapas se conserva la interfaz propia del mapa. Se abre como un popover sin navegar, con búsqueda, filtros por mundo y detalle del objeto seleccionado. El mismo componente muestra el inventario dentro del perfil.
 
 Los objetos se guardan en `cuentos:inventario:v1`. No hay objetos de demostración ni mecánica de uso. Cuando un contenido real permita recoger un objeto, puede llamar a `collectInventoryItem` de `apps/web/src/lib/reader-inventory.ts`:

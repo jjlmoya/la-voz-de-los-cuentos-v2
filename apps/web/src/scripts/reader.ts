@@ -189,7 +189,7 @@ query('[data-restart]').addEventListener('click', async () => {
 });
 const settings = query<HTMLDialogElement>('[data-settings-dialog]');
 document.addEventListener('keydown', event => {
-  if (settings.open || document.querySelector('#reader-backpack:popover-open') || event.altKey || event.ctrlKey || event.metaKey || (event.target as HTMLElement)?.closest('input,textarea,select')) return;
+  if (settings.open || document.querySelector('#reader-backpack:popover-open, #mobile-site-menu[open]') || event.altKey || event.ctrlKey || event.metaKey || (event.target as HTMLElement)?.closest('input,textarea,select')) return;
   if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
     event.preventDefault();
     showSpread(current + (event.key === 'ArrowRight' ? 1 : -1));
@@ -207,7 +207,7 @@ book.addEventListener('touchend', event => {
 }, { passive: true });
 function renderSaved() {
   all('[data-save]').forEach(button => button.setAttribute('aria-pressed', String(Boolean(saved.saved))));
-  query('[data-save-label]').textContent = saved.saved ? 'Guardado' : 'Guardar';
+  all('[data-save-label]').forEach(label => { label.textContent = saved.saved ? 'Guardado' : 'Guardar'; });
   const readBadge = document.querySelector<HTMLElement>('[data-read-badge]');
   if (readBadge) readBadge.hidden = !saved.finished;
 }
