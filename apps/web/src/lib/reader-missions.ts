@@ -1,0 +1,92 @@
+export type MissionCompletion = { type: 'story-ending' } | { type: 'item-delivered'; itemId: string };
+
+export type StoryMissionDefinition = {
+  id: string;
+  storyId: string;
+  title: string;
+  description: string;
+  completion: MissionCompletion;
+};
+
+export type StoryMission = StoryMissionDefinition & {
+  href: string;
+  status: 'active' | 'completed';
+  startedAt: number;
+  completedAt?: number;
+};
+
+export type StartedStory = {
+  storyId: string;
+  title: string;
+  href: string;
+  startedAt: number;
+};
+
+export type StoryMissionState = { deliveredItemIds: string[]; storyFinished: boolean };
+
+const missionsKey = 'cuentos:misiones:v2';
+const storiesKey = 'cuentos:historias-iniciadas:v1';
+
+function readArray<T>(key: string): T[] {
+  try {
+    const value: unknown = JSON.parse(localStorage.getItem(key) ?? '[]');
+    return Array.isArray(value) ? value as T[] : [];
+  } catch { return []; }
+}
+
+function notify() {
+  window.dispatchEvent(new CustomEvent('cuentos:missions-changed'));
+}
+
+export function listStoryMissions() {
+  return readArray<StoryMission>(missionsKey);
+}
+
+export function listStartedStories() {
+  return readArray<StartedStory>(storiesKey);
+}
+
+export function startStory(story: Omit<StartedStory, 'startedAt'>, missions: StoryMissionDefinition[], state: StoryMissionState) {
+  const stories = listStartedStories();
+  if (!stories.some(entry => entry.storyId === story.storyId)) {
+    try {
+      localStorage.setItem(storiesKey, JSON.stringify([...stories, { ...story, startedAt: Date.now() }]));
+      notify();
+    } catch {}
+  }
+
+  const records = listStoryMissions();
+  let changed = false;
+  const updated = [...records];
+  for (const definition of missions) {
+    const existing = updated.find(mission => mission.id === definition.id);
+    const completed = definition.completion.type === 'item-delivered'
+      ? state.deliveredItemIds.includes(definition.completion.itemId)
+      : state.storyFinished || existing?.status === 'completed';
+    if (existing && existing.status === (completed ? 'completed' : 'active')) continue;
+    const now = Date.now();
+    const mission: StoryMission = {
+      ...definition,
+      href: story.href,
+      status: completed ? 'completed' : 'active',
+      startedAt: existing?.startedAt ?? now,
+      ...(completed ? { completedAt: existing?.completedAt ?? now } : {}),
+    };
+    if (existing) updated[updated.indexOf(existing)] = mission;
+    else updated.push(mission);
+    changed = true;
+  }
+  if (changed) {
+    try { localStorage.setItem(missionsKey, JSON.stringify(updated)); notify(); } catch {}
+  }
+}
+
+export function setStoryMissionComplete(id: string, complete: boolean) {
+  const records = listStoryMissions();
+  const existing = records.find(mission => mission.id === id);
+  if (!existing || (existing.status === 'completed') === complete) return;
+  const updated = records.map(mission => mission.id === id
+    ? { ...mission, status: complete ? 'completed' as const : 'active' as const, ...(complete ? { completedAt: Date.now() } : { completedAt: undefined }) }
+    : mission);
+  try { localStorage.setItem(missionsKey, JSON.stringify(updated)); notify(); } catch {}
+}

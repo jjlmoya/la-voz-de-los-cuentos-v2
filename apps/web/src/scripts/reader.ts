@@ -1,4 +1,7 @@
-type SavedReading = { saved?: boolean; finished?: boolean; spreadId?: string; furthestSpread?: number };
+import { storyPath, initialStorySpread } from '@cuentos/content/adventure';
+import { bindStoryAdventure, type AdventureState, type StoryAdventure } from './story-adventure';
+import { setStoryMissionComplete, startStory, type StoryMissionDefinition } from '../lib/reader-missions';
+type SavedReading = AdventureState & { saved?: boolean; finished?: boolean; spreadId?: string; furthestSpread?: number };
 const query = <T extends HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
 const all = <T extends HTMLElement>(selector: string) => Array.from(document.querySelectorAll<T>(selector));
 function readStorage<T>(key: string, fallback: T): T {
@@ -18,9 +21,49 @@ function saveFontPreference(fontSize: number) {
 const storageKey = 'cuentos:libro:' + document.body.dataset.storyId + ':' + document.body.dataset.storyVersion;
 const saved = readStorage<SavedReading>(storageKey, {});
 const preferences = readStorage<{ theme?: string; font?: number }>('cuentos:preferencias', {});
-const spreads = all<HTMLElement>('[data-spread]');
+const allSpreads = all<HTMLElement>('[data-spread]');
 const book = query('[data-book]');
+const adventure: StoryAdventure | undefined = book.dataset.adventure ? JSON.parse(book.dataset.adventure) : undefined;
+const storyMissions: StoryMissionDefinition[] = book.dataset.missions ? JSON.parse(book.dataset.missions) : [];
+const pages = allSpreads.map(element => ({ id: element.dataset.spreadId!, route: element.dataset.storyRoute, element }));
+let spreads: HTMLElement[] = [];
 let current = 0;
+function refreshPath() {
+  const activeId = spreads[current]?.dataset.spreadId;
+  spreads = storyPath(pages, adventure, saved).map(page => page.element);
+  current = Math.max(0, spreads.findIndex(page => page.dataset.spreadId === activeId));
+  allSpreads.forEach(page => { if (!spreads.includes(page)) { page.hidden = true; delete page.dataset.active; } });
+  spreads.forEach((page, index) => {
+    page.setAttribute('aria-label', `Páginas ${index * 2 + 1} y ${index * 2 + 2}`);
+    page.querySelectorAll<HTMLElement>('.printed-page-number').forEach((number, side) => {
+      number.textContent = String(index * 2 + side + 1);
+      number.setAttribute('aria-label', `Página ${number.textContent}`);
+    });
+  });
+}
+function persistReading() {
+  const spreadId = spreads[current].dataset.spreadId!;
+  startStory({ storyId: book.dataset.storyId!, title: book.dataset.storyTitle ?? 'Cuento', href: location.pathname }, storyMissions, { deliveredItemIds: saved.givenItems ?? [], storyFinished: saved.finished === true });
+  saved.spreadId = spreadId;
+  saved.furthestSpread = Math.max(saved.furthestSpread ?? 0, current);
+  saved.pathSpreadIds = spreads.map(page => page.dataset.spreadId!);
+  const url = new URL(location.href);
+  url.searchParams.set('hoja', spreadId);
+  history.replaceState(history.state, '', url);
+  writeStorage(storageKey, saved);
+  notifyReadingProgress();
+}
+refreshPath();
+const adventureController = bindStoryAdventure(book, saved, {
+  current: () => spreads[current].dataset.spreadId!, persist: persistReading, routeChanged: () => { refreshPath(); void showSpread(current, false); },
+  itemTransferred: (itemId, delivered) => storyMissions.filter(mission => mission.completion.type === 'item-delivered' && mission.completion.itemId === itemId).forEach(mission => setStoryMissionComplete(mission.id, delivered)),
+  message: toast,
+});
+function advance() {
+  if (turning) return;
+  adventureController?.beforeNext();
+  void showSpread(current + 1);
+}
 let turning = false;
 let font = Number.isInteger(preferences.font) ? Math.min(3, Math.max(-1, preferences.font!)) : 0;
 let toastTimer: ReturnType<typeof setTimeout>;
@@ -106,6 +149,7 @@ async function showSpread(index: number, persist = true) {
     book.setAttribute('aria-busy', 'true');
   }
   current = target;
+  book.dispatchEvent(new CustomEvent('cuentos:page-changed'));
   prepareIllustrations(current);
   book.dataset.direction = current < previous ? 'back' : 'forward';
   spreads.forEach((spread, position) => {
@@ -137,10 +181,7 @@ async function showSpread(index: number, persist = true) {
     }
   }
   if (persist) {
-    saved.spreadId = spreads[current].dataset.spreadId;
-    saved.furthestSpread = Math.max(saved.furthestSpread ?? 0, current);
-    writeStorage(storageKey, saved);
-    notifyReadingProgress();
+    persistReading();
   }
   if (leaf) {
     const direction = forward ? -1 : 1;
@@ -161,6 +202,7 @@ async function showSpread(index: number, persist = true) {
   }
   if (last && !saved.finished) {
     saved.finished = true;
+    storyMissions.filter(mission => mission.completion.type === 'story-ending').forEach(mission => setStoryMissionComplete(mission.id, true));
     saved.saved = true;
     writeStorage(storageKey, saved);
     notifyReadingProgress();
@@ -168,14 +210,10 @@ async function showSpread(index: number, persist = true) {
   }
 }
 const requestedSpread = new URLSearchParams(location.search).get('hoja');
-const initialSpread = spreads.findIndex(spread => spread.dataset.spreadId === requestedSpread);
-const savedSpread = spreads.findIndex(spread => spread.dataset.spreadId === saved.spreadId);
-showSpread(initialSpread >= 0 ? initialSpread : Math.max(0, savedSpread), false);
-saved.spreadId = spreads[current].dataset.spreadId;
-saved.furthestSpread = Math.max(saved.furthestSpread ?? 0, current);
-writeStorage(storageKey, saved);
-notifyReadingProgress();
-all('[data-next], [data-mobile-next]').forEach(button => button.addEventListener('click', () => showSpread(current + 1)));
+const initialId = initialStorySpread(pages, adventure, saved, requestedSpread, saved.spreadId);
+showSpread(Math.max(0, spreads.findIndex(spread => spread.dataset.spreadId === initialId)), false);
+persistReading();
+all('[data-next], [data-mobile-next]').forEach(button => button.addEventListener('click', advance));
 all('[data-previous], [data-mobile-previous]').forEach(button => button.addEventListener('click', () => showSpread(current - 1)));
 const mobileToolbar = query<HTMLElement>('.book-toolbar');
 if ('IntersectionObserver' in window) {
@@ -184,7 +222,11 @@ if ('IntersectionObserver' in window) {
   }, { threshold: 0, rootMargin: '0px 0px -80px 0px' }).observe(book);
 }
 query('[data-restart]').addEventListener('click', async () => {
-  await showSpread(0);
+  if (turning) return;
+  adventureController?.restart();
+  refreshPath();
+  await showSpread(0, false);
+  persistReading();
   query('#lectura').scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
 const settings = query<HTMLDialogElement>('[data-settings-dialog]');
@@ -192,7 +234,8 @@ document.addEventListener('keydown', event => {
   if (settings.open || document.querySelector('#reader-backpack:popover-open, #mobile-site-menu[open]') || event.altKey || event.ctrlKey || event.metaKey || (event.target as HTMLElement)?.closest('input,textarea,select')) return;
   if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
     event.preventDefault();
-    showSpread(current + (event.key === 'ArrowRight' ? 1 : -1));
+    if (event.key === 'ArrowRight') advance();
+    else void showSpread(current - 1);
   }
 });
 let touchX = 0, touchY = 0;
@@ -203,7 +246,11 @@ book.addEventListener('touchstart', event => {
 book.addEventListener('touchend', event => {
   const dx = event.changedTouches[0].clientX - touchX;
   const dy = event.changedTouches[0].clientY - touchY;
-  if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.4) showSpread(current + (dx < 0 ? 1 : -1));
+  if ((event.target as HTMLElement)?.closest('button,a,input') || document.querySelector('#reader-backpack:popover-open')) return;
+  if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+    if (dx < 0) advance();
+    else void showSpread(current - 1);
+  }
 }, { passive: true });
 function renderSaved() {
   all('[data-save]').forEach(button => button.setAttribute('aria-pressed', String(Boolean(saved.saved))));

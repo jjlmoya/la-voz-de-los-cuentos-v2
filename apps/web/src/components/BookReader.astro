@@ -1,16 +1,22 @@
 ---
 import { Image } from 'astro:assets';
 import { paginateStory } from '@cuentos/content';
-import { illustration } from '../lib/catalog';
+import { illustration, catalog } from '../lib/catalog';
 import Icon from './Icon.astro';
 import IllustrationEffects from './IllustrationEffects.astro';
 import BookCompletion from './BookCompletion.astro';
 import SpeciesDiscovery from './SpeciesDiscovery.astro';
+import StoryObjects from './StoryObjects.astro';
+import StoryObjectSpeech from './StoryObjectSpeech.astro';
 import { speciesTargetsBySpread } from '../lib/bestiary';
+import '../styles/story-adventure.css';
 
 const { story } = Astro.props;
 const spreads = paginateStory(story);
 const speciesTargets = speciesTargetsBySpread(story);
+const adventure = story.book.adventure;
+const missions = (story.book.missions ?? []).map(mission => ({ ...mission, id: `${story.id}:${mission.id}`, storyId: story.id }));
+const endings = new Set(adventure ? adventure.routes.map(route => route.ending) : [spreads.at(-1).id]);
 ---
 <section class="reading-area" id="lectura" aria-label="Libro ilustrado">
   <div class="reader-column">
@@ -22,29 +28,35 @@ const speciesTargets = speciesTargetsBySpread(story);
       </div>
       <div class="tools-right"><button class="quiet-button" data-focus aria-pressed="false" aria-label="Ver solo el libro"><Icon name="focus" size={18} /></button><button class="quiet-button" data-settings aria-haspopup="dialog" aria-label="Ajustar letra y luz"><span class="type-icon">Aa</span></button></div>
     </div>
-    <div class="storybook" data-book tabindex="0" aria-label={`${story.title}, libro ilustrado`}>
+    <div class="storybook" data-book data-adventure={adventure ? JSON.stringify(adventure) : undefined} data-missions={JSON.stringify(missions)} data-story-id={story.id} data-story-title={story.title} data-world-title={catalog.get(story.world).title} tabindex="0" aria-label={`${story.title}, libro ilustrado`}>
       {spreads.map((spread, index) => {
         const art = illustration(spread.illustration);
         const sound = art.entity.layers?.find(layer => layer.type === 'onomatopoeia');
+        const music = art.entity.layers?.find(layer => layer.type === 'music');
         const laughter = art.entity.layers?.find(layer => layer.type === 'laugh');
         const targets = speciesTargets.get(spread.id);
-        return <article class="book-spread" data-spread={index} data-spread-id={spread.id} data-active={index === 0 ? '' : undefined} aria-label={`Páginas ${index * 2 + 1} y ${index * 2 + 2}`}>
-          <figure class="book-picture" data-motion={sound?.sceneMotion} style={`--art-ratio:${art.image.width} / ${art.image.height};${sound?.origin ? `--sound-origin-x:${sound.origin.left * 100}%;--sound-origin-y:${sound.origin.top * 100}%;` : ''}`}>
+        const objects = adventure?.items.filter(item => item.foundOn === spread.id) ?? [];
+        const requests = adventure?.items.filter(item => item.giveOn === spread.id) ?? [];
+        return <article class="book-spread" data-spread={index} data-spread-id={spread.id} data-story-route={spread.route} data-active={index === 0 ? '' : undefined} aria-label={`Páginas ${index * 2 + 1} y ${index * 2 + 2}`}>
+          <figure class="book-picture" data-motion={sound?.sceneMotion} data-motion-pattern={sound?.sceneMotionPattern} style={`--art-ratio:${art.image.width} / ${art.image.height};--scene-motion-scale:${sound?.sceneMotionZoom ?? 1.003};--scene-motion-duration:${sound?.sceneMotionDuration ?? 3.6}s;${sound?.sceneFocus || sound?.origin ? `--sound-origin-x:${(sound.sceneFocus ?? sound.origin).left * 100}%;--sound-origin-y:${(sound.sceneFocus ?? sound.origin).top * 100}%;` : ''}`}>
             <div class="illustration-scene" data-laugh={laughter ? '' : undefined} style={laughter ? `--laugh-focus-x:${laughter.position.left * 100}%;--laugh-focus-y:${laughter.position.top * 100}%;` : undefined}>
-            <div class="illustration-zoom" data-zoom={art.entity.layers?.find(layer => layer.type === 'music' && layer.bpm >= 60) ? 'pulse' : undefined} data-music-source-x={art.entity.layers?.find(layer => layer.type === 'music')?.position.left} data-music-source-y={art.entity.layers?.find(layer => layer.type === 'music')?.position.top} style={(() => { const music = art.entity.layers?.find(layer => layer.type === 'music'); const bpm = music?.bpm ?? 0; const focus = music?.position; const zoom = bpm >= 60 ? Math.min(1.13, 1 + (bpm - 40) * .0014) : 1; return `--music-bpm:${bpm};--music-zoom:${zoom};--music-focus-x:${(focus?.left ?? .5) * 100}%;--music-focus-y:${(focus?.top ?? .5) * 100}%;`; })()}>
-            <div class:list={['illustration-artwork', { 'illustration-artwork--search': targets }]}>
+            <div class="illustration-zoom" data-zoom={music?.camera ? 'pulse' : undefined} data-music-source-x={music?.camera ? music.position.left : undefined} data-music-source-y={music?.camera ? music.position.top : undefined} style={music?.camera ? `--music-zoom:${music.camera.zoom};--music-camera-duration:${music.camera.duration}s;--music-focus-x:${music.position.left * 100}%;--music-focus-y:${music.position.top * 100}%;` : undefined}>
+            <div class:list={['illustration-artwork', { 'illustration-artwork--search': targets || objects.length || requests.length }]}>
               <Image src={art.image} alt={art.entity.alt} widths={[480, 720, 1024]} sizes="(max-width: 850px) 100vw, (max-width: 1100px) 45vw, 470px" format="webp" quality={85} loading={index === 0 ? 'eager' : 'lazy'} fetchpriority={index === 0 ? 'high' : undefined} />
               {targets && <SpeciesDiscovery targets={targets} aspectRatio={art.image.width / art.image.height} />}
+              {(objects.length > 0 || requests.length > 0) && <StoryObjects objects={objects} requests={requests} aspectRatio={art.image.width / art.image.height} />}
             </div>
             <IllustrationEffects layers={art.entity.layers} image={art.image.src} sceneId={`spread-${index}`} />
             </div>
             </div>
+            {requests.length > 0 && <StoryObjectSpeech requests={requests} />}
             <span class="picture-corner" aria-hidden="true">✦</span>
             <span class="printed-page-number printed-page-number--art" aria-label={`Página ${index * 2 + 1}`}>{index * 2 + 1}</span>
           </figure>
           <div class="book-copy story-prose"><div class="page-text">
             {spread.blocks.map((block, blockIndex) => <p id={block.id} class:list={['story-line', { dialogue: block.kind === 'dialogue', 'drop-cap': index === 0 && blockIndex === 0, 'sound-word': /^(¡[A-Z]|Clin,)/.test(block.text) }]}>{block.text}</p>)}
-            {index === spreads.length - 1 && <div class="printed-end"><span aria-hidden="true">✦</span><p>Fin</p></div>}
+            {requests.length > 0 && <noscript><p class="story-line">Gregorio volvió al banco de la panadería, encontró el arco y se lo llevó a Nora.</p></noscript>}
+            {endings.has(spread.id) && <div class="printed-end"><span aria-hidden="true">✦</span><p>Fin</p></div>}
           </div><span class="printed-page-number printed-page-number--text" aria-label={`Página ${index * 2 + 2}`}>{index * 2 + 2}</span></div>
         </article>;
       })}
@@ -54,5 +66,6 @@ const speciesTargets = speciesTargetsBySpread(story);
     <p class="sr-only" aria-live="polite" data-page-announcement></p>
     <BookCompletion />
     <noscript><style>.book-toolbar,.book-corner{display:none!important}.storybook{display:block}.storybook>.book-spread:not([data-active]){visibility:visible;pointer-events:auto}.book-spread{margin-bottom:24px}</style></noscript>
+    {adventure && <noscript><style set:html={`.storybook > [data-story-route]:not([data-story-route="${adventure.fork.whenGiven}"]){display:none!important}`}/></noscript>}
   </div>
 </section>

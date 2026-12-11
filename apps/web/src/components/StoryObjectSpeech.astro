@@ -1,0 +1,10 @@
+---
+import Icon from './Icon.astro';
+const { requests } = Astro.props;
+---
+{requests.map(item => <div class="story-object-speech" id={`object-message-${item.id}`} data-object-speech={item.id} hidden>
+  <span class="story-object-speaker" aria-hidden="true">Nora</span>
+  <p role="status" data-object-message></p>
+  <button type="button" class="story-object-transfer" data-object-transfer={item.id} hidden></button>
+  <button type="button" data-object-close aria-label="Cerrar el mensaje de Nora"><Icon name="close" size={18}/></button>
+</div>)}

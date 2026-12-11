@@ -16,22 +16,66 @@
     {
       "story": "finalizador:cuento:la-cancion-de-nora",
       "block": "los-intentos-14",
-      "target": { "x": 0.075, "y": 0.574, "width": 0.132, "height": 0.115 }
+      "target": {
+        "x": 0.075,
+        "y": 0.574,
+        "width": 0.132,
+        "height": 0.115
+      }
     },
     {
       "story": "finalizador:cuento:la-cancion-de-nora",
       "block": "escuchar-11",
-      "target": { "x": 0.115, "y": 0.843, "width": 0.124, "height": 0.09 }
+      "target": {
+        "x": 0.115,
+        "y": 0.843,
+        "width": 0.124,
+        "height": 0.09
+      }
     },
     {
       "story": "finalizador:cuento:la-cancion-de-nora",
       "block": "el-final-10",
-      "target": { "x": 0.289, "y": 0.394, "width": 0.092, "height": 0.075 }
+      "target": {
+        "x": 0.289,
+        "y": 0.394,
+        "width": 0.092,
+        "height": 0.075
+      }
+    },
+    {
+      "story": "finalizador:cuento:la-cancion-de-nora",
+      "block": "cancion-de-los-dedos-05",
+      "target": {
+        "x": 0.06,
+        "y": 0.865,
+        "width": 0.12,
+        "height": 0.09
+      }
+    },
+    {
+      "story": "finalizador:cuento:la-cancion-de-nora",
+      "block": "ensayo-sin-arco-05",
+      "target": {
+        "x": 0.13,
+        "y": 0.865,
+        "width": 0.12,
+        "height": 0.09
+      }
     }
   ],
   "references": [
-    { "relation": "mundo", "id": "finalizador:mundo:principal" },
-    { "relation": "lugar", "id": "finalizador:lugar:plaza" },
-    { "relation": "cuento", "id": "finalizador:cuento:la-cancion-de-nora" }
+    {
+      "relation": "mundo",
+      "id": "finalizador:mundo:principal"
+    },
+    {
+      "relation": "lugar",
+      "id": "finalizador:lugar:plaza"
+    },
+    {
+      "relation": "cuento",
+      "id": "finalizador:cuento:la-cancion-de-nora"
+    }
   ]
 }

@@ -284,3 +284,31 @@
 .profile-sanctuary .profile-collection[data-complete='true'] .profile-collection-percent { color:var(--journal-teal); }
 [data-theme='dark'] .profile-sanctuary .journal-specimen:not([data-found='true']) > img { filter:brightness(1.7) sepia(1);opacity:.35; }
 @media print { .profile-sanctuary::before,.profile-sanctuary::after { display:none; } }
+
+.profile-sanctuary .mission-list { display:grid;gap:15px;margin-top:27px; }
+.mission-story-group { display:grid;gap:12px;padding:17px;border:1px solid var(--journal-rule);border-radius:8px;background:color-mix(in srgb,var(--journal-paper) 83%,transparent); }
+.mission-story-heading { display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 3px 4px; }
+.mission-story-heading h3 { margin:0;color:var(--journal-heading);font:1.45rem/1.2 var(--font-display); }
+.mission-story-objectives { display:grid;gap:10px; }
+.mission-entry { position:relative;display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:17px;padding:20px 21px;border:1px solid var(--journal-card-edge);border-left:4px solid #b68b50;border-radius:4px 12px 9px 5px;background:var(--journal-card);box-shadow:0 3px 0 var(--journal-card-under),0 8px 18px #59402712; }
+.mission-entry-mark { display:grid;place-items:center;width:42px;height:42px;border:1px solid #bc9a5860;border-radius:50%;color:var(--journal-seal-ink);font:1rem var(--font-display); }
+.mission-entry-copy { min-width:0; }
+.mission-entry-status { display:block;margin-bottom:5px;color:var(--journal-teal);font:700 .58rem/1.4 var(--font-ui);letter-spacing:.13em;text-transform:uppercase; }
+.mission-entry-copy h3,.mission-entry-copy h4 { margin:0;color:var(--journal-heading);font:1.28rem/1.25 var(--font-display); }
+.mission-entry-copy p { margin:6px 0 0;color:var(--journal-soft);font:.86rem/1.55 var(--font-story); }
+.mission-entry-link { display:inline-flex;justify-content:center;align-items:center;min-height:40px;padding:8px 14px;border:1px solid var(--journal-card-edge);border-radius:3px 12px 4px 10px;color:var(--journal-teal);background:var(--journal-paper);font:700 .75rem var(--font-ui);text-decoration:none; }
+.mission-entry-link:hover { text-decoration:underline;text-underline-offset:4px; }
+.mission-entry.is-complete { border-left-color:#58836e; }
+.mission-entry.is-complete .mission-entry-mark { color:#fff5d5;border-color:#416b58;background:#456b5c; }
+.mission-entry.is-complete .mission-entry-status { color:#4d7b62; }
+.mission-story-note { margin:0;padding:14px;color:var(--journal-soft);border:1px dashed var(--journal-rule);font:italic .86rem/1.55 var(--font-story); }
+.mission-empty { margin:26px 0;padding:34px 20px;text-align:center;border:1px dashed var(--journal-rule);border-radius:7px;background:radial-gradient(ellipse at 50% 35%,var(--journal-soft-glow),transparent 65%); }
+.mission-empty[hidden],.mission-list[hidden] { display:none; }
+.mission-empty > span { display:block;color:var(--journal-ring-fill);font-size:1.8rem; }
+.mission-empty h3 { margin:9px 0;color:var(--journal-heading);font:1.45rem var(--font-display); }
+.mission-empty p { max-width:42ch;margin:0 auto 15px;color:var(--journal-soft);font:.9rem/1.6 var(--font-story); }
+.mission-empty a { color:var(--journal-teal);font:700 .8rem var(--font-ui); }
+[data-theme='dark'] .mission-entry.is-complete .mission-entry-mark { color:#f8e5ad;border-color:#a6c1a8;background:#304f49; }
+.mission-entry-mark svg { width:20px;height:20px; }
+.mission-entry-mark[data-completed='true'] { color:#fff5d5;border-color:#416b58;background:#456b5c; }
+@media (max-width:700px) { .mission-story-group { padding:12px; }.mission-story-heading { align-items:flex-start;flex-direction:column;gap:9px; }.mission-story-heading h3 { font-size:1.2rem; }.mission-entry { grid-template-columns:38px minmax(0,1fr);gap:12px;padding:16px; }.mission-entry-mark { width:36px;height:36px; }.mission-entry-copy h3,.mission-entry-copy h4 { font-size:1.12rem; }.mission-entry-copy p { font-size:.8rem; }.mission-entry-link { grid-column:2;justify-self:start;min-height:36px;padding:6px 12px; } }

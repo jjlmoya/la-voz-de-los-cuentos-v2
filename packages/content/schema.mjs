@@ -12,8 +12,8 @@ const effectPosition = z.object({ left: unit, top: unit, width: z.number().min(.
 const onomatopoeiaPosition = z.object({ left: unit, top: unit, width: z.number().min(.04).max(1) });
 const soundOrigin = z.object({ left: unit, top: unit });
 const illustrationLayer = z.discriminatedUnion('type', [
-  z.object({ type: z.literal('music'), style: z.enum(['incomplete', 'crooked', 'complete', 'quiet']), position: effectPosition, bpm: z.number().int().min(30).max(240).optional() }),
-  z.object({ type: z.literal('onomatopoeia'), text, artwork: text.optional(), position: onomatopoeiaPosition, sceneMotion: z.enum(['squeak', 'impact', 'wobble', 'vibration']).optional(), motion: z.enum(['playful', 'distant']).default('playful'), repeats: z.number().int().min(1).max(8).default(1), rhythm: z.number().min(.2).max(2).default(.7), spacing: z.number().min(0).max(.2).default(.04), rise: z.number().min(0).max(.1).default(.012), origin: soundOrigin.optional() }),
+  z.object({ type: z.literal('music'), style: z.enum(['incomplete', 'crooked', 'complete', 'quiet']), position: effectPosition, bpm: z.number().int().min(30).max(240).optional(), camera: z.object({ zoom: z.number().min(1).max(1.05), duration: z.number().min(6).max(60) }).optional() }),
+  z.object({ type: z.literal('onomatopoeia'), text, artwork: text.optional(), position: onomatopoeiaPosition, sceneMotion: z.enum(['squeak', 'impact', 'wobble', 'vibration']).optional(), sceneMotionPattern: z.enum(['staccato']).optional(), sceneMotionZoom: z.number().min(1).max(1.05).optional(), sceneMotionDuration: z.number().min(.5).max(12).optional(), sceneFocus: soundOrigin.optional(), repeatDirection: z.enum(['path', 'same']).default('path'), motion: z.enum(['playful', 'distant', 'gentle']).default('playful'), repeats: z.number().int().min(1).max(8).default(1), rhythm: z.number().min(.2).max(2).default(.7), loop: z.number().min(1.2).max(12).default(3.2), spacing: z.number().min(0).max(.2).default(.04), rise: z.number().min(0).max(.1).default(.012), origin: soundOrigin.optional() }),
   z.object({ type: z.literal('atmosphere'), style: z.enum(['enchanted', 'gentle']), intensity: z.enum(['soft', 'lively']) }),
   z.object({ type: z.literal('laugh'), character: text, position: effectPosition, repeats: z.number().int().min(1).max(12).default(3), deviation: z.number().min(-4).max(4).default(1.2) }),
 ]);
@@ -63,8 +63,17 @@ export const entitySchema = base.superRefine((entity, context) => {
       book: z.object({
 
         format: z.literal('libro-ilustrado'),
+        missions: z.array(z.object({
+          id: slug, title: text, description: text,
+          completion: z.object({ type: z.enum(['story-ending', 'item-delivered']), itemId: text.optional() }),
+        })).optional(),
 
-        spreads: z.array(z.object({ id: text, illustration: text, blocks: z.array(text).min(1) })).min(1),
+        spreads: z.array(z.object({ id: text, illustration: text, blocks: z.array(text).min(1), route: slug.optional() })).min(1),
+        adventure: z.object({
+          items: z.array(z.object({ id: text, title: text, description: text, image: text.regex(/^\/(?!\/)[^\s\\]+$/), foundOn: text, giveOn: text, recipient: text, position: z.object({ x: unit, y: unit, width: unit, height: unit }), request: z.object({ message: text, received: text, position: z.object({ x: unit, y: unit, width: unit, height: unit }) }) })).min(1),
+          fork: z.object({ spread: text, item: text, whenGiven: slug, otherwise: slug }),
+          routes: z.array(z.object({ id: slug, ending: text, resolution: text })).length(2),
+        }).optional(),
 
       }),
 

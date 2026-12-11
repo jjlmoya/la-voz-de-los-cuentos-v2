@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import { storyPath } from '@cuentos/content/adventure';
 import { readingMinutes } from '@cuentos/content';
 import Icon from './Icon.astro';
 import { illustration } from '../lib/catalog';
@@ -9,24 +10,25 @@ const { story } = Astro.props;
 const art = illustration(story.hero);
 const saga = sagaOf(story);
 const speciesIds = [...new Set([...speciesTargetsBySpread(story).values()].flat().map(({ species }) => species.id))];
+const defaultPath = storyPath(story.book.spreads, story.book.adventure).map(spread => spread.id);
 const spreadIds = story.book.spreads.map(spread => spread.id);
+const missions = story.book.missions ?? [];
+const missionIds = missions.map(mission => `${story.id}:${mission.id}`);
+const missionDefinitions = missions.map(mission => ({ ...mission, id: `${story.id}:${mission.id}`, storyId: story.id }));
 ---
-<article class="discovery-card story-card" data-library-id={story.id} data-saga={saga.slug} data-story-progress data-story-title={story.title} data-reading-key={`cuentos:libro:${story.id}:${story.version}`} data-total-spreads={spreadIds.length} data-spread-ids={spreadIds.join(' ')} data-discovery-ids={speciesIds.join(' ')}>
+<article class="discovery-card story-card" data-library-id={story.id} data-saga={saga.slug} data-story-progress data-story-title={story.title} data-reading-key={`cuentos:libro:${story.id}:${story.version}`} data-mission-ids={missionIds.join(' ')} data-missions={JSON.stringify(missionDefinitions)} data-total-spreads={defaultPath.length} data-default-path={defaultPath.join(' ')} data-spread-ids={spreadIds.join(' ')} data-discovery-ids={speciesIds.join(' ')}>
   <div class="card-art story-card-art">
     <a class="story-card-image-link" href={storyHref(story)} aria-label={`Leer ${story.title}`}>
       <Image src={art.image} alt="" widths={[400, 640, 960]} sizes="(max-width: 700px) 90vw, 420px" format="webp" />
     </a>
     <span class="story-card-time">{readingMinutes(story)} min</span>
-    <span class="story-read-seal" data-story-read hidden aria-hidden="true"><Icon name="star" size={22}/><span>¡Perfecto!</span></span>
+    {missions.length > 0 && <span class="story-mission-seal" data-story-missions hidden role="status" aria-label="Misiones del cuento"><Icon name="mission" size={18}/><span data-story-missions-label>0/{missions.length} misiones</span></span>}
     <div class="story-card-image-actions">
       {speciesIds.length > 0 && <span class="story-discovery-stars" role="img" aria-label={`${speciesIds.length} descubrimientos por encontrar`}>
         <Icon name="star" size={21}/><span data-discovery-count>0</span><span class="story-discovery-total">/{speciesIds.length}</span>
       </span>}
       <a class="story-open" href={storyHref(story)}>Leer</a>
     </div>
-  </div>
-  <div class="story-card-progress" aria-label="Progreso de lectura">
-    <div class="story-progress-track" role="progressbar" aria-label={`Progreso de lectura de ${story.title}`} aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
   </div>
   <div class="card-copy">
     <a class="eyebrow" href={sagaHref(saga)}>{saga.title}</a>

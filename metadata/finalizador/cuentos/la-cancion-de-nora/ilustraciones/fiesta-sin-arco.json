@@ -1,0 +1,47 @@
+{
+  "id": "finalizador:ilustracion:fiesta-sin-arco",
+  "kind": "ilustracion",
+  "title": "Una canción para tres",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/finalizador/cuentos/la-cancion-de-nora/imagenes/fiesta-sin-arco.webp",
+  "alt": "Bajo los farolillos de la plaza Nora termina su canción tocando el violín con los dedos; Gregorio acompaña sobre el banco e Inés aplaude. No hay arco.",
+  "promptBrief": "Bajo los farolillos de la plaza Nora termina su canción tocando el violín con los dedos; Gregorio acompaña sobre el banco e Inés aplaude. No hay arco.",
+  "usedByBlocks": [
+    "fiesta-sin-arco-01",
+    "fiesta-sin-arco-02",
+    "fiesta-sin-arco-03",
+    "fiesta-sin-arco-04",
+    "fiesta-sin-arco-05",
+    "fiesta-sin-arco-06",
+    "fiesta-sin-arco-07"
+  ],
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "finalizador:cuento:la-cancion-de-nora"
+    }
+  ],
+  "layers": [
+    {
+      "type": "music",
+      "style": "complete",
+      "position": {
+        "left": 0.75,
+        "top": 0.65,
+        "width": 0.52
+      },
+      "bpm": 112,
+      "camera": { "zoom": 1.012, "duration": 16 }
+    }
+  ]
+}

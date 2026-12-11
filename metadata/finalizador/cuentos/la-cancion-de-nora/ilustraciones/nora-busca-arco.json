@@ -1,0 +1,32 @@
+{
+  "id": "finalizador:ilustracion:nora-busca-arco",
+  "kind": "ilustracion",
+  "title": "El arco perdido",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/finalizador/cuentos/la-cancion-de-nora/imagenes/nora-busca-arco.webp",
+  "alt": "Nora sostiene el violín sin arco y pregunta a Gregorio, que busca debajo del banco de la plaza.",
+  "promptBrief": "Nora sostiene el violín sin arco y pregunta a Gregorio, que busca debajo del banco de la plaza.",
+  "usedByBlocks": [
+    "el-arco-perdido-01",
+    "el-arco-perdido-02",
+    "el-arco-perdido-03",
+    "el-arco-perdido-04",
+    "el-arco-perdido-05"
+  ],
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "finalizador:cuento:la-cancion-de-nora"
+    }
+  ]
+}

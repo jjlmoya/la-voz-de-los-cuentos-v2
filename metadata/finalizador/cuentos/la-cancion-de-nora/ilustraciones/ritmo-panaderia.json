@@ -1,0 +1,47 @@
+{
+  "id": "finalizador:ilustracion:ritmo-panaderia",
+  "kind": "ilustracion",
+  "title": "Dos cucharas y un compás",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/finalizador/cuentos/la-cancion-de-nora/imagenes/ritmo-panaderia.webp",
+  "alt": "Inés marca el ritmo con dos cucharas de madera en la puerta de su panadería; Gregorio acompaña con el talón y Nora prepara el violín sin arco.",
+  "promptBrief": "Inés marca el ritmo con dos cucharas de madera en la puerta de su panadería; Gregorio acompaña con el talón y Nora prepara el violín sin arco.",
+  "usedByBlocks": [
+    "ritmo-panaderia-01",
+    "ritmo-panaderia-02",
+    "ritmo-panaderia-03",
+    "ritmo-panaderia-04",
+    "ritmo-panaderia-05",
+    "ritmo-panaderia-06",
+    "ritmo-panaderia-07"
+  ],
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "finalizador:cuento:la-cancion-de-nora"
+    }
+  ],
+  "layers": [
+    {
+      "type": "music",
+      "style": "complete",
+      "position": {
+        "left": 0.82,
+        "top": 0.68,
+        "width": 0.45
+      },
+      "bpm": 108,
+      "camera": { "zoom": 1.006, "duration": 12 }
+    }
+  ]
+}

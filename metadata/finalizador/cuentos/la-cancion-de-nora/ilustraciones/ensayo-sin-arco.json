@@ -1,0 +1,62 @@
+{
+  "id": "finalizador:ilustracion:ensayo-sin-arco",
+  "kind": "ilustracion",
+  "title": "La nota que cambió de sitio",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/finalizador/cuentos/la-cancion-de-nora/imagenes/ensayo-sin-arco.webp",
+  "alt": "En la plaza al atardecer Nora toca el violín con los dedos y se ríe de una nota equivocada; Gregorio e Inés detienen un momento su acompañamiento.",
+  "promptBrief": "En la plaza al atardecer Nora toca el violín con los dedos y se ríe de una nota equivocada; Gregorio e Inés detienen un momento su acompañamiento.",
+  "usedByBlocks": [
+    "ensayo-sin-arco-01",
+    "ensayo-sin-arco-02",
+    "ensayo-sin-arco-03",
+    "ensayo-sin-arco-04",
+    "ensayo-sin-arco-05",
+    "ensayo-sin-arco-06",
+    "ensayo-sin-arco-07"
+  ],
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "finalizador:cuento:la-cancion-de-nora"
+    },
+    {
+      "relation": "efecto-visual",
+      "id": "finalizador:ilustracion:onomatopeya-pin-cuerdas"
+    }
+  ],
+  "layers": [
+    {
+      "type": "onomatopoeia",
+      "text": "pin",
+      "artwork": "finalizador:ilustracion:onomatopeya-pin-cuerdas",
+      "sceneMotion": "vibration",
+      "sceneMotionPattern": "staccato",
+      "sceneMotionZoom": 1.006,
+      "sceneMotionDuration": 3.2,
+      "motion": "gentle",
+      "repeats": 2,
+      "repeatDirection": "same",
+      "rhythm": 0.56,
+      "loop": 3.2,
+      "position": {
+        "left": 0.46,
+        "top": 0.72,
+        "width": 0.16
+      },
+      "spacing": 0,
+      "rise": 0,
+      "sceneFocus": { "left": 0.54, "top": 0.72 }
+    }
+  ]
+}

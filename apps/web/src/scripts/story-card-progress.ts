@@ -1,11 +1,4 @@
-type SavedReading = { finished?: boolean; spreadId?: string; furthestSpread?: number };
-
-function savedReading(key: string): SavedReading | null {
-  try {
-    const saved: unknown = JSON.parse(localStorage.getItem(key) ?? 'null');
-    return saved && typeof saved === 'object' && !Array.isArray(saved) ? saved as SavedReading : null;
-  } catch { return null; }
-}
+import { listStoryMissions } from '../lib/reader-missions';
 
 function discovered(id: string) {
   for (const storageName of ['localStorage', 'sessionStorage'] as const) {
@@ -18,23 +11,19 @@ function discovered(id: string) {
 function renderCard(card: HTMLElement) {
   const key = card.dataset.readingKey;
   if (!key) return;
-  const saved = savedReading(key);
-  const spreadIds = (card.dataset.spreadIds ?? '').split(' ').filter(Boolean);
-  const total = Number(card.dataset.totalSpreads) || spreadIds.length;
-  const current = saved?.spreadId ? spreadIds.indexOf(saved.spreadId) : -1;
-  const furthest = Math.max(current, Number.isInteger(saved?.furthestSpread) ? saved!.furthestSpread! : -1);
-  const percent = saved?.finished ? 100 : furthest >= 0 && total > 0 ? Math.min(99, Math.round(((furthest + 1) / total) * 100)) : 0;
-  const state = saved?.finished ? 'leído' : percent > 0 ? 'en marcha' : 'sin empezar';
   const title = card.dataset.storyTitle ?? 'Cuento';
-  card.dataset.readingState = state;
-  const progressBar = card.querySelector<HTMLElement>('.story-progress-track');
-  if (progressBar) {
-    progressBar.setAttribute('aria-valuenow', String(percent));
-    const fill = progressBar.firstElementChild as HTMLElement | null;
-    if (fill) fill.style.width = `${percent}%`;
-  }
-  const seal = card.querySelector<HTMLElement>('[data-story-read]');
-  if (seal) seal.hidden = !saved?.finished;
+  const missionIds = (card.dataset.missionIds ?? '').split(' ').filter(Boolean);
+  const missions = listStoryMissions().filter(mission => missionIds.includes(mission.id));
+  const completedMissions = missions.filter(mission => mission.status === 'completed').length;
+  const missionState = missionIds.length > 0 && completedMissions === missionIds.length ? 'completed' : 'active';
+  const missionLabel = `${completedMissions} de ${missionIds.length} misiones completadas`;
+  if (missionIds.length) card.dataset.missionState = missionState;
+  else delete card.dataset.missionState;
+  const missionBadge = card.querySelector<HTMLElement>('[data-story-missions]');
+  if (missionBadge) missionBadge.hidden = missionIds.length === 0;
+  missionBadge?.setAttribute('aria-label', missionLabel);
+  const missionText = card.querySelector<HTMLElement>('[data-story-missions-label]');
+  if (missionText) missionText.textContent = `${completedMissions}/${missionIds.length} misiones`;
 
   const ids = (card.dataset.discoveryIds ?? '').split(' ').filter(Boolean);
   const count = ids.filter(discovered).length;
@@ -47,8 +36,8 @@ function renderCard(card: HTMLElement) {
     if (countLabel) countLabel.textContent = String(count);
   }
   const discoveryDescription = ids.length === 0 ? 'Este cuento no tiene descubrimientos.' : `${count} de ${ids.length} descubrimientos encontrados.`;
-  const readingDescription = `Lectura de «${title}»: ${percent} por ciento, ${state}.`;
-  card.setAttribute('aria-label', `${readingDescription} ${discoveryDescription}`);
+  const missionDescription = missionIds.length ? `${title}: ${missionLabel}.` : '';
+  card.setAttribute('aria-label', `${title}. ${missionDescription} ${discoveryDescription}`.trim());
 }
 
 function refresh() {
@@ -60,3 +49,4 @@ window.addEventListener('pageshow', refresh);
 window.addEventListener('storage', refresh);
 window.addEventListener('cuentos:reading-progress', refresh);
 window.addEventListener('cuentos:species-discovered', refresh);
+window.addEventListener('cuentos:missions-changed', refresh);

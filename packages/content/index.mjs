@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { resolve, relative, isAbsolute, sep } from 'node:path';
 
 import { entitySchema } from './schema.mjs';
+import { validateStoryAdventure, storyPath } from './adventure.mjs';
 
 export const repositoryRoot = fileURLToPath(new URL('../../', import.meta.url));
 
@@ -367,6 +368,7 @@ export function createCatalog(input) {
     if (JSON.stringify(spoken) !== JSON.stringify(printed)) throw new Error(`${entity.id}: las páginas deben conservar todo el texto una sola vez y en orden`);
 
     const spreadIds = new Set();
+    validateStoryAdventure(entity, requireKind);
 
     const artworkIds = new Set();
 
@@ -471,6 +473,16 @@ export async function readCatalog(root = repositoryRoot) {
 }
 
 export function readingMinutes(story, wordsPerMinute = 160) {
+
+  if (story.book.adventure) {
+    const spreads = paginateStory(story);
+    const adventure = story.book.adventure;
+    const words = adventure.routes.map(route => {
+      const state = route.id === adventure.fork.whenGiven ? { givenItems: [adventure.fork.item] } : { route: route.id };
+      return storyPath(spreads, adventure, state).flatMap(spread => spread.blocks).map(block => block.text).join(' ').split(/\s+/).length;
+    });
+    return Math.max(1, Math.ceil(Math.max(...words) / wordsPerMinute));
+  }
 
   const words = story.scenes.flatMap(scene => scene.blocks)
 

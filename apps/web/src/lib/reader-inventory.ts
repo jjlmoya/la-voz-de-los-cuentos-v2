@@ -6,6 +6,7 @@ export type InventoryItem = {
   image?: string;
   sourceHref?: string;
   sourceTitle?: string;
+  state?: 'held' | 'delivered';
 };
 
 export const inventoryKey = 'cuentos:inventario:v1';
@@ -26,6 +27,7 @@ export function normalizeInventory(value: unknown): InventoryItem[] {
       image: localPath(item.image),
       sourceHref: localPath(item.sourceHref),
       sourceTitle: typeof item.sourceTitle === 'string' ? item.sourceTitle : undefined,
+      state: item.state === 'delivered' ? 'delivered' : 'held',
     }];
   });
 }
@@ -49,7 +51,23 @@ export function createInventoryStore(storage?: StoragePort) {
     catch { memoryOnly = true; }
     return true;
   }
-  return { list, collect };
+  function remove(id: string) {
+    const items = list();
+    if (!items.some(item => item.id === id)) return false;
+    memory = items.filter(item => item.id !== id);
+    try { storage?.setItem(inventoryKey, JSON.stringify(memory)); }
+    catch { memoryOnly = true; }
+    return true;
+  }
+  function setState(id: string, state: InventoryItem['state']) {
+    const items = list();
+    if (!items.some(item => item.id === id)) return false;
+    memory = items.map(item => item.id === id ? { ...item, state: state ?? 'held' } : item);
+    try { storage?.setItem(inventoryKey, JSON.stringify(memory)); }
+    catch { memoryOnly = true; }
+    return true;
+  }
+  return { list, collect, remove, setState };
 }
 
 let browserStore: ReturnType<typeof createInventoryStore> | undefined;
@@ -66,4 +84,16 @@ export function collectInventoryItem(item: InventoryItem) {
   const collected = readerInventory().collect(item);
   if (collected) window.dispatchEvent(new CustomEvent('cuentos:inventory-changed'));
   return collected;
+}
+
+export function giveInventoryItem(id: string) {
+  const given = readerInventory().remove(id);
+  if (given) window.dispatchEvent(new CustomEvent('cuentos:inventory-changed'));
+  return given;
+}
+
+export function markInventoryItem(id: string, state: InventoryItem['state']) {
+  const updated = readerInventory().setState(id, state);
+  if (updated) window.dispatchEvent(new CustomEvent('cuentos:inventory-changed'));
+  return updated;
 }

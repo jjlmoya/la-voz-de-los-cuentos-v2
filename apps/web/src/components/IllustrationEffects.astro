@@ -21,7 +21,7 @@ return <div class="illustration-layer" data-layer={layer.type}>
     <div class="sound-distortion" style={`--sound-x:${layer.origin.left*100}%;--sound-y:${layer.origin.top*100}%;--sound-filter:url(#${rippleId}-filter);`}><img src={image} alt="" /></div>
     <div class="sound-origin" style={`left:${layer.origin.left*100}%;top:${layer.origin.top*100}%;`}>{Array.from({ length: 3 }, (_, index) => <span class="sound-origin-wave" style={`--sound-delay:${.2 + index * .24}s;`} />)}</div>
   </>}
-  {Array.from({ length: layer.repeats ?? 1 }, (_, index) => <div class:list={['sound-burst', `sound-burst--${layer.motion ?? 'playful'}`, { 'sound-burst--illustrated': layer.artwork }]} style={`left:${(layer.position.left + index * (layer.position.width + (layer.spacing ?? 0))) * 100}%;top:${(layer.position.top - index * (layer.rise ?? 0)) * 100}%;width:${layer.position.width * 100}%;--sound-delay:${index * (layer.rhythm ?? .7)}s;`}>
+  {Array.from({ length: layer.repeats ?? 1 }, (_, index) => <div class:list={['sound-burst', `sound-burst--${layer.motion ?? 'playful'}`, { 'sound-burst--illustrated': layer.artwork }]} style={`left:${(layer.position.left + (layer.repeatDirection === 'same' ? 0 : index * (layer.position.width + (layer.spacing ?? 0)))) * 100}%;top:${(layer.position.top - (layer.repeatDirection === 'same' ? 0 : index * (layer.rise ?? 0))) * 100}%;width:${layer.position.width * 100}%;--sound-delay:${index * (layer.rhythm ?? .7)}s;--sound-loop:${layer.loop ?? 3.2}s;`}>
     {layer.artwork ? <Image src={illustrationImage(layer.artwork)} alt="" class="sound-burst-art" /> : [...layer.text].map((letter, letterIndex) => <span class="comic-letter" style={`--letter-index:${letterIndex};--letter-delay:${letterIndex * .13}s;`}>{letter}</span>)}
   </div>)}
 </>}

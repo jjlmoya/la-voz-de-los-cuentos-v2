@@ -1,0 +1,34 @@
+{
+  "id": "finalizador:ilustracion:cancion-de-los-dedos",
+  "kind": "ilustracion",
+  "title": "Una canción en los dedos",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/finalizador/cuentos/la-cancion-de-nora/imagenes/cancion-de-los-dedos.webp",
+  "alt": "Nora, sentada, toca las cuerdas del violín con los dedos mientras Gregorio marca suavemente el ritmo con una bota. No hay arco.",
+  "promptBrief": "Nora, sentada, toca las cuerdas del violín con los dedos mientras Gregorio marca suavemente el ritmo con una bota. No hay arco.",
+  "usedByBlocks": [
+    "cancion-de-los-dedos-01",
+    "cancion-de-los-dedos-02",
+    "cancion-de-los-dedos-03",
+    "cancion-de-los-dedos-04",
+    "cancion-de-los-dedos-05",
+    "cancion-de-los-dedos-06",
+    "cancion-de-los-dedos-07"
+  ],
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "finalizador:cuento:la-cancion-de-nora"
+    }
+  ]
+}

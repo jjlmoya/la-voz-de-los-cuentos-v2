@@ -42,6 +42,12 @@ function render(root: HTMLElement, items: InventoryItem[]) {
     const label = document.createElement('span');
     label.textContent = item.title;
     button.append(label);
+    if (item.state === 'delivered') {
+      const state = document.createElement('span');
+      state.className = 'inventory-item-state';
+      state.textContent = 'Entregado';
+      button.append(state);
+    }
     button.addEventListener('click', () => {
       selections.set(root, item.id);
       render(root, items);
@@ -53,13 +59,28 @@ function render(root: HTMLElement, items: InventoryItem[]) {
   const detail = root.querySelector<HTMLElement>('[data-inventory-detail]')!;
   detail.hidden = !selected;
   if (selected) {
+    const mark = root.querySelector<HTMLElement>('.inventory-detail-mark')!;
+    if (selected.image) {
+      const image = document.createElement('img');
+      image.src = selected.image;
+      image.alt = '';
+      mark.replaceChildren(image);
+    } else mark.textContent = '✦';
     root.querySelector('[data-inventory-title]')!.textContent = selected.title;
     root.querySelector('[data-inventory-description]')!.textContent = selected.description;
-    root.querySelector('[data-inventory-origin]')!.textContent = [selected.world, selected.sourceTitle].filter(Boolean).join(' · ');
+    const worldLabel = root.querySelector<HTMLElement>('[data-inventory-world]')!;
+    const separator = root.querySelector<HTMLElement>('[data-inventory-separator]')!;
+    worldLabel.textContent = selected.world;
+    worldLabel.hidden = !selected.world;
+    const state = root.querySelector<HTMLElement>('[data-inventory-state]')!;
+    state.hidden = selected.state !== 'delivered';
+    state.textContent = selected.state === 'delivered' ? 'Entregado a Nora' : '';
     const source = root.querySelector<HTMLAnchorElement>('[data-inventory-source]')!;
-    source.hidden = !selected.sourceHref;
+    source.hidden = !selected.sourceHref || !selected.sourceTitle;
+    source.textContent = selected.sourceTitle ?? '';
     if (selected.sourceHref) source.href = selected.sourceHref;
     else source.removeAttribute('href');
+    separator.hidden = !selected.world || source.hidden;
   }
   root.querySelector('[data-inventory-status]')!.textContent = `${visible.length} de ${items.length} objetos`;
 }

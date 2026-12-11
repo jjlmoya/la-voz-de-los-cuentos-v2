@@ -10,7 +10,7 @@ Hasta 1100 píxeles, la cabecera se reduce al logo, el acceso al perfil y un ico
 
 La mochila está disponible en las páginas con navegación general y durante la lectura, incluido el modo de concentración. En las vistas inmersivas de mapas se conserva la interfaz propia del mapa. Se abre como un popover sin navegar, con búsqueda, filtros por mundo y detalle del objeto seleccionado. El mismo componente muestra el inventario dentro del perfil.
 
-Los objetos se guardan en `cuentos:inventario:v1`. No hay objetos de demostración ni mecánica de uso. Cuando un contenido real permita recoger un objeto, puede llamar a `collectInventoryItem` de `apps/web/src/lib/reader-inventory.ts`:
+Los objetos se guardan en `cuentos:inventario:v1`. El primer objeto real es el arco de Nora, recogible sobre el banco de la panadería dentro de su cuento. Un contenido puede llamar a `collectInventoryItem` de `apps/web/src/lib/reader-inventory.ts`:
 
 ```ts
 collectInventoryItem({
@@ -26,4 +26,8 @@ collectInventoryItem({
 
 La imagen y el enlace de procedencia deben usar rutas locales que empiecen por `/`. El identificador evita duplicados. La función notifica el cambio para actualizar el contador y ambas vistas del inventario. Si el almacenamiento está bloqueado, los objetos se conservan en memoria durante la página actual.
 
-La selección permite consultar descripción y procedencia. No consume objetos, modifica cuentos ni resuelve acertijos; esas reglas se definirán con el contenido que las necesite.
+La selección en la mochila permite consultar descripción y procedencia. Junto a Nora, el detalle del arco ofrece la acción explícita «Dar a Nora». Tocar la silueta de la ilustración únicamente abre el bocadillo, donde también se puede elegir «Dar a Nora» o «Recuperar arco». Recuperarlo lo devuelve a la mochila y selecciona el camino sin arco; puede entregarse de nuevo para visitar el otro camino. El contador y la lectura conservan cada cambio. La silueta permanece negra mientras Nora no tenga el arco, incluso si el lector lo lleva en la mochila. No hay controles dentro del texto narrativo.
+
+La aventura de Nora se declara en `book.adventure` y cada hoja posterior a la decisión indica su `route`. Entregar el arco conduce a `con-arco`; continuar sin entregarlo conduce a `sin-arco`, incluso si el lector lo ha recogido. Ambas rutas tienen su propio final completo. La elección, las entregas y las hojas del recorrido se guardan con el progreso del cuento; las tarjetas calculan el avance sobre ese recorrido. «Leer otra vez» reinicia la elección y permite volver a encontrar el arco entregado. Los demás objetos de la mochila se conservan.
+
+La versión interactiva del cuento es la 4; las lecturas de la versión 3 siguen en su clave anterior. La nueva narración se revisó con dos agentes dedicados a edición literaria y cuentos infantiles, manteniendo el humor del original y una extensión por hoja semejante. Las seis nuevas ilustraciones están en `metadata/finalizador/cuentos/la-cancion-de-nora/imagenes/`; los prompts y las rutas de los originales generados se registraron en `output/implementation/nora-art-manifest.json`.

@@ -1,0 +1,18 @@
+{
+  "id": "finalizador:ilustracion:onomatopeya-pin-cuerdas",
+  "kind": "ilustracion",
+  "title": "Onomatopeya de cuerda: pin",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/finalizador/cuentos/la-cancion-de-nora/imagenes/efectos/pin-cuerdas.webp",
+  "alt": "La palabra pin, en letras ilustradas color miel, con dos pequeños trazos rítmicos.",
+  "promptBrief": "Una única palabra pin en letras cálidas de cuento, sobre fondo transparente. Sin bocadillo ni objeto de escena.",
+  "usedByBlocks": ["ensayo-sin-arco-05"],
+  "references": [
+    { "relation": "saga", "id": "finalizador:saga" },
+    { "relation": "estilo", "id": "finalizador:estilo:principal" },
+    { "relation": "cuento", "id": "finalizador:cuento:la-cancion-de-nora" },
+    { "relation": "ilustracion-de-escena", "id": "finalizador:ilustracion:ensayo-sin-arco" }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "finalizador:ilustracion:banco-del-arco",
+  "kind": "ilustracion",
+  "title": "Algo sobre el banco",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/finalizador/cuentos/la-cancion-de-nora/imagenes/banco-del-arco.webp",
+  "alt": "Un banco de madera delante de la panadería de Inés; Gregorio e Inés se despiden junto a la puerta.",
+  "promptBrief": "Un banco de madera delante de la panadería de Inés; Gregorio e Inés se despiden junto a la puerta.",
+  "usedByBlocks": [
+    "el-banco-del-arco-01",
+    "el-banco-del-arco-02",
+    "el-banco-del-arco-03",
+    "el-banco-del-arco-04",
+    "el-banco-del-arco-05"
+  ],
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "finalizador:cuento:la-cancion-de-nora"
+    }
+  ]
+}

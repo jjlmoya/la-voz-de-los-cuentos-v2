@@ -34,3 +34,15 @@ test('unavailable storage keeps collected objects for the current page', () => {
     assert.equal(inventory.collect(item('1')), false);
   }
 });
+
+test('giving an owned object removes only that object and persists the change', () => {
+  const saved = storage();
+  const inventory = createInventoryStore(saved);
+  inventory.collect(item('bow'));
+  inventory.collect(item('another-world'));
+  assert.equal(inventory.remove('missing'), false);
+  assert.equal(inventory.remove('bow'), true);
+  assert.equal(inventory.remove('bow'), false);
+  assert.deepEqual(createInventoryStore(saved).list().map(item => item.id), ['another-world']);
+  assert.equal(inventory.collect(item('bow')), true);
+});

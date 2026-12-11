@@ -3,7 +3,7 @@
   "kind": "cuento",
   "title": "La canción de Nora",
   "status": "borrador",
-  "version": 3,
+  "version": 4,
   "language": "es-ES",
   "slug": "la-cancion-de-nora",
   "order": 1,
@@ -116,7 +116,7 @@
         },
         {
           "kind": "narration",
-          "text": "Inés miró la fuente sin caño y el banco sin asiento.",
+          "text": "Inés miró hacia la plaza, donde la fuente no tenía caño y el banco seguía sin asiento.",
           "id": "la-llegada-17"
         },
         {
@@ -124,6 +124,33 @@
           "speaker": "finalizador:personaje:ines",
           "text": "—Pues ponte cómodo. Aquí vas a tener trabajo.",
           "id": "la-llegada-18"
+        },
+        {
+          "id": "el-banco-del-arco-01",
+          "kind": "narration",
+          "text": "Inés envolvió un bollo todavía tibio y se lo dio a Gregorio para el camino."
+        },
+        {
+          "id": "el-banco-del-arco-02",
+          "kind": "dialogue",
+          "text": "—Si oyes música, sigue hacia la plaza. Nora está ensayando para esta noche.",
+          "speaker": "finalizador:personaje:ines"
+        },
+        {
+          "id": "el-banco-del-arco-03",
+          "kind": "narration",
+          "text": "Gregorio apoyó un momento la mochila en el banco de la panadería. La madera crujió. Sobre el asiento brillaba algo largo y fino."
+        },
+        {
+          "id": "el-banco-del-arco-04",
+          "kind": "dialogue",
+          "text": "—Aquí todo tiene su ruido —dijo, guardando el bollo—. Hasta los muebles.",
+          "speaker": "finalizador:personaje:gregorio"
+        },
+        {
+          "id": "el-banco-del-arco-05",
+          "kind": "narration",
+          "text": "Inés se rio y volvió al horno. Gregorio guardó el bollo con cuidado: en una mochila llena de herramientas, un bollo tenía que viajar en primera clase."
         }
       ],
       "places": [
@@ -136,23 +163,23 @@
       "blocks": [
         {
           "kind": "narration",
-          "text": "Entonces, desde la plaza, llegó una música pequeñita.",
+          "text": "Entonces, desde la plaza, llegó una música pequeñita: plin, plin, plon.",
           "id": "la-cancion-01"
         },
         {
           "kind": "narration",
-          "text": "Tres notas subían, dos bajaban… y nada más.",
+          "text": "Tres notas subían, dos bajaban… y nada más. Sonaban cortitas, como gotas en un vaso.",
           "id": "la-cancion-02"
         },
         {
           "kind": "sound",
           "cue": "violin-incompleto",
-          "text": "Motivo breve de violín: tres notas ascendentes y dos descendentes. Queda sin resolver.",
+          "text": "Tres notas ascendentes y dos descendentes de violín pulsado con los dedos, sin arco.",
           "id": "la-cancion-03"
         },
         {
           "kind": "narration",
-          "text": "Gregorio siguió el sonido. Una niña sujetaba un violín casi tan grande como su mochila.",
+          "text": "Gregorio siguió el sonido. Una niña sujetaba un violín casi tan grande como su mochila y pellizcaba las cuerdas con un dedo.",
           "id": "la-cancion-04"
         },
         {
@@ -180,23 +207,50 @@
         },
         {
           "kind": "narration",
-          "text": "Ella encogió los hombros.",
+          "text": "La niña miró la partitura y después sus manos.",
           "id": "la-cancion-09"
         },
         {
           "kind": "dialogue",
           "speaker": "finalizador:personaje:nora",
-          "text": "—No sé.",
+          "text": "—Cuando alguien escucha, siempre me atasco en el mismo sitio. Y hoy, además…",
           "id": "la-cancion-10"
         },
         {
+          "id": "el-arco-perdido-01",
           "kind": "narration",
-          "text": "Se llamaba Nora. Había inventado aquella canción para la fiesta de los farolillos. En su habitación la tocaba entera. Pero en cuanto alguien se acercaba a escuchar…",
+          "text": "La niña abrió el estuche. Estaban el sitio del violín, el de la partitura… y un hueco largo, vacío."
+        },
+        {
+          "id": "el-arco-perdido-02",
+          "kind": "dialogue",
+          "text": "—Soy Nora. Esta mañana llevé el arco a la panadería. También llevaba una galleta, pero esa sé dónde está.",
+          "speaker": "finalizador:personaje:nora"
+        },
+        {
+          "id": "el-arco-perdido-03",
+          "kind": "narration",
+          "text": "Se señaló la barriga. Gregorio buscó bajo el taburete: una hoja y un botón."
+        },
+        {
+          "id": "el-arco-perdido-04",
+          "kind": "dialogue",
+          "text": "—Es de madera, con unos hilos claritos. ¿Tú lo has visto?",
+          "speaker": "finalizador:personaje:nora"
+        },
+        {
+          "id": "el-arco-perdido-05",
+          "kind": "narration",
+          "text": "Nora levantó la mirada, como si acabara de descubrirte allí. Esperó, abrazada al violín. Los farolillos aún estaban apagados."
+        },
+        {
+          "kind": "narration",
+          "text": "Con el arco otra vez en la mano, Nora sonrió. Había inventado aquella canción para la fiesta de los farolillos. En su habitación la tocaba entera. Pero en cuanto alguien se acercaba a escuchar…",
           "id": "la-cancion-11"
         },
         {
           "kind": "narration",
-          "text": "se le quedaba el arco quietecito.",
+          "text": "el arco se le quedaba quietecito.",
           "id": "la-cancion-12"
         },
         {
@@ -593,6 +647,196 @@
       "places": [
         "finalizador:lugar:plaza"
       ]
+    },
+    {
+      "id": "cancion-de-los-dedos",
+      "title": "Una canción en los dedos",
+      "blocks": [
+        {
+          "id": "cancion-de-los-dedos-01",
+          "kind": "dialogue",
+          "text": "—Un momento —dijo Nora, mirando las cuerdas—. ¿Y si la tocamos de otra manera?",
+          "speaker": "finalizador:personaje:nora"
+        },
+        {
+          "id": "cancion-de-los-dedos-02",
+          "kind": "narration",
+          "text": "Se sentó con el violín sobre las rodillas. Pellizcó una cuerda. Plin. Otra. Plon. La melodía andaba a saltitos."
+        },
+        {
+          "id": "cancion-de-los-dedos-03",
+          "kind": "dialogue",
+          "text": "—Parece que lleva botas nuevas.",
+          "speaker": "finalizador:personaje:gregorio"
+        },
+        {
+          "id": "cancion-de-los-dedos-04",
+          "kind": "dialogue",
+          "text": "—Pizzicato —dijo Nora—. Se llama así cuando tocamos con los dedos.",
+          "speaker": "finalizador:personaje:nora"
+        },
+        {
+          "id": "cancion-de-los-dedos-05",
+          "kind": "narration",
+          "text": "Gregorio dio un golpe con el pie. Un gorrión salió volando. Nora perdió la cuenta y los dos se rieron."
+        },
+        {
+          "id": "cancion-de-los-dedos-06",
+          "kind": "dialogue",
+          "text": "—Un poquito más suave. Que tus botas se comen mi canción.",
+          "speaker": "finalizador:personaje:nora"
+        },
+        {
+          "id": "cancion-de-los-dedos-07",
+          "kind": "narration",
+          "text": "Gregorio probó otra vez: toc, toc. Entre los golpes, Nora encontró sitio para otra nota."
+        }
+      ],
+      "places": [
+        "finalizador:lugar:plaza"
+      ]
+    },
+    {
+      "id": "ritmo-panaderia",
+      "title": "Dos cucharas y un compás",
+      "blocks": [
+        {
+          "id": "ritmo-panaderia-01",
+          "kind": "narration",
+          "text": "Plin, toc, plin, toc. Sin darse cuenta, llegaron ensayando hasta la panadería. Inés asomó la cabeza con dos cucharas de madera."
+        },
+        {
+          "id": "ritmo-panaderia-02",
+          "kind": "dialogue",
+          "text": "—¿Se puede entrar en esa canción?",
+          "speaker": "finalizador:personaje:ines"
+        },
+        {
+          "id": "ritmo-panaderia-03",
+          "kind": "dialogue",
+          "text": "—Sí. Pero espera, que te hago sitio.",
+          "speaker": "finalizador:personaje:nora"
+        },
+        {
+          "id": "ritmo-panaderia-04",
+          "kind": "narration",
+          "text": "Inés chocó las cucharas: tac, tac. Gregorio hizo toc con el talón. Nora tocó plin. Aquello parecía una cocina que se había puesto a bailar."
+        },
+        {
+          "id": "ritmo-panaderia-05",
+          "kind": "dialogue",
+          "text": "—¡Una orquesta! —dijo Gregorio—. ¿Mi bota también cuenta?",
+          "speaker": "finalizador:personaje:gregorio"
+        },
+        {
+          "id": "ritmo-panaderia-06",
+          "kind": "dialogue",
+          "text": "—Si entra cuando le toca.",
+          "speaker": "finalizador:personaje:ines"
+        },
+        {
+          "id": "ritmo-panaderia-07",
+          "kind": "narration",
+          "text": "Nora se rio y levantó un dedo. Inés esperó. Levantó otro. Gregorio preparó la bota. Cuando los bajó, sonaron los tres juntos."
+        }
+      ],
+      "places": [
+        "finalizador:lugar:plaza"
+      ]
+    },
+    {
+      "id": "ensayo-sin-arco",
+      "title": "La nota que cambió de sitio",
+      "blocks": [
+        {
+          "id": "ensayo-sin-arco-01",
+          "kind": "narration",
+          "text": "De vuelta en la plaza, una nota salió antes de tiempo. Gregorio llegó tarde e Inés se quedó con las cucharas en el aire."
+        },
+        {
+          "id": "ensayo-sin-arco-02",
+          "kind": "dialogue",
+          "text": "—¡Ahora se ha desarmado entera!",
+          "speaker": "finalizador:personaje:nora"
+        },
+        {
+          "id": "ensayo-sin-arco-03",
+          "kind": "narration",
+          "text": "Nora bajó la cabeza y apretó los dedos contra el mástil."
+        },
+        {
+          "id": "ensayo-sin-arco-04",
+          "kind": "dialogue",
+          "text": "—Yo también he entrado tarde —dijo Inés—. ¿Nos avisas otra vez?",
+          "speaker": "finalizador:personaje:ines"
+        },
+        {
+          "id": "ensayo-sin-arco-05",
+          "kind": "narration",
+          "text": "Nora respiró. Levantó la barbilla. Plin, tac, toc. La nota volvió a adelantarse, pero los otros dos la siguieron."
+        },
+        {
+          "id": "ensayo-sin-arco-06",
+          "kind": "dialogue",
+          "text": "—¡Esa! —dijo Gregorio—. Esa estaba deseando llegar.",
+          "speaker": "finalizador:personaje:gregorio"
+        },
+        {
+          "id": "ensayo-sin-arco-07",
+          "kind": "narration",
+          "text": "Nora marcó la partitura. Volvieron al principio: tres notas subieron, dos bajaron… y siguieron."
+        }
+      ],
+      "places": [
+        "finalizador:lugar:plaza"
+      ]
+    },
+    {
+      "id": "fiesta-sin-arco",
+      "title": "Una canción para tres",
+      "blocks": [
+        {
+          "id": "fiesta-sin-arco-01",
+          "kind": "narration",
+          "text": "Gregorio terminó el banco antes de anochecer. Nora se sentó en un extremo; Inés dejó las cucharas sobre un paño."
+        },
+        {
+          "id": "fiesta-sin-arco-02",
+          "kind": "dialogue",
+          "text": "—Esta la empezamos juntos.",
+          "speaker": "finalizador:personaje:nora"
+        },
+        {
+          "id": "fiesta-sin-arco-03",
+          "kind": "narration",
+          "text": "Se encendieron los farolillos. Gregorio golpeó la madera. Inés dio dos palmadas. Plin, tac, toc."
+        },
+        {
+          "id": "fiesta-sin-arco-04",
+          "kind": "narration",
+          "text": "Llegó la parte difícil. Nora levantó la barbilla. Los tres entraron juntos y tocaron hasta la última nota."
+        },
+        {
+          "id": "fiesta-sin-arco-05",
+          "kind": "dialogue",
+          "text": "—¡Ahora sí podemos aplaudir!",
+          "speaker": "finalizador:personaje:ines"
+        },
+        {
+          "id": "fiesta-sin-arco-06",
+          "kind": "narration",
+          "text": "Nora hizo una reverencia. Los vecinos aplaudieron. Un gorrión dio dos saltitos junto a sus botas."
+        },
+        {
+          "id": "fiesta-sin-arco-07",
+          "kind": "dialogue",
+          "text": "—¡La canción está entera! —dijo Gregorio—. ¿Queda alguna galleta que también lo esté?",
+          "speaker": "finalizador:personaje:gregorio"
+        }
+      ],
+      "places": [
+        "finalizador:lugar:plaza"
+      ]
     }
   ],
   "continuity": {
@@ -600,7 +844,7 @@
       "Gregorio llega por primera vez a Villa a Medias.",
       "Su mochila parece no tener fondo y contiene herramientas y objetos inesperados.",
       "Conoce a Inés y a Nora.",
-      "Nora termina su canción ante Gregorio y después junto a la panadería."
+      "El lector puede devolver el arco de Nora o descubrir una canción alternativa tocada con los dedos."
     ],
     "changes": [
       "El cartel de la panadería queda terminado.",
@@ -718,10 +962,42 @@
     {
       "relation": "escenario",
       "id": "finalizador:lugar:plaza"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "finalizador:ilustracion:banco-del-arco"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "finalizador:ilustracion:nora-busca-arco"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "finalizador:ilustracion:cancion-de-los-dedos"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "finalizador:ilustracion:ritmo-panaderia"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "finalizador:ilustracion:ensayo-sin-arco"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "finalizador:ilustracion:fiesta-sin-arco"
     }
   ],
   "book": {
     "format": "libro-ilustrado",
+    "missions": [
+      {
+        "id": "devuelve-el-arco",
+        "title": "Devuelve el arco a Nora",
+        "description": "Encuentra el arco perdido y dáselo a Nora para que pueda tocar su canción.",
+        "completion": { "type": "item-delivered", "itemId": "finalizador:objeto:arco-de-nora" }
+      }
+    ],
     "spreads": [
       {
         "id": "01-las-campanas",
@@ -753,6 +1029,17 @@
         ]
       },
       {
+        "id": "banco-del-arco",
+        "illustration": "finalizador:ilustracion:banco-del-arco",
+        "blocks": [
+          "el-banco-del-arco-01",
+          "el-banco-del-arco-02",
+          "el-banco-del-arco-03",
+          "el-banco-del-arco-04",
+          "el-banco-del-arco-05"
+        ]
+      },
+      {
         "id": "03-una-musica-pequenita",
         "illustration": "finalizador:ilustracion:03-una-musica-pequenita",
         "blocks": [
@@ -768,13 +1055,25 @@
         ]
       },
       {
+        "id": "nora-busca-arco",
+        "illustration": "finalizador:ilustracion:nora-busca-arco",
+        "blocks": [
+          "el-arco-perdido-01",
+          "el-arco-perdido-02",
+          "el-arco-perdido-03",
+          "el-arco-perdido-04",
+          "el-arco-perdido-05"
+        ]
+      },
+      {
         "id": "04-la-cancion-a-medias",
         "illustration": "finalizador:ilustracion:04-la-cancion-a-medias",
         "blocks": [
           "la-cancion-11",
           "la-cancion-12",
           "la-cancion-13"
-        ]
+        ],
+        "route": "con-arco"
       },
       {
         "id": "05-la-regla-y-las-pinzas",
@@ -788,7 +1087,8 @@
           "los-intentos-06",
           "los-intentos-07",
           "los-intentos-08"
-        ]
+        ],
+        "route": "con-arco"
       },
       {
         "id": "06-el-embudo",
@@ -802,7 +1102,8 @@
           "los-intentos-14",
           "los-intentos-15",
           "los-intentos-16"
-        ]
+        ],
+        "route": "con-arco"
       },
       {
         "id": "07-la-pregunta",
@@ -816,7 +1117,8 @@
           "escuchar-01",
           "escuchar-02",
           "escuchar-03"
-        ]
+        ],
+        "route": "con-arco"
       },
       {
         "id": "08-el-taburete",
@@ -829,7 +1131,8 @@
           "escuchar-09",
           "escuchar-10",
           "escuchar-11"
-        ]
+        ],
+        "route": "con-arco"
       },
       {
         "id": "09-la-nota-torcida",
@@ -842,7 +1145,8 @@
           "escuchar-16",
           "escuchar-17",
           "escuchar-18"
-        ]
+        ],
+        "route": "con-arco"
       },
       {
         "id": "10-la-cancion-entera",
@@ -856,7 +1160,8 @@
           "escuchar-25",
           "escuchar-26",
           "escuchar-27"
-        ]
+        ],
+        "route": "con-arco"
       },
       {
         "id": "11-el-banco-y-los-farolillos",
@@ -869,7 +1174,8 @@
           "el-final-05",
           "el-final-06",
           "el-final-07"
-        ]
+        ],
+        "route": "con-arco"
       },
       {
         "id": "12-el-aplauso",
@@ -883,7 +1189,8 @@
           "el-final-13",
           "el-final-14",
           "el-final-15"
-        ]
+        ],
+        "route": "con-arco"
       },
       {
         "id": "13-la-ultima-nota",
@@ -892,12 +1199,116 @@
           "el-final-16",
           "el-final-17",
           "el-final-18"
-        ]
+        ],
+        "route": "con-arco"
+      },
+      {
+        "id": "cancion-de-los-dedos",
+        "illustration": "finalizador:ilustracion:cancion-de-los-dedos",
+        "blocks": [
+          "cancion-de-los-dedos-01",
+          "cancion-de-los-dedos-02",
+          "cancion-de-los-dedos-03",
+          "cancion-de-los-dedos-04",
+          "cancion-de-los-dedos-05",
+          "cancion-de-los-dedos-06",
+          "cancion-de-los-dedos-07"
+        ],
+        "route": "sin-arco"
+      },
+      {
+        "id": "ritmo-panaderia",
+        "illustration": "finalizador:ilustracion:ritmo-panaderia",
+        "blocks": [
+          "ritmo-panaderia-01",
+          "ritmo-panaderia-02",
+          "ritmo-panaderia-03",
+          "ritmo-panaderia-04",
+          "ritmo-panaderia-05",
+          "ritmo-panaderia-06",
+          "ritmo-panaderia-07"
+        ],
+        "route": "sin-arco"
+      },
+      {
+        "id": "ensayo-sin-arco",
+        "illustration": "finalizador:ilustracion:ensayo-sin-arco",
+        "blocks": [
+          "ensayo-sin-arco-01",
+          "ensayo-sin-arco-02",
+          "ensayo-sin-arco-03",
+          "ensayo-sin-arco-04",
+          "ensayo-sin-arco-05",
+          "ensayo-sin-arco-06",
+          "ensayo-sin-arco-07"
+        ],
+        "route": "sin-arco"
+      },
+      {
+        "id": "fiesta-sin-arco",
+        "illustration": "finalizador:ilustracion:fiesta-sin-arco",
+        "blocks": [
+          "fiesta-sin-arco-01",
+          "fiesta-sin-arco-02",
+          "fiesta-sin-arco-03",
+          "fiesta-sin-arco-04",
+          "fiesta-sin-arco-05",
+          "fiesta-sin-arco-06",
+          "fiesta-sin-arco-07"
+        ],
+        "route": "sin-arco"
       }
-    ]
+    ],
+    "adventure": {
+      "items": [
+        {
+          "id": "finalizador:objeto:arco-de-nora",
+          "title": "Arco de Nora",
+          "description": "Un arco de violín de madera y crines claras. Nora lo dejó al pasar por la panadería.",
+          "image": "/objetos/arco-de-nora.svg",
+          "foundOn": "banco-del-arco",
+          "giveOn": "nora-busca-arco",
+          "recipient": "finalizador:personaje:nora",
+          "position": {
+            "x": 0.36,
+            "y": 0.72,
+            "width": 0.42,
+            "height": 0.055
+          },
+          "request": {
+            "message": "He perdido mi arco entre estas páginas. Si lo encuentras, ¿me lo traes?",
+            "received": "¡Mi arco! Lo habías encontrado tú. Gracias por traérmelo.",
+            "position": {
+              "x": 0.625,
+              "y": 0.405,
+              "width": 0.075,
+              "height": 0.27
+            }
+          }
+        }
+      ],
+      "fork": {
+        "spread": "nora-busca-arco",
+        "item": "finalizador:objeto:arco-de-nora",
+        "whenGiven": "con-arco",
+        "otherwise": "sin-arco"
+      },
+      "routes": [
+        {
+          "id": "con-arco",
+          "ending": "13-la-ultima-nota",
+          "resolution": "El lector devuelve el arco. Nora supera el miedo a tocar su canción ante los demás."
+        },
+        {
+          "id": "sin-arco",
+          "ending": "fiesta-sin-arco",
+          "resolution": "Nora transforma su canción en un pizzicato acompañado por Gregorio e Inés y la termina en la fiesta."
+        }
+      ]
+    }
   },
   "closure": {
-    "resolution": "Nora toca su canción completa en la fiesta. Gregorio termina el banco y comparte el momento con ella e Inés.",
+    "resolution": "Con el arco devuelto, Nora termina su canción como la había imaginado. Sin él, crea una versión con los dedos acompañada por Gregorio e Inés. Ambas rutas terminan en la fiesta de los farolillos.",
     "type": "conclusivo",
     "sequelRequired": false
   },

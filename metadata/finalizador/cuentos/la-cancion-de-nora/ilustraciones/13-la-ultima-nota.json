@@ -52,7 +52,8 @@
         "top": 0.54,
         "width": 0.6
       },
-      "bpm": 96
+      "bpm": 96,
+      "camera": { "zoom": 1.002, "duration": 30 }
     },
     {
       "type": "atmosphere",
