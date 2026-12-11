@@ -78,12 +78,45 @@ const positions = [
           </nav>
         </header>
         <div class="research-stage" data-research-stage>
-          <div class="research-map"><div class="research-globe"><Image src={art.image} alt={art.entity.alt} widths={[480,800]} sizes="(max-width: 700px) 65vw, 35vw" format="webp" /><canvas width="300" height="300" aria-hidden="true"></canvas></div></div>
-          <div class="research-copy" aria-live="polite">
-            <p data-research-panel="about" hidden>{world.cosmotecaDescription ?? world.readerDescription}</p>
-            <p data-research-panel="laws" hidden>Las leyes de este mundo esperan ser descubiertas.</p>
-            <p data-research-panel="explore">Pronto podrás investigar este mundo.</p>
-          </div>
+          <div class="research-copy" data-research-panel="about" hidden><p>{world.cosmotecaDescription ?? world.readerDescription}</p></div>
+          <div class="research-copy" data-research-panel="laws" hidden><p>Las leyes de este mundo esperan ser descubiertas.</p></div>
+          {world.slug === 'pendaria' && <section class="investigation-library" data-research-panel="explore" aria-label="Investigaciones de Pendaria">
+            <div class="investigation-picker" data-investigation-picker>
+              <div class="investigation-picker-heading"><span>Elige una investigación</span><i aria-hidden="true">Pendaria</i></div>
+              <button class="investigation-choice" data-open-color type="button">
+                <span class="color-choice-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="investigation-choice-name"><strong>El Color</strong><small>¿Por qué se apaga al norte?</small></span>
+                <span class="investigation-choice-status" data-color-choice-status data-state="incomplete"><i aria-hidden="true">●</i><span>Sin completar</span></span>
+              </button>
+            </div>
+            <section class="color-investigation" data-color-investigation aria-label="Investigación: El Color" hidden>
+              <header class="color-investigation-header">
+                <button class="color-game-back" data-close-color type="button">Investigaciones</button>
+                <h2>El Color</h2>
+                <span class="color-game-status" data-color-status data-state="incomplete"><i aria-hidden="true">●</i><span>Sin completar</span></span>
+              </header>
+              <p class="color-game-prompt" data-color-prompt>Traza el ecuador por el centro.</p>
+              <div class="color-game-board" data-color-board data-phase="equator">
+                <canvas class="color-board-base" data-color-base width="960" height="500" aria-hidden="true"></canvas>
+                <canvas class="color-board-pigment" data-color-pigment width="960" height="500" aria-hidden="true"></canvas>
+                <canvas class="color-board-equator" data-color-line width="960" height="500" aria-hidden="true"></canvas>
+                <canvas class="color-board-input" data-color-input width="960" height="500" tabindex="0" aria-label="Traza el ecuador y pinta el norte de Pendaria"></canvas>
+                <span class="color-board-label color-board-label-north" aria-hidden="true">Norte</span>
+                <span class="color-board-label color-board-label-south" aria-hidden="true">Sur</span>
+              </div>
+              <footer class="color-game-controls">
+                <div class="color-palette" role="group" aria-label="Elige un color">
+                  <button type="button" data-pigment="#f05d43" aria-label="Coral" aria-pressed="true"></button>
+                  <button type="button" data-pigment="#f3c64e" aria-label="Amarillo" aria-pressed="false"></button>
+                  <button type="button" data-pigment="#43ad91" aria-label="Verde" aria-pressed="false"></button>
+                  <button type="button" data-pigment="#5588e8" aria-label="Azul" aria-pressed="false"></button>
+                </div>
+                <p class="color-game-feedback" data-color-feedback aria-live="polite">Une los dos bordes.</p>
+                <button class="color-game-notes-link" data-color-notes-link type="button" hidden>Ver la nota de Luna</button>
+              </footer>
+              <p class="color-game-discovery" data-color-discovery hidden>Por mucho que lo pintemos, el norte vuelve a quedar apagado.</p>
+            </section>
+          </section>}
           <section class="luna-notes-panel" data-research-panel="notes" aria-label="Notas de Luna sobre Pendaria" hidden>
             <header class="luna-notes-key" aria-label="Clave de color de Luna">
               <span><i class="key-certain" aria-hidden="true">✓</i>Certeza</span>
@@ -191,12 +224,6 @@ const positions = [
         frame.data[to + 2] = map[from + 2];
       }
       globe!.putImageData(frame, 0, 0);
-      const world = document.querySelector<HTMLElement>(`[data-research-world="${(planet as HTMLElement).dataset.worldSlug}"]`);
-      const preview = world?.querySelector<HTMLCanvasElement>('.research-globe canvas');
-      if (preview) {
-        preview.getContext('2d')?.drawImage(canvas, 0, 0);
-        preview.parentElement?.classList.add('is-projected');
-      }
     }
 
     function tick(now: number) {
@@ -259,6 +286,290 @@ const positions = [
       }
       stage?.classList.toggle('is-showing-notes', tab.dataset.researchTab === 'notes');
     });
+
+    const picker = world.querySelector<HTMLElement>('[data-investigation-picker]');
+    const game = world.querySelector<HTMLElement>('[data-color-investigation]');
+    const openGame = world.querySelector<HTMLButtonElement>('[data-open-color]');
+    const closeGame = world.querySelector<HTMLButtonElement>('[data-close-color]');
+    const board = world.querySelector<HTMLElement>('[data-color-board]');
+    const base = world.querySelector<HTMLCanvasElement>('[data-color-base]');
+    const input = world.querySelector<HTMLCanvasElement>('[data-color-input]');
+    const pigment = world.querySelector<HTMLCanvasElement>('[data-color-pigment]');
+    const line = world.querySelector<HTMLCanvasElement>('[data-color-line]');
+    const status = world.querySelector<HTMLElement>('[data-color-status]');
+    const choiceStatus = world.querySelector<HTMLElement>('[data-color-choice-status]');
+    const prompt = world.querySelector<HTMLElement>('[data-color-prompt]');
+    const feedback = world.querySelector<HTMLElement>('[data-color-feedback]');
+    const discovery = world.querySelector<HTMLElement>('[data-color-discovery]');
+    const notesLink = world.querySelector<HTMLButtonElement>('[data-color-notes-link]');
+    if (!picker || !game || !openGame || !closeGame || !board || !base || !input || !pigment || !line || !status || !choiceStatus || !prompt || !feedback || !discovery) continue;
+
+    const baseContext = base.getContext('2d');
+    const pigmentContext = pigment.getContext('2d');
+    const lineContext = line.getContext('2d');
+    if (!baseContext || !pigmentContext || !lineContext) continue;
+    const key = 'lvc-cosmoteca:pendaria:color';
+    let phase: 'equator' | 'paint' = 'equator';
+    let drawing = false;
+    let path: Array<{ x: number; y: number }> = [];
+    let chosenPigment = '#f05d43';
+    let attempts = 0;
+    let complete = false;
+
+    function roundedRect(context: CanvasRenderingContext2D, x: number, y: number, width: number, height: number, radius: number) {
+      context.beginPath();
+      context.roundRect(x, y, width, height, radius);
+      context.fill();
+    }
+
+    function drawBoard() {
+      baseContext!.clearRect(0, 0, 960, 500);
+      baseContext!.save();
+      baseContext!.beginPath();
+      baseContext!.roundRect(0, 0, 960, 500, 28);
+      baseContext!.clip();
+      baseContext!.fillStyle = '#e9eee8';
+      baseContext!.fillRect(0, 0, 960, 500);
+      baseContext!.fillStyle = '#f1f0e2';
+      baseContext!.fillRect(0, 0, 960, 250);
+
+      const south = baseContext!.createLinearGradient(0, 250, 960, 500);
+      south.addColorStop(0, '#67bdc5');
+      south.addColorStop(.52, '#4d9e91');
+      south.addColorStop(1, '#e8b65b');
+      baseContext!.fillStyle = south;
+      baseContext!.fillRect(0, 250, 960, 250);
+
+      const currents = [
+        { color: '#298fa9', y: 318, bend: -30, width: 25 },
+        { color: '#62c6ab', y: 369, bend: 35, width: 31 },
+        { color: '#e9d16c', y: 420, bend: -22, width: 28 },
+        { color: '#4c86b8', y: 465, bend: 17, width: 25 },
+      ];
+      for (const current of currents) {
+        baseContext!.beginPath();
+        baseContext!.moveTo(-20, current.y);
+        baseContext!.bezierCurveTo(220, current.y + current.bend, 430, current.y - current.bend, 650, current.y);
+        baseContext!.bezierCurveTo(780, current.y + current.bend, 880, current.y - current.bend, 980, current.y);
+        baseContext!.strokeStyle = current.color;
+        baseContext!.lineWidth = current.width;
+        baseContext!.lineCap = 'round';
+        baseContext!.globalAlpha = .68;
+        baseContext!.stroke();
+      }
+      baseContext!.globalAlpha = 1;
+
+      baseContext!.setLineDash([12, 12]);
+      baseContext!.strokeStyle = '#607c8b99';
+      baseContext!.lineWidth = 2;
+      baseContext!.beginPath();
+      baseContext!.moveTo(28, 250);
+      baseContext!.lineTo(932, 250);
+      baseContext!.stroke();
+      baseContext!.setLineDash([]);
+      baseContext!.restore();
+    }
+
+    function updateStatus(done: boolean) {
+      const label = done ? 'Completada' : 'Sin completar';
+      const state = done ? 'complete' : 'incomplete';
+      status!.dataset.state = state;
+      status!.querySelector('i')!.textContent = done ? '✓' : '●';
+      status!.querySelector('span')!.textContent = label;
+      choiceStatus!.dataset.state = state;
+      choiceStatus!.querySelector('i')!.textContent = done ? '✓' : '●';
+      choiceStatus!.querySelector('span')!.textContent = label;
+    }
+
+    function setPhase(next: 'equator' | 'paint') {
+      phase = next;
+      board!.dataset.phase = next;
+      input.dataset.phase = next;
+      prompt!.textContent = next === 'equator' ? 'Traza el ecuador por el centro.' : 'Pinta el norte. ¿Se quedará el color?';
+    }
+
+    function drawEquator() {
+      lineContext!.clearRect(0, 0, 960, 500);
+      lineContext!.save();
+      lineContext!.strokeStyle = '#fff1a7';
+      lineContext!.shadowColor = '#fff1a7';
+      lineContext!.shadowBlur = 18;
+      lineContext!.lineWidth = 7;
+      lineContext!.lineCap = 'round';
+      lineContext!.beginPath();
+      lineContext!.moveTo(24, 250);
+      lineContext!.lineTo(936, 250);
+      lineContext!.stroke();
+      lineContext!.restore();
+    }
+
+    function finishEquator() {
+      drawEquator();
+      setPhase('paint');
+      feedback!.textContent = 'Ahora pinta la mitad de arriba.';
+    }
+
+    function point(event: PointerEvent) {
+      const bounds = input!.getBoundingClientRect();
+      return { x: (event.clientX - bounds.left) / bounds.width * 960, y: (event.clientY - bounds.top) / bounds.height * 500 };
+    }
+
+    function paintStatus() {
+      complete = true;
+      updateStatus(true);
+      discovery!.hidden = false;
+      notesLink!.hidden = false;
+      try { localStorage.setItem(key, 'complete'); } catch { /* The discovery still works without storage. */ }
+    }
+
+    function paintStroke(points: Array<{ x: number; y: number }>) {
+      pigmentContext!.save();
+      pigmentContext!.beginPath();
+      pigmentContext!.rect(0, 0, 960, 250);
+      pigmentContext!.clip();
+      pigmentContext!.strokeStyle = chosenPigment;
+      pigmentContext!.fillStyle = chosenPigment;
+      pigmentContext!.lineWidth = 48;
+      pigmentContext!.lineCap = 'round';
+      pigmentContext!.lineJoin = 'round';
+      pigmentContext!.globalAlpha = .9;
+      pigmentContext!.shadowColor = chosenPigment;
+      pigmentContext!.shadowBlur = 18;
+      if (points.length === 1) {
+        pigmentContext!.beginPath();
+        pigmentContext!.arc(points[0].x, points[0].y, 24, 0, Math.PI * 2);
+        pigmentContext!.fill();
+      } else {
+        pigmentContext!.beginPath();
+        pigmentContext!.moveTo(points[0].x, points[0].y);
+        points.slice(1).forEach(p => pigmentContext!.lineTo(p.x, p.y));
+        pigmentContext!.stroke();
+      }
+      pigmentContext!.restore();
+    }
+
+    function finishPaintAttempt() {
+      if (!path.length) return;
+      if (path.length === 1) paintStroke(path);
+      attempts += 1;
+      pigment.classList.remove('is-draining');
+      pigment.style.opacity = '1';
+      void pigment.offsetWidth;
+      pigment.classList.add('is-draining');
+      feedback!.textContent = 'El color se está apagando…';
+      if (attempts >= 3 && !complete) paintStatus();
+      path = [];
+    }
+
+    input.addEventListener('pointerdown', event => {
+      const p = point(event);
+      if (phase === 'paint' && p.y >= 250) {
+        feedback!.textContent = 'Prueba en la mitad de arriba.';
+        return;
+      }
+      drawing = true;
+      path = [p];
+      input.setPointerCapture(event.pointerId);
+      if (phase === 'equator') {
+        lineContext!.clearRect(0, 0, 960, 500);
+        lineContext!.beginPath();
+        lineContext!.moveTo(p.x, p.y);
+      } else {
+        pigment.classList.remove('is-draining');
+        pigment.style.opacity = '1';
+      }
+    });
+    input.addEventListener('pointermove', event => {
+      if (!drawing) return;
+      const p = point(event);
+      const previous = path[path.length - 1];
+      if (!previous) return;
+      if (phase === 'paint' && p.y >= 250) return;
+      path.push(p);
+      if (phase === 'paint') {
+        paintStroke([previous, p]);
+        return;
+      }
+      const context = phase === 'equator' ? lineContext! : pigmentContext!;
+      context.save();
+      context.strokeStyle = phase === 'equator' ? '#fff1a7' : chosenPigment;
+      context.shadowColor = context.strokeStyle;
+      context.shadowBlur = phase === 'equator' ? 12 : 18;
+      context.lineWidth = phase === 'equator' ? 6 : 48;
+      context.lineCap = 'round';
+      context.lineJoin = 'round';
+      context.lineTo(p.x, p.y);
+      context.stroke();
+      context.beginPath();
+      context.moveTo(p.x, p.y);
+      context.restore();
+    });
+    function endStroke() {
+      if (!drawing) return;
+      drawing = false;
+      if (phase === 'equator') {
+        const first = path[0];
+        const last = path[path.length - 1];
+        const averageY = path.reduce((total, p) => total + p.y, 0) / path.length;
+        const verticalWobble = Math.max(...path.map(p => p.y)) - Math.min(...path.map(p => p.y));
+        if (Math.abs(last.x - first.x) >= 610 && Math.abs(averageY - 250) < 58 && verticalWobble < 108) finishEquator();
+        else {
+          lineContext!.clearRect(0, 0, 960, 500);
+          feedback!.textContent = 'Casi. Cruza el centro de lado a lado.';
+        }
+      } else finishPaintAttempt();
+    }
+    input.addEventListener('pointerup', endStroke);
+    input.addEventListener('pointercancel', endStroke);
+    pigment.addEventListener('animationend', () => {
+      pigmentContext!.clearRect(0, 0, 960, 500);
+      pigment.classList.remove('is-draining');
+      pigment.style.opacity = '1';
+      feedback!.textContent = complete ? 'El norte vuelve a quedar apagado.' : 'Se apagó otra vez. Puedes volver a probar.';
+    });
+
+    input.addEventListener('keydown', event => {
+      if (event.key === 'Enter' && phase === 'equator') {
+        event.preventDefault();
+        finishEquator();
+      } else if (event.code === 'Space' && phase === 'paint') {
+        event.preventDefault();
+        path = [{ x: 190, y: 135 }, { x: 420, y: 110 }, { x: 700, y: 145 }];
+        paintStroke(path);
+        finishPaintAttempt();
+      }
+    });
+
+    game.querySelectorAll<HTMLButtonElement>('[data-pigment]').forEach(button => button.addEventListener('click', () => {
+      chosenPigment = button.dataset.pigment ?? chosenPigment;
+      game.querySelectorAll<HTMLButtonElement>('[data-pigment]').forEach(swatch => swatch.setAttribute('aria-pressed', String(swatch === button)));
+    }));
+    notesLink?.addEventListener('click', () => world.querySelector<HTMLButtonElement>('[data-research-tab="notes"]')?.click());
+
+    drawBoard();
+    updateStatus(false);
+    setPhase('equator');
+    openGame.addEventListener('click', () => {
+      picker.hidden = true;
+      game.hidden = false;
+      input.focus({ preventScroll: true });
+    });
+    closeGame.addEventListener('click', () => {
+      game.hidden = true;
+      picker.hidden = false;
+      openGame.focus({ preventScroll: true });
+    });
+    try {
+      if (localStorage.getItem(key) === 'complete') {
+        complete = true;
+        updateStatus(true);
+        drawEquator();
+        setPhase('paint');
+        discovery!.hidden = false;
+        notesLink!.hidden = false;
+        feedback!.textContent = 'El norte vuelve a quedar apagado.';
+      }
+    } catch { /* Private browsing can disable storage without blocking play. */ }
   }
   document.querySelector('.cosmoteca-solar')?.addEventListener('keydown', event => {
     if (!(event instanceof KeyboardEvent) || event.key !== 'Escape' || !selected) return;
@@ -376,18 +687,59 @@ const positions = [
   .research-nav button[aria-pressed=true] { border-color: var(--highlight); background: var(--surface-alt); box-shadow: inset 0 -3px var(--highlight); }
   .research-nav button:disabled { opacity: .38; filter: saturate(.35); cursor: default; }
   .research-nav button:focus-visible { outline: 2px solid var(--highlight); outline-offset: 3px; }
-  .research-stage { position: relative; z-index: 2; overflow: hidden; display: grid; grid-template-columns: 2fr 1fr; min-height: 365px; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); }
-  .research-map { display: grid; place-items: center; background: #133a60 url('../../theme/imagenes/cosmoteca-cielo.webp') center / cover; }
-  .research-globe { width: min(80%, 350px); aspect-ratio: 1; position: relative; border-radius: 50%; overflow: hidden; box-shadow: 0 0 25px #84d9ffae, 0 0 50px #6699f0a3; }
-  .research-globe img, .research-globe canvas { width: 100%; height: 100%; display: block; }
-  .research-globe img { object-fit: cover; }
-  .research-globe canvas { position: absolute; inset: 0; opacity: 0; }
-  .research-globe.is-projected canvas { opacity: 1; }
-  .research-globe.is-projected img { visibility: hidden; }
-  .research-copy { display: grid; place-items: center; padding: 30px; color: var(--site-ink); background: var(--surface); text-align: center; }
-  .research-copy p { max-width: 22ch; font: clamp(1.35rem,2vw,2rem)/1.4 var(--font-story); }
-  .research-stage.is-showing-notes { display: block; min-height: 0; overflow: visible; }
-  .research-stage.is-showing-notes .research-map, .research-stage.is-showing-notes .research-copy { display: none; }
+  .research-stage { position: relative; z-index: 2; min-height: 365px; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); }
+  .research-stage [hidden] { display: none !important; }
+  .research-copy { display: grid; min-height: 300px; place-items: center; padding: 30px; color: var(--site-ink); text-align: center; }
+  .research-copy p { max-width: 50ch; font: clamp(1.35rem,2vw,2rem)/1.4 var(--font-story); }
+  .investigation-library { padding: clamp(22px,4vw,48px); color: var(--site-ink); }
+  .investigation-picker { width: min(100%, 950px); margin: 0 auto; }
+  .investigation-picker-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; margin-bottom: 16px; color: var(--muted); font: 700 .95rem var(--font-ui); }
+  .investigation-picker-heading i { color: var(--highlight); font: italic 1rem var(--font-story); }
+  .investigation-choice { display: grid; width: 100%; grid-template-columns: 70px minmax(0,1fr) auto; align-items: center; gap: 18px; padding: 17px 24px; color: var(--site-ink); text-align: left; background: var(--surface-alt); border: 1px solid var(--line); border-radius: 19px; cursor: pointer; transition: transform .18s, border-color .18s, box-shadow .18s; }
+  .investigation-choice:hover, .investigation-choice:focus-visible { transform: translateY(-2px); border-color: var(--highlight); box-shadow: 0 8px 22px var(--book-shadow); }
+  .investigation-choice:focus-visible, .color-game-back:focus-visible, .color-game-notes-link:focus-visible, .color-palette button:focus-visible { outline: 3px solid var(--highlight); outline-offset: 3px; }
+  .color-choice-mark { position: relative; display: block; width: 58px; height: 58px; overflow: hidden; border: 2px solid color-mix(in srgb,var(--highlight) 65%,var(--line)); border-radius: 50%; background: var(--surface); }
+  .color-choice-mark i { position: absolute; left: 8px; width: 40px; height: 12px; border-radius: 999px; transform: rotate(-24deg); }
+  .color-choice-mark i:nth-child(1) { top: 11px; background: #f05d43; }
+  .color-choice-mark i:nth-child(2) { top: 23px; left: 14px; background: #f3c64e; }
+  .color-choice-mark i:nth-child(3) { top: 35px; left: 6px; background: #43ad91; }
+  .investigation-choice-name { display: grid; gap: 3px; }
+  .investigation-choice-name strong { font: 1.5rem var(--font-display); }
+  .investigation-choice-name small { color: var(--muted); font: 1rem var(--font-story); }
+  .investigation-choice-status, .color-game-status { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font: 700 .88rem var(--font-ui); white-space: nowrap; }
+  .investigation-choice-status i, .color-game-status i { color: var(--highlight); font-style: normal; }
+  .investigation-choice-status[data-state="complete"], .color-game-status[data-state="complete"] { color: var(--accent); }
+  .investigation-choice-status[data-state="complete"] i, .color-game-status[data-state="complete"] i { color: var(--accent); }
+  .color-investigation { padding: clamp(16px,3vw,34px); }
+  .color-investigation-header { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; width: min(100%, 1080px); margin: 0 auto 14px; }
+  .color-investigation-header h2 { margin: 0; color: var(--site-ink); text-align: center; font: clamp(1.5rem,2.4vw,2.15rem) var(--font-display); }
+  .color-game-back, .color-game-notes-link { width: fit-content; padding: 8px 12px; color: var(--accent); background: transparent; border: 1px solid var(--line); border-radius: 999px; font: 700 .9rem var(--font-ui); cursor: pointer; }
+  .color-game-back::before { content: '‹ '; font-size: 1.15em; }
+  .color-game-status { justify-self: end; padding: 7px 12px; background: var(--surface-alt); border: 1px solid var(--line); border-radius: 999px; }
+  .color-game-prompt { margin: 0 auto 15px; color: var(--site-ink); text-align: center; font: 1.1rem var(--font-story); }
+  .color-game-board { position: relative; width: min(100%, 1080px); margin: 0 auto; overflow: hidden; aspect-ratio: 1.92; border: 1px solid color-mix(in srgb,var(--highlight) 45%,var(--line)); border-radius: 23px; background: #e9eee8; box-shadow: inset 0 2px 8px #132a2415, 0 7px 22px var(--book-shadow); }
+  .color-game-board canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+  .color-board-base { z-index: 0; }
+  .color-board-pigment { z-index: 1; opacity: 1; pointer-events: none; }
+  .color-board-pigment.is-draining { animation: color-drain 2.25s ease-out forwards; }
+  .color-board-equator { z-index: 2; pointer-events: none; }
+  .color-board-input { z-index: 3; opacity: 0; cursor: crosshair; touch-action: none; }
+  .color-game-board:focus-within { outline: 3px solid var(--highlight); outline-offset: 4px; }
+  .color-board-label { position: absolute; z-index: 2; left: 20px; padding: 5px 10px; border-radius: 999px; font: 800 .72rem var(--font-ui); letter-spacing: .12em; text-transform: uppercase; pointer-events: none; }
+  .color-board-label-north { top: 16px; color: #647779; background: #ffffffb3; }
+  .color-board-label-south { bottom: 16px; color: #fff8df; background: #194f596e; }
+  .color-game-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 15px 24px; min-height: 78px; }
+  .color-palette { display: inline-flex; align-items: center; gap: 11px; }
+  .color-palette button { width: 35px; height: 35px; border: 3px solid var(--surface); border-radius: 50%; box-shadow: 0 0 0 1px var(--line); cursor: pointer; transition: transform .16s; }
+  .color-palette button[data-pigment="#f05d43"] { background: #f05d43; }
+  .color-palette button[data-pigment="#f3c64e"] { background: #f3c64e; }
+  .color-palette button[data-pigment="#43ad91"] { background: #43ad91; }
+  .color-palette button[data-pigment="#5588e8"] { background: #5588e8; }
+  .color-palette button[aria-pressed="true"] { transform: scale(1.16); box-shadow: 0 0 0 2px var(--highlight); }
+  .color-game-feedback { min-width: 200px; margin: 0; color: var(--muted); text-align: center; font: .95rem var(--font-story); }
+  .color-game-discovery { width: min(100%, 720px); margin: 5px auto; padding: 15px 19px; color: var(--site-ink); text-align: center; background: var(--accent-soft); border: 1px solid color-mix(in srgb,var(--accent) 45%,var(--line)); border-radius: 15px; font: 1.05rem/1.45 var(--font-story); }
+  .research-stage.is-showing-notes { min-height: 0; }
+  .research-stage.is-showing-notes .research-copy { display: none; }
   .luna-notes-panel { padding: clamp(16px,3vw,34px); color: var(--site-ink); background: var(--surface); }
   .luna-notes-key { display: flex; flex-wrap: wrap; gap: 12px 24px; margin: 0 0 22px; color: var(--site-ink); font: 700 .95rem var(--font-ui); }
   .luna-notes-key span { display: inline-flex; align-items: center; gap: 8px; }
@@ -405,10 +757,12 @@ const positions = [
   .luna-note-number { color: #657887; font: 800 .85rem var(--font-ui); letter-spacing: .08em; }
   .luna-note h2 { margin: 12px 0 7px; color: #19364a; font: 1.45rem/1.15 var(--font-display); }
   .luna-note p { max-width: 48ch; margin: 0; font: 1.2rem/1.4 var(--font-story); }
+  @keyframes color-drain { from { opacity: 1; } 55% { opacity: .46; } to { opacity: .08; } }
   @media(max-width:850px) { .luna-notes-grid { grid-template-columns: 1fr; }.luna-note { min-height: 0; } }
   @media(max-width:500px) { .luna-notes-panel { padding: 15px 12px; }.luna-notes-key { gap: 8px 14px; font-size: .82rem; }.luna-note { padding: 15px 17px 18px; }.luna-note h2 { font-size: 1.3rem; }.luna-note p { font-size: 1.08rem; } }
-  @media(max-width:850px) { .research-header { flex-direction: column; align-items: stretch; gap: 0; }.research-identity { flex: auto; min-height: 170px; padding-left: 180px; }.research-identity img { height: 240px; width: 260px; left: -40px; bottom: -20px; }.research-nav { flex: auto; position: relative; z-index: 2; }.research-stage { grid-template-columns: 1fr; }.research-map { min-height: 260px; }.research-globe { width: min(65%, 250px); }.research-copy { min-height: 150px; }.research { min-height: 760px; } }
-  @media(max-width:500px) { .research-nav { gap: 3px; }.research-nav button { font-size: .77rem; min-height: 105px; padding: 4px; }.research-nav button img { height: 65px; }.research-stage { border-radius: 15px; } }
+  @media(max-width:850px) { .research-header { flex-direction: column; align-items: stretch; gap: 0; }.research-identity { flex: auto; min-height: 170px; padding-left: 180px; }.research-identity img { height: 240px; width: 260px; left: -40px; bottom: -20px; }.research-nav { flex: auto; position: relative; z-index: 2; }.research-stage { min-height: 320px; }.research { min-height: 760px; } }
+  @media(max-width:650px) { .investigation-choice { grid-template-columns: 52px minmax(0,1fr); gap: 10px; padding: 13px; }.color-choice-mark { width: 46px; height: 46px; }.color-choice-mark i { left: 7px; width: 32px; height: 9px; }.color-choice-mark i:nth-child(1) { top: 8px; }.color-choice-mark i:nth-child(2) { top: 18px; left: 10px; }.color-choice-mark i:nth-child(3) { top: 28px; }.investigation-choice-name strong { font-size: 1.25rem; }.investigation-choice-name small { font-size: .86rem; }.investigation-choice-status { grid-column: 2; font-size: .78rem; }.color-investigation-header { grid-template-columns: 1fr auto; gap: 9px; }.color-investigation-header h2 { grid-column: 1; grid-row: 1; text-align: left; }.color-game-back { grid-column: 1; grid-row: 2; }.color-game-status { grid-column: 2; grid-row: 1 / span 2; font-size: .76rem; }.color-game-board { aspect-ratio: 1.3; border-radius: 15px; }.color-board-label { left: 9px; font-size: .62rem; }.color-game-controls { gap: 11px; }.color-game-feedback { min-width: 100%; order: 2; }.color-game-notes-link { order: 3; } }
+  @media (prefers-reduced-motion: reduce) { .planet-world { transition: none; }.color-board-pigment.is-draining { animation-duration: .01ms; } }
   @media (max-width: 650px) {
     .planet-position { left: var(--mobile-x); top: var(--mobile-y); width: calc(clamp(124px, 40vw, 186px) * var(--size)); }
     .solar-star { top: 26%; left: -1%; }
