@@ -14,7 +14,7 @@ import '../styles/story-adventure.css';
 const { story } = Astro.props;
 const spreads = paginateStory(story);
 const speciesTargets = speciesTargetsBySpread(story);
-const adventure = story.book.adventure;
+const adventure = story.book.adventure ? { ...story.book.adventure, items: story.book.adventure.items.map(item => ({ ...item, recipientName: catalog.get(item.recipient).title })) } : undefined;
 const missions = (story.book.missions ?? []).map(mission => ({ ...mission, id: `${story.id}:${mission.id}`, storyId: story.id }));
 const endings = new Set(adventure ? adventure.routes.map(route => route.ending) : [spreads.at(-1).id]);
 ---

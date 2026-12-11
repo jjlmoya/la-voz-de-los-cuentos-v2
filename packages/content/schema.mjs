@@ -1,4 +1,6 @@
 import { z } from 'zod';
+import { phenomenonSchema } from './cosmoteca.mjs';
+import { worldConnectionSchema } from './connections.mjs';
 
 const text = z.string().min(1);
 const slug = z.string().regex(/^[a-z0-9-]+$/);
@@ -24,7 +26,7 @@ const base = z.object({
 
   id: z.string().regex(/^[a-z0-9-]+(?::[a-z0-9-]+)+$/),
 
-  kind: z.enum(['saga', 'personaje', 'lugar', 'estilo', 'cuento', 'ilustracion', 'musica', 'audio', 'video', 'mapa', 'mundo', 'juego', 'especie']),
+  kind: z.enum(['saga', 'personaje', 'lugar', 'estilo', 'cuento', 'ilustracion', 'musica', 'audio', 'video', 'mapa', 'mundo', 'juego', 'especie', 'fenomeno']),
 
   title: text,
 
@@ -51,6 +53,7 @@ const block = z.discriminatedUnion('kind', [
 export const entitySchema = base.superRefine((entity, context) => {
 
   const schemas = {
+    fenomeno: phenomenonSchema,
 
     cuento: z.object({
 
@@ -102,7 +105,7 @@ export const entitySchema = base.superRefine((entity, context) => {
 
     }),
 
-    mundo: z.object({ name: text, slug, description: text, readerDescription: text, map: text, rules: z.array(text).min(1) }),
+    mundo: z.object({ name: text, slug, description: text, readerDescription: text, map: text, rules: z.array(text).min(1), connections: z.array(worldConnectionSchema).optional() }),
     especie: z.object({
       slug, category: z.enum(['flora', 'fauna']), description: text, observation: text,
       file: text.regex(/\.webp$/), alt: text,

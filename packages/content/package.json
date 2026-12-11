@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "exports": { ".": "./index.mjs", "./adventure": "./adventure.mjs" },
+  "exports": { ".": "./index.mjs", "./adventure": "./adventure.mjs", "./world-progress": "./world-progress.mjs", "./cosmoteca": "./cosmoteca.mjs", "./connections": "./connections.mjs" },
   "dependencies": {
     "zod": "4.6.7"
   }

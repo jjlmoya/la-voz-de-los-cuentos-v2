@@ -1,5 +1,6 @@
 import type { GameOptions } from '@gamebob/nora-violin';
 import { readerInventory } from '../lib/reader-inventory';
+import { recordDiscovery } from '../lib/world-progress';
 type GameHandle = { destroy(): void; pause(): void };
 const loaders: Record<string, () => Promise<{ createGame: (options: GameOptions) => GameHandle }>> = {
   'nora-violin': async () => {
@@ -31,7 +32,7 @@ document.querySelectorAll<HTMLElement>('[data-story-game]').forEach(portal => {
     game = runtime.createGame({ root: mount, locale, progressKey: `cuentos:${portal.dataset.story}:${portal.dataset.gameId}:v1`, storage: {
       load(key: string) { try { return JSON.parse(localStorage.getItem(key) ?? 'null'); } catch { return null; } },
       save(key: string, value: unknown) { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} },
-    }, onLocaleChange(next) { locale = next; try { localStorage.setItem('cuentos:juegos:idioma', next); } catch {} mountGame(runtime); } });
+    }, onComplete() { recordDiscovery('games', portal.dataset.gameId!); }, onLocaleChange(next) { locale = next; try { localStorage.setItem('cuentos:juegos:idioma', next); } catch {} mountGame(runtime); } });
   };
   const close = () => { token++; game?.destroy(); game = undefined; content.hidden = true; invitation.hidden = false; launch.disabled = false; launch.focus({ preventScroll: true }); };
   launch.addEventListener('click', async () => {

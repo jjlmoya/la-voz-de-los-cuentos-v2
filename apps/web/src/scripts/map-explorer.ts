@@ -1,4 +1,5 @@
 import L from 'leaflet';
+import { recordDiscovery } from '../lib/world-progress';
 import 'leaflet/dist/leaflet.css';
 import { parseMapRegistry, toMapPoint, discoveryMask } from '@cuentos/maps/model';
 
@@ -28,6 +29,7 @@ function mount(root: HTMLElement) {
   const point = (p: [number, number]) => L.latLng(toMapPoint(p, current.image.width, current.image.height) as [number, number]);
 
   function activate(spot: Spot) {
+    recordDiscovery('places', spot.place);
     if (spot.target?.kind === 'map') {
       if (spot.target.id === current.id || stack.some(entry => entry.id === spot.target!.id)) return;
       stack.push({ id: current.id, center: map.getCenter(), zoom: map.getZoom() });
@@ -46,6 +48,7 @@ function mount(root: HTMLElement) {
       const close = root.querySelector<HTMLAnchorElement>('.leaflet-popup-close-button');
       close?.setAttribute('aria-label','Cerrar cuento');
       close?.setAttribute('title','Cerrar cuento');
+      link.focus();
     }
   }
 

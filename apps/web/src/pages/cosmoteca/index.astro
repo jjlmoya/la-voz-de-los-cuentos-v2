@@ -1,0 +1,396 @@
+---
+import { Image } from 'astro:assets';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { catalog, illustration } from '../../lib/catalog';
+import { worlds } from '../../lib/discovery';
+import luna from '../../theme/imagenes/cosmoteca-luna-v2.webp';
+import lunaPendaria from '../../theme/imagenes/cosmoteca-luna-pendaria.png';
+import asiEs from '../../theme/imagenes/cosmoteca-asi-es-v2.webp';
+import leyes from '../../theme/imagenes/cosmoteca-leyes-v2.webp';
+import investigar from '../../theme/imagenes/cosmoteca-investigar-v2.webp';
+import notas from '../../theme/imagenes/cosmoteca-notas-v2.webp';
+
+const lunaNotes = [
+  {state:'certain', title:'A medias no siempre se rompe', text:'Hay cosas que siguen funcionando aunque les falte algo.'},
+  {state:'certain', title:'El hemisferio norte no tiene color', text:'Hacia el norte, el color se va apagando poco a poco.'},
+  {state:'certain', title:'En el sur, los ríos se separan', text:'Algunos se abren en varios caminos. El agua sigue corriendo.'},
+  {state:'certain', title:'Las montañas no se cortan de golpe', text:'En el norte bajan poco a poco y se abren en lomas.'},
+  {state:'certain', title:'El viento no da toda la vuelta', text:'A veces empieza a girar, pero se deshace antes de terminar.'},
+  {state:'doubt', title:'¿Puede quedarse así?', text:'Algunos materiales siguen mucho tiempo a medio cambio. ¿Será que pueden vivir así?'},
+  {state:'certain', title:'Ellos nacen con la incompletitud', text:'Está en el ADN de los habitantes. Yo soy de fuera y quiero entender cómo viven con ella.'},
+  {state:'certain', title:'Viven en el color por tradición', text:'La gente prefiere la zona coloreada porque siempre lo ha hecho.'},
+  {state:'certain', title:'Una hora dura 50 minutos', text:'El día tiene 23 horas. A veces, el final no llega.'},
+  {state:'question', title:'¿Por qué se va el color?', text:'En el hemisferio norte ya no hay. No sé qué se lo lleva.'},
+];
+
+const available = worlds.flatMap(world => {
+  const map = catalog.get(world.map);
+  return map.artwork ? [{ world, art: illustration(map.artwork) }] : [];
+});
+
+// Put the first world on the near side of its orbit.
+const positions = [
+  [52, 59, 1, 50, 55],
+  [37, 28, .52, 32, 24],
+  [52, 23, .42, 52, 16],
+  [68, 23, .51, 74, 16],
+  [83, 29, .45, 88, 30],
+  [27, 45, .54, 16, 40],
+  [36, 57, .62, 18, 59],
+  [69, 63, .63, 24, 77],
+  [83, 61, .57, 57, 81],
+  [93, 49, .49, 85, 67],
+];
+---
+<SiteLayout title="Cosmoteca" description="Los mundos de la Cosmoteca de Luna.">
+  <section class="cosmoteca-solar" aria-label="Sistema solar de la Cosmoteca">
+    <div class="solar-orbits" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="solar-star" aria-hidden="true"></div>
+    {positions.map(([x, y, scale, mobileX, mobileY], index) => {
+      const plate = available[index];
+      return (
+        <div class="planet-position" style={`--x:${x}%;--y:${y}%;--size:${scale};--mobile-x:${mobileX}%;--mobile-y:${mobileY}%`}>
+          {plate ? (
+            <>
+              <span class="planet-name" hidden>{plate.world.title}</span>
+              <button type="button" class="planet planet-world" aria-label={plate.world.title} aria-pressed="false" aria-controls="research" data-world-title={plate.world.title} data-world-slug={plate.world.slug}>
+                <Image src={plate.art.image} alt="" width={800} format="webp" />
+                <canvas width="300" height="300" aria-hidden="true"></canvas>
+              </button>
+            </>
+          ) : <div class="planet planet-shadow" aria-hidden="true"></div>}
+        </div>
+      );
+    })}
+  </section>
+  <section class="research" id="research" aria-label="Investigación de los mundos">
+    <div class="research-empty" data-research-empty>Elige un planeta para explorar</div>
+    {available.map(({ world, art }) => (
+      <div class="research-world" data-research-world={world.slug} hidden>
+        <header class="research-header">
+          <div class="research-identity"><Image src={world.slug === 'pendaria' ? lunaPendaria : luna} alt="Luna" width={480} /><div><h1>{world.title}</h1><p>Con Luna</p></div></div>
+          <nav class="research-nav" aria-label={`Explorar ${world.title}`}>
+            {[['explore','Investigar',investigar],['about','Así es',asiEs],['laws','Leyes físicas',leyes],['notes','Notas de Luna',notas]].map(([id,label,image], index) => (
+              <button type="button" data-research-tab={id} aria-pressed={index === 0 ? 'true' : 'false'} disabled={index !== 0 && id !== 'notes'}>
+                <Image src={image} alt="" width={170} /><span>{label}</span>
+              </button>
+            ))}
+          </nav>
+        </header>
+        <div class="research-stage" data-research-stage>
+          <div class="research-map"><div class="research-globe"><Image src={art.image} alt={art.entity.alt} widths={[480,800]} sizes="(max-width: 700px) 65vw, 35vw" format="webp" /><canvas width="300" height="300" aria-hidden="true"></canvas></div></div>
+          <div class="research-copy" aria-live="polite">
+            <p data-research-panel="about" hidden>{world.cosmotecaDescription ?? world.readerDescription}</p>
+            <p data-research-panel="laws" hidden>Las leyes de este mundo esperan ser descubiertas.</p>
+            <p data-research-panel="explore">Pronto podrás investigar este mundo.</p>
+          </div>
+          <section class="luna-notes-panel" data-research-panel="notes" aria-label="Notas de Luna sobre Pendaria" hidden>
+            <header class="luna-notes-key" aria-label="Clave de color de Luna">
+              <span><i class="key-certain" aria-hidden="true">✓</i>Certeza</span>
+              <span><i class="key-doubt" aria-hidden="true">~</i>Duda</span>
+              <span><i class="key-question" aria-hidden="true">?</i>Pregunta</span>
+            </header>
+            <div class="luna-notes-grid">
+              {lunaNotes.map((note, index) => (
+                <article class="luna-note" data-note-state={note.state}>
+                  <header><span class="luna-note-mark" aria-hidden="true">{note.state === 'certain' ? '✓' : note.state === 'doubt' ? '~' : '?'}</span><span class="luna-note-number">{String(index + 1).padStart(2, '0')}</span></header>
+                  <h2>{note.title}</h2>
+                  <p>{note.text}</p>
+                </article>
+              ))}
+            </div>
+          </section>
+        </div>
+      </div>
+    ))}
+  </section>
+</SiteLayout>
+<script>
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let selected: HTMLButtonElement | undefined;
+
+  function showResearch(button: HTMLButtonElement, open: boolean) {
+    button.setAttribute('aria-pressed', String(open));
+    const position = button.closest('.planet-position')!;
+    position.classList.toggle('is-selected', open);
+    position.querySelector<HTMLElement>('.planet-name')!.hidden = !open;
+    const empty = document.querySelector<HTMLElement>('[data-research-empty]');
+    if (empty) empty.hidden = open;
+    for (const world of document.querySelectorAll<HTMLElement>('[data-research-world]')) {
+      world.hidden = !open || world.dataset.researchWorld !== button.dataset.worldSlug;
+    }
+  }
+
+  function mountGlobe(planet: Element, image: HTMLImageElement, canvas: HTMLCanvasElement) {
+    const source = document.createElement('canvas');
+    source.width = image.naturalWidth;
+    source.height = image.naturalHeight;
+    const texture = source.getContext('2d');
+    const globe = canvas.getContext('2d');
+    if (!texture || !globe) return;
+    texture.drawImage(image, 0, 0);
+
+    const { width, height } = source;
+    const map = texture.getImageData(0, 0, width, height).data;
+    const frame = globe.createImageData(canvas.width, canvas.height);
+    const radius = canvas.width / 2;
+    const axisTilt = 25 * Math.PI / 180;
+    const sinTilt = Math.sin(axisTilt);
+    const cosTilt = Math.cos(axisTilt);
+    const textureRows = new Uint32Array(canvas.width * canvas.height);
+    const longitudes = new Uint16Array(canvas.width * canvas.height);
+    for (let y = 0; y < canvas.height; y++) {
+      const latitude = (y + .5 - radius) / radius;
+      for (let x = 0; x < canvas.width; x++) {
+        const horizontal = (x + .5 - radius) / radius;
+        const distance = Math.hypot(horizontal, latitude);
+        if (distance > 1) continue;
+
+        const depth = Math.sqrt(1 - distance ** 2);
+        const tiltedLatitude = latitude * cosTilt + horizontal * sinTilt;
+        const tiltedHorizontal = horizontal * cosTilt - latitude * sinTilt;
+        const longitude = Math.atan2(tiltedHorizontal, depth);
+        const pixel = y * canvas.width + x;
+        textureRows[pixel] = Math.floor((.5 + Math.asin(tiltedLatitude) / Math.PI) * height) * width * 4;
+        longitudes[pixel] = Math.floor((.37 + longitude / (2 * Math.PI)) * width);
+        frame.data[pixel * 4 + 3] = 255 * Math.min(1, (1 - distance) * radius);
+      }
+    }
+    let rotation = 0;
+    let request = 0;
+    let lastFrame: number | undefined;
+    let inView = false;
+    const revolutionMs = 45_000;
+
+    function render() {
+      const shift = Math.floor(rotation * width);
+      for (let pixel = 0; pixel < longitudes.length; pixel++) {
+        const to = pixel * 4;
+        if (!frame.data[to + 3]) continue;
+        const from = textureRows[pixel] + ((longitudes[pixel] + shift) % width) * 4;
+        frame.data[to] = map[from];
+        frame.data[to + 1] = map[from + 1];
+        frame.data[to + 2] = map[from + 2];
+      }
+      globe!.putImageData(frame, 0, 0);
+      const world = document.querySelector<HTMLElement>(`[data-research-world="${(planet as HTMLElement).dataset.worldSlug}"]`);
+      const preview = world?.querySelector<HTMLCanvasElement>('.research-globe canvas');
+      if (preview) {
+        preview.getContext('2d')?.drawImage(canvas, 0, 0);
+        preview.parentElement?.classList.add('is-projected');
+      }
+    }
+
+    function tick(now: number) {
+      const elapsed = now - (lastFrame ?? now);
+      if (lastFrame === undefined || elapsed >= 1000 / 24) {
+        lastFrame = now;
+        rotation = (rotation + elapsed / revolutionMs) % 1;
+        render();
+      }
+      request = requestAnimationFrame(tick);
+    }
+
+    function syncMotion() {
+      const shouldRotate = inView && !document.hidden && !reducedMotion.matches && !planet.matches(':hover, :focus-within');
+      if (shouldRotate && !request) request = requestAnimationFrame(tick);
+      if (!shouldRotate && request) {
+        cancelAnimationFrame(request);
+        request = 0;
+        lastFrame = undefined;
+      }
+    }
+
+    render();
+    planet.classList.add('is-projected');
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      syncMotion();
+    });
+    observer.observe(planet);
+    for (const event of ['pointerenter', 'pointerleave', 'focusin', 'focusout']) {
+      planet.addEventListener(event, syncMotion);
+    }
+    reducedMotion.addEventListener('change', syncMotion);
+    document.addEventListener('visibilitychange', syncMotion);
+  }
+
+  for (const planet of document.querySelectorAll<HTMLButtonElement>('.planet-world')) {
+    planet.addEventListener('click', () => {
+      const alreadySelected = selected === planet;
+      if (selected) showResearch(selected, false);
+      selected = alreadySelected ? undefined : planet;
+      if (selected) showResearch(selected, true);
+    });
+    const image = planet.querySelector('img');
+    const canvas = planet.querySelector('canvas');
+    if (!image || !canvas) continue;
+    if (image.complete && image.naturalWidth) mountGlobe(planet, image, canvas);
+    else image.addEventListener('load', () => mountGlobe(planet, image, canvas), { once: true });
+  }
+  for (const world of document.querySelectorAll<HTMLElement>('[data-research-world]')) {
+    const tabs = world.querySelectorAll<HTMLButtonElement>('[data-research-tab]');
+    const stage = world.querySelector<HTMLElement>('[data-research-stage]');
+    for (const tab of tabs) tab.addEventListener('click', () => {
+      for (const item of tabs) item.setAttribute('aria-pressed', String(item === tab));
+      for (const panel of world.querySelectorAll<HTMLElement>('[data-research-panel]')) {
+        panel.hidden = panel.dataset.researchPanel !== tab.dataset.researchTab;
+      }
+      stage?.classList.toggle('is-showing-notes', tab.dataset.researchTab === 'notes');
+    });
+  }
+  document.querySelector('.cosmoteca-solar')?.addEventListener('keydown', event => {
+    if (!(event instanceof KeyboardEvent) || event.key !== 'Escape' || !selected) return;
+    showResearch(selected, false);
+    selected.focus();
+    selected = undefined;
+  });
+</script>
+<style>
+  .cosmoteca-solar {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: clamp(460px, calc(100svh - 72px), 900px);
+    background: #101735 url('../../theme/imagenes/cosmoteca-cielo.webp') 47% center / cover no-repeat;
+  }
+  .solar-orbits {
+    position: absolute;
+    inset: 16% 2% 16% -16%;
+    transform: rotate(-8deg);
+    pointer-events: none;
+  }
+  .solar-orbits i {
+    position: absolute;
+    inset: 0;
+    border: 1px solid #d6cbff55;
+    border-radius: 50%;
+  }
+  .solar-orbits i:nth-child(2) { inset: 13% 9% 12%; }
+  .solar-orbits i:nth-child(3) { inset: 26% 20% 22%; }
+  .solar-star {
+    position: absolute;
+    top: 46%;
+    left: 7%;
+    width: clamp(165px, 27vw, 460px);
+    aspect-ratio: 3 / 2;
+    transform: translate(-50%, -50%);
+    background: url('../../theme/imagenes/cosmoteca-sol.webp') center / contain no-repeat;
+  }
+  .planet-position {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: calc(clamp(116px, 17vw, 265px) * var(--size));
+    transform: translate(-50%, -50%);
+  }
+  .planet {
+    position: relative;
+    display: block;
+    aspect-ratio: 1;
+    border-radius: 50%;
+  }
+  .planet-shadow {
+    background: radial-gradient(circle at 17% 23%, #455981, #232c50 32%, #13182f 72%);
+    box-shadow: inset 1px 2px 6px #9cb6eb49, 0 0 11px #8cabf21a;
+  }
+  .planet-world {
+    width: 100%;
+    padding: 0;
+    cursor: pointer;
+    overflow: hidden;
+    border: 1px solid #a9d8fc8c;
+    background: #3687b4;
+    box-shadow: 0 0 18px #65bfff66, 0 0 40px #6699f06b;
+    transition: box-shadow .2s, transform .2s;
+  }
+  .planet-world img, .planet-world canvas { display: block; width: 100%; height: 100%; }
+  .planet-world img { object-fit: cover; object-position: 40% 50%; }
+  .planet-world canvas { position: absolute; inset: 0; opacity: 0; }
+  .planet-world.is-projected canvas { opacity: 1; }
+  .planet-world.is-projected img { visibility: hidden; }
+  .planet-world::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 28%, transparent 41%, #14253f25 64%, #091d3d8c 100%);
+    box-shadow: inset 2px 2px 12px #fff3d884;
+    pointer-events: none;
+  }
+  .planet-world:hover, .planet-world:focus-visible {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px #84d9ffae, 0 0 50px #6699f0a3;
+  }
+  .planet-world:focus-visible { outline: 2px solid #ffe4a0; outline-offset: 7px; }
+  .planet-position.is-selected { z-index: 1; }
+  .is-selected .planet-world {
+    box-shadow: 0 0 0 4px #b7eeff9c, 0 0 28px 8px #80d5ffb3, 0 0 58px 12px #6699f0af;
+  }
+  .planet-name {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #fff3da;
+  }
+  .planet-name {
+    bottom: calc(100% + 17px);
+    white-space: nowrap;
+    font: clamp(1.35rem, 3vw, 2rem) var(--font-display);
+    text-shadow: 0 2px 12px #111635, 0 3px 4px #111635;
+  }
+  .research { min-height: 620px; display: grid; background: var(--site-bg); color: var(--site-ink); padding: 0 clamp(16px, 3vw, 40px) 50px; }
+  .research-empty { align-self: center; text-align: center; font: 1.1rem var(--font-ui); color: var(--muted); }
+  .research-world { width: min(100%, 1440px); margin: 0 auto; }
+  .research-world[hidden], .research-empty[hidden], .research-copy [hidden] { display: none; }
+  .research-header { display: flex; align-items: end; gap: clamp(10px,2vw,28px); min-height: 205px; position: relative; }
+  .research-identity { flex: 1 1 410px; display: flex; align-items: center; min-width: 300px; align-self: stretch; position: relative; padding-left: clamp(190px,19vw,275px); }
+  .research-identity img { position: absolute; z-index: 1; bottom: -55px; left: -52px; width: clamp(265px,28vw,405px); height: 325px; object-fit: contain; object-position: center bottom; }
+  .research-identity h1 { font: clamp(1.7rem,2.7vw,2.6rem)/1.1 var(--font-display); margin: 0; }
+  .research-identity p { margin: 3px 0 0; color: var(--highlight); font: italic 1.1rem var(--font-story); }
+  .research-nav { display: grid; grid-template-columns: repeat(4,minmax(85px,1fr)); gap: 8px; flex: 1 1 720px; padding-bottom: 16px; }
+  .research-nav button { display: grid; justify-items: center; align-content: end; min-width: 0; min-height: 155px; padding: 7px; color: var(--site-ink); font: 1rem var(--font-display); border: 1px solid transparent; border-radius: 15px; cursor: pointer; }
+  .research-nav button img { width: 100%; height: 112px; object-fit: contain; }
+  .research-nav button[aria-pressed=true] { border-color: var(--highlight); background: var(--surface-alt); box-shadow: inset 0 -3px var(--highlight); }
+  .research-nav button:disabled { opacity: .38; filter: saturate(.35); cursor: default; }
+  .research-nav button:focus-visible { outline: 2px solid var(--highlight); outline-offset: 3px; }
+  .research-stage { position: relative; z-index: 2; overflow: hidden; display: grid; grid-template-columns: 2fr 1fr; min-height: 365px; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); }
+  .research-map { display: grid; place-items: center; background: #133a60 url('../../theme/imagenes/cosmoteca-cielo.webp') center / cover; }
+  .research-globe { width: min(80%, 350px); aspect-ratio: 1; position: relative; border-radius: 50%; overflow: hidden; box-shadow: 0 0 25px #84d9ffae, 0 0 50px #6699f0a3; }
+  .research-globe img, .research-globe canvas { width: 100%; height: 100%; display: block; }
+  .research-globe img { object-fit: cover; }
+  .research-globe canvas { position: absolute; inset: 0; opacity: 0; }
+  .research-globe.is-projected canvas { opacity: 1; }
+  .research-globe.is-projected img { visibility: hidden; }
+  .research-copy { display: grid; place-items: center; padding: 30px; color: var(--site-ink); background: var(--surface); text-align: center; }
+  .research-copy p { max-width: 22ch; font: clamp(1.35rem,2vw,2rem)/1.4 var(--font-story); }
+  .research-stage.is-showing-notes { display: block; min-height: 0; overflow: visible; }
+  .research-stage.is-showing-notes .research-map, .research-stage.is-showing-notes .research-copy { display: none; }
+  .luna-notes-panel { padding: clamp(16px,3vw,34px); color: var(--site-ink); background: var(--surface); }
+  .luna-notes-key { display: flex; flex-wrap: wrap; gap: 12px 24px; margin: 0 0 22px; color: var(--site-ink); font: 700 .95rem var(--font-ui); }
+  .luna-notes-key span { display: inline-flex; align-items: center; gap: 8px; }
+  .luna-notes-key i { display: grid; place-items: center; width: 27px; height: 27px; border-radius: 50%; font: 800 1rem var(--font-ui); font-style: normal; }
+  .key-certain { background: #a7e6d8; color: #115c55; }
+  .key-doubt { background: #f6d47f; color: #6e4d07; }
+  .key-question { background: #d8c9ff; color: #4a347f; }
+  .luna-notes-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
+  .luna-note { min-height: 170px; padding: 18px 23px 21px; color: #20394c; background: #f5edda; border: 1px solid #dfcfaa; border-left: 8px solid var(--note-color); box-shadow: 0 5px 14px #06192a45; }
+  .luna-note[data-note-state="certain"] { --note-color:#36aa94; background:#e2f4ed; }
+  .luna-note[data-note-state="doubt"] { --note-color:#e1ad37; background:#fff1c8; }
+  .luna-note[data-note-state="question"] { --note-color:#9c80e6; background:#eee8ff; }
+  .luna-note header { display: flex; align-items: center; justify-content: space-between; min-height: 29px; }
+  .luna-note-mark { display: grid; place-items: center; width: 30px; height: 30px; border: 2px solid var(--note-color); border-radius: 50%; color: #20394c; font: 900 1.1rem var(--font-ui); }
+  .luna-note-number { color: #657887; font: 800 .85rem var(--font-ui); letter-spacing: .08em; }
+  .luna-note h2 { margin: 12px 0 7px; color: #19364a; font: 1.45rem/1.15 var(--font-display); }
+  .luna-note p { max-width: 48ch; margin: 0; font: 1.2rem/1.4 var(--font-story); }
+  @media(max-width:850px) { .luna-notes-grid { grid-template-columns: 1fr; }.luna-note { min-height: 0; } }
+  @media(max-width:500px) { .luna-notes-panel { padding: 15px 12px; }.luna-notes-key { gap: 8px 14px; font-size: .82rem; }.luna-note { padding: 15px 17px 18px; }.luna-note h2 { font-size: 1.3rem; }.luna-note p { font-size: 1.08rem; } }
+  @media(max-width:850px) { .research-header { flex-direction: column; align-items: stretch; gap: 0; }.research-identity { flex: auto; min-height: 170px; padding-left: 180px; }.research-identity img { height: 240px; width: 260px; left: -40px; bottom: -20px; }.research-nav { flex: auto; position: relative; z-index: 2; }.research-stage { grid-template-columns: 1fr; }.research-map { min-height: 260px; }.research-globe { width: min(65%, 250px); }.research-copy { min-height: 150px; }.research { min-height: 760px; } }
+  @media(max-width:500px) { .research-nav { gap: 3px; }.research-nav button { font-size: .77rem; min-height: 105px; padding: 4px; }.research-nav button img { height: 65px; }.research-stage { border-radius: 15px; } }
+  @media (max-width: 650px) {
+    .planet-position { left: var(--mobile-x); top: var(--mobile-y); width: calc(clamp(124px, 40vw, 186px) * var(--size)); }
+    .solar-star { top: 26%; left: -1%; }
+    .solar-orbits { inset: 10% -55% 9% -28%; transform: rotate(-23deg); }
+  }
+  @media (prefers-reduced-motion: reduce) { .planet-world { transition: none; } }
+</style>

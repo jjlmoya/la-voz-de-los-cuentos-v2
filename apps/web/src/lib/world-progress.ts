@@ -1,0 +1,21 @@
+export type DiscoveryKind = 'places' | 'laws' | 'games';
+const key = 'cuentos:universo:v1';
+const memory: Record<string, string[]> = {};
+
+export function discoveries(kind: DiscoveryKind): string[] {
+  try {
+    const saved = JSON.parse(localStorage.getItem(key) ?? '{}');
+    const ids = saved?.[kind];
+    return [...new Set([...(Array.isArray(ids) ? ids.filter(id => typeof id === 'string') : []), ...(memory[kind] ?? [])])];
+  } catch { return memory[kind] ?? []; }
+}
+
+export function recordDiscovery(kind: DiscoveryKind, id: string) {
+  const ids = discoveries(kind);
+  if (ids.includes(id)) return;
+  memory[kind] = [...ids, id];
+  try {
+    localStorage.setItem(key, JSON.stringify(Object.fromEntries((['places', 'laws', 'games'] as const).map(category => [category, discoveries(category)]))));
+  } catch {}
+  window.dispatchEvent(new CustomEvent('cuentos:universe-changed'));
+}

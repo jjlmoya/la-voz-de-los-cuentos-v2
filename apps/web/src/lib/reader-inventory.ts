@@ -7,6 +7,7 @@ export type InventoryItem = {
   sourceHref?: string;
   sourceTitle?: string;
   state?: 'held' | 'delivered';
+  deliveryStory?: string;
 };
 
 export const inventoryKey = 'cuentos:inventario:v1';
@@ -28,6 +29,7 @@ export function normalizeInventory(value: unknown): InventoryItem[] {
       sourceHref: localPath(item.sourceHref),
       sourceTitle: typeof item.sourceTitle === 'string' ? item.sourceTitle : undefined,
       state: item.state === 'delivered' ? 'delivered' : 'held',
+      ...(item.state === 'delivered' && typeof item.deliveryStory === 'string' && item.deliveryStory ? { deliveryStory: item.deliveryStory } : {}),
     }];
   });
 }
@@ -59,10 +61,10 @@ export function createInventoryStore(storage?: StoragePort) {
     catch { memoryOnly = true; }
     return true;
   }
-  function setState(id: string, state: InventoryItem['state']) {
+  function setState(id: string, state: InventoryItem['state'], deliveryStory?: string) {
     const items = list();
     if (!items.some(item => item.id === id)) return false;
-    memory = items.map(item => item.id === id ? { ...item, state: state ?? 'held' } : item);
+    memory = items.map(item => item.id === id ? { ...item, state: state ?? 'held', deliveryStory: state === 'delivered' ? deliveryStory : undefined } : item);
     try { storage?.setItem(inventoryKey, JSON.stringify(memory)); }
     catch { memoryOnly = true; }
     return true;
@@ -92,8 +94,8 @@ export function giveInventoryItem(id: string) {
   return given;
 }
 
-export function markInventoryItem(id: string, state: InventoryItem['state']) {
-  const updated = readerInventory().setState(id, state);
+export function markInventoryItem(id: string, state: InventoryItem['state'], deliveryStory?: string) {
+  const updated = readerInventory().setState(id, state, deliveryStory);
   if (updated) window.dispatchEvent(new CustomEvent('cuentos:inventory-changed'));
   return updated;
 }

@@ -2,6 +2,7 @@
 import { getImage } from 'astro:assets';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import MapExplorer from '../../components/MapExplorer.astro';
+import WorldProgress from '../../components/WorldProgress.astro';
 import { compileMapRegistry } from '@cuentos/maps/catalog';
 import { catalog, illustration } from '../../lib/catalog';
 import { worlds } from '../../lib/discovery';
@@ -16,8 +17,9 @@ const maps = await compileMapRegistry(catalog,world.map,async id => {
   return {src:image.src,width:art.image.width,height:art.image.height,alt:art.entity.alt};
 },{preview});
 if (!maps.length) return Astro.redirect('/mundos/');
+const atlasMaps = maps.map(map => ({ ...map, spots: map.spots.map(spot => ({ ...spot, experiments: undefined })) }));
 ---
 <SiteLayout immersive={true} title={world.title} description={world.description}>
   {preview && <Fragment slot="head"><meta name="robots" content="noindex,nofollow"/></Fragment>}
-  <div class="world-atlas-page"><MapExplorer maps={maps} root={world.map} bestiaryUrl={bestiaryHref(world)}/></div>
+  <div class="world-atlas-page"><MapExplorer maps={atlasMaps} root={world.map} bestiaryUrl={bestiaryHref(world)}/><WorldProgress world={world} maps={maps}/></div>
 </SiteLayout>

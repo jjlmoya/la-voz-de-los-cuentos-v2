@@ -1,0 +1,15 @@
+---
+import { Image } from 'astro:assets';
+import { connectionsForWorld } from '@cuentos/content/connections';
+import { catalog, catalogAsset } from '../lib/catalog';
+const { world, contentCatalog = catalog, storyHref = story => `/cuentos/${story.slug}/` } = Astro.props;
+const connections = connectionsForWorld(contentCatalog, world.id);
+const labels = { personaje: 'Una cara conocida', objeto: 'Un objeto viajero', fenomeno: 'Una pregunta compartida', relato: 'Historias que se entrelazan' };
+---
+{connections.length > 0 && <section class="world-threads" aria-label="Conexiones entre mundos"><h3>Hilos hacia otros mundos</h3>{connections.map(connection => {
+  const art = catalogAsset(contentCatalog.get(connection.destinationStory.hero).file);
+  return <a href={storyHref(connection.destinationStory)} class="world-thread"><Image src={art} alt="" width={160}/><span><small>{labels[connection.type]}</small><strong>{connection.title}</strong><span>{connection.destination.title}</span><span>{connection.description}</span></span></a>;
+})}</section>}
+<style>
+  .world-threads{margin-top:20px}.world-threads h3{font:1.3rem var(--font-display)}.world-thread{display:flex;gap:12px;padding:14px 0;color:inherit}.world-thread img{width:70px;height:90px;object-fit:cover;border-radius:12px}.world-thread span{display:flex;flex-direction:column;gap:4px;font-size:.85rem}.world-thread small{font-size:.75rem}
+</style>

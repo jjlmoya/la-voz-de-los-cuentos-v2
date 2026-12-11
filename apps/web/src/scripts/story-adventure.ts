@@ -1,9 +1,10 @@
 import { collectInventoryItem, markInventoryItem, readerInventory } from '../lib/reader-inventory';
 import { nextStoryRoute } from '@cuentos/content/adventure';
+import { canTransferItem } from '../lib/item-custody';
 
 export type AdventureState = { route?: string; givenItems?: string[]; pathSpreadIds?: string[]; furthestSpread?: number };
 export type StoryAdventure = {
-  items: { id: string; title: string; description: string; image: string; foundOn: string; giveOn: string; recipient: string; request: { message: string; received: string } }[];
+  items: { id: string; title: string; description: string; image: string; foundOn: string; giveOn: string; recipient: string; recipientName: string; request: { message: string; received: string } }[];
   fork: { spread: string; item: string; whenGiven: string; otherwise: string };
   routes: { id: string; ending: string; resolution: string }[];
 };
@@ -17,16 +18,19 @@ export function bindStoryAdventure(book: HTMLElement, state: AdventureState, opt
 }) {
   const adventure: StoryAdventure | undefined = book.dataset.adventure ? JSON.parse(book.dataset.adventure) : undefined;
   if (!adventure) return undefined;
+  const storyId = book.dataset.storyId!;
   const wasGiven = (id: string) => Array.isArray(state.givenItems) && state.givenItems.includes(id);
   const inventoryItem = (item: StoryAdventure['items'][number]) => ({ id: item.id, title: item.title, description: item.description, image: item.image, world: book.dataset.worldTitle ?? '', sourceTitle: book.dataset.storyTitle, sourceHref: location.pathname + '?hoja=' + encodeURIComponent(item.foundOn) });
   function transfer(item: StoryAdventure['items'][number]) {
+    if (options.current() !== item.giveOn) return;
     const takingBack = wasGiven(item.id);
+    if (!canTransferItem(readerInventory().list().find(entry => entry.id === item.id), storyId, takingBack)) return;
     if (takingBack) {
       if (!markInventoryItem(item.id, 'held')) return;
       state.givenItems = state.givenItems!.filter(id => id !== item.id);
       state.route = adventure!.fork.otherwise;
     } else {
-      if (!markInventoryItem(item.id, 'delivered')) return;
+      if (!markInventoryItem(item.id, 'delivered', storyId)) return;
       state.givenItems = [...new Set([...(Array.isArray(state.givenItems) ? state.givenItems : []), item.id])];
       state.route = adventure!.fork.whenGiven;
     }
@@ -35,7 +39,7 @@ export function bindStoryAdventure(book: HTMLElement, state: AdventureState, opt
     options.routeChanged();
     options.persist();
     refresh();
-    options.message(takingBack ? 'El arco vuelve a tu mochila.' : 'Le has dado el arco a Nora.');
+    options.message(takingBack ? `${item.title} vuelve a tu mochila.` : `Has entregado ${item.title} a ${item.recipientName}.`);
   }
   function refresh() {
     const inventory = readerInventory().list();
@@ -48,17 +52,18 @@ export function bindStoryAdventure(book: HTMLElement, state: AdventureState, opt
         if (button.dataset.storyRequest !== item.id) return;
         button.hidden = false;
         button.dataset.objectState = wasGiven(item.id) ? 'given' : 'missing';
-        button.setAttribute('aria-label', wasGiven(item.id) ? item.title + ', con Nora' : owned.has(item.id) ? 'Examinar ' + item.title : 'Examinar la silueta: ' + item.title);
+        button.setAttribute('aria-label', wasGiven(item.id) ? `${item.title}, con ${item.recipientName}` : owned.has(item.id) ? 'Examinar ' + item.title : 'Examinar la silueta: ' + item.title);
       });
-      const canAct = owned.has(item.id);
+      const currentItem = inventory.find(entry => entry.id === item.id);
+      const canAct = canTransferItem(currentItem, storyId, wasGiven(item.id));
       book.querySelectorAll<HTMLButtonElement>('[data-object-transfer]').forEach(button => {
         if (button.dataset.objectTransfer !== item.id) return;
-        button.hidden = !owned.has(item.id);
-        button.textContent = wasGiven(item.id) ? 'Recuperar arco' : 'Dar a Nora';
+        button.hidden = !canAct;
+        button.textContent = wasGiven(item.id) ? `Recuperar ${item.title}` : `Dar a ${item.recipientName}`;
       });
       const speech = [...book.querySelectorAll<HTMLElement>('[data-object-speech]')].find(element => element.dataset.objectSpeech === item.id);
       const message = speech?.querySelector<HTMLElement>('[data-object-message]');
-      if (message) message.textContent = wasGiven(item.id) ? item.request.received : owned.has(item.id) ? '¡Lo has encontrado! ¿Me lo prestas para tocar mi canción?' : item.request.message;
+      if (message) message.textContent = wasGiven(item.id) ? item.request.received : currentItem?.state === 'delivered' ? 'Este objeto está prestado en otro cuento. Puedes recuperarlo allí.' : owned.has(item.id) ? 'Lo llevas en tu mochila. ¿Quieres entregarlo?' : item.request.message;
     }
   }
   for (const item of adventure.items) {
@@ -115,6 +120,10 @@ export function bindStoryAdventure(book: HTMLElement, state: AdventureState, opt
       }
     },
     restart() {
+      for (const item of adventure.items) {
+        const currentItem = readerInventory().list().find(entry => entry.id === item.id);
+        if (wasGiven(item.id) && canTransferItem(currentItem, storyId, true)) markInventoryItem(item.id, 'held');
+      }
       state.route = undefined;
       state.givenItems = [];
       state.furthestSpread = undefined;

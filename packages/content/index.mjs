@@ -5,6 +5,8 @@ import { fileURLToPath } from 'node:url';
 import { resolve, relative, isAbsolute, sep } from 'node:path';
 
 import { entitySchema } from './schema.mjs';
+import { validatePhenomenon } from './cosmoteca.mjs';
+import { validateWorldConnections } from './connections.mjs';
 import { validateStoryAdventure, storyPath } from './adventure.mjs';
 
 export const repositoryRoot = fileURLToPath(new URL('../../', import.meta.url));
@@ -393,6 +395,9 @@ export function createCatalog(input) {
     }
 
   }
+
+  for (const entity of entities.filter(entity => entity.kind === 'fenomeno')) validatePhenomenon(entity, id => byId.get(id));
+  for (const world of entities.filter(entity => entity.kind === 'mundo')) validateWorldConnections(world, id => byId.get(id));
 
   return {
 

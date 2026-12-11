@@ -1,0 +1,68 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { catalog, catalogAsset, illustrationImage } from '../lib/catalog';
+import { compileWorldProgress } from '@cuentos/content/world-progress';
+import WorldConnections from './WorldConnections.astro';
+const { world, maps } = Astro.props;
+const progress = compileWorldProgress(catalog, world.id, maps);
+const { manifest } = progress;
+const labels = { places: 'Lugares explorados', locations: 'Lugares completados', stories: 'Cuentos leídos', missions: 'Misiones', species: 'Especies descubiertas', laws: 'Leyes descubiertas', games: 'Minijuegos' };
+const shortLabels = { locations: 'Lugares', stories: 'Cuentos', missions: 'Misiones', species: 'Especies', laws: 'Leyes', games: 'Juegos' };
+const icons = { locations: 'mission', stories: 'book', missions: 'bookmark', species: 'feather', laws: 'compass', games: 'play' };
+const place = manifest.places.length ? catalog.get(manifest.places[0]) : undefined;
+const story = manifest.stories.length ? catalog.get(manifest.stories[0]) : undefined;
+const species = manifest.species.length ? catalog.get(manifest.species[0]) : undefined;
+const game = catalog.entities.find(entry => entry.kind === 'juego' && manifest.games.includes(entry.id));
+const art = {
+  locations: place?.mapIcon ? illustrationImage(place.mapIcon) : undefined,
+  stories: story?.hero ? illustrationImage(story.hero) : undefined,
+  species: species?.file ? catalogAsset(species.file) : undefined,
+  games: game?.cardArt?.instrument ? catalogAsset(game.cardArt.instrument) : undefined,
+};
+---
+<section class="world-progress" data-world-progress aria-labelledby="world-journey-title">
+  <div class="world-progress-sheet">
+    <header class="journey-heading">
+      <h2 id="world-journey-title">Mi viaje</h2>
+      <div class="journey-stats"><span><strong data-world-exploration>0%</strong> Explorado</span><span><strong data-world-percent>0%</strong> Completado</span></div>
+    </header>
+    <ul class="journey-stamps" aria-label="Huellas del viaje">
+      {Object.entries(shortLabels).filter(([kind]) => manifest[kind].length).map(([kind, label]) => (
+        <li data-world-stamp={kind} data-state="empty">
+          <div class="stamp-art">{art[kind] ? <Image src={art[kind]} alt="" width={100} height={100} fit="contain" format="webp" /> : <Icon name={icons[kind]} size={23} />}</div>
+          <span>{label}</span><strong data-world-count={kind}>0/{manifest[kind].length}</strong>
+        </li>
+      ))}
+    </ul>
+    <div class="journey-footer">
+      <a href="/cosmoteca/"><Icon name="compass" size={18} /> Cosmoteca</a>
+      {progress.locations.length > 0 && <details class="location-details"><summary>Ver lugares</summary><div class="location-sheet"><ul>{progress.locations.map(location => <li><strong>{location.title}</strong><span data-location-state={location.id}>Por explorar</span><div class="location-requirements">{Object.entries(location.requirements).filter(([,ids]) => ids.length > 0).map(([kind]) => <span>{labels[kind]} <span data-location-requirement={location.id} data-requirement-kind={kind}></span></span>)}</div><nav aria-label={`Seguir descubriendo ${location.title}`}>{location.links.filter(link => !link.href.startsWith('/cosmoteca/')).map(link => <a href={link.href}>{link.title}</a>)}</nav></li>)}</ul><WorldConnections world={world}/></div></details>}
+    </div>
+    <script type="application/json" data-world-manifest set:html={JSON.stringify(progress).replaceAll('<', '\u003c')}/>
+  </div>
+</section>
+<script src="../scripts/world-progress.ts"></script>
+<style>
+  .world-progress{position:absolute;z-index:500;left:24px;bottom:max(24px,env(safe-area-inset-bottom));width:min(410px,calc(100% - 90px));color:#453326;font-family:var(--font-ui)}
+  .world-progress-sheet,.location-sheet{border:1px solid #ad8b59;background:repeating-linear-gradient(105deg,#67451c09 0 1px,transparent 1px 5px),#f9ebce;box-shadow:0 4px #a78559,0 8px #705339,0 14px 26px #173a5944;border-radius:14px}
+  .world-progress-sheet{padding:13px 15px 3px}
+  .journey-heading,.journey-footer{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  h2{font:1.5rem var(--font-display);margin:0}
+  .journey-stats{display:flex;gap:12px;text-align:center;color:#365b51;font-size:.66rem;font-weight:700}
+  .journey-stats strong{display:block;font:1.22rem/1 var(--font-display)}
+  .journey-stamps{display:grid;grid-template-columns:repeat(auto-fit,minmax(45px,1fr));gap:5px;padding:0;margin:11px 0 1px;list-style:none}
+  .journey-stamps li{display:grid;justify-items:center;gap:1px;font-size:.68rem;line-height:1.15}
+  .stamp-art{width:100%;max-width:60px;aspect-ratio:1.08;display:grid;place-items:center;overflow:hidden;border:1px dashed #aa8f61;border-radius:8px;background:#fff8e4;color:#37685d}
+  .stamp-art img{width:100%;height:100%;object-fit:contain}
+  [data-state=empty] .stamp-art img{filter:saturate(.25);opacity:.48}
+  [data-state=complete] .stamp-art{border-style:solid;border-color:#759887;background:#e8edd3}
+  .journey-footer{border-top:1px solid #af92624d;margin-top:8px;color:#31594e;font-size:.77rem;font-weight:800}
+  .journey-footer>a{display:inline-flex;align-items:center;gap:5px;min-height:44px}
+  summary{display:flex;align-items:center;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+  .location-sheet{position:absolute;bottom:calc(100% + 13px);left:0;width:100%;padding:14px;max-height:42svh;overflow:auto}
+  .location-sheet ul{margin:0;padding:0;list-style:none}
+  .location-details li{display:flex;flex-direction:column;gap:4px;padding:8px 0;font-size:.85rem}
+  .location-requirements{display:grid;gap:5px;margin:8px 0}.location-requirements>span{display:flex;justify-content:space-between;gap:8px}.location-details nav a{display:flex;align-items:center;text-decoration:underline;min-height:44px}
+  @media(max-width:600px){.world-progress{left:10px;bottom:25px;width:calc(100% - 78px)}.world-progress-sheet{padding:10px 9px 0}.journey-stamps{grid-template-columns:repeat(auto-fit,minmax(36px,1fr));gap:3px;margin-top:8px}.journey-stamps li{font-size:.59rem}.journey-stats{gap:7px}.journey-heading h2{font-size:1.25rem}.journey-stats strong{font-size:1rem}}
+</style>

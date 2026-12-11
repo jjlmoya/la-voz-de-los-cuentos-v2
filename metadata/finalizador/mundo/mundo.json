@@ -9,6 +9,7 @@
   "language": "es-ES",
   "description": "Pendaria es el planeta de El Finalizador: un mundo donde las cosas se quedan sin terminar. Gregorio nació con el don excepcional de acabarlas.",
   "readerDescription": "Un mundo lleno de comienzos y de cosas por terminar. Gregorio lo recorre con un don que nadie más tiene: acabar las cosas.",
+  "cosmotecaDescription": "Un mundo lleno de cosas por terminar.",
   "map": "finalizador:mapa:mundo",
   "rules": [
     "Gregorio viaja dentro de un mismo mundo y puede regresar a lugares conocidos.",

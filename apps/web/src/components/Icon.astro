@@ -3,6 +3,7 @@ interface Props { name: string; size?: number; class?: string; }
 const { name, size = 20, class: className } = Astro.props;
 const paths: Record<string, string> = {
   book: 'M12 7c-3-3-7-3-10-2v14c3-1 7-1 10 2m0-14c3-3 7-3 10-2v14c-3-1-7-1-10 2V7',
+  compass: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm4 6-2 6-6 2 2-6 6-2Z',
   bookmark: 'M6 3h12v18l-6-4-6 4V3Z',
   mission: 'M3 6 9 4l6 2 6-2v14l-6 2-6-2-6 2V6Zm6-2v14m6-12v14m-4-6c2-3 3 2 5-2m-1-8v4m0-4h5l-2 2 2 2h-5',
   play: 'm9 5 11 7-11 7V5Z',
