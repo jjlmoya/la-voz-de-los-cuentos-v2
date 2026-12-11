@@ -6,7 +6,7 @@ import NoraGameInvitation from './NoraGameInvitation.astro';
 const { game, standalone = false } = Astro.props;
 const poster = illustration(game.poster);
 ---
-<section class:list={['story-game-portal', { 'story-game-portal--standalone': standalone }]} data-story-game data-runtime={game.runtime} data-game-id={game.id} data-story={game.story} data-requires-item={game.runtime === 'nora-violin' ? 'finalizador:objeto:arco-de-nora' : undefined} aria-label={game.title} hidden={game.runtime === 'nora-violin'}>
+<section class:list={['story-game-portal', { 'story-game-portal--standalone': standalone }]} data-story-game data-runtime={game.runtime} data-game-id={game.id} data-story={game.story} data-requires-item={game.runtime === 'nora-violin' ? 'finalizador:objeto:arco-de-nora' : undefined} aria-label={game.title}>
   {game.runtime === 'nora-violin' ? <NoraGameInvitation game={game} /> : <div class="game-invitation" data-game-invitation>
     <Image src={poster.image} alt={poster.entity.alt} widths={[480, 900]} sizes="(max-width:600px) 100vw, 50vw" format="webp" />
     <div class="game-invitation-copy"><span class="eyebrow">AHORA TE TOCA A TI</span><h2>{game.title}</h2><p>{game.description}</p><button class="game-launch" data-game-launch><Icon name="play" size={25} /><span>Jugar</span></button><span class="game-launch-status" role="status" data-game-status></span></div>
