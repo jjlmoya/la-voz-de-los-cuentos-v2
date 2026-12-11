@@ -16,14 +16,14 @@ function renderCard(card: HTMLElement) {
   const missions = listStoryMissions().filter(mission => missionIds.includes(mission.id));
   const completedMissions = missions.filter(mission => mission.status === 'completed').length;
   const missionState = missionIds.length > 0 && completedMissions === missionIds.length ? 'completed' : 'active';
-  const missionLabel = `${completedMissions} de ${missionIds.length} misiones completadas`;
+  const missionLabel = `${completedMissions} de ${missionIds.length} objetivos completados`;
   if (missionIds.length) card.dataset.missionState = missionState;
   else delete card.dataset.missionState;
   const missionBadge = card.querySelector<HTMLElement>('[data-story-missions]');
   if (missionBadge) missionBadge.hidden = missionIds.length === 0;
   missionBadge?.setAttribute('aria-label', missionLabel);
   const missionText = card.querySelector<HTMLElement>('[data-story-missions-label]');
-  if (missionText) missionText.textContent = `${completedMissions}/${missionIds.length} misiones`;
+  if (missionText) missionText.textContent = `${completedMissions}/${missionIds.length}`;
 
   const ids = (card.dataset.discoveryIds ?? '').split(' ').filter(Boolean);
   const count = ids.filter(discovered).length;
