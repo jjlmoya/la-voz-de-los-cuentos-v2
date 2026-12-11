@@ -121,6 +121,24 @@ const positions = [
     }
   }
 
+  function writeWorldQuery(slug?: string) {
+    const url = new URL(window.location.href);
+    if (slug) url.searchParams.set('mundo', slug);
+    else url.searchParams.delete('mundo');
+    history.replaceState(history.state, '', `${url.pathname}${url.search}${url.hash}`);
+  }
+
+  function selectWorld(slug: string, focus = false) {
+    const button = [...document.querySelectorAll<HTMLButtonElement>('.planet-world')]
+      .find(planet => planet.dataset.worldSlug === slug);
+    if (!button) return false;
+    if (selected && selected !== button) showResearch(selected, false);
+    selected = button;
+    showResearch(button, true);
+    if (focus) button.focus({ preventScroll: true });
+    return true;
+  }
+
   function mountGlobe(planet: Element, image: HTMLImageElement, canvas: HTMLCanvasElement) {
     const source = document.createElement('canvas');
     source.width = image.naturalWidth;
@@ -221,6 +239,7 @@ const positions = [
       if (selected) showResearch(selected, false);
       selected = alreadySelected ? undefined : planet;
       if (selected) showResearch(selected, true);
+      writeWorldQuery(selected?.dataset.worldSlug);
     });
     const image = planet.querySelector('img');
     const canvas = planet.querySelector('canvas');
@@ -228,6 +247,8 @@ const positions = [
     if (image.complete && image.naturalWidth) mountGlobe(planet, image, canvas);
     else image.addEventListener('load', () => mountGlobe(planet, image, canvas), { once: true });
   }
+  const requestedWorld = new URLSearchParams(window.location.search).get('mundo');
+  if (requestedWorld) selectWorld(requestedWorld, true);
   for (const world of document.querySelectorAll<HTMLElement>('[data-research-world]')) {
     const tabs = world.querySelectorAll<HTMLButtonElement>('[data-research-tab]');
     const stage = world.querySelector<HTMLElement>('[data-research-stage]');
@@ -244,6 +265,7 @@ const positions = [
     showResearch(selected, false);
     selected.focus();
     selected = undefined;
+    writeWorldQuery();
   });
 </script>
 <style>
