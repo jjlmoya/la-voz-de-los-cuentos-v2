@@ -16,3 +16,7 @@ Para actualizar: compila el repo del juego, incrementa su versión, ejecuta `npm
 
 
 
+
+## Entre colores
+
+`gamebob-entre-colores-0.2.0.tgz` procede de `npm pack --workspace @gamebob/entre-colores` en el repositorio independiente `jjlmoya/laboratorio-del-color`. La Cosmoteca lo carga al abrir el experimento del color de Pendaria, con portada propia, cinco niveles, guardado local y selector de idioma en ajustes. El paquete permite desplegar mientras se corrigen los permisos del secreto `NPM_TOKEN` en GitHub. Cuando la publicación esté disponible, sustituye la dependencia local por la misma versión del registro y actualiza el lockfile con `npm install`.
