@@ -1,5 +1,5 @@
 ---
-import { getImage } from 'astro:assets';
+import { getImage, Image } from 'astro:assets';
 import Icon from '../components/Icon.astro';
 import BrandMark from '../components/BrandMark.astro';
 import FireflyMark from '../components/FireflyMark.astro';
@@ -7,6 +7,7 @@ import ReaderBackpack from '../components/ReaderBackpack.astro';
 import MobileNavigation from '../components/MobileNavigation.astro';
 import brandEmblem from '../../../../metadata/identidad/imagenes/emblema-voz-principal.webp';
 import readingRoom from '../theme/imagenes/biblioteca-nocturna.webp';
+import footerLandscape from '../theme/imagenes/footer-paisaje-ondulado.webp';
 import '../styles/book.css';
 import '../theme/tokens.css';
 import '../styles/discovery.css';
@@ -54,11 +55,24 @@ const links = [{ href: '/', label: 'Inicio' }, { href: '/cuentos/', label: 'Cuen
       <MobileNavigation links={links} path={path} story={story}/>
     </header>}
     <main id="contenido"><slot /></main>
-    {!immersive && <footer class="site-footer"><a href="/" class="footer-brand"><BrandMark/><span class="footer-wordmark">La Voz de los Cuentos</span></a><p>Historias para crecer. Mundos para volver.</p></footer>}
+    {!immersive && <footer class="site-footer" data-footer-parallax>
+      <div class="footer-scene" aria-hidden="true">
+        <svg class="footer-ground" viewBox="0 0 1440 220" preserveAspectRatio="none"><path d="M0 28C70 43 112 56 184 49S300 18 378 28 514 65 600 51 728 22 808 28 955 62 1032 50 1160 19 1234 27 1360 55 1440 36V220H0Z" /></svg>
+        <Image class="footer-landscape" data-parallax-speed=".24" src={footerLandscape} alt="" widths={[1000,1500,1900,2172]} sizes="100vw" format="webp" loading="lazy" />
+      </div>
+      <div class="footer-afterglow">
+        <div class="footer-navigation">
+          <a href="/" class="footer-brand" aria-label="La Voz de los Cuentos, inicio"><span class="footer-emblem"><Image src={brandEmblem} alt="" width={180} height={180} /></span><span class="footer-wordmark"><span>La Voz de</span><strong>los Cuentos</strong></span></a>
+          <nav class="footer-nav" aria-label="Explora La Voz de los Cuentos"><a href="/cuentos/">Cuentos</a><a href="/sagas/">Sagas</a><a href="/mundos/">Mundos</a><a href="/cosmoteca/">Cosmoteca</a><a href="/personajes/">Personajes</a><a href="/juegos/">Juegos</a><a href="/canciones/">Canciones</a><a href="/bestiario/">Bestiario</a></nav>
+        </div>
+        <div class="footer-bottom"><span>© {new Date().getFullYear()} La Voz de los Cuentos. Todos los derechos reservados.</span><a href="#contenido"><span>Volver al principio</span><svg viewBox="0 0 16 12" aria-hidden="true"><path d="m2 10 6-7 6 7" /></svg></a></div>
+      </div>
+    </footer>}
     <slot name="overlays" />
     {!immersive && <ReaderBackpack/>}
     <script src="../scripts/theme.ts"></script>
     <script src="../scripts/inventory.ts"></script>
     <script src="../scripts/profile-identity.ts"></script>
+    <script src="../scripts/footer-parallax.ts"></script>
   </body>
 </html>
