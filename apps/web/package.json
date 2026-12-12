@@ -14,10 +14,10 @@
     "@fontsource/bree-serif": "^5.3.1",
     "@fontsource/lora": "^5.3.1",
     "@fontsource/nunito": "^5.3.1",
+    "@gamebob/entre-colores": "0.2.0",
     "@gamebob/nora-violin": "file:../../vendor/gamebob-nora-violin-0.5.0.tgz",
     "astro": "7.4.14",
-    "leaflet": "^1.9.4",
-    "@gamebob/entre-colores": "file:../../vendor/gamebob-entre-colores-0.2.0.tgz"
+    "leaflet": "^1.9.4"
   },
   "devDependencies": {
     "@types/leaflet": "^1.9.23"
