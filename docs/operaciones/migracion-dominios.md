@@ -55,7 +55,7 @@ Estos datos son una fotografía, no valores que se deban copiar ciegamente en un
 2. Dejar preparado `old` con el destino exacto de Vercel y, al principio, DNS-only. No crear un `A`/`AAAA` web duplicado para ese mismo nombre.
 3. En el proyecto `la-voz-cuentos-preview`, comprobar que el dominio `new.` sigue activo y asociado a la nueva web.
 4. Añadir `lavozdeloscuentos.es` como dominio personalizado del mismo proyecto de Pages. Pages requiere que el dominio raíz sea una zona activa de Cloudflare; no sustituir el registro raíz actual por un CNAME en DonDominio.
-5. Añadir también `www` al servicio que vaya a gestionar la redirección. Preparar una redirección permanente `www` → raíz y una redirección `new` → raíz para aplicarlas al terminar la transición. Mantener las rutas y los parámetros de consulta.
+5. Añadir también `www` al servicio que vaya a gestionar la redirección. Preparar una redirección permanente desde `www` hacia la raíz y otra desde `new` hacia la raíz para aplicarlas al terminar la transición. Mantener las rutas y los parámetros de consulta.
 6. Confirmar que Cloudflare prepara el certificado TLS para el raíz y `www`. No hacer el corte mientras alguno de los dominios que recibirá tráfico siga sin certificado activo.
 
 ### C. Cambiar la autoridad DNS
@@ -70,9 +70,9 @@ Estos datos son una fotografía, no valores que se deban copiar ciegamente en un
 
 1. Desde el proyecto Pages, terminar la asociación del raíz y esperar estado **activo** y SSL habilitado. Dejar que Cloudflare cree/gestione el registro de Pages correspondiente al raíz; no reutilizar la IP de Vercel `216.198.79.1`.
 2. En Cloudflare DNS, dirigir `old` al CNAME exacto de Vercel y verificar que Vercel lo reconoce como válido y emite SSL.
-3. Configurar `www` para que llegue al servicio de redirección y responda con una redirección permanente al raíz. Asegurar que Cloudflare Pages y sus reglas reconocen ambos hostnames.
+3. Configurar `www` para que llegue al servicio de redirección y responda con una redirección permanente hacia la raíz. Asegurar que Cloudflare Pages y sus reglas reconocen ambos hostnames.
 4. Cuando raíz, `www` y `old` estén activos, probar el nuevo sitio en la dirección principal. Durante la propagación puede haber visitantes que sigan llegando al Vercel antiguo desde cachés DNS; conservar ambos despliegues operativos.
-5. Aplicar `new` → raíz solo después de comprobar el sitio raíz. Mantener el host `new` asociado a Pages mientras la redirección esté publicada.
+5. Aplicar la redirección de `new` hacia la raíz solo después de comprobar el sitio raíz. Mantener el host `new` asociado a Pages mientras la redirección esté publicada.
 6. Actualizar canonical, sitemap, Search Console, enlaces de campaña, enlaces sociales y cualquier origen permitido/CORS que dependa del host. Evitar redirecciones encadenadas; usar un único salto hacia el raíz.
 7. En Vercel, retirar el raíz y `www` del proyecto antiguo únicamente cuando la nueva web esté funcionando en el raíz y `old.` ya sirva el archivo. No retirar `old.`.
 
@@ -82,7 +82,7 @@ Estos datos son una fotografía, no valores que se deban copiar ciegamente en un
 - **HTTPS:** certificado válido y sin avisos en raíz, `www`, `old` y `new`; HTTP redirige a HTTPS sin bucles.
 - **Web nueva:** la portada, el cuento de Nora y sus ilustraciones cargan desde sus rutas directas; temas, navegación, mapa, canción y juego funcionan; comprobar móvil y escritorio.
 - **Web antigua:** `old.lavozdeloscuentos.es` abre el sitio antiguo, sus recursos y rutas importantes. Revisar enlaces absolutos que todavía puedan llevar de vuelta al raíz.
-- **Redirecciones:** `www` → raíz y `new` → raíz conservan ruta y query, son un salto y no se redirigen entre sí.
+- **Redirecciones:** los hosts `www` y `new` llevan a la raíz, conservan ruta y query, usan un solo salto y no se redirigen entre sí.
 - **SEO y medición:** canonical y sitemap señalan el raíz; robots no bloquea la web pública; analítica y consentimiento funcionan en el host nuevo.
 - **Correo:** envío, recepción y autenticación SPF/DKIM/DMARC no presentan errores.
 - **Propagación:** revisar desde varias redes/resolvedores durante al menos 24–48 horas. No interpretar una caché DNS aislada como fallo o éxito global.
@@ -93,7 +93,7 @@ Estos datos son una fotografía, no valores que se deban copiar ciegamente en un
 
 1. Restaurar en Cloudflare DNS los destinos web que el panel de Vercel solicite para `lavozdeloscuentos.es` y `www`.
 2. Dejar `old` apuntando a Vercel, que debe seguir disponible.
-3. Desactivar temporalmente las redirecciones `www` → raíz y `new` → raíz si provocan bucles o errores.
+3. Desactivar temporalmente las redirecciones de `www` y `new` hacia la raíz si provocan bucles o errores.
 4. Esperar propagación y confirmar que el raíz vuelve a mostrar la web antigua. Mantener la zona Cloudflare y el correo funcionando mientras se corrige la nueva publicación.
 
 ### Si falla la propia zona o la delegación

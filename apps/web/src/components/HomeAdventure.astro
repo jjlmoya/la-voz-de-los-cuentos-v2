@@ -1,0 +1,92 @@
+---
+import { Image } from 'astro:assets';
+import { readingMinutes } from '@cuentos/content';
+import { catalog, illustration } from '../lib/catalog';
+import { sagaOf, sagaHref, storyHref, worldHref } from '../lib/discovery';
+import { bestiaryHref } from '../lib/bestiary';
+import physicsArt from '../theme/imagenes/home-fisica-mundos.webp';
+import '../styles/home-adventure.css';
+
+const stories = [...catalog.stories].sort((a, b) => a.order - b.order);
+const story = stories.at(-1)!;
+const otherStories = stories.filter(item => item.id !== story.id).slice(-2).reverse();
+const storyArt = illustration(story.hero);
+const saga = sagaOf(story);
+const sagaArt = illustration(saga.presentation.hero);
+const world = catalog.get(saga.presentation.world);
+const map = catalog.get(world.map);
+const mapArt = illustration(map.artwork);
+const characters = catalog.entities.filter(entity => entity.kind === 'personaje' && entity.references.some(reference => reference.relation === 'saga' && reference.id === saga.id));
+const species = catalog.entities.filter(entity => entity.kind === 'especie' && entity.status === 'aprobado');
+const sagaStories = stories.filter(item => item.references.some(reference => reference.relation === 'saga' && reference.id === saga.id));
+const sagaGames = catalog.entities.filter(entity => entity.kind === 'juego' && entity.references.some(reference => reference.relation === 'saga' && reference.id === saga.id));
+---
+
+<section class="home-adventure" id="elige-camino" aria-labelledby="home-adventure-title" data-home-adventure data-home-species-ids={species.map(item => item.id).join(' ')}>
+  <div class="home-adventure-inner">
+    <header class="home-adventure-heading">
+      <p class="eyebrow">UN CAMINO PARA CADA CURIOSIDAD</p>
+      <h2 id="home-adventure-title">¿Qué descubrimos hoy?</h2>
+      <p>Un cuento, una pista y un mundo que todavía guarda secretos.</p>
+    </header>
+
+    <div class="home-storyline">
+      <article class="home-latest-story">
+        <a class="home-latest-art" href={storyHref(story)} aria-label={`Leer ${story.title}`}>
+          <Image src={storyArt.image} alt={storyArt.entity.alt} widths={[500, 760, 1000]} sizes="(max-width: 700px) 100vw, 52vw" format="webp" />
+          <span>UN CUENTO PARA EMPEZAR</span>
+        </a>
+        <div class="home-latest-copy">
+          <a class="home-saga-label" href={sagaHref(saga)}>{saga.title}</a>
+          <h3><a href={storyHref(story)}>{story.title}</a></h3>
+          <p>{story.description}</p>
+          <a class="home-text-link" href={storyHref(story)}>Leer · {readingMinutes(story)} min</a>
+          {otherStories.length > 0 && <div class="home-next-stories"><span>También puedes abrir</span>{otherStories.map(item => <a href={storyHref(item)}>{item.title}</a>)}</div>}
+        </div>
+      </article>
+
+      <aside class="home-world-note" aria-labelledby="home-world-title">
+        <Image src={sagaArt.image} alt={sagaArt.entity.alt} widths={[520, 760, 1000]} sizes="(max-width: 700px) 100vw, 38vw" format="webp" />
+        <div class="home-world-note-copy">
+          <p class="home-section-label">{sagaStories.length} {sagaStories.length === 1 ? 'CUENTO' : 'CUENTOS'} · {characters.length} PERSONAJES · {sagaGames.length} {sagaGames.length === 1 ? 'JUEGO' : 'JUEGOS'}</p>
+          <h3 id="home-world-title">{saga.title}</h3>
+          <p>Esta historia forma parte de una saga. Sus personajes, cuentos y juegos comparten el mismo mundo.</p>
+          <a class="home-text-link" href={sagaHref(saga)}>Seguir la saga</a>
+        </div>
+      </aside>
+    </div>
+
+    <div class="home-discovery-line">
+      <a class="home-map-link" href={worldHref(world)}>
+        <Image src={mapArt.image} alt={mapArt.entity.alt} widths={[260, 380]} sizes="132px" format="webp" />
+        <span><small>MUNDO DE ESTA SAGA</small><strong>{world.title}</strong><em>Recorrer el mundo</em></span>
+      </a>
+
+      <section class="home-bestiary-peek" aria-label="Tu progreso del bestiario">
+        <p>¿Quién dejó estas huellas?</p>
+        <div class="home-bestiary-score"><strong data-home-bestiary-percent>0%</strong><span data-home-bestiary-count>0/{species.length} hallazgos</span></div>
+        <div class="home-bestiary-meter" role="progressbar" aria-label="Progreso del bestiario" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-home-bestiary-progress><i></i></div>
+        <a href={bestiaryHref(world)}>Buscar en el bestiario</a>
+      </section>
+
+      <section class="home-physics-banner" aria-labelledby="home-physics-title">
+        <Image class="home-physics-art" src={physicsArt} alt="Un atlas abierto del que flotan mundos distintos, enlazados por órbitas luminosas." widths={[800, 1200, 1800, 2200]} sizes="(max-width: 650px) 100vw, 55vw" format="webp" />
+        <div class="home-physics-copy">
+          <p class="home-section-label">FÍSICA DE LOS MUNDOS</p>
+          <h3 id="home-physics-title">¿Qué reglas guarda cada mundo?</h3>
+          <p>{world.cosmotecaDescription ?? world.readerDescription}</p>
+          <a class="home-text-link" href="/cosmoteca/">Descubrir la Cosmoteca</a>
+        </div>
+      </section>
+    </div>
+
+    <nav class="home-doors" aria-label="Más caminos para seguir">
+      <a href="/juegos/">Jugar</a>
+      <a href="/personajes/">Conocer personajes</a>
+      <a href="/canciones/">Escuchar canciones</a>
+      <a href="/perfil/">Ver mi aventura</a>
+    </nav>
+  </div>
+</section>
+
+<script src="../scripts/home-adventure.ts"></script>
