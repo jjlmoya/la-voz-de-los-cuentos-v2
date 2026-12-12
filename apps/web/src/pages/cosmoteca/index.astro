@@ -8,7 +8,7 @@ import lunaPendaria from '../../theme/imagenes/cosmoteca-luna-pendaria.webp';
 import asiEs from '../../theme/imagenes/cosmoteca-asi-es-v2.webp';
 import leyes from '../../theme/imagenes/cosmoteca-leyes-v2.webp';
 import investigar from '../../theme/imagenes/cosmoteca-investigar-v2.webp';
-import colorCover from '../../theme/imagenes/entre-colores-portada.webp';
+import ColorInvestigation from '../../components/ColorInvestigation.astro';
 import notas from '../../theme/imagenes/cosmoteca-notas-v2.webp';
 
 const lunaNotes = [
@@ -82,14 +82,7 @@ const positions = [
           <div class="research-copy" data-research-panel="about" hidden><p>{world.cosmotecaDescription ?? world.readerDescription}</p></div>
           <div class="research-copy" data-research-panel="laws" hidden><p>Las leyes de este mundo esperan ser descubiertas.</p></div>
           {world.slug === 'pendaria' && <section class="investigation-library" data-research-panel="explore" aria-label="Investigaciones de Pendaria">
-            <div class="investigation-picker" data-investigation-picker>
-              <div class="investigation-picker-heading"><span>Elige una investigación</span><i aria-hidden="true">Pendaria</i></div>
-              <button class="investigation-choice" data-open-color type="button">
-                <Image class="color-choice-cover" src={colorCover} alt="" width={340} />
-                <span class="investigation-choice-name"><strong>Entre colores</strong><small>El experimento del color de Pendaria</small></span>
-                <span class="investigation-choice-status" data-color-choice-status data-state="incomplete"><i aria-hidden="true">●</i><span>Sin completar</span></span>
-              </button>
-            </div>
+            <ColorInvestigation />
             <section class="color-investigation" data-color-investigation aria-label="Entre colores: el experimento del color" hidden>
               <header class="color-investigation-header">
                 <button class="color-game-back" data-close-color type="button">Investigaciones</button>
@@ -392,18 +385,9 @@ const positions = [
   .research-stage [hidden] { display: none !important; }
   .research-copy { display: grid; min-height: 300px; place-items: center; padding: 30px; color: var(--site-ink); text-align: center; }
   .research-copy p { max-width: 50ch; font: clamp(1.35rem,2vw,2rem)/1.4 var(--font-story); }
-  .investigation-library { padding: clamp(22px,4vw,48px); color: var(--site-ink); }
-  .investigation-picker { width: min(100%, 950px); margin: 0 auto; }
-  .investigation-picker-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; margin-bottom: 16px; color: var(--muted); font: 700 .95rem var(--font-ui); }
-  .investigation-picker-heading i { color: var(--highlight); font: italic 1rem var(--font-story); }
-  .investigation-choice { display: grid; width: 100%; grid-template-columns: 220px minmax(0,1fr) auto; align-items: center; gap: 18px; padding: 17px 24px; color: var(--site-ink); text-align: left; background: var(--surface-alt); border: 1px solid var(--line); border-radius: 19px; cursor: pointer; transition: transform .18s, border-color .18s, box-shadow .18s; }
-  .investigation-choice:hover, .investigation-choice:focus-visible { transform: translateY(-2px); border-color: var(--highlight); box-shadow: 0 8px 22px var(--book-shadow); }
-  .investigation-choice:focus-visible, .color-game-back:focus-visible { outline: 3px solid var(--highlight); outline-offset: 3px; }
-  .color-choice-cover { width:100%; height:125px; object-fit:cover; border-radius:12px; }
+  .investigation-library { padding: 0; color: var(--site-ink); }
+  .color-game-back:focus-visible { outline: 3px solid var(--highlight); outline-offset: 3px; }
   .entre-colores-mount { width:min(100%,1200px); margin:auto; }
-  .investigation-choice-name { display: grid; gap: 3px; }
-  .investigation-choice-name strong { font: 1.5rem var(--font-display); }
-  .investigation-choice-name small { color: var(--muted); font: 1rem var(--font-story); }
   .investigation-choice-status, .color-game-status { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font: 700 .88rem var(--font-ui); white-space: nowrap; }
   .investigation-choice-status i, .color-game-status i { color: var(--highlight); font-style: normal; }
   .investigation-choice-status[data-state="complete"], .color-game-status[data-state="complete"] { color: var(--accent); }
@@ -414,7 +398,6 @@ const positions = [
   .color-game-back { width: fit-content; padding: 8px 12px; color: var(--accent); background: transparent; border: 1px solid var(--line); border-radius: 999px; font: 700 .9rem var(--font-ui); cursor: pointer; }
   .color-game-back::before { content: '‹ '; font-size: 1.15em; }
   .color-game-status { justify-self: end; padding: 7px 12px; background: var(--surface-alt); border: 1px solid var(--line); border-radius: 999px; }
-  .color-game-board:focus-within { outline: 3px solid var(--highlight); outline-offset: 4px; }
   .research-stage.is-showing-notes { min-height: 0; }
   .research-stage.is-showing-notes .research-copy { display: none; }
   .luna-notes-panel { padding: clamp(16px,3vw,34px); color: var(--site-ink); background: var(--surface); }
@@ -438,11 +421,6 @@ const positions = [
   @media(max-width:500px) { .luna-notes-panel { padding: 15px 12px; }.luna-notes-key { gap: 8px 14px; font-size: .82rem; }.luna-note { padding: 15px 17px 18px; }.luna-note h2 { font-size: 1.3rem; }.luna-note p { font-size: 1.08rem; } }
   @media(max-width:850px) { .research-header { flex-direction: column; align-items: stretch; gap: 0; }.research-identity { flex: auto; min-height: 170px; padding-left: 180px; }.research-identity img { height: 240px; width: 260px; left: -40px; bottom: -20px; }.research-nav { flex: auto; position: relative; z-index: 2; }.research-stage { min-height: 320px; }.research { min-height: 760px; } }
   @media(max-width:650px) {
-    .investigation-choice { grid-template-columns: 100px minmax(0,1fr); gap: 10px; padding: 13px; }
-    .color-choice-cover { height:80px; }
-    .investigation-choice-name strong { font-size: 1.25rem; }
-    .investigation-choice-name small { font-size: .86rem; }
-    .investigation-choice-status { grid-column: 2; font-size: .78rem; }
     .color-investigation-header { grid-template-columns: 1fr auto; gap: 9px; }
     .color-investigation-header h2 { grid-column: 1; grid-row: 1; text-align: left; }
     .color-game-back { grid-column: 1; grid-row: 2; }

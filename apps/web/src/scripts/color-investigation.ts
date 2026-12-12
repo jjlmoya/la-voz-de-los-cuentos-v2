@@ -10,6 +10,12 @@ document.querySelectorAll<HTMLElement>('[data-research-world]').forEach(world =>
   const message = world.querySelector<HTMLElement>('[data-entre-colores-status]');
   if (!picker || !panel || !launch || !close || !mount || !message) return;
   let game: GameHandle | undefined;
+  const progressKey = 'cuentos:pendaria:entre-colores:v1';
+  let levelsCompleted = 0;
+  try {
+    const saved = JSON.parse(localStorage.getItem(progressKey) ?? 'null');
+    if (Number.isInteger(saved?.levelsCompleted)) levelsCompleted = Math.max(0, Math.min(5, saved.levelsCompleted));
+  } catch { /* A fresh expedition also works without storage. */ }
   let generation = 0;
   const syncVisibility = () => {
     if (document.hidden || panel.closest('[hidden]')) game?.pause();
@@ -25,11 +31,21 @@ document.querySelectorAll<HTMLElement>('[data-research-world]').forEach(world =>
   } catch { /* Optional preferences. */ }
 
   function showCompletion() {
-    let complete = false;
-    try { complete = localStorage.getItem('lvc-cosmoteca:pendaria:color') === 'complete'; } catch {}
+    const complete = levelsCompleted === 5;
+    const percent = levelsCompleted * 20;
+    world.querySelector('[data-research-progress]')?.setAttribute('aria-valuenow', String(percent));
+    world.querySelector('[data-research-ring]')?.setAttribute('stroke-dasharray', `${percent} 100`);
+    world.querySelector('[data-research-ring]')?.setAttribute('opacity', percent > 0 ? '1' : '0');
+    const number = world.querySelector<HTMLElement>('[data-research-percent]');
+    if (number?.firstChild) number.firstChild.textContent = String(percent);
+    const evidence = world.querySelector('[data-research-evidence]');
+    if (evidence) evidence.textContent = `${levelsCompleted} de 5 expediciones`;
+    world.querySelectorAll<HTMLElement>('[data-research-sample]').forEach((sample, index) => { sample.dataset.found = String(index < levelsCompleted); });
+    const action = world.querySelector('[data-research-action]');
+    if (action) action.textContent = complete ? 'Volver a explorar' : levelsCompleted > 0 ? 'Continuar' : 'Investigar';
     world.querySelectorAll<HTMLElement>('[data-color-status], [data-color-choice-status]').forEach(status => {
       status.dataset.state = complete ? 'complete' : 'incomplete';
-      status.querySelector('span')!.textContent = complete ? 'Completado' : 'Sin completar';
+      status.querySelector('span')!.textContent = `${percent}% descubierto`;
     });
   }
 
@@ -45,10 +61,16 @@ document.querySelectorAll<HTMLElement>('[data-research-world]').forEach(world =>
       function mountGame() {
         game?.destroy();
         game = runtime.createGame({
-          root: mount!, locale, progressKey: 'cuentos:pendaria:entre-colores:v1',
+          root: mount!, locale, progressKey,
           storage: {
             load(key) { try { return JSON.parse(localStorage.getItem(key) ?? 'null'); } catch { return null; } },
-            save(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} },
+            save(key, value) {
+              try { localStorage.setItem(key, JSON.stringify(value)); } catch {}
+              if (key === progressKey && value && typeof value === 'object' && 'levelsCompleted' in value && Number.isInteger(value.levelsCompleted)) {
+                levelsCompleted = Math.max(0, Math.min(5, value.levelsCompleted as number));
+                showCompletion();
+              }
+            },
           },
           onLocaleChange(next) {
             locale = next;

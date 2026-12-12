@@ -1,0 +1,105 @@
+---
+import { Image } from 'astro:assets';
+import cover from '../theme/imagenes/entre-colores-portada.webp';
+import magnifier from '../theme/imagenes/cosmoteca-investigar-v2.webp';
+---
+<div class="fieldwork" data-investigation-picker>
+  <div class="fieldwork-dust" aria-hidden="true">{Array.from({ length: 16 }, (_, i) => <i style={`--i:${i};--x:${(i * 37 + 9) % 100}%;--y:${(i * 23 + 13) % 100}%`}></i>)}</div>
+  <header class="fieldwork-heading">
+    <span class="fieldwork-label"><i aria-hidden="true"></i> Cuaderno de campo · 01</span>
+    <h2>¿Adónde va el color?</h2>
+  </header>
+  <button class="fieldwork-case" type="button" data-open-color aria-label="Investigar Entre colores" aria-describedby="color-evidence">
+    <span class="fieldwork-art">
+      <Image src={cover} alt="El camaleón entre flores que van perdiendo el color" width={950} />
+      <span class="fieldwork-orbit" aria-hidden="true"></span>
+      <span class="fieldwork-caption"><small>El misterio de Pendaria</small><strong>Entre colores</strong></span>
+      <span class="fieldwork-pigments" aria-hidden="true"><i></i><i></i><i></i></span>
+    </span>
+    <span class="fieldwork-journal">
+      <span class="fieldwork-paper-pin" aria-hidden="true"></span>
+      <span class="fieldwork-meter" role="progressbar" aria-label="Avance de la investigación" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-research-progress>
+        <svg viewBox="0 0 180 180" aria-hidden="true"><circle class="meter-orbit" cx="90" cy="90" r="84"/><circle class="meter-track" cx="90" cy="90" r="70"/><circle class="meter-fill" cx="90" cy="90" r="70" pathLength="100" stroke-dasharray="0 100" data-research-ring/></svg>
+        <span><strong data-research-percent>0<span>%</span></strong><small>descubierto</small></span>
+      </span>
+      <span class="fieldwork-samples" aria-hidden="true">
+        {['#68bde1', '#a69ad7', '#e88b8b', '#eac277', '#87bca0'].map((colour, i) => (
+          <span class="fieldwork-sample" style={`--sample:${colour};--tilt:${i % 2 ? 5 : -5}deg`} data-research-sample={i} data-found="false">
+            <svg viewBox="0 0 44 58"><path class="sample-glass" d="M16 5h12v19l11 22q4 8-5 8H10q-9 0-5-8l11-22Z"/><path class="sample-liquid" d="m12 35-5 12q-2 4 3 4h24q5 0 3-4l-5-12q-10 5-20 0Z"/><path class="sample-shine" d="M20 12v13l-8 18"/><path class="sample-stopper" d="M15 3h14v7H15Z"/><circle class="sample-bubble" cx="23" cy="40" r="2"/></svg>
+          </span>
+        ))}
+      </span>
+      <span class="fieldwork-evidence" id="color-evidence" data-research-evidence>0 de 5 expediciones</span>
+      <span class="fieldwork-cta"><Image src={magnifier} width={110} alt=""/><span data-research-action>Investigar</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></span>
+    </span>
+  </button>
+</div>
+<style>
+  .fieldwork { position:relative; isolation:isolate; overflow:hidden; padding:clamp(22px,4vw,48px); border-radius:21px; background:radial-gradient(ellipse at 12% 18%,#347b7560,transparent 58%),radial-gradient(ellipse at 94% 95%,#6a5a9350,transparent 60%),#173b42; color:#fff1cf; }
+  .fieldwork::before { content:''; position:absolute; inset:12px; z-index:-1; border:1px solid #d5bd7640; border-radius:13px; pointer-events:none; }
+  .fieldwork-heading { position:relative; margin:0 auto 25px; width:min(100%,1080px); }
+  .fieldwork-label { display:flex; gap:9px; align-items:center; color:#dbcda7; font:800 .7rem var(--font-ui); letter-spacing:.15em; text-transform:uppercase; }
+  .fieldwork-label i { width:7px; height:7px; border-radius:50%; background:#efcf7d; box-shadow:0 0 12px #f6db8c; }
+  .fieldwork-heading h2 { margin:9px 0 0; font:clamp(1.7rem,3vw,2.7rem)/1.1 var(--font-display); color:#fff0d0; }
+  .fieldwork-case { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(240px,.8fr); width:min(100%,1080px); margin:auto; padding:0; border:0; border-radius:20px; background:transparent; color:inherit; text-align:center; cursor:pointer; box-shadow:0 20px 45px #061e2b55; transition:transform .25s,box-shadow .25s; }
+  .fieldwork-case:hover { transform:translateY(-4px); box-shadow:0 24px 50px #061e2b90,0 0 35px #e2bd5420; }
+  .fieldwork-case:focus-visible { outline:3px solid #ffe6a5; outline-offset:8px; }
+  .fieldwork-art { position:relative; display:block; min-height:340px; overflow:hidden; border:1px solid #f9dca870; border-radius:20px 0 0 20px; }
+  .fieldwork-art>img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:70% 50%; transition:scale .7s; }
+  .fieldwork-case:hover .fieldwork-art>img { scale:1.04; }
+  .fieldwork-art::after { content:''; position:absolute; inset:0; background:linear-gradient(0deg,#123239ed,transparent 70%); }
+  .fieldwork-orbit { position:absolute; z-index:1; width:280px; height:280px; border:1px dashed #fff2c470; border-radius:50%; right:-70px; top:-90px; box-shadow:0 0 0 17px #fff3cc10,0 0 0 20px #fff3cc20; }
+  .fieldwork-caption { position:absolute; z-index:2; left:30px; bottom:35px; display:grid; gap:7px; text-align:left; }
+  .fieldwork-caption small { color:#f0d998; font:800 .68rem var(--font-ui); text-transform:uppercase; letter-spacing:.15em; }
+  .fieldwork-caption strong { color:#fff4d8; font:clamp(2rem,4vw,3.8rem)/1 var(--font-display); text-shadow:0 2px 15px #102f38; }
+  .fieldwork-pigments { position:absolute; z-index:2; display:flex; gap:6px; top:23px; left:24px; rotate:-9deg; }
+  .fieldwork-pigments i { width:24px; height:29px; border:2px solid #fffcdfc0; border-radius:49% 45% 48% 43%; background:#59ace0; box-shadow:0 2px 8px #173a4b70; }
+  .fieldwork-pigments i:nth-child(2) { background:#ca808c; translate:0 5px; }
+  .fieldwork-pigments i:nth-child(3) { background:#a38ec2; }
+  .fieldwork-journal { position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px 24px 22px; background:radial-gradient(ellipse at 50% 30%,#fffcf0,transparent),repeating-linear-gradient(0deg,transparent 0 27px,#b9a37519 28px 29px),#eee1c4; border:1px solid #d9c79d; border-radius:0 20px 20px 0; color:#24464b; box-shadow:inset 7px 0 15px #58493515; }
+  .fieldwork-paper-pin { position:absolute; top:-9px; left:35%; width:78px; height:22px; rotate:-5deg; background:#d8b87baa; border:1px solid #e8cfa077; }
+  .fieldwork-meter { position:relative; display:grid; place-items:center; width:168px; height:168px; }
+  .fieldwork-meter>svg { position:absolute; width:100%; height:100%; overflow:visible; rotate:-90deg; }
+  .meter-orbit { fill:none; stroke:#ad956b70; stroke-dasharray:1 7; }
+  .meter-track { fill:none; stroke:#d4c7a5; stroke-width:9; }
+  .meter-fill { fill:none; stroke:#498e87; stroke-width:9; stroke-linecap:round; transition:stroke-dasharray .8s; filter:drop-shadow(0 0 4px #81b9a850); }
+  .fieldwork-meter>span { display:grid; gap:1px; }
+  .fieldwork-meter strong { font:3.4rem/1 var(--font-display); font-variant-numeric:tabular-nums; }
+  .fieldwork-meter strong span { font-size:1.3rem; }
+  .fieldwork-meter small { font:700 .72rem var(--font-ui); color:#6f7866; }
+  .fieldwork-samples { display:flex; gap:7px; align-items:end; margin:4px 0 7px; }
+  .fieldwork-sample { display:block; width:34px; rotate:var(--tilt); }
+  .fieldwork-sample svg { display:block; width:100%; overflow:visible; }
+  .sample-glass { fill:#f9f4e580; stroke:#647f7a; stroke-width:1.6; }
+  .sample-liquid { fill:var(--sample); opacity:.15; transition:opacity .6s; }
+  .sample-shine { fill:none; stroke:#fff; stroke-width:2; stroke-linecap:round; opacity:.8; }
+  .sample-stopper { fill:#9c8060; stroke:#705e48; }
+  .sample-bubble { fill:#fff; opacity:0; }
+  .fieldwork-sample[data-found=true] .sample-liquid { opacity:1; }
+  .fieldwork-sample[data-found=true] .sample-bubble { opacity:.8; }
+  .fieldwork-sample[data-found=true] { filter:drop-shadow(0 0 4px var(--sample)); }
+  .fieldwork-evidence { color:#687363; font:800 .72rem var(--font-ui); }
+  .fieldwork-cta { display:flex; align-items:center; gap:8px; margin-top:17px; padding:9px 16px 9px 6px; border:1px solid #8e6335; border-radius:13px; color:#fff5da; background:linear-gradient(#3e7772,#285953); box-shadow:0 4px 0 #1d423c, inset 0 1px #fff5cd50; font:1.2rem var(--font-display); }
+  .fieldwork-cta img { width:48px; height:40px; object-fit:contain; }
+  .fieldwork-cta svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2; }
+  .fieldwork-dust { position:absolute; z-index:-1; inset:0; pointer-events:none; }
+  .fieldwork-dust i { position:absolute; left:var(--x); top:var(--y); width:3px; height:3px; border-radius:50%; background:#ffe5a0; box-shadow:0 0 9px 3px #f3d17155; animation:fieldwork-glimmer 4s ease-in-out infinite alternate; animation-delay:calc(var(--i) * -.4s); }
+  @keyframes fieldwork-glimmer { from { opacity:.15; translate:0 6px; } to { opacity:.9; translate:3px -6px; } }
+  @media(max-width:650px) {
+    .fieldwork { padding:25px 20px; }
+    .fieldwork-heading { margin-bottom:21px; }
+    .fieldwork-case { grid-template-columns:1fr; }
+    .fieldwork-art { min-height:230px; border-radius:16px 16px 0 0; }
+    .fieldwork-caption { left:22px; bottom:25px; }
+    .fieldwork-journal { display:grid; grid-template-columns:118px 1fr; gap:5px 12px; padding:18px; border-radius:0 0 16px 16px; }
+    .fieldwork-meter { grid-column:1; grid-row:1 / span 3; width:118px; height:118px; }
+    .fieldwork-meter strong { font-size:2.5rem; }
+    .fieldwork-samples { justify-content:center; gap:3px; margin:0; }
+    .fieldwork-sample { width:25px; }
+    .fieldwork-cta { margin:3px auto 0; padding:5px 10px 5px 3px; font-size:1rem; }
+    .fieldwork-cta img { width:32px; height:28px; }
+    .fieldwork-paper-pin { left:40%; }
+  }
+  @media(max-width:370px) { .fieldwork { padding:24px 14px; }.fieldwork-journal { padding:15px 10px; grid-template-columns:103px 1fr; gap:5px; }.fieldwork-meter { width:103px; height:103px; }.fieldwork-sample { width:23px; } }
+  @media(prefers-reduced-motion:reduce) { .fieldwork-dust i { animation:none; }.fieldwork-case,.fieldwork-art>img,.meter-fill,.sample-liquid { transition:none; }.fieldwork-case:hover { transform:none; } }
+</style>
