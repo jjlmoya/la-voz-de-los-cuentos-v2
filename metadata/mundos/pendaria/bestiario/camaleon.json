@@ -1,0 +1,41 @@
+{
+  "id": "pendaria:especie:camaleon",
+  "kind": "especie",
+  "slug": "camaleon",
+  "title": "Camaleón",
+  "status": "aprobado",
+  "version": 1,
+  "language": "es-ES",
+  "category": "fauna",
+  "featureLabel": "El color",
+  "description": "Su piel gris parda cambia para imitar los colores que la rodean. Las manchas siguen las vetas y sombras del entorno y ayudan a romper su silueta.",
+  "observation": "Tiene ojos grandes, cuatro patas prensiles y una cola larga que se enrosca para sujetarse.",
+  "file": "metadata/mundos/pendaria/bestiario/camaleon-original.webp",
+  "alt": "Ilustración original de un camaleón de piel gris parda, ojos grandes y cola enroscada, en su aspecto de base.",
+  "sightings": [
+    {
+      "story": "finalizador:cuento:la-cancion-de-nora",
+      "block": "la-cancion-01",
+      "target": {
+        "x": 0.235,
+        "y": 0.12,
+        "width": 0.16,
+        "height": 0.07
+      }
+    }
+  ],
+  "references": [
+    {
+      "relation": "mundo",
+      "id": "finalizador:mundo:principal"
+    },
+    {
+      "relation": "lugar",
+      "id": "finalizador:lugar:plaza"
+    },
+    {
+      "relation": "cuento",
+      "id": "finalizador:cuento:la-cancion-de-nora"
+    }
+  ]
+}

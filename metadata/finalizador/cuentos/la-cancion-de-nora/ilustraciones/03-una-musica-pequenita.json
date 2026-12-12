@@ -5,9 +5,9 @@
   "status": "propuesta",
   "version": 1,
   "language": "es-ES",
-  "file": "metadata/finalizador/cuentos/la-cancion-de-nora/imagenes/03-una-musica-pequenita.webp",
-  "alt": "Gregorio escucha a Nora en la plaza mientras ella le enseña la partitura de su canción.",
-  "promptBrief": "Gregorio y Nora en la plaza fija. Solo aparecen ellos dos; sin Inés ni elementos de la panadería. Mantener el árbol, la fuente baja, las casas y la torre de la referencia del lugar. Nora conserva sus dos trenzas cortas.",
+  "file": "metadata/finalizador/cuentos/la-cancion-de-nora/imagenes/03-una-musica-pequenita-v7.webp",
+  "alt": "Gregorio escucha a Nora en la plaza. Un camaleón pequeño y moteado se camufla entre las vetas de la rama.",
+  "promptBrief": "Gregorio y Nora en la plaza fija. Solo aparecen ellos dos; sin Inés ni elementos de la panadería. Mantener el árbol, la fuente baja, las casas y la torre de la referencia del lugar. Nora conserva sus dos trenzas cortas. Integrar al pequeño camaleón de la referencia en la rama, completo, con patas agarradas y cola enroscada. Su piel gris parda adopta los tonos crema, ocre y gris cálido de la corteza; sus marcas continúan las vetas y sombras para camuflarse.",
   "usedByBlocks": [
     "la-cancion-01",
     "la-cancion-02",
