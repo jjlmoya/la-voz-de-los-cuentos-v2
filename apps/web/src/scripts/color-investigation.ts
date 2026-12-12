@@ -72,10 +72,10 @@ document.querySelectorAll<HTMLElement>('[data-research-world]').forEach(world =>
               }
             },
           },
-          onLocaleChange(next) {
+          onLocaleChange(next, nextGame) {
             locale = next;
             try { localStorage.setItem('cuentos:juegos:idioma', next); } catch {}
-            mountGame();
+            if (nextGame) game = nextGame;
           },
           onComplete() {
             try { localStorage.setItem('lvc-cosmoteca:pendaria:color', 'complete'); } catch {}
