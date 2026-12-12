@@ -1265,7 +1265,7 @@
           "id": "finalizador:objeto:arco-de-nora",
           "title": "Arco de Nora",
           "description": "Un arco de violín de madera y crines claras. Nora lo dejó al pasar por la panadería.",
-          "image": "/objetos/arco-de-nora.svg",
+          "image": "/objetos/arco-de-nora.webp",
           "foundOn": "banco-del-arco",
           "giveOn": "nora-busca-arco",
           "recipient": "finalizador:personaje:nora",

@@ -26,7 +26,7 @@ El sitio tiene su propio [tema común](tema-web.md): biblioteca nocturna, luz do
 
 Cada apertura tiene un dibujo específico del momento narrado, sin rellenar el cuento con imágenes repetidas. Se conserva la continuidad de personajes, vestuario, lugares y objetos. Los archivos finales son WebP y se organizan por cuento. Cada personaje tiene ficha y retrato propios; no hay una ficha conjunta.
 
-Las [referencias iniciales](referencias/2026-12-07/04-vista-lectura.png) se conservan como exploraciones visuales, junto con sus prompts.
+Las [referencias iniciales](referencias/2026-12-07/04-vista-lectura.webp) se conservan como exploraciones visuales, junto con sus prompts.
 
 ## Universo compartido y producciones
 
