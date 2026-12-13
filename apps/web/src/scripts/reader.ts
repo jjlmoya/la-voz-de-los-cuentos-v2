@@ -200,7 +200,7 @@ async function showSpread(index: number, persist = true) {
       turning = false;
     }
   }
-  if (last && !saved.finished) {
+  if (last && persist && !saved.finished) {
     saved.finished = true;
     storyMissions.filter(mission => mission.completion.type === 'story-ending').forEach(mission => setStoryMissionComplete(mission.id, true));
     saved.saved = true;
