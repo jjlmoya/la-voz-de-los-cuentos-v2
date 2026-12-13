@@ -39,7 +39,7 @@ document.querySelectorAll<HTMLElement>('[data-story-game]').forEach(portal => {
     if (!requiredStoryVersion) return false;
     try {
       const reading = JSON.parse(localStorage.getItem(`cuentos:libro:${requiredStory}:${requiredStoryVersion}`) ?? 'null');
-      return reading?.finished === true && reading?.saved === true;
+      return reading?.finished === true && reading?.saved === true && reading?.readThrough === true;
     } catch { return false; }
   };
   const isAvailable = () => (!requiredItem || readerInventory().list().some(item => item.id === requiredItem)) && hasFinishedStory();

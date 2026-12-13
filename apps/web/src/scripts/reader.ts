@@ -1,7 +1,7 @@
 import { storyPath, initialStorySpread } from '@cuentos/content/adventure';
 import { bindStoryAdventure, type AdventureState, type StoryAdventure } from './story-adventure';
 import { setStoryMissionComplete, startStory, type StoryMissionDefinition } from '../lib/reader-missions';
-type SavedReading = AdventureState & { saved?: boolean; finished?: boolean; spreadId?: string; furthestSpread?: number };
+type SavedReading = AdventureState & { saved?: boolean; finished?: boolean; readThrough?: boolean; spreadId?: string; furthestSpread?: number };
 const query = <T extends HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
 const all = <T extends HTMLElement>(selector: string) => Array.from(document.querySelectorAll<T>(selector));
 function readStorage<T>(key: string, fallback: T): T {
@@ -202,6 +202,7 @@ async function showSpread(index: number, persist = true) {
   }
   if (last && persist && !saved.finished) {
     saved.finished = true;
+    saved.readThrough = true;
     storyMissions.filter(mission => mission.completion.type === 'story-ending').forEach(mission => setStoryMissionComplete(mission.id, true));
     saved.saved = true;
     writeStorage(storageKey, saved);
