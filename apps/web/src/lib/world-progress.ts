@@ -6,7 +6,9 @@ export function discoveries(kind: DiscoveryKind): string[] {
   try {
     const saved = JSON.parse(localStorage.getItem(key) ?? '{}');
     const ids = saved?.[kind];
-    return [...new Set([...(Array.isArray(ids) ? ids.filter(id => typeof id === 'string') : []), ...(memory[kind] ?? [])])];
+    const values = [...(Array.isArray(ids) ? ids.filter(id => typeof id === 'string') : []), ...(memory[kind] ?? [])];
+    if (kind === 'games') return [...new Set(values.map(id => id === 'entre-colores' ? 'finalizador:juego:entre-colores' : id))];
+    return [...new Set(values)];
   } catch { return memory[kind] ?? []; }
 }
 

@@ -79,7 +79,7 @@ document.querySelectorAll<HTMLElement>('[data-research-world]').forEach(world =>
           },
           onComplete() {
             try { localStorage.setItem('lvc-cosmoteca:pendaria:color', 'complete'); } catch {}
-            recordDiscovery('games', 'entre-colores');
+            recordDiscovery('games', 'finalizador:juego:entre-colores');
             showCompletion();
           },
         });

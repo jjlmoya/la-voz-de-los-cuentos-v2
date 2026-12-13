@@ -1,0 +1,22 @@
+{
+  "id": "finalizador:juego:the-kings-trousers",
+  "kind": "juego",
+  "title": "Los pantalones del rey",
+  "status": "aprobado",
+  "version": 1,
+  "language": "es-ES",
+  "languages": ["es", "en"],
+  "slug": "los-pantalones-del-rey",
+  "runtime": "the-kings-trousers",
+  "package": "@gamebob/the-kings-trousers",
+  "packageVersion": "0.1.0",
+  "story": "finalizador:cuento:los-pantalones-del-rey",
+  "poster": "finalizador:ilustracion:rey-corcho-juego-fondo",
+  "description": "Corre, salta y esquiva por la Vega de los Tres Hilos para recuperar los pantalones del rey. Supera cinco niveles y enfréntate al ladrón en el teatro.",
+  "references": [
+    { "relation": "saga", "id": "finalizador:saga" },
+    { "relation": "cuento", "id": "finalizador:cuento:los-pantalones-del-rey" },
+    { "relation": "ilustracion", "id": "finalizador:ilustracion:rey-corcho-juego-fondo" },
+    { "relation": "ilustracion", "id": "finalizador:ilustracion:rey-corcho-juego-personaje" }
+  ]
+}

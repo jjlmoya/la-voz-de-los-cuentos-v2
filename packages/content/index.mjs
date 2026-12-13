@@ -112,14 +112,21 @@ export function createCatalog(input) {
     }
 
     if (entity.kind === 'juego') {
-      requireKind(entity.story, 'cuento', entity.id);
       requireKind(entity.poster, 'ilustracion', entity.id);
-      for (const id of [entity.story, entity.poster]) {
+      if (entity.story) requireKind(entity.story, 'cuento', entity.id);
+      if (entity.world) requireKind(entity.world, 'mundo', entity.id);
+      for (const id of [entity.story, entity.world, entity.poster].filter(Boolean)) {
         if (!entity.references.some(reference => reference.id === id)) throw new Error(`${entity.id}: falta referencia cruzada a ${id}`);
       }
-      const story = byId.get(entity.story);
       const sagaId = entity.references.find(reference => reference.relation === 'saga')?.id;
-      if (!story.references.some(reference => reference.relation === 'saga' && reference.id === sagaId)) throw new Error(`${entity.id}: cuento de otra saga`);
+      if (entity.story) {
+        const story = byId.get(entity.story);
+        if (!story.references.some(reference => reference.relation === 'saga' && reference.id === sagaId)) throw new Error(`${entity.id}: cuento de otra saga`);
+      }
+      if (entity.world) {
+        const world = byId.get(entity.world);
+        if (!world.references.some(reference => reference.relation === 'saga' && reference.id === sagaId)) throw new Error(`${entity.id}: mundo de otra saga`);
+      }
     }
 
     if (entity.kind === 'ilustracion') {

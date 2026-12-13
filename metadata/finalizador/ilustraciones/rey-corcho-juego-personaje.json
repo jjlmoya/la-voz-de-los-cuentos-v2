@@ -1,0 +1,15 @@
+{
+  "id": "finalizador:ilustracion:rey-corcho-juego-personaje",
+  "kind": "ilustracion",
+  "title": "Rey Corcho salta hacia el juego",
+  "status": "aprobado",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/finalizador/imagenes/juegos/rey-corcho-salto.webp",
+  "alt": "Rey Corcho salta con su corona, capa roja y calzoncillos blancos de lunares rojos.",
+  "references": [
+    { "relation": "saga", "id": "finalizador:saga" },
+    { "relation": "estilo", "id": "finalizador:estilo:principal" },
+    { "relation": "cuento", "id": "finalizador:cuento:los-pantalones-del-rey" }
+  ]
+}

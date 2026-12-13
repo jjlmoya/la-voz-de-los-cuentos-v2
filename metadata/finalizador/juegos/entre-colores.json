@@ -1,0 +1,21 @@
+{
+  "id": "finalizador:juego:entre-colores",
+  "kind": "juego",
+  "title": "Entre colores",
+  "status": "aprobado",
+  "version": 1,
+  "language": "es-ES",
+  "slug": "entre-colores",
+  "runtime": "entre-colores",
+  "package": "@gamebob/entre-colores",
+  "packageVersion": "0.3.0",
+  "world": "finalizador:mundo:principal",
+  "poster": "finalizador:ilustracion:entre-colores-portada",
+  "description": "Investiga adónde va el color y completa cinco expediciones con Luna.",
+  "languages": ["es", "en"],
+  "references": [
+    { "relation": "saga", "id": "finalizador:saga" },
+    { "relation": "mundo", "id": "finalizador:mundo:principal" },
+    { "relation": "ilustracion", "id": "finalizador:ilustracion:entre-colores-portada" }
+  ]
+}
