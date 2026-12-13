@@ -61,6 +61,25 @@
 .home-bestiary-meter i { display: block; width: var(--bestiary-progress,0%); height: 100%; background: linear-gradient(90deg,#6eab82,#e6b94f); border-radius: inherit; transition: width .4s ease; }
 .home-bestiary-peek > a { display: inline-flex; min-height: 28px; align-items: center; gap: 5px; color: #35695a; font: 800 .68rem var(--font-ui); text-decoration: none; }
 .home-bestiary-peek > a:hover { text-decoration: underline; text-underline-offset: 3px; }
+:root[data-theme='light'] .home-bestiary-peek { background: linear-gradient(135deg,#edf3e8,#e3ede4); border-color: #b7cdb7; box-shadow: inset 0 1px #ffffffb3,0 7px 18px #344c3512; }
+:root[data-theme='light'] .home-bestiary-peek > p { color: #29483f; }
+:root[data-theme='light'] .home-bestiary-score strong { color: #28644d; }
+:root[data-theme='light'] .home-bestiary-score span { color: #53665e; }
+:root[data-theme='light'] .home-bestiary-meter { background: #cbd9ce; }
+:root[data-theme='light'] .home-bestiary-peek > a { color: #245c46; }
+:root[data-theme='warm'] .home-bestiary-peek { background: linear-gradient(135deg,#f3e5c7,#e9d8b5); border-color: #c7ad7d; box-shadow: inset 0 1px #fff8e4b3,0 7px 18px #49382416; }
+:root[data-theme='warm'] .home-bestiary-peek > p { color: #59452e; }
+:root[data-theme='warm'] .home-bestiary-score strong { color: #53613d; }
+:root[data-theme='warm'] .home-bestiary-score span { color: #68583f; }
+:root[data-theme='warm'] .home-bestiary-meter { background: #d3bf99; }
+:root[data-theme='warm'] .home-bestiary-peek > a { color: #5b5834; }
+:root[data-theme='dark'] .home-bestiary-peek { color: #fff3dc; background: linear-gradient(135deg,#244957,#1a3b50); border-color: #82b8aa66; box-shadow: inset 0 1px #ffffff0d,0 8px 20px #071a2b33; }
+:root[data-theme='dark'] .home-bestiary-peek > p { color: #f2dfb6; }
+:root[data-theme='dark'] .home-bestiary-score strong { color: #9de0c2; }
+:root[data-theme='dark'] .home-bestiary-score span { color: #e1e8df; }
+:root[data-theme='dark'] .home-bestiary-meter { background: #102a43; box-shadow: inset 0 1px 2px #071a2b88; }
+:root[data-theme='dark'] .home-bestiary-peek > a { color: #f4cf80; }
+:root[data-theme='dark'] .home-bestiary-peek > a:hover { color: #ffe4a5; }
 .home-physics-banner { position: relative; display: grid; min-height: 340px; grid-column: 1 / -1; align-items: center; overflow: hidden; background: #c6d9db; border: 1px solid #8eaaa5; border-radius: 23px 16px 27px 15px; box-shadow: 0 6px 0 #6c8c8370,0 18px 38px #343b3712; }
 .home-physics-art { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .home-physics-copy { position: relative; z-index: 1; justify-self: end; width: min(39%,450px); margin-right: clamp(22px,4vw,55px); padding: 22px 24px; color: #173d48; background: #f1e7d2df; border: 1px solid #f8efd9; border-radius: 19px 13px 21px 12px; box-shadow: 0 4px 0 #957d5a50; backdrop-filter: blur(2px); }

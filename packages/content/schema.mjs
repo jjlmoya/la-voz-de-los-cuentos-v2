@@ -130,7 +130,7 @@ export const entitySchema = base.superRefine((entity, context) => {
     audio: z.object({ format: text, brief: text }),
 
     video: z.object({ format: text, brief: text }),
-    juego: z.object({ slug, runtime: slug, package: text, packageVersion: text, story: text, poster: text, description: text, cardArt: z.object({ instrument: text, bow: text, character: text, world: text }).optional(), languages: z.tuple([z.literal('es'), z.literal('en')]) }),
+    juego: z.object({ slug, runtime: slug, package: text, packageVersion: text, story: text.optional(), world: text.optional(), poster: text, description: text, cardArt: z.object({ instrument: text, bow: text, character: text, world: text }).optional(), languages: z.tuple([z.literal('es'), z.literal('en')]) }).refine(game => game.story || game.world, 'El juego necesita un cuento o un mundo'),
 
   };
 

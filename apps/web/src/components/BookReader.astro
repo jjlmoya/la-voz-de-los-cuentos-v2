@@ -26,7 +26,7 @@ const endings = new Set(adventure ? adventure.routes.map(route => route.ending) 
         <span class="reading-progress" data-reading-progress>Hoja 1 de {spreads.length}</span>
         <button data-mobile-next aria-label="Pasar a la hoja siguiente"><Icon name="arrow-right" size={28} /></button>
       </div>
-      <div class="tools-right"><button class="quiet-button" data-focus aria-pressed="false" aria-label="Ver solo el libro"><Icon name="focus" size={18} /></button><button class="quiet-button" data-settings aria-haspopup="dialog" aria-label="Ajustar letra y luz"><span class="type-icon">Aa</span></button></div>
+      <div class="tools-right"><button class="quiet-button first-page-button" data-first-page aria-label="Volver a la primera hoja" title="Volver a la primera hoja"><Icon name="book" size={19} /><span>Inicio</span></button><button class="quiet-button" data-focus aria-pressed="false" aria-label="Ver solo el libro"><Icon name="focus" size={18} /></button><button class="quiet-button" data-settings aria-haspopup="dialog" aria-label="Ajustar letra y luz"><span class="type-icon">Aa</span></button></div>
     </div>
     <div class="storybook" data-book data-adventure={adventure ? JSON.stringify(adventure) : undefined} data-missions={JSON.stringify(missions)} data-story-id={story.id} data-story-title={story.title} data-world-title={catalog.get(story.world).title} tabindex="0" aria-label={`${story.title}, libro ilustrado`}>
       {spreads.map((spread, index) => {

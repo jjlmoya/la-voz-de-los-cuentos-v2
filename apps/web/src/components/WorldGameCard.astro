@@ -1,0 +1,28 @@
+---
+import { Image } from 'astro:assets';
+import { catalog, illustration } from '../lib/catalog';
+const { game } = Astro.props;
+const poster = illustration(game.poster);
+const world = catalog.get(game.world);
+---
+<article class="world-game-card" aria-labelledby="world-game-title">
+  <Image src={poster.image} alt={poster.entity.alt} width={950} />
+  <div class="world-game-card-copy">
+    <p class="eyebrow">INVESTIGACIÓN · {world.title}</p>
+    <h2 id="world-game-title">{game.title}</h2>
+    <p>{game.description}</p>
+    <a href={`/cosmoteca/?mundo=${world.slug}#research`}>Abrir la investigación</a>
+  </div>
+</article>
+<style>
+  .world-game-card { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr); max-width:1100px; margin:0 auto 55px; overflow:hidden; color:var(--site-ink); background:var(--surface); border:1px solid color-mix(in srgb,#bd9961 38%,var(--line)); border-radius:28px 16px 28px 16px; box-shadow:0 12px 34px #25384916; }
+  .world-game-card > img { display:block; width:100%; height:100%; min-height:340px; object-fit:cover; object-position:70% center; }
+  .world-game-card-copy { display:flex; flex-direction:column; align-items:flex-start; justify-content:center; padding:clamp(25px,4vw,48px); }
+  .world-game-card-copy .eyebrow { margin:0; color:var(--accent); font:800 .68rem var(--font-ui); letter-spacing:.13em; }
+  .world-game-card-copy h2 { margin:9px 0 10px; font:clamp(2rem,4vw,3rem)/1.05 var(--font-display); }
+  .world-game-card-copy > p:not(.eyebrow) { margin:0 0 16px; color:var(--muted); font:1rem/1.6 var(--font-story); }
+  .world-game-card-copy a { display:inline-flex; min-height:46px; align-items:center; gap:9px; padding:0 18px; color:#fff5da; background:linear-gradient(#3e7772,#285953); border:1px solid #8e6335; border-radius:24px 24px 24px 8px; box-shadow:0 4px 0 #1d423c; font:800 .88rem var(--font-ui); text-decoration:none; }
+  .world-game-card-copy a:hover { transform:translateY(-2px); }
+  .world-game-card-copy a:focus-visible { outline:3px solid #cf7c50; outline-offset:3px; }
+  @media(max-width:600px) { .world-game-card { grid-template-columns:1fr; border-radius:22px 14px; }.world-game-card > img { min-height:0; height:auto; aspect-ratio:16/10; }.world-game-card-copy { padding:24px; } }
+</style>

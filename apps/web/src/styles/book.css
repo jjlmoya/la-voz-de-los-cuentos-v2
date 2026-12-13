@@ -79,6 +79,10 @@ h1 { font: 400 clamp(2.6rem, 4vw, 3.8rem)/1.15 var(--font-display); letter-spaci
 .tools-right { display: flex; gap: 16px; }
 .quiet-button { display: flex; min-width: 40px; min-height: 40px; align-items: center; justify-content: center; gap: 7px; padding: 7px; color: var(--site-ink); font-size: .8rem; }
 .quiet-button:hover { color: var(--highlight); }
+.first-page-button { padding-inline: 10px; }
+.first-page-button span { font-weight: 700; }
+.first-page-button:disabled { opacity: .4; cursor: default; }
+.first-page-button:disabled:hover { color: var(--site-ink); }
 .type-icon { font: 1.25rem Georgia, serif; }
 
 .storybook { position: relative; display: grid; isolation: isolate; overflow: visible; padding: 0; background: var(--book-frame); border-radius: 4px; box-shadow: 0 3px 0 var(--fold-mid), 0 6px 0 var(--fold-light), 0 9px 0 var(--book-frame), 0 25px 65px var(--book-shadow); perspective: 1600px; touch-action: pan-y; outline-offset: 10px; }
@@ -508,6 +512,9 @@ body.focus-mode .book-toolbar { visibility: hidden; }
   .reading-progress { color: var(--header-ink); font-size: .75rem; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .book-toolbar .tools-right { flex-shrink: 0; gap: 0; padding-left: 6px; border-left: 1px solid var(--header-border); }
   .book-toolbar .quiet-button { min-width: 44px; min-height: 44px; padding: 6px; color: var(--header-ink); }
+  .book-toolbar .first-page-button { min-width:44px; padding:6px; }
+  .first-page-button span { display:none; }
+  .first-page-button:disabled { opacity:.35; }
   body.focus-mode .reading-area { max-width: 660px; padding-top: 60px; }
   body.focus-mode .book-toolbar { visibility: visible; }
   body.focus-mode .book-toolbar.outside-reading { visibility: hidden; }

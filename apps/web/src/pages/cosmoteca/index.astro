@@ -252,7 +252,13 @@ const positions = [
     else image.addEventListener('load', () => mountGlobe(planet, image, canvas), { once: true });
   }
   const requestedWorld = new URLSearchParams(window.location.search).get('mundo');
-  if (requestedWorld) selectWorld(requestedWorld, true);
+  if (!selectWorld(requestedWorld ?? '', Boolean(requestedWorld))) {
+    const defaultWorld = available[0]?.world.slug;
+    if (defaultWorld) {
+      selectWorld(defaultWorld);
+      writeWorldQuery(defaultWorld);
+    }
+  }
   for (const world of document.querySelectorAll<HTMLElement>('[data-research-world]')) {
     const tabs = world.querySelectorAll<HTMLButtonElement>('[data-research-tab]');
     const stage = world.querySelector<HTMLElement>('[data-research-stage]');

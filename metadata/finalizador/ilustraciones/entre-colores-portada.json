@@ -1,0 +1,15 @@
+{
+  "id": "finalizador:ilustracion:entre-colores-portada",
+  "kind": "ilustracion",
+  "title": "Portada de Entre colores",
+  "status": "aprobado",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/finalizador/imagenes/juegos/entre-colores-portada.webp",
+  "alt": "Un camaleón entre flores que van perdiendo el color.",
+  "references": [
+    { "relation": "saga", "id": "finalizador:saga" },
+    { "relation": "mundo", "id": "finalizador:mundo:principal" },
+    { "relation": "estilo", "id": "finalizador:estilo:principal" }
+  ]
+}

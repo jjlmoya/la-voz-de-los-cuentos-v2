@@ -106,7 +106,7 @@ for (const zoom of all<HTMLElement>('.illustration-zoom[data-zoom="pulse"][data-
   zoom.querySelector(':scope > img')?.addEventListener('load', syncMusicFocalPoints);
 }
 window.addEventListener('resize', syncMusicFocalPoints, { passive: true });
-async function showSpread(index: number, persist = true) {
+async function showSpread(index: number, persist = true, scrollOnMobile = true) {
   if (turning) return;
   const previous = current;
   const target = Math.max(0, Math.min(spreads.length - 1, index));
@@ -161,12 +161,13 @@ async function showSpread(index: number, persist = true) {
   const first = current === 0;
   const last = current === spreads.length - 1;
   all<HTMLButtonElement>('[data-previous], [data-mobile-previous]').forEach(button => { button.disabled = first; });
+  all<HTMLButtonElement>('[data-first-page]').forEach(button => { button.disabled = first; });
   all<HTMLButtonElement>('[data-next], [data-mobile-next]').forEach(button => { button.disabled = last; });
   query('[data-book-end]').hidden = !last;
   query('[data-page-announcement]').textContent = last ? 'Última hoja. Fin del cuento.' : 'Hoja ' + (current + 1);
   query('[data-reading-progress]').textContent = 'Hoja ' + (current + 1) + ' de ' + spreads.length;
   query('.book-toolbar').style.setProperty('--reading-progress', ((current + 1) / spreads.length * 100) + '%');
-  if (persist && mobile) {
+  if (persist && mobile && scrollOnMobile) {
     book.scrollIntoView({ behavior: 'instant', block: 'start' });
     if (animate) {
       turning = true;
@@ -216,6 +217,10 @@ showSpread(Math.max(0, spreads.findIndex(spread => spread.dataset.spreadId === i
 persistReading();
 all('[data-next], [data-mobile-next]').forEach(button => button.addEventListener('click', advance));
 all('[data-previous], [data-mobile-previous]').forEach(button => button.addEventListener('click', () => showSpread(current - 1)));
+all('[data-first-page]').forEach(button => button.addEventListener('click', async () => {
+  if (turning || current === 0) return;
+  await showSpread(0, true, false);
+}));
 const mobileToolbar = query<HTMLElement>('.book-toolbar');
 if ('IntersectionObserver' in window) {
   new IntersectionObserver(([entry]) => {

@@ -16,7 +16,7 @@ export function compileWorldProgress(catalog, worldId, maps) {
   const species = catalog.entities.filter(entity => entity.kind === 'especie' && entity.status === 'aprobado'
     && entity.references.some(ref => ref.relation === 'mundo' && ref.id === worldId));
   const phenomena = catalog.entities.filter(entity => entity.kind === 'fenomeno' && entity.world === worldId && entity.status === 'aprobado');
-  const games = catalog.entities.filter(entity => entity.kind === 'juego' && storyIds.has(entity.story));
+  const games = catalog.entities.filter(entity => entity.kind === 'juego' && (entity.world === worldId || storyIds.has(entity.story)));
   const places = [...new Set(maps.flatMap(map => map.spots.map(spot => spot.place)))];
   const missionIds = story => (story.book.missions ?? []).map(mission => `${story.id}:${mission.id}`);
   const within = (placeId, ancestor) => {
