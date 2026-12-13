@@ -1,13 +1,14 @@
 ---
 import { Image } from 'astro:assets';
-import { illustration } from '../lib/catalog';
+import { catalog, illustration } from '../lib/catalog';
 import Icon from './Icon.astro';
 import NoraGameInvitation from './NoraGameInvitation.astro';
+import KingGameInvitation from './KingGameInvitation.astro';
 const { game, standalone = false } = Astro.props;
 const poster = illustration(game.poster);
 ---
-<section class:list={['story-game-portal', { 'story-game-portal--standalone': standalone }]} data-story-game data-runtime={game.runtime} data-game-id={game.id} data-story={game.story} data-requires-item={game.runtime === 'nora-violin' ? 'finalizador:objeto:arco-de-nora' : undefined} aria-label={game.title}>
-  {game.runtime === 'nora-violin' ? <NoraGameInvitation game={game} /> : <div class="game-invitation" data-game-invitation>
+<section class:list={['story-game-portal', { 'story-game-portal--standalone': standalone }]} data-story-game data-runtime={game.runtime} data-game-id={game.id} data-story={game.story} data-requires-item={game.runtime === 'nora-violin' ? 'finalizador:objeto:arco-de-nora' : undefined} data-requires-story={game.runtime === 'the-kings-trousers' ? game.story : undefined} data-requires-story-version={game.runtime === 'the-kings-trousers' ? catalog.get(game.story).version : undefined} aria-label={game.title}>
+  {game.runtime === 'nora-violin' ? <NoraGameInvitation game={game} /> : game.runtime === 'the-kings-trousers' ? <KingGameInvitation game={game} /> : <div class="game-invitation" data-game-invitation>
     <Image src={poster.image} alt={poster.entity.alt} widths={[480, 900]} sizes="(max-width:600px) 100vw, 50vw" format="webp" />
     <div class="game-invitation-copy"><span class="eyebrow">AHORA TE TOCA A TI</span><h2>{game.title}</h2><p>{game.description}</p><button class="game-launch" data-game-launch><Icon name="play" size={25} /><span>Jugar</span></button><span class="game-launch-status" role="status" data-game-status></span></div>
   </div>}
@@ -29,7 +30,8 @@ const poster = illustration(game.poster);
  [data-game-content] { width:100%; padding:0 12px 30px; }
  [data-game-content][hidden] { display:none!important; }
  [data-game-mount] { width:100%; height:clamp(560px,82svh,900px); --nv-height:clamp(560px,82svh,900px); }
+ [data-runtime="the-kings-trousers"] [data-game-mount] { width:min(100%,168.48svh); height:auto; min-height:0; aspect-ratio:2160 / 1000; margin-inline:auto; }
  .game-host-actions { display:flex; justify-content:center; width:min(100%,520px); margin:0 auto; padding:0 0 10px; }
  .game-host-actions button { display:flex; min-height:46px; align-items:center; gap:9px; padding:8px 16px; border-radius:24px; background:#fff3d8; color:#315d50; border:1px solid #d6bd8b; box-shadow:0 3px 0 #5e765a55; font-weight:800; }
- @media(max-width:600px) { .story-game-portal { width:calc(100% - 26px); }.game-invitation { grid-template-columns:1fr; }.game-invitation > img { height:230px; }.game-invitation-copy { padding:25px; }h2 { font-size:2rem; } [data-game-content] { padding-inline:0; } [data-game-mount] { height:clamp(560px,86svh,900px); --nv-height:clamp(560px,86svh,900px); } }
+ @media(max-width:600px) { .story-game-portal { width:calc(100% - 26px); }.game-invitation { grid-template-columns:1fr; }.game-invitation > img { height:230px; }.game-invitation-copy { padding:25px; }h2 { font-size:2rem; } [data-game-content] { padding-inline:0; } [data-game-mount] { height:clamp(560px,86svh,900px); --nv-height:clamp(560px,86svh,900px); } [data-runtime="the-kings-trousers"] [data-game-mount] { width:min(100%,164.16svh); height:auto; min-height:0; aspect-ratio:2160 / 1000; } }
 </style>

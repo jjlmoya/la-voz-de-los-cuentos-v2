@@ -1,0 +1,15 @@
+{
+  "id": "finalizador:ilustracion:rey-corcho-juego-fondo",
+  "kind": "ilustracion",
+  "title": "La Vega de los Tres Hilos: juego",
+  "status": "aprobado",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/finalizador/imagenes/juegos/vega-juego-fondo.webp",
+  "alt": "La Vega de los Tres Hilos al anochecer: sus tres ríos cruzan bajo un puente de madera entre casas sobre pilotes iluminadas por faroles.",
+  "references": [
+    { "relation": "saga", "id": "finalizador:saga" },
+    { "relation": "estilo", "id": "finalizador:estilo:principal" },
+    { "relation": "cuento", "id": "finalizador:cuento:los-pantalones-del-rey" }
+  ]
+}

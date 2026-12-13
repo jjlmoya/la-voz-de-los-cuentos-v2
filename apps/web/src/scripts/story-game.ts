@@ -21,7 +21,17 @@ document.querySelectorAll<HTMLElement>('[data-story-game]').forEach(portal => {
   const locked = portal.querySelector<HTMLElement>('[data-game-locked]');
   const unlocked = portal.querySelector<HTMLElement>('[data-game-unlocked]');
   const requiredItem = portal.dataset.requiresItem;
-  const isAvailable = () => !requiredItem || readerInventory().list().some(item => item.id === requiredItem);
+  const requiredStory = portal.dataset.requiresStory;
+  const requiredStoryVersion = portal.dataset.requiresStoryVersion;
+  const hasFinishedStory = () => {
+    if (!requiredStory) return true;
+    if (!requiredStoryVersion) return false;
+    try {
+      const reading = JSON.parse(localStorage.getItem(`cuentos:libro:${requiredStory}:${requiredStoryVersion}`) ?? 'null');
+      return reading?.finished === true && reading?.saved === true;
+    } catch { return false; }
+  };
+  const isAvailable = () => (!requiredItem || readerInventory().list().some(item => item.id === requiredItem)) && hasFinishedStory();
   const refreshAvailability = () => {
     const available = isAvailable();
     portal.dataset.locked = String(!available);
@@ -88,6 +98,7 @@ document.querySelectorAll<HTMLElement>('[data-story-game]').forEach(portal => {
   window.addEventListener('cuentos:inventory-changed', refreshAvailability);
   window.addEventListener('storage', refreshAvailability);
   window.addEventListener('pageshow', refreshAvailability);
+  window.addEventListener('cuentos:reading-progress', refreshAvailability);
   refreshAvailability();
   window.addEventListener('pagehide', () => { token++; game?.destroy(); }, { once: true });
 });

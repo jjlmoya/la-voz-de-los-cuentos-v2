@@ -1,0 +1,127 @@
+---
+import { Image } from 'astro:assets';
+import { illustration } from '../lib/catalog';
+import Icon from './Icon.astro';
+
+const { game } = Astro.props;
+const scene = illustration(game.poster);
+const king = illustration('finalizador:ilustracion:rey-corcho-juego-personaje');
+---
+
+<div class="king-game-invitation" data-game-invitation>
+  <div class="king-game-art">
+    <Image class="king-game-art__scene" src={scene.image} alt={scene.entity.alt} widths={[480, 720, 1024]} sizes="(max-width:680px) 100vw, 46vw" quality={85} />
+    <span class="king-game-art__wash" aria-hidden="true"></span>
+    <span class="king-game-art__halo" aria-hidden="true"></span>
+    <Image class="king-game-art__king" src={king.image} alt={king.entity.alt} widths={[360, 540, 720]} sizes="(max-width:680px) 80vw, 33vw" quality={90} />
+    <span class="king-game-art__spark king-game-art__spark--one" aria-hidden="true"></span>
+    <span class="king-game-art__spark king-game-art__spark--two" aria-hidden="true"></span>
+    <span class="king-game-art__plaque" aria-hidden="true">LA VEGA · TRES RÍOS · UNOS PANTALONES PERDIDOS</span>
+  </div>
+  <div class="king-game-copy">
+    <span class="king-game-copy__label"><Icon name="star" size={17} /> Un juego escondido en el cuento</span>
+    <h2>{game.title}</h2>
+    <p class="king-game-copy__description">{game.description}</p>
+    <div class="king-game-locked" data-game-locked>
+      <span class="king-game-lock" aria-hidden="true">
+        <svg viewBox="0 0 80 80" focusable="false">
+          <path class="king-game-lock__shackle" d="M25 36V25a15 15 0 0 1 30 0v11" />
+          <path class="king-game-lock__body" d="M19 34h42a5 5 0 0 1 5 5v27a5 5 0 0 1-5 5H19a5 5 0 0 1-5-5V39a5 5 0 0 1 5-5Z" />
+          <circle class="king-game-lock__keyhole" cx="40" cy="49" r="5" />
+          <path class="king-game-lock__keyhole" d="m37 52-2 8h10l-2-8" />
+          <path class="king-game-lock__glint" d="m12 19 2-5 2 5 5 2-5 2-2 5-2-5-5-2 5-2Zm52 9 1.5-3.5L67 28l3.5 1.5L67 31l-1.5 3.5L64 31l-3.5-1.5L64 28Z" />
+        </svg>
+      </span>
+      <div class="king-game-locked__copy">
+        <strong>¡Hay un juego escondido!</strong>
+        <p>¿Aún no conoces al emblemático rey corcho? ¿Y a sus pantalones?</p>
+        <a href="/cuentos/los-pantalones-del-rey/">Lee el cuento para descubrirlo <Icon name="arrow-right" size={18} /></a>
+      </div>
+    </div>
+    <div class="king-game-unlocked" data-game-unlocked hidden>
+      <p>¡Has encontrado el secreto! El Rey Corcho te espera en la Vega.</p>
+      <button class="king-game-launch" type="button" data-game-launch><Icon name="play" size={22} /><span>¡A por los pantalones!</span></button>
+    </div>
+    <span class="king-game-status" role="status" data-game-status></span>
+  </div>
+</div>
+
+<style>
+  .king-game-invitation {
+    --king-card-ink: #274c47;
+    --king-card-muted: #526457;
+    display: grid;
+    min-height: 430px;
+    grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+    overflow: hidden;
+    border: 1px solid #d5b36c;
+    border-radius: 30px;
+    background: radial-gradient(ellipse at 86% 8%, #d9eee5 0, transparent 44%), linear-gradient(115deg, #f8edcf, #f1e0bb 50%, #fbf3dd);
+    box-shadow: 0 14px 38px #45351d1b;
+  }
+  :global(:root[data-theme='dark']) .king-game-invitation {
+    --king-card-ink: #f7e9c9;
+    --king-card-muted: #d3d9ce;
+    border-color: #806b48;
+    background: radial-gradient(ellipse at 84% 8%, #315052 0, transparent 45%), linear-gradient(115deg, #162e3e, #1d3542 54%, #263a43);
+    box-shadow: 0 18px 46px #050e19a8;
+  }
+  .king-game-art { position: relative; display: grid; min-width: 0; min-height: 430px; isolation: isolate; overflow: hidden; place-items: center; background: #193b49; }
+  .king-game-art__scene, .king-game-art__wash { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .king-game-art__scene { z-index: 0; }
+  .king-game-art__scene { transform: scale(1.04); animation: king-river-drift 12s ease-in-out infinite alternate; }
+  .king-game-art__wash { z-index: 1; background: linear-gradient(180deg, #142c3540, #142d3c08 48%, #102e3788), linear-gradient(90deg, #182f3929, transparent 58%); }
+  .king-game-art__halo { position: absolute; z-index: 2; width: min(81%, 345px); aspect-ratio: 1; border: 1px dashed #ffe7b493; border-radius: 50%; background: radial-gradient(circle, #f7d58d37 0 48%, #ffe8ad08 70%, transparent 72%); box-shadow: 0 0 0 13px #dcb9671a, 0 0 70px #f4cb7255; transform: translate(-2%, -1%); }
+  .king-game-art__king { position: absolute; z-index: 3; left: 50%; bottom: -1%; width: min(84%, 400px); max-height: 100%; height: auto; object-fit: contain; object-position: center bottom; filter: drop-shadow(0 13px 10px #152b2d8c); transform: translateX(-50%); transform-origin: 50% 88%; animation: king-card-leap 1.9s cubic-bezier(.44,.04,.55,.96) infinite; }
+  .king-game-art__spark { position: absolute; z-index: 4; width: 13px; height: 13px; border: 2px solid #fff2ca; border-radius: 50%; background: #ffce68; box-shadow: 0 0 0 5px #ffe4a233, 0 0 22px #ffc967b8; animation: king-card-glint 2.5s ease-in-out infinite; }
+  .king-game-art__spark--one { top: 18%; right: 12%; }
+  .king-game-art__spark--two { top: 42%; left: 12%; width: 9px; height: 9px; animation-delay: -1.2s; }
+  .king-game-art__plaque { position: absolute; z-index: 5; right: 18px; bottom: 17px; max-width: calc(100% - 36px); padding: 8px 13px; border: 1px solid #edcd8b99; border-radius: 18px 18px 18px 5px; background: #173a43d9; color: #fff0c8; font: 800 .61rem/1.2 var(--font-ui); letter-spacing: .12em; text-align: center; text-shadow: 0 1px 5px #061c25; }
+  .king-game-copy { display: flex; min-width: 0; flex-direction: column; justify-content: center; align-items: flex-start; padding: clamp(24px, 4vw, 50px); color: var(--king-card-ink); }
+  .king-game-copy__label { display: inline-flex; align-items: center; gap: 8px; color: #9b6227; font: 900 .8rem/1.3 var(--font-ui); letter-spacing: .1em; text-transform: uppercase; }
+  :global(:root[data-theme='dark']) .king-game-copy__label { color: #f0c77c; }
+  .king-game-copy h2 { margin: 15px 0 12px; color: var(--king-card-ink); font: 800 clamp(2.15rem, 4.3vw, 3.55rem)/.98 var(--font-display); letter-spacing: -.035em; }
+  .king-game-copy__description { max-width: 34rem; margin: 0; color: var(--king-card-muted); font: clamp(1.02rem, 1.4vw, 1.18rem)/1.56 var(--font-story); }
+  .king-game-locked { display: grid; width: min(100%, 470px); grid-template-columns: 76px minmax(0, 1fr); align-items: center; gap: 17px; margin-top: 21px; padding: 18px 20px; border: 2px solid #c79956; border-radius: 26px 26px 26px 9px; background: #fff4d8; box-shadow: inset 0 0 0 4px #fff9e8, 0 5px 0 #9c704433; color: #35584c; }
+  :global(:root[data-theme='dark']) .king-game-locked { border-color: #c4a66e; background: #193748; box-shadow: inset 0 0 0 4px #244657, 0 5px 0 #081b2c; color: #fff0cf; }
+  .king-game-lock { display: grid; width: 74px; height: 74px; place-items: center; border: 2px dashed #b78b50; border-radius: 50%; background: #f8df9e; box-shadow: 0 0 0 5px #f8df9e70; }
+  :global(:root[data-theme='dark']) .king-game-lock { border-color: #d6bd8b; background: #315666; box-shadow: 0 0 0 5px #c5a76222; }
+  .king-game-lock svg { width: 67px; height: 67px; overflow: visible; }
+  .king-game-lock__shackle { fill: none; stroke: #805a32; stroke-linecap: round; stroke-width: 7; }
+  .king-game-lock__body { fill: #e5a84f; stroke: #805a32; stroke-width: 2.5; }
+  .king-game-lock__keyhole { fill: #684728; stroke: #684728; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2; }
+  .king-game-lock__glint { fill: #d97739; }
+  :global(:root[data-theme='dark']) .king-game-lock__shackle { stroke: #e2c47e; }
+  :global(:root[data-theme='dark']) .king-game-lock__body { fill: #d88c43; stroke: #f0ca77; }
+  :global(:root[data-theme='dark']) .king-game-lock__keyhole { fill: #24394b; stroke: #24394b; }
+  :global(:root[data-theme='dark']) .king-game-lock__glint { fill: #ffdf8a; }
+  .king-game-locked__copy { min-width: 0; }
+  .king-game-locked__copy strong { display: block; margin-bottom: 6px; color: #8b562c; font: 800 1.12rem/1.2 var(--font-display); }
+  :global(:root[data-theme='dark']) .king-game-locked__copy strong { color: #f3ca79; }
+  .king-game-locked__copy p { margin: 0; color: inherit; font: .96rem/1.45 var(--font-ui); }
+  .king-game-locked__copy a { display: inline-flex; min-height: 36px; align-items: center; gap: 6px; margin-top: 10px; padding: 0 12px; border: 1px solid #d5b36c; border-radius: 16px 16px 16px 5px; background: linear-gradient(#fff9e7, #f3dfaf); box-shadow: 0 2px 0 #b88d4c55; color: #315d50; font: 800 .85rem/1 var(--font-ui); text-decoration: none; }
+  .king-game-locked__copy a:hover { transform: translateY(-1px); }
+  .king-game-locked__copy a:focus-visible, .king-game-launch:focus-visible { outline: 3px solid #cf7c50; outline-offset: 3px; }
+  .king-game-unlocked p { margin: 19px 0 0; color: var(--king-card-muted); font: 700 1rem/1.45 var(--font-ui); }
+  .king-game-launch { display: inline-flex; min-height: 58px; align-items: center; justify-content: center; gap: 10px; margin-top: 12px; padding: 12px 23px; border: 1px solid #98622b; border-radius: 22px 22px 22px 8px; background: linear-gradient(#df9447, #c96e34); box-shadow: 0 4px 0 #96512b; color: #fff9e8; font: 850 1.05rem/1.2 var(--font-ui); cursor: pointer; transition: transform 160ms ease, filter 160ms ease; }
+  .king-game-launch:hover { transform: translateY(-2px); filter: brightness(1.07); }
+  .king-game-status { display: block; margin-top: 9px; color: var(--king-card-ink); font: .9rem/1.4 var(--font-ui); }
+  [data-game-unlocked][hidden], [data-game-locked][hidden] { display: none !important; }
+  @keyframes king-card-leap { 0%, 100% { transform: translate(-50%, 0) rotate(-1deg); } 50% { transform: translate(-50%, -2.2%) rotate(1deg); } }
+  @keyframes king-river-drift { from { transform: scale(1.04) translateX(0); } to { transform: scale(1.09) translateX(-1%); } }
+  @keyframes king-card-glint { 0%, 100% { opacity: .63; transform: scale(.78); } 50% { opacity: 1; transform: scale(1.15); } }
+  @media(max-width:680px) {
+    .king-game-invitation { grid-template-columns: 1fr; }
+    .king-game-art { min-height: clamp(280px, 76vw, 360px); }
+    .king-game-art__king { width: min(75%, 320px); }
+    .king-game-art__plaque { right: 50%; width: max-content; transform: translateX(50%); font-size: .56rem; }
+    .king-game-copy { align-items: center; padding: 6px 23px 27px; text-align: center; }
+    .king-game-copy h2 { margin-top: 12px; }
+    .king-game-locked { grid-template-columns: 1fr; justify-items: center; gap: 12px; padding: 18px 16px; text-align: center; }
+    .king-game-locked__copy { display: grid; justify-items: center; }
+  }
+  @media(prefers-reduced-motion:reduce) {
+    .king-game-art__scene, .king-game-art__king, .king-game-art__spark { animation: none; }
+    .king-game-locked__copy a, .king-game-launch { transition: none; }
+  }
+</style>
