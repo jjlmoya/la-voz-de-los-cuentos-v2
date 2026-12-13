@@ -42,7 +42,7 @@ Las otras ilustraciones no llevan adornos sonoros si la acción no está sonando
 
 ## Contrato reutilizable
 
-`IllustrationEffects` recibe una lista de capas de la ilustración. `type: music` usa `position.left` y `position.top` como origen normalizado del instrumento en el dibujo original. El lector convierte ese punto al encuadre visible tras `object-fit: cover` y recalcula el foco al cambiar el tamaño de la página. `type: onomatopoeia` puede referenciar una pieza gráfica, repetirla con `repeats` y escalonar cada aparición con `rhythm`, `spacing` y `rise`. `motion` separa los movimientos juguetones de los ecos distantes. `origin` fija la fuente del sonido, dibuja ondas concéntricas y crea una copia refractada de la ilustración en una máscara circular expansiva. `sceneMotion` elige la respuesta del encuadre: `squeak`, `impact`, `wobble` o `vibration`. Las capas de una misma fuente deben compartir duración y retardo para que la palabra, las ondas y la refracción suenen como un único efecto.
+`IllustrationEffects` recibe una lista de capas de la ilustración. `type: music` usa `position.left` y `position.top` como origen normalizado del efecto. Revisa su coincidencia con el instrumento en el recorte real del lector. `type: onomatopoeia` puede referenciar una pieza gráfica, repetirla con `repeats` y escalonar cada aparición con `rhythm`, `spacing` y `rise`. `motion` separa los movimientos juguetones de los ecos distantes. `origin` fija la fuente del sonido, dibuja ondas concéntricas y crea una copia refractada de la ilustración en una máscara circular expansiva. `sceneMotion` elige la respuesta del encuadre: `squeak`, `impact`, `wobble` o `vibration`. Las capas de una misma fuente deben compartir duración y retardo para que la palabra, las ondas y la refracción suenen como un único efecto.
 
 En «Las campanas de Villa a Medias», un único «dong» en nube blanca y letras amarillas aparece sobre la torre y vuelve a sonar a un ritmo pausado. Las ondas y la refracción nacen del campanario; el encuadre acompaña cada toque con un pulso casi imperceptible. La nube no incluye campana ni ondas: así se puede reutilizar la pieza y ajustar el origen y el ritmo desde los datos de cada ilustración.
 
@@ -50,7 +50,7 @@ El criterio de activación es la acción visible de la ilustración: mencionar m
 
 ## Atmósfera de la viñeta
 
-La atmósfera combina acercamiento, balanceo, una oleada de luz cada cuatro segundos y estrellas que ascienden y se desvanecen. Es independiente del sonido: cualquier ilustración puede declarar `atmosphere: { style: "enchanted", intensity: "soft" }`. `gentle` reduce las partículas; `lively` aumenta ligeramente el recorrido del encuadre. El componente `IllustrationAtmosphere` aporta luz cálida móvil y motas flotantes. La capa `illustration-scene` mueve juntos imagen y efectos para mantener el origen musical unido al instrumento. El encuadre realiza un acercamiento y regreso visibles en un ciclo de cinco segundos, con un giro inferior a medio grado, sin cambiar las dimensiones del libro. Solo se anima la hoja visible; reducir movimiento deja el encuadre quieto y elimina partículas.
+Configura la atmósfera como una entrada de tipo `atmosphere` en `layers`, con `style` e `intensity`. En el lector actual, `IllustrationEffects` dibuja la luz y las partículas en la hoja visible. El esquema admite variantes de estilo e intensidad, aunque ese componente dibuja el mismo efecto para ellas. La preferencia de movimiento reducido elimina la animación.
 
 Nora: cuarto con atmósfera suave, nota torcida con energía algo mayor y cierre bajo farolillos con luz y movimiento suaves. No animar todas las escenas por defecto: elegir según su intención narrativa.
 
@@ -60,4 +60,4 @@ Cada ficha de personaje define `laughter`: `start` opcional, `repeat` obligatori
 
 La capa de risa admite `deviation` para inclinar gradualmente la subida de las sílabas (valor positivo hacia la derecha y negativo hacia la izquierda), manteniendo el origen junto a la boca.
 
-Las capas musicales pueden declarar `bpm` (30–240). A partir de 60 BPM el encuadre pulsa en ciclos de dos tiempos (120/BPM segundos), centrado en `position.left/top`, que representa el origen de la música. La amplitud crece gradualmente con el tempo, con un máximo moderado; por debajo de 60 BPM no hay zoom. Si falta BPM, la imagen conserva su escala.
+Las capas musicales pueden declarar `bpm` (30–240). En el lector actual, `camera.zoom` y `camera.duration` controlan el pulso del encuadre. El foco usa `position.left/top`. Comprueba el encuadre visible para que el pulso acompañe a la música. El [contrato técnico del cuento ilustrado](../../editorial/contrato-del-cuento-ilustrado.md) enlaza los archivos del esquema y del lector.

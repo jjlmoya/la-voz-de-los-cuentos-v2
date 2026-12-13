@@ -1,0 +1,29 @@
+{
+  "id": "finalizador:ilustracion:damian-infancia",
+  "kind": "ilustracion",
+  "title": "Damián · de pequeño",
+  "status": "aprobado",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/finalizador/personajes/damian/imagenes/infancia.webp",
+  "alt": "Damián a los 6 años, con rizos revueltos y una sonrisa a la que le falta un diente.",
+  "promptBrief": "Damián a los 6 años, con rizos revueltos y una sonrisa a la que le falta un diente. Sin gorra ni bigote. Fondo transparente.",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "personaje",
+      "id": "finalizador:personaje:damian"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
+      "relation": "referencia-visual",
+      "id": "finalizador:ilustracion:personaje-damian"
+    }
+  ]
+}

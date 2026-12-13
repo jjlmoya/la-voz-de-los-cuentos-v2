@@ -1,0 +1,181 @@
+{
+  "id": "finalizador:personaje:damian",
+  "kind": "personaje",
+  "title": "Damián",
+  "status": "aprobado",
+  "version": 1,
+  "language": "es-ES",
+  "slug": "damian",
+  "role": "personaje-del-cuento",
+  "description": "Le gusta llevar encargos por los caminos de la ribera. Siempre cree que le queda una sola maleta por atar.",
+  "readerDescription": "Le gusta llevar encargos por los caminos de la ribera. Siempre cree que le queda una sola maleta por atar.",
+  "tagline": "El carretero de la Vega",
+  "appearance": {
+    "build": "Adulto alto y muy delgado, piel morena, nariz larga y bigote negro fino.",
+    "hair": "Pelo negro bajo una gorra índigo.",
+    "clothes": [
+      "Camisa azul cielo con mangas arremangadas.",
+      "Chaleco añil gastado y pantalón marrón."
+    ],
+    "signatureProp": "Carro manual turquesa de dos ruedas."
+  },
+  "voice": {
+    "direction": "Grave y pausada, con pequeñas pausas antes de rematar una broma."
+  },
+  "portrait": "finalizador:ilustracion:personaje-damian",
+  "facePortrait": "finalizador:ilustracion:cara-damian",
+  "laughter": {
+    "repeat": "ja",
+    "defaultRepeats": 3
+  },
+  "about": [
+    "Recorre la ribera con un carro manual turquesa y una gorra que conoce muchos caminos. Escucha las ruedas para saber si la carga va bien.",
+    "Le gusta repartir los bultos por tamaños. Siempre deja para después la correa que parece más fácil de cerrar."
+  ],
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
+      "relation": "retrato",
+      "id": "finalizador:ilustracion:personaje-damian"
+    },
+    {
+      "relation": "cara",
+      "id": "finalizador:ilustracion:cara-damian"
+    },
+    {
+      "relation": "lugar",
+      "id": "finalizador:lugar:vega-de-los-tres-hilos"
+    },
+    {
+      "relation": "etapa-vida",
+      "id": "finalizador:ilustracion:damian-infancia"
+    },
+    {
+      "relation": "etapa-vida",
+      "id": "finalizador:ilustracion:damian-antes"
+    }
+  ],
+  "notebook": {
+    "editorialStatus": "propuesta",
+    "facts": [
+      {
+        "id": "oficio",
+        "label": "Su oficio",
+        "value": "Lleva encargos por los caminos de la ribera."
+      },
+      {
+        "id": "merienda",
+        "label": "Para merendar",
+        "value": "Queso suave y pan crujiente."
+      },
+      {
+        "id": "gorra",
+        "label": "Su gorra",
+        "value": "La dobla por dentro cuando empieza a llover."
+      },
+      {
+        "id": "rueda",
+        "label": "Al ponerse en marcha",
+        "value": "Escucha las dos ruedas antes de acelerar el paso."
+      },
+      {
+        "id": "carga",
+        "label": "Una costumbre",
+        "value": "Coloca las bolsas pequeñas encima de las grandes."
+      },
+      {
+        "id": "descanso",
+        "label": "Su descanso favorito",
+        "value": "Sentarse con las botas fuera de la sombra al sol."
+      }
+    ],
+    "questions": [
+      {
+        "id": "carro",
+        "question": "¿Cómo sabes si el carro va muy cargado?",
+        "answer": "Lo noto en los brazos. Y las ruedas se quejan de una manera muy concreta. Yo les digo que ya falta poco, aunque todavía falte bastante.",
+        "shortAnswer": "Lo noto en los brazos. Y las ruedas se quejan de una manera muy concreta. Yo les digo que ya falta poco, aunque todavía falte bastante."
+      },
+      {
+        "id": "gorra",
+        "question": "¿Tu gorra ha salido volando alguna vez?",
+        "answer": "Sí. La perseguí por un camino entero. Al final se sentó encima de un arbusto y tuve que esperar a que dejara de hacer viento.",
+        "shortAnswer": "Sí. La perseguí por un camino entero. Al final se sentó encima de un arbusto y tuve que esperar a que dejara de hacer viento."
+      },
+      {
+        "id": "maleta",
+        "question": "¿Cuál es la maleta más difícil de colocar?",
+        "answer": "La que parece pequeña. Siempre lleva algo que pesa como una piedra grande y ocupa como una nube.",
+        "shortAnswer": "La que parece pequeña. Siempre lleva algo que pesa como una piedra grande y ocupa como una nube."
+      },
+      {
+        "id": "camino",
+        "question": "¿Te pierdes por los caminos?",
+        "answer": "Alguna vez. Si el paisaje me gusta, lo llamo dar una vuelta. Si empieza a llover, saco el mapa enseguida.",
+        "shortAnswer": "Alguna vez. Si el paisaje me gusta, lo llamo dar una vuelta. Si empieza a llover, saco el mapa enseguida."
+      },
+      {
+        "id": "ruido",
+        "question": "¿Qué ruido te gusta oír?",
+        "answer": "El del carro cuando rueda suave. Hay días en que parece que las ruedas se cuentan secretos.",
+        "shortAnswer": "El del carro cuando rueda suave. Hay días en que parece que las ruedas se cuentan secretos."
+      },
+      {
+        "id": "descanso",
+        "question": "¿Dónde paras a descansar?",
+        "answer": "Donde hay sombra y sitio para apoyar las varas. Una vez elegí una sombra que se movía demasiado deprisa. Era de una nube.",
+        "shortAnswer": "Donde hay sombra y sitio para apoyar las varas. Una vez elegí una sombra que se movía demasiado deprisa. Era de una nube."
+      },
+      {
+        "id": "bolsillo",
+        "question": "¿Qué guardas en el chaleco?",
+        "answer": "Una cuerda corta, un botón y una lista de cosas que tenía que llevar. A veces la lista llega a destino antes que las cosas.",
+        "shortAnswer": "Una cuerda corta, un botón y una lista de cosas que tenía que llevar. A veces la lista llega a destino antes que las cosas."
+      },
+      {
+        "id": "correa",
+        "question": "¿Siempre queda una correa?",
+        "answer": "Siempre parece que queda una. La miro, la vuelvo a mirar y ya estoy pensando dónde colocar la siguiente bolsa.",
+        "shortAnswer": "Siempre parece que queda una. La miro, la vuelvo a mirar y ya estoy pensando dónde colocar la siguiente bolsa."
+      }
+    ]
+  },
+  "lifeAlbum": {
+    "editorialStatus": "propuesta",
+    "birthday": {
+      "day": 4,
+      "month": 11
+    },
+    "favoriteColor": {
+      "name": "Azul añil",
+      "hex": "#34597b"
+    },
+    "stages": [
+      {
+        "id": "infancia",
+        "label": "De pequeño",
+        "age": 6,
+        "illustration": "finalizador:ilustracion:damian-infancia"
+      },
+      {
+        "id": "antes",
+        "label": "Antes",
+        "age": 19,
+        "illustration": "finalizador:ilustracion:damian-antes"
+      },
+      {
+        "id": "actual",
+        "label": "Ahora",
+        "age": 42,
+        "illustration": "finalizador:ilustracion:cara-damian"
+      }
+    ]
+  }
+}

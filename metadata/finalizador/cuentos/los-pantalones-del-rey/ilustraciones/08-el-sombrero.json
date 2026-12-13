@@ -1,0 +1,37 @@
+{
+  "id": "finalizador:ilustracion:rey-08-el-sombrero",
+  "kind": "ilustracion",
+  "title": "08-el-sombrero",
+  "status": "aprobado",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/finalizador/cuentos/los-pantalones-del-rey/imagenes/08-el-sombrero.webp",
+  "alt": "El ladrón de corcho luce los pantalones del rey como sombrero en el teatrillo del carro.",
+  "promptBrief": "El ladrón de corcho luce los pantalones del rey como sombrero en el teatrillo del carro. Ilustración vertical a sangre en la Vega de los Tres Hilos.",
+  "usedByBlocks": [
+    "08-teatro-de-gira-01",
+    "08-teatro-de-gira-02",
+    "08-teatro-de-gira-03",
+    "08-teatro-de-gira-04",
+    "08-teatro-de-gira-05",
+    "08-teatro-de-gira-06"
+  ],
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "finalizador:cuento:los-pantalones-del-rey"
+    },
+    {
+      "relation": "lugar",
+      "id": "finalizador:lugar:muelle-de-los-tres-hilos"
+    }
+  ]
+}

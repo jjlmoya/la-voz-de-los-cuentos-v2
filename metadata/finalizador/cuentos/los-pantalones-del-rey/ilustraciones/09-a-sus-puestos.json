@@ -1,0 +1,34 @@
+{
+  "id": "finalizador:ilustracion:rey-09-a-sus-puestos",
+  "kind": "ilustracion",
+  "title": "09-a-sus-puestos",
+  "status": "aprobado",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/finalizador/cuentos/los-pantalones-del-rey/imagenes/09-a-sus-puestos.webp",
+  "alt": "Lía da la señal desde la orilla.",
+  "promptBrief": "Lía da la señal desde la orilla. Reverse angle from BEHIND girl Lía short black bob plum dungarees ivory shirt, standing on pale gravel raising one hand like conductor. Three little flat oak slats each with one red pocket and trailing cords near shoreline, wide rippling river, distant stilt houses. No other people.",
+  "usedByBlocks": [
+    "09-tres-escenarios-06",
+    "09-tres-escenarios-07",
+    "09-tres-escenarios-08"
+  ],
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "finalizador:cuento:los-pantalones-del-rey"
+    },
+    {
+      "relation": "lugar",
+      "id": "finalizador:lugar:muelle-de-los-tres-hilos"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "finalizador:ilustracion:rey-01-el-grito",
+  "kind": "ilustracion",
+  "title": "01-el-grito",
+  "status": "aprobado",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/finalizador/cuentos/los-pantalones-del-rey/imagenes/01-el-grito.webp",
+  "alt": "Lía levanta al rey de corcho en calzoncillos de lunares.",
+  "promptBrief": "Lía levanta al rey de corcho en calzoncillos de lunares. Close portrait of ONLY Lía (black bob, ivory shirt plum overalls, small gap between upper front teeth) holding the little crowned cork king in spotted underpants high, pretending to shout for him, other hand cupped beside mouth, dry sandy dock and stilt village.",
+  "usedByBlocks": [
+    "01-la-vega-03",
+    "01-la-vega-04",
+    "01-la-vega-05",
+    "01-la-vega-06",
+    "01-la-vega-07"
+  ],
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "finalizador:cuento:los-pantalones-del-rey"
+    },
+    {
+      "relation": "lugar",
+      "id": "finalizador:lugar:muelle-de-los-tres-hilos"
+    }
+  ]
+}

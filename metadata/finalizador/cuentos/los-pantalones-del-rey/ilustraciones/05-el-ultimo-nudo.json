@@ -1,0 +1,37 @@
+{
+  "id": "finalizador:ilustracion:rey-05-el-ultimo-nudo",
+  "kind": "ilustracion",
+  "title": "05-el-ultimo-nudo",
+  "status": "aprobado",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/finalizador/cuentos/los-pantalones-del-rey/imagenes/05-el-ultimo-nudo.webp",
+  "alt": "Gregorio cierra la puntada que Lía había intentado acabar y ella comprueba que el bolsillo ya sujeta al actor.",
+  "promptBrief": "Primer plano cálido Gregorio terminando última puntada, Lía muestra mano disponible y sostiene títere otra. Zona de entrega limpia al lado de Lía. No trenza pintada en base interactiva. Referencias de identidad obligatorias para cada personaje presente: Lía conserva peto ciruela sobre camisa marfil, bob negro sencillo con flequillo ladeado y diastema central claramente visible cuando enseña los dientes. Gregorio conserva estatura baja, cuerpo robusto y mediana edad del retrato; pelo castaño con canas únicamente en las sienes y bigote corto. Vera conserva una única trenza cobriza sujeta con hilo marrón. Usa las fichas y los retratos propios para rostro, pelo, cuerpo y vestuario. Las páginas de Nora orientan únicamente el lenguaje gráfico; el reparto y la composición pertenecen a esta escena.",
+  "usedByBlocks": [
+    "05-el-ultimo-nudo-04",
+    "05-el-ultimo-nudo-05",
+    "05-el-ultimo-nudo-06",
+    "05-el-ultimo-nudo-07",
+    "05-el-ultimo-nudo-08",
+    "05-el-ultimo-nudo-09"
+  ],
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "finalizador:cuento:los-pantalones-del-rey"
+    },
+    {
+      "relation": "lugar",
+      "id": "finalizador:lugar:muelle-de-los-tres-hilos"
+    }
+  ]
+}

@@ -38,7 +38,11 @@ test('real world requirements include its independent game, missions and species
   assert.ok(village.requirements.missions.length > 0);
   assert.ok(village.requirements.species.length > 0);
   assert.equal(worldProgress(manifest, { ...manifest, locations: completedLocations(locations, manifest) }).percent, 100);
-  assert.deepEqual(completedLocations(locations, { ...manifest, games: [] }), []);
+  const withoutGames = completedLocations(locations, { ...manifest, games: [] });
+  assert.ok(!withoutGames.includes(village.id));
+  for (const location of locations.filter(location => !location.requirements.games?.length)) {
+    assert.ok(withoutGames.includes(location.id));
+  }
 });
 
 test('world manifests isolate stories, games and discoveries from other worlds', () => {

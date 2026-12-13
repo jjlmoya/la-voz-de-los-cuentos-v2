@@ -1,0 +1,53 @@
+{
+  "id": "finalizador:ilustracion:rey-07-la-hebilla",
+  "kind": "ilustracion",
+  "title": "07-la-hebilla",
+  "status": "aprobado",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/finalizador/cuentos/los-pantalones-del-rey/imagenes/07-la-hebilla.webp",
+  "alt": "Gregorio abrocha la última maleta de Damián.",
+  "promptBrief": "Gregorio abrocha la última maleta de Damián. Tight close shot of two adults: stout round cheeked middle-aged Gregorio mustard cardigan teal scarf brass glasses brown curls gray only temples, happily clicking the final leather strap into brass buckle on brown suitcase loaded on cart. Lean Damián blue cap thin moustache dark vest looks astonished. No children.",
+  "usedByBlocks": [
+    "07-tres-actores-06",
+    "07-tres-actores-07",
+    "07-tres-actores-08",
+    "07-tres-actores-09"
+  ],
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "finalizador:cuento:los-pantalones-del-rey"
+    },
+    {
+      "relation": "lugar",
+      "id": "finalizador:lugar:muelle-de-los-tres-hilos"
+    },
+    {
+      "relation": "efecto-visual",
+      "id": "finalizador:ilustracion:rey-efecto-clac"
+    }
+  ],
+  "layers": [
+    {
+      "type": "onomatopoeia",
+      "artwork": "finalizador:ilustracion:rey-efecto-clac",
+      "text": "¡Clac!",
+      "position": {
+        "left": 0.46,
+        "top": 0.758,
+        "width": 0.18
+      },
+      "motion": "illustrated",
+      "delay": 1.6
+    }
+  ]
+}

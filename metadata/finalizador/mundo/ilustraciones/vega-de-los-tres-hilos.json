@@ -1,0 +1,28 @@
+{
+  "id": "finalizador:ilustracion:mapa-vega-tres-hilos",
+  "kind": "ilustracion",
+  "title": "La Vega de los Tres Hilos",
+  "status": "aprobado",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/finalizador/mundo/imagenes/mapamundi/vega-de-los-tres-hilos.webp",
+  "alt": "Un embarcadero junto a tres brazos de río y un carro turquesa.",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "mundo",
+      "id": "finalizador:mundo:principal"
+    },
+    {
+      "relation": "lugar",
+      "id": "finalizador:lugar:vega-de-los-tres-hilos"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # Pendaria: cinco referencias a escala planetaria
 
+Referencias históricas. La ubicación vigente de Villa a Medias está fijada en el [mapamundi v2](../../../../../metadata/finalizador/mundo/mapa-mundo.json).
+
 Generación integrada de imágenes; prompts completos en `prompts.json`.
 
 1. Atlas terrestre: cartografía clásica, papel marfil, océanos turquesa y relieves dibujados.

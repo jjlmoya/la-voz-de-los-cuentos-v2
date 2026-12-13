@@ -1,0 +1,51 @@
+{
+  "id": "finalizador:ilustracion:rey-10-la-funcion",
+  "kind": "ilustracion",
+  "title": "10-la-funcion",
+  "status": "aprobado",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/finalizador/cuentos/los-pantalones-del-rey/imagenes/10-la-funcion.webp",
+  "alt": "Nico recoge al ladrón, que lleva los pantalones del rey por sombrero, y los primos improvisan el final.",
+  "promptBrief": "Pequeño Nico levanta títere diminuto con pantalones cabeza, otros primos se ríen, Lía dirige. Cordeles claros, agua río ancho fondo, niño seguro en grava. Referencias de identidad obligatorias para cada personaje presente: Lía conserva peto ciruela sobre camisa marfil, bob negro sencillo con flequillo ladeado y diastema central claramente visible cuando enseña los dientes. Gregorio conserva estatura baja, cuerpo robusto y mediana edad del retrato; pelo castaño con canas únicamente en las sienes y bigote corto. Vera conserva una única trenza cobriza sujeta con hilo marrón. Usa las fichas y los retratos propios para rostro, pelo, cuerpo y vestuario. Las páginas de Nora orientan únicamente el lenguaje gráfico; el reparto y la composición pertenecen a esta escena.",
+  "usedByBlocks": [
+    "10-la-funcion-01",
+    "10-la-funcion-02",
+    "10-la-funcion-03",
+    "10-la-funcion-04",
+    "10-la-funcion-05",
+    "10-la-funcion-06"
+  ],
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "finalizador:cuento:los-pantalones-del-rey"
+    },
+    {
+      "relation": "lugar",
+      "id": "finalizador:lugar:muelle-de-los-tres-hilos"
+    }
+  ],
+  "layers": [
+    {
+      "type": "laugh",
+      "character": "finalizador:personaje:lia",
+      "position": {
+        "left": 0.48,
+        "top": 0.555,
+        "width": 0.15
+      },
+      "repeats": 3,
+      "deviation": 2,
+      "delay": 1.6
+    }
+  ]
+}

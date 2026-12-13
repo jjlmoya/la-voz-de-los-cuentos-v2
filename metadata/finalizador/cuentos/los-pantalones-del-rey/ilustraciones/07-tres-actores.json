@@ -1,0 +1,38 @@
+{
+  "id": "finalizador:ilustracion:rey-07-tres-actores",
+  "kind": "ilustracion",
+  "title": "07-tres-actores",
+  "status": "aprobado",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/finalizador/cuentos/los-pantalones-del-rey/imagenes/07-tres-actores.webp",
+  "alt": "Gregorio abrocha la última maleta y el teatro queda colgado del carro, listo para la función.",
+  "promptBrief": "Teatro tres tablillas unido colgado físicamente lado carro, mano Gregorio abrocha correa, Damián varas carro manual; ningún animal. Referencias de identidad obligatorias para cada personaje presente: Lía conserva peto ciruela sobre camisa marfil, bob negro sencillo con flequillo ladeado y diastema central claramente visible cuando enseña los dientes. Gregorio conserva estatura baja, cuerpo robusto y mediana edad del retrato; pelo castaño con canas únicamente en las sienes y bigote corto. Vera conserva una única trenza cobriza sujeta con hilo marrón. Usa las fichas y los retratos propios para rostro, pelo, cuerpo y vestuario. Las páginas de Nora orientan únicamente el lenguaje gráfico; el reparto y la composición pertenecen a esta escena.",
+  "usedByBlocks": [
+    "06-los-amarres-05",
+    "06-los-amarres-06",
+    "07-tres-actores-01",
+    "07-tres-actores-02",
+    "07-tres-actores-03",
+    "07-tres-actores-04",
+    "07-tres-actores-05"
+  ],
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "finalizador:cuento:los-pantalones-del-rey"
+    },
+    {
+      "relation": "lugar",
+      "id": "finalizador:lugar:muelle-de-los-tres-hilos"
+    }
+  ]
+}

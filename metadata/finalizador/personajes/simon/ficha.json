@@ -1,0 +1,180 @@
+{
+  "id": "finalizador:personaje:simon",
+  "kind": "personaje",
+  "title": "Simón",
+  "status": "aprobado",
+  "version": 1,
+  "language": "es-ES",
+  "slug": "simon",
+  "role": "personaje-del-cuento",
+  "description": "Tiene once años, aprende papeles enteros y luego se inventa una frase inesperada. Le encanta hacer voces solemnes.",
+  "readerDescription": "Tiene once años, aprende papeles enteros y luego se inventa una frase inesperada. Le encanta hacer voces solemnes.",
+  "tagline": "El primo de las grandes voces",
+  "appearance": {
+    "build": "Once años, alto y delgado, proporciones infantiles naturales.",
+    "hair": "Rizos castaños desordenados.",
+    "clothes": [
+      "Camisa rojo teja sin cuello.",
+      "Pantalón corto azul y botas gastadas."
+    ]
+  },
+  "voice": {
+    "direction": "Solemne al representar al rey, natural y algo tímida al hablar."
+  },
+  "portrait": "finalizador:ilustracion:personaje-simon",
+  "facePortrait": "finalizador:ilustracion:cara-simon",
+  "laughter": {
+    "repeat": "ja",
+    "defaultRepeats": 3
+  },
+  "about": [
+    "Tiene once años y una voz que puede llenar una plaza cuando hace de rey. Antes de hablar, suele probar la frase en voz muy baja.",
+    "Ordena las piedras que encuentra por tamaño. Guarda las más lisas y devuelve las demás a la orilla."
+  ],
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
+      "relation": "retrato",
+      "id": "finalizador:ilustracion:personaje-simon"
+    },
+    {
+      "relation": "cara",
+      "id": "finalizador:ilustracion:cara-simon"
+    },
+    {
+      "relation": "lugar",
+      "id": "finalizador:lugar:vega-de-los-tres-hilos"
+    },
+    {
+      "relation": "etapa-vida",
+      "id": "finalizador:ilustracion:simon-infancia"
+    },
+    {
+      "relation": "etapa-vida",
+      "id": "finalizador:ilustracion:simon-antes"
+    }
+  ],
+  "notebook": {
+    "editorialStatus": "propuesta",
+    "facts": [
+      {
+        "id": "edad",
+        "label": "Mi edad",
+        "value": "Once años."
+      },
+      {
+        "id": "piedras",
+        "label": "Una colección",
+        "value": "Piedras lisas que caben en la palma."
+      },
+      {
+        "id": "voz",
+        "label": "En el escenario",
+        "value": "Le gustan las voces solemnes y las pausas largas."
+      },
+      {
+        "id": "merienda",
+        "label": "Para merendar",
+        "value": "Manzana cortada y un trozo de pan."
+      },
+      {
+        "id": "orden",
+        "label": "Una costumbre",
+        "value": "Pone los objetos de pequeño a grande."
+      },
+      {
+        "id": "rey",
+        "label": "Su papel favorito",
+        "value": "Un rey que pierde algo importantísimo."
+      }
+    ],
+    "questions": [
+      {
+        "id": "voz",
+        "question": "¿De dónde sale tu voz de rey?",
+        "answer": "De muy abajo. Bajo la barbilla, hincho un poco el pecho y espero a que las palabras encuentren la salida.",
+        "shortAnswer": "De muy abajo. Bajo la barbilla, hincho un poco el pecho y espero a que las palabras encuentren la salida."
+      },
+      {
+        "id": "piedras",
+        "question": "¿Por qué ordenas las piedras?",
+        "answer": "Porque cada una se parece un poco a otra. Cuando las coloco, veo cuál se ha colado y parece una patata.",
+        "shortAnswer": "Porque cada una se parece un poco a otra. Cuando las coloco, veo cuál se ha colado y parece una patata."
+      },
+      {
+        "id": "pausa",
+        "question": "¿Por qué haces pausas al hablar?",
+        "answer": "Porque a veces una frase está mejor si la dejas esperar. Pero hay que acordarse de decir lo que venía después.",
+        "shortAnswer": "Porque a veces una frase está mejor si la dejas esperar. Pero hay que acordarse de decir lo que venía después."
+      },
+      {
+        "id": "corona",
+        "question": "¿Te pondrías una corona de verdad?",
+        "answer": "Solo para probar. Luego miraría si tiene un sitio cómodo para apoyar las orejas.",
+        "shortAnswer": "Solo para probar. Luego miraría si tiene un sitio cómodo para apoyar las orejas."
+      },
+      {
+        "id": "memoria",
+        "question": "¿Cómo recuerdas tantas frases?",
+        "answer": "Las repito andando. Si me detengo de golpe, a veces se me queda una palabra detrás y tengo que ir a buscarla.",
+        "shortAnswer": "Las repito andando. Si me detengo de golpe, a veces se me queda una palabra detrás y tengo que ir a buscarla."
+      },
+      {
+        "id": "aplauso",
+        "question": "¿Te gusta que te aplaudan?",
+        "answer": "Sí. Aunque al principio miro alrededor para comprobar que la función ya ha terminado y puedo saludar.",
+        "shortAnswer": "Sí. Aunque al principio miro alrededor para comprobar que la función ya ha terminado y puedo saludar."
+      },
+      {
+        "id": "bolsillo",
+        "question": "¿Cuántas piedras llevas encima?",
+        "answer": "Las cuento por la mañana. Por la tarde suelo tener alguna más. Por eso a veces camino inclinado hacia un lado.",
+        "shortAnswer": "Las cuento por la mañana. Por la tarde suelo tener alguna más. Por eso a veces camino inclinado hacia un lado."
+      },
+      {
+        "id": "improvisar",
+        "question": "¿Qué haces si olvidas una frase?",
+        "answer": "Pongo cara de estar pensando algo muy serio. Eso me da un momento para inventar una que encaje.",
+        "shortAnswer": "Pongo cara de estar pensando algo muy serio. Eso me da un momento para inventar una que encaje."
+      }
+    ]
+  },
+  "lifeAlbum": {
+    "editorialStatus": "propuesta",
+    "birthday": {
+      "day": 7,
+      "month": 2
+    },
+    "favoriteColor": {
+      "name": "Rojo cereza",
+      "hex": "#bb2745"
+    },
+    "stages": [
+      {
+        "id": "infancia",
+        "label": "De pequeño",
+        "age": 3,
+        "illustration": "finalizador:ilustracion:simon-infancia"
+      },
+      {
+        "id": "antes",
+        "label": "Antes",
+        "age": 7,
+        "illustration": "finalizador:ilustracion:simon-antes"
+      },
+      {
+        "id": "actual",
+        "label": "Ahora",
+        "age": 11,
+        "illustration": "finalizador:ilustracion:cara-simon"
+      }
+    ]
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "id": "pendaria:especie:tresdedos-de-ribera",
+  "kind": "especie",
+  "title": "Tresdedos de ribera",
+  "status": "aprobado",
+  "version": 1,
+  "language": "es-ES",
+  "slug": "tresdedos-de-ribera",
+  "category": "flora",
+  "description": "Sus hojas tienen tres lóbulos. Uno se queda más corto y las hojas flotan abiertas sobre el agua.",
+  "observation": "Crece en las orillas húmedas y tiene espigas cobrizas. Sus hojas caídas permiten seguir el recorrido de una corriente.",
+  "featureLabel": "En qué fijarse",
+  "file": "metadata/mundos/pendaria/bestiario/tresdedos-de-ribera.webp",
+  "alt": "Tresdedos de ribera dibujada a lápiz de color y aguadas sobre fondo transparente.",
+  "sightings": [
+    {
+      "story": "finalizador:cuento:los-pantalones-del-rey",
+      "block": "hojas-01",
+      "target": {
+        "x": 0.22,
+        "y": 0.865,
+        "width": 0.34,
+        "height": 0.23
+      }
+    },
+    {
+      "story": "finalizador:cuento:los-pantalones-del-rey",
+      "block": "hojas-07",
+      "target": {
+        "x": 0.625,
+        "y": 0.82,
+        "width": 0.34,
+        "height": 0.21
+      }
+    }
+  ],
+  "references": [
+    {
+      "relation": "mundo",
+      "id": "finalizador:mundo:principal"
+    },
+    {
+      "relation": "lugar",
+      "id": "finalizador:lugar:vega-de-los-tres-hilos"
+    },
+    {
+      "relation": "cuento",
+      "id": "finalizador:cuento:los-pantalones-del-rey"
+    }
+  ]
+}

@@ -1,0 +1,1139 @@
+{
+  "id": "finalizador:cuento:los-pantalones-del-rey",
+  "kind": "cuento",
+  "title": "Los pantalones del rey",
+  "status": "aprobado",
+  "version": 1,
+  "language": "es-ES",
+  "slug": "los-pantalones-del-rey",
+  "order": 2,
+  "subtitle": "Un teatro que llevaba un verano esperando su última puntada.",
+  "description": "En la Vega de los Tres Hilos, Lía lleva meses intentando terminar su teatro. Gregorio llega justo antes de la despedida… y tú puedes encontrar la Trenza del Rey.",
+  "cast": [
+    "finalizador:personaje:gregorio",
+    "finalizador:personaje:lia",
+    "finalizador:personaje:damian",
+    "finalizador:personaje:simon",
+    "finalizador:personaje:vera",
+    "finalizador:personaje:nico"
+  ],
+  "setting": "finalizador:lugar:vega-de-los-tres-hilos",
+  "world": "finalizador:mundo:principal",
+  "locations": [
+    "finalizador:lugar:muelle-de-los-tres-hilos"
+  ],
+  "hero": "finalizador:ilustracion:rey-02-un-teatro-a-medias",
+  "scenes": [
+    {
+      "id": "01-la-vega",
+      "title": "La vega",
+      "places": [
+        "finalizador:lugar:vega-de-los-tres-hilos"
+      ],
+      "blocks": [
+        {
+          "id": "01-la-vega-01",
+          "kind": "narration",
+          "text": "Gregorio salió de Villa a Medias por el camino del sur. Anduvo entre huertas y siguió un río tan ancho que una nube entera cabía en su reflejo."
+        },
+        {
+          "id": "01-la-vega-02",
+          "kind": "narration",
+          "text": "Al llegar a la Vega de los Tres Hilos, vio que aquel río empezaba otros tres. Cada uno se llevaba una parte del agua hacia un horizonte distinto."
+        },
+        {
+          "id": "01-la-vega-03",
+          "kind": "narration",
+          "text": "Las casas se alzaban sobre pilotes. Una escalera bajaba desde las galerías de junco hasta un muelle en plena arena."
+        },
+        {
+          "id": "01-la-vega-04",
+          "kind": "narration",
+          "text": "—¡ME HAN ROBADO LOS PANTALONES!"
+        },
+        {
+          "id": "01-la-vega-05",
+          "kind": "narration",
+          "text": "Gregorio se miró los suyos. Los llevaba puestos."
+        },
+        {
+          "id": "01-la-vega-06",
+          "kind": "narration",
+          "text": "Gritaba una niña de pelo negro corto y flequillo ladeado. Sostenía un rey de corcho en calzoncillos de lunares. Al sonreír enseñó un hueco entre los dientes."
+        },
+        {
+          "id": "01-la-vega-07",
+          "kind": "dialogue",
+          "text": "—Soy Lía. Él es el rey. Tiene un problema de vestuario.",
+          "speaker": "finalizador:personaje:lia"
+        }
+      ]
+    },
+    {
+      "id": "02-un-teatro-a-medias",
+      "title": "Un teatro a medias",
+      "places": [
+        "finalizador:lugar:muelle-de-los-tres-hilos"
+      ],
+      "blocks": [
+        {
+          "id": "02-un-teatro-a-medias-01",
+          "kind": "narration",
+          "text": "Junto a un carro turquesa, Damián apretaba las correas de cuatro maletas. Sus hijos lo rodeaban: Simón ordenaba piedras por tamaños, Vera hablaba con las manos y Nico llevaba un calcetín de cada color."
+        },
+        {
+          "id": "02-un-teatro-a-medias-02",
+          "kind": "dialogue",
+          "text": "—Nos iremos cuando termine con las maletas.",
+          "speaker": "finalizador:personaje:damian"
+        },
+        {
+          "id": "02-un-teatro-a-medias-03",
+          "kind": "dialogue",
+          "text": "—Eso dijiste esta mañana.",
+          "speaker": "finalizador:personaje:vera"
+        },
+        {
+          "id": "02-un-teatro-a-medias-04",
+          "kind": "narration",
+          "text": "Damián miró la correa que tenía en la mano. Se había detenido otra vez justo antes de abrocharla."
+        },
+        {
+          "id": "02-un-teatro-a-medias-05",
+          "kind": "narration",
+          "text": "Lía había preparado una función para despedir a sus primos. Su teatro era una balsa de tres tablillas. Llevaba empezada desde el verano anterior."
+        },
+        {
+          "id": "02-un-teatro-a-medias-06",
+          "kind": "dialogue",
+          "text": "—He cosido los bolsillos para los actores catorce veces. Siempre me queda este trocito.",
+          "speaker": "finalizador:personaje:lia"
+        },
+        {
+          "id": "02-un-teatro-a-medias-07",
+          "kind": "narration",
+          "text": "También faltaban los amarres. Los extremos de las cuerdas estaban enrollados, las presillas abiertas y la aguja seguía clavada en el mismo sitio."
+        },
+        {
+          "id": "02-un-teatro-a-medias-08",
+          "kind": "narration",
+          "text": "En Pendaria pasaba a menudo. Las ganas seguían allí. La última puntada, el último nudo o el último clic se quedaban pendientes."
+        },
+        {
+          "id": "02-un-teatro-a-medias-09",
+          "kind": "narration",
+          "text": "Gregorio se agachó. Había nacido con el don de acabar las cosas. Y aquel teatro estaba esperando un final desde hacía demasiado tiempo."
+        }
+      ]
+    },
+    {
+      "id": "03-muelle-seco",
+      "title": "El muelle seco",
+      "places": [
+        "finalizador:lugar:muelle-de-los-tres-hilos"
+      ],
+      "blocks": [
+        {
+          "id": "03-muelle-seco-01",
+          "kind": "narration",
+          "text": "Lía llevó a Gregorio al borde del muelle. Había ensayado para que la balsa navegara hasta allí mientras ella hacía todas las voces."
+        },
+        {
+          "id": "03-muelle-seco-02",
+          "kind": "narration",
+          "text": "Ahora la corriente pasaba lejos, repartida en tres grandes bocas de río. La balsa esperaba en la arena. Nadie había conseguido terminar las asas para transportarla."
+        },
+        {
+          "id": "03-muelle-seco-03",
+          "kind": "narration",
+          "text": "Nico se sentó en una tabla y balanceó sus calcetines desparejados."
+        },
+        {
+          "id": "03-muelle-seco-04",
+          "kind": "narration",
+          "text": "Entre dos tablas asomó una corona amarilla bordada en rojo. ¡La Trenza del Rey! Lía había trenzado tres retales para llevarse el teatro al hombro. Faltaba coser las puntas."
+        },
+        {
+          "id": "03-muelle-seco-05",
+          "kind": "dialogue",
+          "text": "—Estaba por aquí… La dejé cuando me puse con el telón.",
+          "speaker": "finalizador:personaje:lia"
+        },
+        {
+          "id": "03-muelle-seco-06",
+          "kind": "narration",
+          "text": "Gregorio sacó de su mochila un dedal, una cuchara y un ovillo."
+        },
+        {
+          "id": "03-muelle-seco-07",
+          "kind": "dialogue",
+          "text": "—La cuchara debe de haber venido a ver la función.",
+          "speaker": "finalizador:personaje:gregorio"
+        }
+      ]
+    },
+    {
+      "id": "04-las-tres-hojas",
+      "title": "Las tres hojas",
+      "places": [
+        "finalizador:lugar:muelle-de-los-tres-hilos"
+      ],
+      "blocks": [
+        {
+          "id": "hojas-01",
+          "kind": "narration",
+          "text": "El tresdedos de ribera tenía hojas con dos puntas largas y una cortita."
+        },
+        {
+          "id": "hojas-02",
+          "kind": "narration",
+          "text": "Recogió tres hojas caídas y soltó una en cada boca del río."
+        },
+        {
+          "id": "hojas-03",
+          "kind": "narration",
+          "text": "Una hoja giró junto a una raíz. Otra rozó los guijarros blancos. La tercera bordeó los juncos."
+        },
+        {
+          "id": "hojas-04",
+          "kind": "narration",
+          "text": "Una ranita olivácea se hinchó entre los tallos."
+        },
+        {
+          "id": "hojas-05",
+          "kind": "narration",
+          "text": "—¡Croac!"
+        },
+        {
+          "id": "hojas-06",
+          "kind": "narration",
+          "text": "Sobre el ojo llevaba una raya clara, como una ceja que se hubiera olvidado de seguir."
+        },
+        {
+          "id": "hojas-07",
+          "kind": "dialogue",
+          "text": "—¡La tercera hoja! ¡Va por allí!",
+          "speaker": "finalizador:personaje:nico"
+        },
+        {
+          "id": "hojas-08",
+          "kind": "narration",
+          "text": "Los tres recodos se alcanzaban por el camino de la ribera. Más allá, los ríos se ensanchaban y tomaban rumbos diferentes."
+        },
+        {
+          "id": "hojas-09",
+          "kind": "narration",
+          "text": "Lía miró las hojas. Miró las tres tablillas. Después se volvió hacia el carro."
+        }
+      ]
+    },
+    {
+      "id": "05-el-ultimo-nudo",
+      "title": "El último nudo",
+      "places": [
+        "finalizador:lugar:muelle-de-los-tres-hilos"
+      ],
+      "blocks": [
+        {
+          "id": "05-el-ultimo-nudo-01",
+          "kind": "dialogue",
+          "text": "—Si encuentro la trenza, podemos colgar el teatro del carro. Si no, tengo otra idea.",
+          "speaker": "finalizador:personaje:lia"
+        },
+        {
+          "id": "05-el-ultimo-nudo-02",
+          "kind": "narration",
+          "text": "Gregorio examinó la aguja clavada en la tela. Lía se puso a coser a su lado. Una puntada, otra puntada… Al llegar al remate, su mano quedó quieta."
+        },
+        {
+          "id": "05-el-ultimo-nudo-03",
+          "kind": "dialogue",
+          "text": "—Aquí. Siempre es aquí.",
+          "speaker": "finalizador:personaje:lia"
+        },
+        {
+          "id": "05-el-ultimo-nudo-04",
+          "kind": "narration",
+          "text": "Gregorio tomó la aguja. La pasó por la pequeña lazada, tiró del hilo y cerró el punto."
+        },
+        {
+          "id": "05-el-ultimo-nudo-05",
+          "kind": "narration",
+          "text": "La tela dejó de abrirse. Lía tiró de ella con las dos manos. El bolsillo aguantó."
+        },
+        {
+          "id": "05-el-ultimo-nudo-06",
+          "kind": "dialogue",
+          "text": "—Ya está terminado.",
+          "speaker": "finalizador:personaje:gregorio"
+        },
+        {
+          "id": "05-el-ultimo-nudo-07",
+          "kind": "narration",
+          "text": "Lía tocó el borde cerrado. Luego apretó contra el pecho al rey en calzoncillos."
+        },
+        {
+          "id": "05-el-ultimo-nudo-08",
+          "kind": "dialogue",
+          "text": "—Ahora sí que vas a salir a escena.",
+          "speaker": "finalizador:personaje:lia"
+        },
+        {
+          "id": "05-el-ultimo-nudo-09",
+          "kind": "narration",
+          "text": "En el carro, Damián intentaba abrochar la última correa. Gregorio le hizo una seña: también llegaría su turno."
+        }
+      ]
+    },
+    {
+      "id": "06-los-amarres",
+      "title": "Los amarres",
+      "places": [
+        "finalizador:lugar:muelle-de-los-tres-hilos"
+      ],
+      "blocks": [
+        {
+          "id": "06-los-amarres-01",
+          "kind": "narration",
+          "text": "Lía levantó la trenza roja y sus ojos se hicieron pequeños de alegría."
+        },
+        {
+          "id": "06-los-amarres-02",
+          "kind": "dialogue",
+          "text": "—¡Ahí estabas! Gregorio, falta terminar las presillas. ¿Puedes?",
+          "speaker": "finalizador:personaje:lia"
+        },
+        {
+          "id": "06-los-amarres-03",
+          "kind": "narration",
+          "text": "Gregorio repasó los extremos de la trenza, acabó de coser los otros dos bolsillos y remató las dos asas de la balsa."
+        },
+        {
+          "id": "06-los-amarres-04",
+          "kind": "narration",
+          "text": "Cada vez que cerraba una lazada, el hilo se asentaba en su sitio. Los bordes dejaban de separarse. Por primera vez, Lía pudo levantar todo el teatro sin que se soltara una esquina."
+        },
+        {
+          "id": "06-los-amarres-05",
+          "kind": "dialogue",
+          "text": "—¡Vera, comprueba los bolsillos! ¡Simón, sujeta al rey! ¡Nico, devuelve esos pantalones!",
+          "speaker": "finalizador:personaje:lia"
+        },
+        {
+          "id": "06-los-amarres-06",
+          "kind": "dialogue",
+          "text": "—¡Pero si son del rey!",
+          "speaker": "finalizador:personaje:nico"
+        }
+      ]
+    },
+    {
+      "id": "07-tres-actores",
+      "title": "Tres actores de viaje",
+      "places": [
+        "finalizador:lugar:muelle-de-los-tres-hilos"
+      ],
+      "blocks": [
+        {
+          "id": "07-tres-actores-01",
+          "kind": "narration",
+          "text": "Colgaron el teatro del carro por las asas de la trenza."
+        },
+        {
+          "id": "07-tres-actores-02",
+          "kind": "narration",
+          "text": "El rey se inclinó. El sastre giró. El ladrón se escondió tras la cortina."
+        },
+        {
+          "id": "07-tres-actores-03",
+          "kind": "narration",
+          "text": "Los tres bolsillos aguantaron."
+        },
+        {
+          "id": "07-tres-actores-04",
+          "kind": "dialogue",
+          "text": "—¡Se abre la función! Simón será el rey. Vera, el sastre. Nico…",
+          "speaker": "finalizador:personaje:lia"
+        },
+        {
+          "id": "07-tres-actores-05",
+          "kind": "dialogue",
+          "text": "—¡El ladrón! ¡El ladrón!",
+          "speaker": "finalizador:personaje:nico"
+        },
+        {
+          "id": "07-tres-actores-06",
+          "kind": "narration",
+          "text": "Damián tiró otra vez de la correa. Gregorio acercó los dos lados de la hebilla. Un último movimiento de sus dedos…"
+        },
+        {
+          "id": "07-tres-actores-07",
+          "kind": "narration",
+          "text": "¡Clac!"
+        },
+        {
+          "id": "07-tres-actores-08",
+          "kind": "dialogue",
+          "text": "—Llevo toda la mañana llegando hasta ahí.",
+          "speaker": "finalizador:personaje:damian"
+        },
+        {
+          "id": "07-tres-actores-09",
+          "kind": "narration",
+          "text": "Sonrió, tomó las varas del carro y dio el primer paso. Las ruedas crujieron. El teatro se balanceó suavemente, bien sujeto."
+        }
+      ]
+    },
+    {
+      "id": "08-teatro-de-gira",
+      "title": "El teatro de gira",
+      "places": [
+        "finalizador:lugar:muelle-de-los-tres-hilos"
+      ],
+      "blocks": [
+        {
+          "id": "08-teatro-de-gira-01",
+          "kind": "dialogue",
+          "text": "—¡ME HAN ROBADO LOS PANTALONES!",
+          "speaker": "finalizador:personaje:simon"
+        },
+        {
+          "id": "08-teatro-de-gira-02",
+          "kind": "dialogue",
+          "text": "—¿Ha mirado Vuestra Majestad debajo de la cama?",
+          "speaker": "finalizador:personaje:vera"
+        },
+        {
+          "id": "08-teatro-de-gira-03",
+          "kind": "dialogue",
+          "text": "—¡HE MIRADO HASTA DENTRO DE LA SOPERA!",
+          "speaker": "finalizador:personaje:simon"
+        },
+        {
+          "id": "08-teatro-de-gira-04",
+          "kind": "narration",
+          "text": "Nico levantó al ladrón. Se había puesto los pantalones por sombrero. Por una pernera le salía la nariz. Por la otra, una oreja."
+        },
+        {
+          "id": "08-teatro-de-gira-05",
+          "kind": "dialogue",
+          "text": "—¡Me los quedo! ¡Tengo las ideas muy frías!",
+          "speaker": "finalizador:personaje:nico"
+        },
+        {
+          "id": "08-teatro-de-gira-06",
+          "kind": "narration",
+          "text": "Vera le quitó la corona al rey y se la dio al ladrón. El público entero —Lía y Gregorio— estalló en carcajadas."
+        },
+        {
+          "id": "08-teatro-de-gira-07",
+          "kind": "narration",
+          "text": "En la curva, Lía alzó la mano. Sus primos seguirían la función por el camino."
+        },
+        {
+          "id": "08-teatro-de-gira-08",
+          "kind": "dialogue",
+          "text": "—¡Cuando volváis, la estrenamos otra vez!",
+          "speaker": "finalizador:personaje:lia"
+        },
+        {
+          "id": "08-teatro-de-gira-09",
+          "kind": "narration",
+          "text": "Gregorio guardó su aguja. Lía apoyó la cabeza en su brazo un instante."
+        },
+        {
+          "id": "08-teatro-de-gira-10",
+          "kind": "dialogue",
+          "text": "—Por fin he visto mi teatro terminado.",
+          "speaker": "finalizador:personaje:lia"
+        },
+        {
+          "id": "08-teatro-de-gira-11",
+          "kind": "narration",
+          "text": "A lo lejos volvió a rugir el rey."
+        },
+        {
+          "id": "08-teatro-de-gira-12",
+          "kind": "dialogue",
+          "text": "—¡Y AHORA ME HAN ROBADO LA CORONA!",
+          "speaker": "finalizador:personaje:simon"
+        }
+      ]
+    },
+    {
+      "id": "09-tres-escenarios",
+      "title": "Tres escenarios",
+      "places": [
+        "finalizador:lugar:muelle-de-los-tres-hilos"
+      ],
+      "blocks": [
+        {
+          "id": "09-tres-escenarios-01",
+          "kind": "narration",
+          "text": "Lía abrió tres dedos."
+        },
+        {
+          "id": "09-tres-escenarios-02",
+          "kind": "dialogue",
+          "text": "—¡Cada uno tendrá un teatro! Podemos soltar las tablillas por separado.",
+          "speaker": "finalizador:personaje:lia"
+        },
+        {
+          "id": "09-tres-escenarios-03",
+          "kind": "dialogue",
+          "text": "—Y recogerlas desde aquí. Primero hay que acabar esto.",
+          "speaker": "finalizador:personaje:gregorio"
+        },
+        {
+          "id": "09-tres-escenarios-04",
+          "kind": "narration",
+          "text": "Le enseñó los cordeles sin rematar. Gregorio cerró los otros dos bolsillos de tela roja, cosió las presillas y terminó un lazo firme en cada cuerda."
+        },
+        {
+          "id": "09-tres-escenarios-05",
+          "kind": "narration",
+          "text": "Ató un cordel a cada tablilla y entregó el otro extremo a un primo. Simón recibió al rey, Vera al sastre y Nico al ladrón."
+        },
+        {
+          "id": "09-tres-escenarios-06",
+          "kind": "narration",
+          "text": "Lía pasó el dedo por cada costura terminada. Llevaba desde el verano anterior imaginando aquella función."
+        },
+        {
+          "id": "09-tres-escenarios-07",
+          "kind": "dialogue",
+          "text": "—¡Todos a sus puestos! Los pies se quedan en la grava.",
+          "speaker": "finalizador:personaje:lia"
+        },
+        {
+          "id": "09-tres-escenarios-08",
+          "kind": "narration",
+          "text": "Cada primo ocupó un recodo. Lía dejó las tablillas en el agua y levantó la mano."
+        }
+      ]
+    },
+    {
+      "id": "10-la-funcion",
+      "title": "La función del río",
+      "places": [
+        "finalizador:lugar:muelle-de-los-tres-hilos"
+      ],
+      "blocks": [
+        {
+          "id": "10-la-funcion-01",
+          "kind": "narration",
+          "text": "Lía bajó la mano. Las tablillas siguieron a las hojas, sujetas a sus cuerdas."
+        },
+        {
+          "id": "10-la-funcion-02",
+          "kind": "narration",
+          "text": "Simón tiró despacio de su cordel y levantó al rey."
+        },
+        {
+          "id": "10-la-funcion-03",
+          "kind": "dialogue",
+          "text": "—¡ME HAN ROBADO LOS PANTALONES!",
+          "speaker": "finalizador:personaje:lia"
+        },
+        {
+          "id": "10-la-funcion-04",
+          "kind": "narration",
+          "text": "Vera recogió al sastre junto a los guijarros. Lía se tapó la nariz para hacer su voz."
+        },
+        {
+          "id": "10-la-funcion-05",
+          "kind": "dialogue",
+          "text": "—¿Ha mirado Vuestra Majestad debajo de la cama?",
+          "speaker": "finalizador:personaje:lia"
+        },
+        {
+          "id": "10-la-funcion-06",
+          "kind": "dialogue",
+          "text": "—¡HE MIRADO HASTA DENTRO DE LA SOPERA!",
+          "speaker": "finalizador:personaje:lia"
+        },
+        {
+          "id": "10-la-funcion-07",
+          "kind": "narration",
+          "text": "Nico desenredó el cordel de su bota, tiró y levantó al ladrón."
+        },
+        {
+          "id": "10-la-funcion-08",
+          "kind": "narration",
+          "text": "Llevaba los pantalones en la cabeza."
+        },
+        {
+          "id": "10-la-funcion-09",
+          "kind": "dialogue",
+          "text": "—¡DEVUÉLVAME MIS PANTALONES!",
+          "speaker": "finalizador:personaje:lia"
+        },
+        {
+          "id": "10-la-funcion-10",
+          "kind": "dialogue",
+          "text": "—¿Y yo qué me pongo de sombrero?",
+          "speaker": "finalizador:personaje:nico"
+        },
+        {
+          "id": "10-la-funcion-11",
+          "kind": "narration",
+          "text": "Simón quitó la corona al rey."
+        },
+        {
+          "id": "10-la-funcion-12",
+          "kind": "dialogue",
+          "text": "—Toma.",
+          "speaker": "finalizador:personaje:simon"
+        },
+        {
+          "id": "10-la-funcion-13",
+          "kind": "narration",
+          "text": "Aquello no estaba en los ensayos. A Lía le dio tanta risa que Vera tuvo que hacer la voz del sastre."
+        }
+      ]
+    },
+    {
+      "id": "11-la-reverencia",
+      "title": "La reverencia",
+      "places": [
+        "finalizador:lugar:muelle-de-los-tres-hilos"
+      ],
+      "blocks": [
+        {
+          "id": "11-la-reverencia-01",
+          "kind": "narration",
+          "text": "Cuando terminó la obra, los tres primos sacaron las tablillas del agua tirando de sus cordeles. Las colocaron juntas sobre el muelle."
+        },
+        {
+          "id": "11-la-reverencia-02",
+          "kind": "narration",
+          "text": "Lía reunió a sus actores. El rey recuperó los pantalones; el ladrón se quedó la corona."
+        },
+        {
+          "id": "11-la-reverencia-03",
+          "kind": "dialogue",
+          "text": "—Os presto los muñecos hasta que volváis.",
+          "speaker": "finalizador:personaje:lia"
+        },
+        {
+          "id": "11-la-reverencia-04",
+          "kind": "narration",
+          "text": "Cada primo guardó uno con cuidado. Damián seguía dando vueltas a la última correa de las maletas."
+        },
+        {
+          "id": "11-la-reverencia-05",
+          "kind": "narration",
+          "text": "Gregorio juntó los dos lados de la hebilla y apretó el botón."
+        },
+        {
+          "id": "11-la-reverencia-06",
+          "kind": "narration",
+          "text": "¡Clac!"
+        },
+        {
+          "id": "11-la-reverencia-07",
+          "kind": "dialogue",
+          "text": "—Gracias. Creo que se me estaba haciendo de noche aquí mismo.",
+          "speaker": "finalizador:personaje:damian"
+        },
+        {
+          "id": "11-la-reverencia-08",
+          "kind": "narration",
+          "text": "Vera agarró una vara junto a su padre. Simón y Nico, la otra. El carro arrancó."
+        },
+        {
+          "id": "11-la-reverencia-09",
+          "kind": "narration",
+          "text": "Lía se quedó junto a sus tres escenarios terminados. Ya sabía dónde guardaría cada uno."
+        },
+        {
+          "id": "11-la-reverencia-10",
+          "kind": "narration",
+          "text": "Antes de doblar la curva, los primos hicieron que los títeres se inclinaran en una gran reverencia."
+        },
+        {
+          "id": "11-la-reverencia-11",
+          "kind": "narration",
+          "text": "El rey se inclinó tanto que perdió los pantalones."
+        },
+        {
+          "id": "11-la-reverencia-12",
+          "kind": "narration",
+          "text": "Otra vez."
+        }
+      ]
+    }
+  ],
+  "book": {
+    "format": "libro-ilustrado",
+    "spreads": [
+      {
+        "id": "01-la-vega",
+        "blocks": [
+          "01-la-vega-01",
+          "01-la-vega-02"
+        ],
+        "illustration": "finalizador:ilustracion:rey-01-la-vega"
+      },
+      {
+        "id": "01-el-grito",
+        "blocks": [
+          "01-la-vega-03",
+          "01-la-vega-04",
+          "01-la-vega-05",
+          "01-la-vega-06",
+          "01-la-vega-07"
+        ],
+        "illustration": "finalizador:ilustracion:rey-01-el-grito"
+      },
+      {
+        "id": "02-las-maletas",
+        "blocks": [
+          "02-un-teatro-a-medias-01",
+          "02-un-teatro-a-medias-02",
+          "02-un-teatro-a-medias-03",
+          "02-un-teatro-a-medias-04"
+        ],
+        "illustration": "finalizador:ilustracion:rey-02-las-maletas"
+      },
+      {
+        "id": "02-un-teatro-a-medias",
+        "blocks": [
+          "02-un-teatro-a-medias-05",
+          "02-un-teatro-a-medias-06",
+          "02-un-teatro-a-medias-07"
+        ],
+        "illustration": "finalizador:ilustracion:rey-02-un-teatro-a-medias"
+      },
+      {
+        "id": "02-la-puntada",
+        "blocks": [
+          "02-un-teatro-a-medias-08",
+          "02-un-teatro-a-medias-09"
+        ],
+        "illustration": "finalizador:ilustracion:rey-02-la-puntada"
+      },
+      {
+        "id": "03-la-arena",
+        "blocks": [
+          "03-muelle-seco-01",
+          "03-muelle-seco-02",
+          "03-muelle-seco-03"
+        ],
+        "illustration": "finalizador:ilustracion:rey-03-la-arena"
+      },
+      {
+        "id": "03-muelle-seco",
+        "blocks": [
+          "03-muelle-seco-04",
+          "03-muelle-seco-05",
+          "03-muelle-seco-06",
+          "03-muelle-seco-07"
+        ],
+        "illustration": "finalizador:ilustracion:rey-03-muelle-seco"
+      },
+      {
+        "id": "04-las-tres-hojas",
+        "blocks": [
+          "hojas-01",
+          "hojas-02",
+          "hojas-03",
+          "hojas-04",
+          "hojas-05",
+          "hojas-06"
+        ],
+        "illustration": "finalizador:ilustracion:rey-04-las-tres-hojas"
+      },
+      {
+        "id": "04-los-recodos",
+        "blocks": [
+          "hojas-07",
+          "hojas-08",
+          "hojas-09"
+        ],
+        "illustration": "finalizador:ilustracion:rey-04-los-recodos"
+      },
+      {
+        "id": "05-siempre-aqui",
+        "blocks": [
+          "05-el-ultimo-nudo-01",
+          "05-el-ultimo-nudo-02",
+          "05-el-ultimo-nudo-03"
+        ],
+        "illustration": "finalizador:ilustracion:rey-05-siempre-aqui"
+      },
+      {
+        "id": "05-el-ultimo-nudo",
+        "blocks": [
+          "05-el-ultimo-nudo-04",
+          "05-el-ultimo-nudo-05",
+          "05-el-ultimo-nudo-06",
+          "05-el-ultimo-nudo-07",
+          "05-el-ultimo-nudo-08",
+          "05-el-ultimo-nudo-09"
+        ],
+        "illustration": "finalizador:ilustracion:rey-05-el-ultimo-nudo"
+      },
+      {
+        "id": "06-los-amarres",
+        "blocks": [
+          "06-los-amarres-01",
+          "06-los-amarres-02",
+          "06-los-amarres-03",
+          "06-los-amarres-04"
+        ],
+        "route": "con-trenza",
+        "illustration": "finalizador:ilustracion:rey-06-los-amarres"
+      },
+      {
+        "id": "07-tres-actores",
+        "blocks": [
+          "06-los-amarres-05",
+          "06-los-amarres-06",
+          "07-tres-actores-01",
+          "07-tres-actores-02",
+          "07-tres-actores-03",
+          "07-tres-actores-04",
+          "07-tres-actores-05"
+        ],
+        "route": "con-trenza",
+        "illustration": "finalizador:ilustracion:rey-07-tres-actores"
+      },
+      {
+        "id": "07-la-hebilla",
+        "blocks": [
+          "07-tres-actores-06",
+          "07-tres-actores-07",
+          "07-tres-actores-08",
+          "07-tres-actores-09"
+        ],
+        "route": "con-trenza",
+        "illustration": "finalizador:ilustracion:rey-07-la-hebilla"
+      },
+      {
+        "id": "08-el-sombrero",
+        "blocks": [
+          "08-teatro-de-gira-01",
+          "08-teatro-de-gira-02",
+          "08-teatro-de-gira-03",
+          "08-teatro-de-gira-04",
+          "08-teatro-de-gira-05",
+          "08-teatro-de-gira-06"
+        ],
+        "route": "con-trenza",
+        "illustration": "finalizador:ilustracion:rey-08-el-sombrero"
+      },
+      {
+        "id": "08-teatro-de-gira",
+        "blocks": [
+          "08-teatro-de-gira-07",
+          "08-teatro-de-gira-08",
+          "08-teatro-de-gira-09",
+          "08-teatro-de-gira-10",
+          "08-teatro-de-gira-11",
+          "08-teatro-de-gira-12"
+        ],
+        "route": "con-trenza",
+        "illustration": "finalizador:ilustracion:rey-08-teatro-de-gira"
+      },
+      {
+        "id": "09-tres-escenarios",
+        "blocks": [
+          "09-tres-escenarios-01",
+          "09-tres-escenarios-02",
+          "09-tres-escenarios-03",
+          "09-tres-escenarios-04",
+          "09-tres-escenarios-05"
+        ],
+        "route": "sin-trenza",
+        "illustration": "finalizador:ilustracion:rey-09-tres-escenarios"
+      },
+      {
+        "id": "09-a-sus-puestos",
+        "blocks": [
+          "09-tres-escenarios-06",
+          "09-tres-escenarios-07",
+          "09-tres-escenarios-08"
+        ],
+        "route": "sin-trenza",
+        "illustration": "finalizador:ilustracion:rey-09-a-sus-puestos"
+      },
+      {
+        "id": "10-la-funcion",
+        "blocks": [
+          "10-la-funcion-01",
+          "10-la-funcion-02",
+          "10-la-funcion-03",
+          "10-la-funcion-04",
+          "10-la-funcion-05",
+          "10-la-funcion-06"
+        ],
+        "route": "sin-trenza",
+        "illustration": "finalizador:ilustracion:rey-10-la-funcion"
+      },
+      {
+        "id": "10-la-corona",
+        "blocks": [
+          "10-la-funcion-07",
+          "10-la-funcion-08",
+          "10-la-funcion-09",
+          "10-la-funcion-10",
+          "10-la-funcion-11",
+          "10-la-funcion-12",
+          "10-la-funcion-13"
+        ],
+        "route": "sin-trenza",
+        "illustration": "finalizador:ilustracion:rey-10-la-corona"
+      },
+      {
+        "id": "11-el-prestamo",
+        "blocks": [
+          "11-la-reverencia-01",
+          "11-la-reverencia-02",
+          "11-la-reverencia-03"
+        ],
+        "route": "sin-trenza",
+        "illustration": "finalizador:ilustracion:rey-11-el-prestamo"
+      },
+      {
+        "id": "11-los-actores",
+        "blocks": [
+          "11-la-reverencia-04",
+          "11-la-reverencia-05",
+          "11-la-reverencia-06",
+          "11-la-reverencia-07",
+          "11-la-reverencia-08"
+        ],
+        "route": "sin-trenza",
+        "illustration": "finalizador:ilustracion:rey-11-la-reverencia"
+      },
+      {
+        "id": "11-la-reverencia",
+        "blocks": [
+          "11-la-reverencia-09",
+          "11-la-reverencia-10",
+          "11-la-reverencia-11",
+          "11-la-reverencia-12"
+        ],
+        "route": "sin-trenza",
+        "illustration": "finalizador:ilustracion:rey-11-otra-vez"
+      }
+    ],
+    "missions": [
+      {
+        "id": "devuelve-la-trenza",
+        "title": "Encuentra la Trenza del Rey",
+        "description": "Busca la corona bordada y devuelve la trenza a Lía.",
+        "completion": {
+          "type": "item-delivered",
+          "itemId": "finalizador:objeto:trenza-del-rey"
+        }
+      }
+    ],
+    "adventure": {
+      "fallbackText": "Lía encontró su trenza entre las tablas del embarcadero y se la dio a Gregorio para que pudiera acabarla.",
+      "items": [
+        {
+          "id": "finalizador:objeto:trenza-del-rey",
+          "title": "Trenza del Rey",
+          "description": "Tres retales rojos trenzados por Lía, con una corona amarilla bordada. Tiene los extremos preparados para sujetar su teatrillo.",
+          "image": "/objetos/trenza-del-rey.webp",
+          "foundOn": "03-muelle-seco",
+          "giveOn": "05-el-ultimo-nudo",
+          "recipient": "finalizador:personaje:lia",
+          "position": {
+            "x": 0.55,
+            "y": 0.81,
+            "width": 0.24,
+            "height": 0.09
+          },
+          "request": {
+            "message": "Mi Trenza del Rey se me cayó en el muelle. ¿La has encontrado? Con ella podemos llevarnos el teatro.",
+            "received": "¡Mi trenza! Ahora Gregorio puede acabar la sujeción del teatro.",
+            "position": {
+              "x": 0.59,
+              "y": 0.53,
+              "width": 0.26,
+              "height": 0.11
+            },
+            "rotation": 0
+          }
+        }
+      ],
+      "fork": {
+        "spread": "05-el-ultimo-nudo",
+        "item": "finalizador:objeto:trenza-del-rey",
+        "whenGiven": "con-trenza",
+        "otherwise": "sin-trenza"
+      },
+      "routes": [
+        {
+          "id": "con-trenza",
+          "ending": "08-teatro-de-gira",
+          "resolution": "Gregorio termina la Trenza del Rey y la sujeción del teatro. La función completa sale de gira con Damián y los primos."
+        },
+        {
+          "id": "sin-trenza",
+          "ending": "11-la-reverencia",
+          "resolution": "Gregorio termina los bolsillos y los amarres de las tres tablas. La función se estrena en los tres ríos y cada primo conserva un actor."
+        }
+      ]
+    }
+  },
+  "closure": {
+    "type": "conclusivo",
+    "sequelRequired": false,
+    "resolution": "Gregorio termina los bolsillos, amarres y última maleta. Con la Trenza del Rey, el teatro sale de gira en el carro; sin entregarla, termina tres escenarios de río y Lía presta los títeres a sus primos."
+  },
+  "continuity": {
+    "introduced": [
+      "Vega de los Tres Hilos, territorio al sur de Villa a Medias.",
+      "Lía, Damián, Simón, Vera y Nico.",
+      "Tresdedos de ribera y rana de la ceja corta."
+    ],
+    "changes": [
+      "Gregorio concluye las costuras y los amarres que los habitantes habían dejado pendientes.",
+      "En ambas rutas Gregorio termina la correa de la última maleta y la familia puede partir.",
+      "Con trenza, la familia lleva teatro entero y títeres. Sin entrega, Lía conserva escenarios y la familia lleva títeres prestados."
+    ],
+    "openQuestions": []
+  },
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
+      "relation": "mundo",
+      "id": "finalizador:mundo:principal"
+    },
+    {
+      "relation": "lugar",
+      "id": "finalizador:lugar:vega-de-los-tres-hilos"
+    },
+    {
+      "relation": "escenario",
+      "id": "finalizador:lugar:muelle-de-los-tres-hilos"
+    },
+    {
+      "relation": "personaje",
+      "id": "finalizador:personaje:gregorio"
+    },
+    {
+      "relation": "personaje",
+      "id": "finalizador:personaje:lia"
+    },
+    {
+      "relation": "personaje",
+      "id": "finalizador:personaje:damian"
+    },
+    {
+      "relation": "personaje",
+      "id": "finalizador:personaje:simon"
+    },
+    {
+      "relation": "personaje",
+      "id": "finalizador:personaje:vera"
+    },
+    {
+      "relation": "personaje",
+      "id": "finalizador:personaje:nico"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "finalizador:ilustracion:rey-01-la-vega"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "finalizador:ilustracion:rey-02-un-teatro-a-medias"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "finalizador:ilustracion:rey-03-muelle-seco"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "finalizador:ilustracion:rey-04-las-tres-hojas"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "finalizador:ilustracion:rey-05-el-ultimo-nudo"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "finalizador:ilustracion:rey-06-los-amarres"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "finalizador:ilustracion:rey-07-tres-actores"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "finalizador:ilustracion:rey-08-teatro-de-gira"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "finalizador:ilustracion:rey-09-tres-escenarios"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "finalizador:ilustracion:rey-10-la-funcion"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "finalizador:ilustracion:rey-11-la-reverencia"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "finalizador:ilustracion:rey-02-las-maletas"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "finalizador:ilustracion:rey-08-el-sombrero"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "finalizador:ilustracion:rey-11-el-prestamo"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "finalizador:ilustracion:rey-01-el-grito"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "finalizador:ilustracion:rey-02-la-puntada"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "finalizador:ilustracion:rey-03-la-arena"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "finalizador:ilustracion:rey-04-los-recodos"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "finalizador:ilustracion:rey-05-siempre-aqui"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "finalizador:ilustracion:rey-07-la-hebilla"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "finalizador:ilustracion:rey-09-a-sus-puestos"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "finalizador:ilustracion:rey-10-la-corona"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "finalizador:ilustracion:rey-11-otra-vez"
+    }
+  ]
+}

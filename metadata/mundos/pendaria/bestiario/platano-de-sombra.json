@@ -142,6 +142,76 @@
         "width": 0.24,
         "height": 0.43
       }
+    },
+    {
+      "story": "finalizador:cuento:los-pantalones-del-rey",
+      "block": "01-la-vega-01",
+      "target": {
+        "x": 0.1,
+        "y": 0.145,
+        "width": 0.18,
+        "height": 0.22
+      }
+    },
+    {
+      "story": "finalizador:cuento:los-pantalones-del-rey",
+      "block": "hojas-01",
+      "target": {
+        "x": 0.075,
+        "y": 0.23,
+        "width": 0.14,
+        "height": 0.29
+      }
+    },
+    {
+      "story": "finalizador:cuento:los-pantalones-del-rey",
+      "block": "hojas-07",
+      "target": {
+        "x": 0.086,
+        "y": 0.1,
+        "width": 0.16,
+        "height": 0.17
+      }
+    },
+    {
+      "story": "finalizador:cuento:los-pantalones-del-rey",
+      "block": "09-tres-escenarios-06",
+      "target": {
+        "x": 0.083,
+        "y": 0.145,
+        "width": 0.16,
+        "height": 0.21
+      }
+    },
+    {
+      "story": "finalizador:cuento:los-pantalones-del-rey",
+      "block": "10-la-funcion-01",
+      "target": {
+        "x": 0.14,
+        "y": 0.073,
+        "width": 0.25,
+        "height": 0.13
+      }
+    },
+    {
+      "story": "finalizador:cuento:los-pantalones-del-rey",
+      "block": "11-la-reverencia-04",
+      "target": {
+        "x": 0.36,
+        "y": 0.046,
+        "width": 0.16,
+        "height": 0.085
+      }
+    },
+    {
+      "story": "finalizador:cuento:los-pantalones-del-rey",
+      "block": "11-la-reverencia-09",
+      "target": {
+        "x": 0.93,
+        "y": 0.074,
+        "width": 0.13,
+        "height": 0.14
+      }
     }
   ],
   "references": [
@@ -156,6 +226,14 @@
     {
       "relation": "cuento",
       "id": "finalizador:cuento:la-cancion-de-nora"
+    },
+    {
+      "relation": "cuento",
+      "id": "finalizador:cuento:los-pantalones-del-rey"
+    },
+    {
+      "relation": "lugar",
+      "id": "finalizador:lugar:vega-de-los-tres-hilos"
     }
   ]
 }

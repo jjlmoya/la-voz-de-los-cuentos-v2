@@ -1,0 +1,33 @@
+{
+  "id": "finalizador:ilustracion:rey-01-la-vega",
+  "kind": "ilustracion",
+  "title": "01-la-vega",
+  "status": "aprobado",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/finalizador/cuentos/los-pantalones-del-rey/imagenes/01-la-vega.webp",
+  "alt": "Gregorio contempla los tres ríos de la Vega y sus casas sobre pilotes.",
+  "promptBrief": "Gregorio contempla los tres ríos de la Vega y sus casas sobre pilotes. Gregorio viaja solo.",
+  "usedByBlocks": [
+    "01-la-vega-01",
+    "01-la-vega-02"
+  ],
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "finalizador:cuento:los-pantalones-del-rey"
+    },
+    {
+      "relation": "lugar",
+      "id": "finalizador:lugar:muelle-de-los-tres-hilos"
+    }
+  ]
+}

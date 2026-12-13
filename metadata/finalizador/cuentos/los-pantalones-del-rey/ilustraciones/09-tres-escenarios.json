@@ -1,0 +1,36 @@
+{
+  "id": "finalizador:ilustracion:rey-09-tres-escenarios",
+  "kind": "ilustracion",
+  "title": "09-tres-escenarios",
+  "status": "aprobado",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/finalizador/cuentos/los-pantalones-del-rey/imagenes/09-tres-escenarios.webp",
+  "alt": "Gregorio termina los bolsillos y los cordeles para que cada primo pueda recoger su escenario desde la orilla.",
+  "promptBrief": "Gregorio termina cordeles y bolsillos, tres niños sobre MISMA ribera amplia de grava, cada uno sostiene cuerda atada a flotador distinto. Ríos anchos. Referencias de identidad obligatorias para cada personaje presente: Lía conserva peto ciruela sobre camisa marfil, bob negro sencillo con flequillo ladeado y diastema central claramente visible cuando enseña los dientes. Gregorio conserva estatura baja, cuerpo robusto y mediana edad del retrato; pelo castaño con canas únicamente en las sienes y bigote corto. Vera conserva una única trenza cobriza sujeta con hilo marrón. Usa las fichas y los retratos propios para rostro, pelo, cuerpo y vestuario. Las páginas de Nora orientan únicamente el lenguaje gráfico; el reparto y la composición pertenecen a esta escena.",
+  "usedByBlocks": [
+    "09-tres-escenarios-01",
+    "09-tres-escenarios-02",
+    "09-tres-escenarios-03",
+    "09-tres-escenarios-04",
+    "09-tres-escenarios-05"
+  ],
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "finalizador:cuento:los-pantalones-del-rey"
+    },
+    {
+      "relation": "lugar",
+      "id": "finalizador:lugar:muelle-de-los-tres-hilos"
+    }
+  ]
+}

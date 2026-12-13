@@ -1,0 +1,33 @@
+{
+  "id": "finalizador:ilustracion:rey-02-la-puntada",
+  "kind": "ilustracion",
+  "title": "02-la-puntada",
+  "status": "aprobado",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/finalizador/cuentos/los-pantalones-del-rey/imagenes/02-la-puntada.webp",
+  "alt": "Gregorio descubre la puntada que falta en el bolsillo.",
+  "promptBrief": "Gregorio descubre la puntada que falta en el bolsillo. Macro view from the table: one little red patch pocket on an oak slat, one loose stitch, thread curl and a needle stuck in fabric. Stout Gregorio peers closely over the edge through round spectacles with raised eyebrows. No child.",
+  "usedByBlocks": [
+    "02-un-teatro-a-medias-08",
+    "02-un-teatro-a-medias-09"
+  ],
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "finalizador:cuento:los-pantalones-del-rey"
+    },
+    {
+      "relation": "lugar",
+      "id": "finalizador:lugar:muelle-de-los-tres-hilos"
+    }
+  ]
+}

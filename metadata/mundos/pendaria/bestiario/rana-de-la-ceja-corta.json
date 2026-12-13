@@ -1,0 +1,41 @@
+{
+  "id": "pendaria:especie:rana-de-la-ceja-corta",
+  "kind": "especie",
+  "title": "Rana de la ceja corta",
+  "status": "aprobado",
+  "version": 1,
+  "language": "es-ES",
+  "slug": "rana-de-la-ceja-corta",
+  "category": "fauna",
+  "description": "Sobre el ojo tiene una raya crema que se detiene a mitad del recorrido.",
+  "observation": "Es pequeña, de lomo verde oliva y vientre crema. Se posa en las hojas anchas de los ríos y salta entre las matas de la orilla.",
+  "featureLabel": "En qué fijarse",
+  "file": "metadata/mundos/pendaria/bestiario/rana-de-la-ceja-corta.webp",
+  "alt": "Rana de la ceja corta dibujada a lápiz de color y aguadas sobre fondo transparente.",
+  "sightings": [
+    {
+      "story": "finalizador:cuento:los-pantalones-del-rey",
+      "block": "hojas-06",
+      "target": {
+        "x": 0.86,
+        "y": 0.85,
+        "width": 0.23,
+        "height": 0.18
+      }
+    }
+  ],
+  "references": [
+    {
+      "relation": "mundo",
+      "id": "finalizador:mundo:principal"
+    },
+    {
+      "relation": "lugar",
+      "id": "finalizador:lugar:vega-de-los-tres-hilos"
+    },
+    {
+      "relation": "cuento",
+      "id": "finalizador:cuento:los-pantalones-del-rey"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "finalizador:ilustracion:personaje-nico",
+  "kind": "ilustracion",
+  "title": "Retrato individual de Nico.",
+  "status": "aprobado",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/finalizador/personajes/nico/imagenes/retrato.webp",
+  "alt": "Retrato individual de Nico.",
+  "promptBrief": "Cinco años, pequeño, de piel oscura y proporciones infantiles naturales. Un mechón de rizos negros apretados. Peto verde hoja. Camiseta amarillo pálido y botas pequeñas. Calcetines de dos colores distintos.",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "personaje",
+      "id": "finalizador:personaje:nico"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    }
+  ]
+}

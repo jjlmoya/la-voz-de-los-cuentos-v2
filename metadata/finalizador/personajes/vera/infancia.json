@@ -1,0 +1,29 @@
+{
+  "id": "finalizador:ilustracion:vera-infancia",
+  "kind": "ilustracion",
+  "title": "Vera · de pequeña",
+  "status": "aprobado",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/finalizador/personajes/vera/imagenes/infancia.webp",
+  "alt": "Vera a los 2 años.",
+  "promptBrief": "Etapa individual de Vera a los 2 años. Conservar su identidad y ajustar edad, proporciones, pelo y accesorios de forma verosímil según la referencia actual. Fondo transparente.",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "personaje",
+      "id": "finalizador:personaje:vera"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
+      "relation": "referencia-visual",
+      "id": "finalizador:ilustracion:personaje-vera"
+    }
+  ]
+}

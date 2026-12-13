@@ -1,0 +1,180 @@
+{
+  "id": "finalizador:personaje:vera",
+  "kind": "personaje",
+  "title": "Vera",
+  "status": "aprobado",
+  "version": 1,
+  "language": "es-ES",
+  "slug": "vera",
+  "role": "personaje-del-cuento",
+  "description": "Tiene nueve años y siempre quiere saber cómo está construido algo. Es rápida para encontrar la pregunta que hace reír.",
+  "readerDescription": "Tiene nueve años y siempre quiere saber cómo está construido algo. Es rápida para encontrar la pregunta que hace reír.",
+  "tagline": "La sastre de las preguntas",
+  "appearance": {
+    "build": "Nueve años, piel clara y proporciones infantiles naturales.",
+    "hair": "Pelo cobrizo en una sola trenza larga, sujeta con un hilo marrón.",
+    "clothes": [
+      "Rebeca verde azulado sobre camisa crema.",
+      "Falda de cuadros teja y zapatos azules."
+    ]
+  },
+  "voice": {
+    "direction": "Clara y vivaz, con humor seco."
+  },
+  "portrait": "finalizador:ilustracion:personaje-vera",
+  "facePortrait": "finalizador:ilustracion:cara-vera",
+  "laughter": {
+    "repeat": "ja",
+    "defaultRepeats": 3
+  },
+  "about": [
+    "Tiene nueve años y hace preguntas mientras mira cómo funcionan las cosas. Si puede abrir una tapa y volver a colocarla, quiere intentarlo.",
+    "En el teatro le gusta encontrar la frase que cambia toda la escena. Su trenza cobriza va sujeta con un hilo marrón."
+  ],
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
+      "relation": "retrato",
+      "id": "finalizador:ilustracion:personaje-vera"
+    },
+    {
+      "relation": "cara",
+      "id": "finalizador:ilustracion:cara-vera"
+    },
+    {
+      "relation": "lugar",
+      "id": "finalizador:lugar:vega-de-los-tres-hilos"
+    },
+    {
+      "relation": "etapa-vida",
+      "id": "finalizador:ilustracion:vera-infancia"
+    },
+    {
+      "relation": "etapa-vida",
+      "id": "finalizador:ilustracion:vera-antes"
+    }
+  ],
+  "notebook": {
+    "editorialStatus": "propuesta",
+    "facts": [
+      {
+        "id": "edad",
+        "label": "Mi edad",
+        "value": "Nueve años."
+      },
+      {
+        "id": "trenza",
+        "label": "Su trenza",
+        "value": "La sujeta con un hilo marrón."
+      },
+      {
+        "id": "mirar",
+        "label": "En qué se fija",
+        "value": "En bisagras, ruedas y piezas que encajan."
+      },
+      {
+        "id": "merienda",
+        "label": "Para merendar",
+        "value": "Pan con miel y una pera."
+      },
+      {
+        "id": "preguntas",
+        "label": "Su costumbre",
+        "value": "Pregunta qué pasaría si se cambiase una pieza."
+      },
+      {
+        "id": "papel",
+        "label": "En la función",
+        "value": "Le divierte interpretar al sastre."
+      }
+    ],
+    "questions": [
+      {
+        "id": "pregunta",
+        "question": "¿Cómo encuentras tantas preguntas?",
+        "answer": "Miro una cosa por un lado y luego por el otro. Casi siempre hay algo escondido que me parece más interesante.",
+        "shortAnswer": "Miro una cosa por un lado y luego por el otro. Casi siempre hay algo escondido que me parece más interesante."
+      },
+      {
+        "id": "ruedas",
+        "question": "¿Qué te gusta de las ruedas?",
+        "answer": "Que una vuelta vuelve a empezar justo donde acabó la anterior. Puedo quedarme mirándolas bastante rato.",
+        "shortAnswer": "Que una vuelta vuelve a empezar justo donde acabó la anterior. Puedo quedarme mirándolas bastante rato."
+      },
+      {
+        "id": "trenza",
+        "question": "¿Por qué usas un hilo para el pelo?",
+        "answer": "Porque ya lo tenía en el bolsillo. Lo até y se quedó bien. Ahora lo busco siempre aunque tenga otro más cerca.",
+        "shortAnswer": "Porque ya lo tenía en el bolsillo. Lo até y se quedó bien. Ahora lo busco siempre aunque tenga otro más cerca."
+      },
+      {
+        "id": "sastre",
+        "question": "¿Sabes coser?",
+        "answer": "Sé dar puntadas pequeñas. También sé hacer nudos enormes por accidente. Es una habilidad muy fácil de practicar.",
+        "shortAnswer": "Sé dar puntadas pequeñas. También sé hacer nudos enormes por accidente. Es una habilidad muy fácil de practicar."
+      },
+      {
+        "id": "risa",
+        "question": "¿Cuál es tu clase de chiste favorita?",
+        "answer": "El que parece una pregunta normal hasta que lo dices en voz alta. Entonces tienes que esperar a que se rían.",
+        "shortAnswer": "El que parece una pregunta normal hasta que lo dices en voz alta. Entonces tienes que esperar a que se rían."
+      },
+      {
+        "id": "tapa",
+        "question": "¿Has desmontado algo alguna vez?",
+        "answer": "Una cajita. Después me sobró una pieza. La guardé dentro para tenerla cerca mientras averiguaba dónde iba.",
+        "shortAnswer": "Una cajita. Después me sobró una pieza. La guardé dentro para tenerla cerca mientras averiguaba dónde iba."
+      },
+      {
+        "id": "bolsillos",
+        "question": "¿Qué llevas en los bolsillos?",
+        "answer": "Un hilo, una piedrecita y un trozo de papel doblado. En el papel hay una pregunta que todavía estoy pensando.",
+        "shortAnswer": "Un hilo, una piedrecita y un trozo de papel doblado. En el papel hay una pregunta que todavía estoy pensando."
+      },
+      {
+        "id": "escuchar",
+        "question": "¿Qué haces cuando alguien explica algo?",
+        "answer": "Miro sus manos. Si mueve una pieza, me acuerdo mejor. A veces también hago el movimiento en el aire.",
+        "shortAnswer": "Miro sus manos. Si mueve una pieza, me acuerdo mejor. A veces también hago el movimiento en el aire."
+      }
+    ]
+  },
+  "lifeAlbum": {
+    "editorialStatus": "propuesta",
+    "birthday": {
+      "day": 23,
+      "month": 8
+    },
+    "favoriteColor": {
+      "name": "Lila lavanda",
+      "hex": "#a288ce"
+    },
+    "stages": [
+      {
+        "id": "infancia",
+        "label": "De pequeña",
+        "age": 2,
+        "illustration": "finalizador:ilustracion:vera-infancia"
+      },
+      {
+        "id": "antes",
+        "label": "Antes",
+        "age": 6,
+        "illustration": "finalizador:ilustracion:vera-antes"
+      },
+      {
+        "id": "actual",
+        "label": "Ahora",
+        "age": 9,
+        "illustration": "finalizador:ilustracion:cara-vera"
+      }
+    ]
+  }
+}

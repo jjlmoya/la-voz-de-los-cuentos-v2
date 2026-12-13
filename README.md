@@ -46,6 +46,14 @@ La web se genera en `apps/web/dist/`. Las imágenes son WebP, las fuentes se sir
 
 Consulta [el catálogo compartido](metadata/README.md), [el tema de la web](docs/tema-web.md) y [la dirección editorial](docs/vision.md).
 
+## Cuentos y expansión del universo
+
+La [guía de creación](docs/editorial/creacion-de-cuentos.md) explica cómo escribir desde las leyes del mundo, la geografía, la saga y los personajes. El [contrato técnico del cuento ilustrado](docs/editorial/contrato-del-cuento-ilustrado.md) cubre la maquetación, las imágenes, el bestiario, los objetos y los finales. La [guía de integración](docs/editorial/integracion-del-universo.md) documenta cómo relacionar el cuento con el universo y cómo preparar el lore para las secciones existentes de la web.
+
+- [create-story](.agents/skills/create-story/SKILL.md) para escribir, revisar o incorporar un cuento con el [equipo editorial y los especialistas de su mundo y saga](docs/editorial/equipo-editorial.md).
+- [expand-world](.agents/skills/expand-world/SKILL.md) para crear o ampliar mundos, sagas, lugares y leyes y reflejar sus aportaciones en la web.
+- [story-object-register](.agents/skills/story-object-register/SKILL.md) para consultar los [objetos de cuento pendientes de uso](docs/editorial/objetos-de-cuentos.md) y seguir sus apariciones.
+
 ## Juegos de los cuentos
 
 Los juegos tienen repositorios independientes, una librería integrable y demo web bilingüe. La [arquitectura de juegos](docs/arquitectura-juegos.md) y la [skill create-story-game](.agents/skills/create-story-game/SKILL.md) documentan el proceso. Para generar otro repositorio:

@@ -1,0 +1,29 @@
+{
+  "id": "finalizador:ilustracion:simon-infancia",
+  "kind": "ilustracion",
+  "title": "Simón · de pequeño",
+  "status": "aprobado",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/finalizador/personajes/simon/imagenes/infancia.webp",
+  "alt": "Simón a los 3 años.",
+  "promptBrief": "Etapa individual de Simón a los 3 años. Conservar su identidad y ajustar edad, proporciones, pelo y accesorios de forma verosímil según la referencia actual. Fondo transparente.",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "personaje",
+      "id": "finalizador:personaje:simon"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
+      "relation": "referencia-visual",
+      "id": "finalizador:ilustracion:personaje-simon"
+    }
+  ]
+}

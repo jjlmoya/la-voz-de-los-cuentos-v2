@@ -1,0 +1,35 @@
+{
+  "id": "finalizador:ilustracion:rey-11-otra-vez",
+  "kind": "ilustracion",
+  "title": "11-otra-vez",
+  "status": "aprobado",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/finalizador/cuentos/los-pantalones-del-rey/imagenes/11-otra-vez.webp",
+  "alt": "Los tres títeres hacen una reverencia y al rey se le caen los pantalones.",
+  "promptBrief": "Primer plano de la reverencia de los tres actores de corcho en la curva del camino al atardecer.",
+  "usedByBlocks": [
+    "11-la-reverencia-09",
+    "11-la-reverencia-10",
+    "11-la-reverencia-11",
+    "11-la-reverencia-12"
+  ],
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "finalizador:cuento:los-pantalones-del-rey"
+    },
+    {
+      "relation": "lugar",
+      "id": "finalizador:lugar:muelle-de-los-tres-hilos"
+    }
+  ]
+}

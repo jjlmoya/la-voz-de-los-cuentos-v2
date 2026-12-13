@@ -1,0 +1,29 @@
+{
+  "id": "finalizador:ilustracion:lia-infancia",
+  "kind": "ilustracion",
+  "title": "Lía · de pequeña",
+  "status": "aprobado",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/finalizador/personajes/lia/imagenes/infancia.webp",
+  "alt": "Lía a los 2 años.",
+  "promptBrief": "Etapa individual de Lía a los 2 años. Conservar su identidad y ajustar edad, proporciones, pelo y accesorios de forma verosímil según la referencia actual. Fondo transparente.",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "personaje",
+      "id": "finalizador:personaje:lia"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
+      "relation": "referencia-visual",
+      "id": "finalizador:ilustracion:personaje-lia"
+    }
+  ]
+}

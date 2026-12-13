@@ -17,11 +17,12 @@
     "Gregorio nació con el don de acabar las cosas. Es una excepción entre los habitantes de Pendaria; no se explica únicamente por su oficio ni por sus herramientas.",
     "Cada cuento concluye su conflicto y conserva sus cambios en la continuidad.",
     "El mapamundi representa la geografía completa de Pendaria. Solo las localidades con cuentos disponibles tienen zonas interactivas; Villa a Medias es un punto pequeño dentro del planeta.",
-    "La geografía completa se diseña como propuesta de mundo; elegir una referencia fijará el relieve y los continentes. No se inventan nombres ni asentamientos de futuros cuentos para rellenarlo."
+    "Villa a Medias tiene una ubicación fijada junto al ecuador. El atlas muestra el planeta; los rasgos geográficos sin definir se concretan cuando una historia o una decisión editorial los necesita."
   ],
   "about": [
     "El viaje de Gregorio empieza para nosotros en Villa a Medias. Allí conocemos a Nora, a Inés y una plaza que se llena de farolillos.",
-    "Podemos quedarnos a explorar un pueblo o seguir las historias del viajero. Los caminos nuevos aparecerán cuando lleguen sus cuentos."
+    "Podemos quedarnos a explorar un pueblo o seguir las historias del viajero. Los caminos nuevos aparecerán cuando lleguen sus cuentos.",
+    "Más al suroeste, la Vega de los Tres Hilos abre tres caminos de agua. Allí Lía tiene una función de títeres esperando su último nudo."
   ],
   "references": [
     {
@@ -35,6 +36,10 @@
     {
       "relation": "lugar",
       "id": "finalizador:lugar:villa-a-medias"
+    },
+    {
+      "relation": "lugar",
+      "id": "finalizador:lugar:vega-de-los-tres-hilos"
     }
   ],
   "geography": {

@@ -1,0 +1,25 @@
+{
+  "id": "finalizador:ilustracion:rey-efecto-clac",
+  "kind": "ilustracion",
+  "title": "¡Clac!",
+  "status": "aprobado",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/finalizador/cuentos/los-pantalones-del-rey/imagenes/efectos/clac.webp",
+  "alt": "El cierre de la maleta en letras de latón.",
+  "promptBrief": "El cierre de la maleta en letras de latón. Recorte pintado sobre fondo transparente.",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "finalizador:cuento:los-pantalones-del-rey"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "finalizador:ilustracion:cara-simon",
+  "kind": "ilustracion",
+  "title": "Cara frontal de Simón, mirando al lector.",
+  "status": "aprobado",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/finalizador/personajes/simon/imagenes/cara-frontal.webp",
+  "alt": "Cara frontal de Simón, mirando al lector.",
+  "promptBrief": "Once años, alto y delgado, proporciones infantiles naturales. Rizos castaños desordenados. Camisa rojo teja sin cuello. Pantalón corto azul y botas gastadas. Cabeza completa, frontal y mirando al lector, sin cuello ni cuerpo, sobre fondo transparente.",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "personaje",
+      "id": "finalizador:personaje:simon"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    }
+  ]
+}

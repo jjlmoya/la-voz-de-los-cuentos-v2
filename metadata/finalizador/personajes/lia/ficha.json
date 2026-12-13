@@ -1,0 +1,182 @@
+{
+  "id": "finalizador:personaje:lia",
+  "kind": "personaje",
+  "title": "Lía",
+  "status": "aprobado",
+  "version": 1,
+  "language": "es-ES",
+  "slug": "lia",
+  "role": "personaje-del-cuento",
+  "description": "Tiene ocho años, una voz que llena la ribera y una libreta de funciones a medio empezar. Le encanta inventar personajes y cambiarles el final.",
+  "readerDescription": "Tiene ocho años, una voz que llena la ribera y una libreta de funciones a medio empezar. Le encanta inventar personajes y cambiarles el final.",
+  "tagline": "La directora del teatro",
+  "appearance": {
+    "build": "Ocho años, proporciones infantiles naturales. Su rasgo distintivo es un diastema central visible entre los dos incisivos superiores cuando enseña los dientes.",
+    "hair": "Pelo negro corto en bob sencillo, con flequillo ladeado.",
+    "clothes": [
+      "Peto ciruela sobre camisa marfil de mangas remangadas.",
+      "Botas de cuero marrón con calcetines claros."
+    ],
+    "signatureProp": "Teatrillo de tres tablas con bolsillos rojos.",
+    "continuity": "Conservar el diastema central en cada sonrisa con dientes visibles. Su identidad se apoya en ese detalle, el bob negro y la ropa ciruela y marfil."
+  },
+  "voice": {
+    "direction": "Rápida y rotunda, cambia de voz al interpretar títeres."
+  },
+  "portrait": "finalizador:ilustracion:personaje-lia",
+  "facePortrait": "finalizador:ilustracion:cara-lia",
+  "laughter": {
+    "repeat": "ja",
+    "defaultRepeats": 3
+  },
+  "about": [
+    "Tiene ocho años y un teatro de tres tablillas. Le gusta poner voz de rey incluso cuando solo pide la merienda.",
+    "Ensaya junto al agua y apunta en su libreta las frases que hacen reír. A veces empieza por el final de la obra."
+  ],
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
+      "relation": "retrato",
+      "id": "finalizador:ilustracion:personaje-lia"
+    },
+    {
+      "relation": "cara",
+      "id": "finalizador:ilustracion:cara-lia"
+    },
+    {
+      "relation": "lugar",
+      "id": "finalizador:lugar:vega-de-los-tres-hilos"
+    },
+    {
+      "relation": "etapa-vida",
+      "id": "finalizador:ilustracion:lia-infancia"
+    },
+    {
+      "relation": "etapa-vida",
+      "id": "finalizador:ilustracion:lia-antes"
+    }
+  ],
+  "notebook": {
+    "editorialStatus": "propuesta",
+    "facts": [
+      {
+        "id": "edad",
+        "label": "Mi edad",
+        "value": "Ocho años."
+      },
+      {
+        "id": "merienda",
+        "label": "Para merendar",
+        "value": "Pan de semillas con una rodaja de tomate."
+      },
+      {
+        "id": "ensayo",
+        "label": "Antes de una función",
+        "value": "Prueba una voz grave y otra agudísima."
+      },
+      {
+        "id": "bolsillo",
+        "label": "En el bolsillo",
+        "value": "Un retal rojo que sirve de telón de emergencia."
+      },
+      {
+        "id": "sonido",
+        "label": "Un sonido favorito",
+        "value": "El ruido de las tablas cuando empieza una función."
+      },
+      {
+        "id": "libreta",
+        "label": "En su libreta",
+        "value": "Dibuja los sombreros antes de escribir las voces."
+      }
+    ],
+    "questions": [
+      {
+        "id": "rey",
+        "question": "¿Cómo se hace una voz de rey?",
+        "answer": "Pongo una mano en la barriga y digo algo importantísimo. Por ejemplo: ¡que traigan el pan! Si alguien lo trae, funciona.",
+        "shortAnswer": "Pongo una mano en la barriga y digo algo importantísimo. Por ejemplo: ¡que traigan el pan! Si alguien lo trae, funciona."
+      },
+      {
+        "id": "telon",
+        "question": "¿Qué haces si se cae el telón?",
+        "answer": "Saludo. Siempre puede parecer que he salido a saludar. Luego lo recojo antes de que el público me pida otra reverencia.",
+        "shortAnswer": "Saludo. Siempre puede parecer que he salido a saludar. Luego lo recojo antes de que el público me pida otra reverencia."
+      },
+      {
+        "id": "libreta",
+        "question": "¿Qué escribes primero en una obra?",
+        "answer": "Depende. Algunas empiezan por un sombrero. Una vez dibujé uno tan alto que tuve que buscar un personaje que cupiera debajo.",
+        "shortAnswer": "Depende. Algunas empiezan por un sombrero. Una vez dibujé uno tan alto que tuve que buscar un personaje que cupiera debajo."
+      },
+      {
+        "id": "bolsillos",
+        "question": "¿Para qué tienen bolsillos tus tablas?",
+        "answer": "Para que los actores se sujeten. Los de corcho también se distraen y, si miran demasiado el agua, acaban nadando.",
+        "shortAnswer": "Para que los actores se sujeten. Los de corcho también se distraen y, si miran demasiado el agua, acaban nadando."
+      },
+      {
+        "id": "nervios",
+        "question": "¿Te pones nerviosa al estrenar?",
+        "answer": "Muchísimo. Entonces digo una frase con voz de reina. Mi voz pequeña se esconde detrás un ratito y luego sale.",
+        "shortAnswer": "Muchísimo. Entonces digo una frase con voz de reina. Mi voz pequeña se esconde detrás un ratito y luego sale."
+      },
+      {
+        "id": "risa",
+        "question": "¿Te ríes de tus propios chistes?",
+        "answer": "Si son buenos, sí. Y si son malos, pruebo con voz de pato. Alguno mejora una barbaridad.",
+        "shortAnswer": "Si son buenos, sí. Y si son malos, pruebo con voz de pato. Alguno mejora una barbaridad."
+      },
+      {
+        "id": "final",
+        "question": "¿Sabes el final antes de empezar?",
+        "answer": "Casi siempre tengo dos. Los guardo en la libreta y, cuando llega el momento, miro cuál está intentando escaparse.",
+        "shortAnswer": "Casi siempre tengo dos. Los guardo en la libreta y, cuando llega el momento, miro cuál está intentando escaparse."
+      },
+      {
+        "id": "escenario",
+        "question": "¿Tu teatro cabe en cualquier sitio?",
+        "answer": "Tiene tres tablas. Si el sitio es pequeño, lo miro de lado. Si sigue siendo pequeño, hago una función para hormigas.",
+        "shortAnswer": "Tiene tres tablas. Si el sitio es pequeño, lo miro de lado. Si sigue siendo pequeño, hago una función para hormigas."
+      }
+    ]
+  },
+  "lifeAlbum": {
+    "editorialStatus": "propuesta",
+    "birthday": {
+      "day": 12,
+      "month": 5
+    },
+    "favoriteColor": {
+      "name": "Ciruela",
+      "hex": "#76506f"
+    },
+    "stages": [
+      {
+        "id": "infancia",
+        "label": "De pequeña",
+        "age": 2,
+        "illustration": "finalizador:ilustracion:lia-infancia"
+      },
+      {
+        "id": "antes",
+        "label": "Antes",
+        "age": 5,
+        "illustration": "finalizador:ilustracion:lia-antes"
+      },
+      {
+        "id": "actual",
+        "label": "Ahora",
+        "age": 8,
+        "illustration": "finalizador:ilustracion:cara-lia"
+      }
+    ]
+  }
+}

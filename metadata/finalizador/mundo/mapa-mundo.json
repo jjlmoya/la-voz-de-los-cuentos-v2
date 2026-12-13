@@ -9,7 +9,7 @@
   "scope": "finalizador:mundo:principal",
   "publication": "no-publicar",
   "description": "Mapamundi completo de Pendaria con destinos interactivos vinculados a sus cuentos.",
-  "spatialStatus": "Cinco propuestas de ilustración; geografía y posición definitiva pendientes de elección.",
+  "spatialStatus": "Villa a Medias tiene ubicación fijada en el atlas v2: llega al ecuador desde el hemisferio sur. Su anclaje es x=0.334, y=0.5.",
   "points": [
     {
       "place": "finalizador:lugar:villa-a-medias",
@@ -21,6 +21,17 @@
       ],
       "x": 0.334,
       "y": 0.5
+    },
+    {
+      "place": "finalizador:lugar:vega-de-los-tres-hilos",
+      "x": 0.285,
+      "y": 0.665,
+      "discoveredBy": [
+        {
+          "story": "finalizador:cuento:los-pantalones-del-rey",
+          "scene": "01-la-vega"
+        }
+      ]
     }
   ],
   "references": [
@@ -51,6 +62,14 @@
     {
       "relation": "ilustracion",
       "id": "finalizador:ilustracion:pendaria-inacabada-v2"
+    },
+    {
+      "relation": "lugar",
+      "id": "finalizador:lugar:vega-de-los-tres-hilos"
+    },
+    {
+      "relation": "cuento",
+      "id": "finalizador:cuento:los-pantalones-del-rey"
     }
   ],
   "artwork": "finalizador:ilustracion:pendaria-inacabada-v2",

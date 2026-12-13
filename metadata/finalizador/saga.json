@@ -43,13 +43,21 @@
     {
       "relation": "localidad",
       "id": "finalizador:lugar:villa-a-medias"
+    },
+    {
+      "relation": "cuento",
+      "id": "finalizador:cuento:los-pantalones-del-rey"
+    },
+    {
+      "relation": "localidad",
+      "id": "finalizador:lugar:vega-de-los-tres-hilos"
     }
   ],
-  "readerTagline": "Un pueblo donde todo se queda a medias.",
+  "readerTagline": "Un viajero capaz de acabar lo que queda a medias.",
   "presentation": {
     "hero": "finalizador:ilustracion:saga-el-finalizador",
     "world": "finalizador:mundo:principal",
     "invitation": "Hay finales que caben en una mochila. Y otros que empiezan cuando alguien se sienta a escuchar.",
-    "description": "Acompaña a Gregorio por Villa a Medias: un pueblo de herramientas inesperadas, vecinos divertidos y pequeñas grandes aventuras."
+    "description": "Acompaña a Gregorio por Pendaria, desde Villa a Medias hasta la Vega de los Tres Hilos: herramientas inesperadas, vecinos singulares y pequeñas grandes aventuras."
   }
 }

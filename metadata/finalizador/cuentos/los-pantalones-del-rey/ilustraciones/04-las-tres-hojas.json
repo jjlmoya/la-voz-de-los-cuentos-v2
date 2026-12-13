@@ -1,0 +1,55 @@
+{
+  "id": "finalizador:ilustracion:rey-04-las-tres-hojas",
+  "kind": "ilustracion",
+  "title": "04-las-tres-hojas",
+  "status": "aprobado",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/finalizador/cuentos/los-pantalones-del-rey/imagenes/04-las-tres-hojas.webp",
+  "alt": "Lía sigue tres hojas flotantes entre las bocas de los ríos; una rana de ceja corta se asoma junto al tresdedos de ribera.",
+  "promptBrief": "Vista amplia con tres ríos claramente anchos; tres bocas desde misma ribera segura. Planta tresdedos grande descubrible delante, rana oliva ceja corta sobre piedra junto juncos derecha. Referencias de identidad obligatorias para cada personaje presente: Lía conserva peto ciruela sobre camisa marfil, bob negro sencillo con flequillo ladeado y diastema central claramente visible cuando enseña los dientes. Gregorio conserva estatura baja, cuerpo robusto y mediana edad del retrato; pelo castaño con canas únicamente en las sienes y bigote corto. Vera conserva una única trenza cobriza sujeta con hilo marrón. Usa las fichas y los retratos propios para rostro, pelo, cuerpo y vestuario. Las páginas de Nora orientan únicamente el lenguaje gráfico; el reparto y la composición pertenecen a esta escena.",
+  "usedByBlocks": [
+    "hojas-01",
+    "hojas-02",
+    "hojas-03",
+    "hojas-04",
+    "hojas-05",
+    "hojas-06"
+  ],
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "finalizador:cuento:los-pantalones-del-rey"
+    },
+    {
+      "relation": "lugar",
+      "id": "finalizador:lugar:muelle-de-los-tres-hilos"
+    },
+    {
+      "relation": "efecto-visual",
+      "id": "finalizador:ilustracion:rey-efecto-croac"
+    }
+  ],
+  "layers": [
+    {
+      "type": "onomatopoeia",
+      "artwork": "finalizador:ilustracion:rey-efecto-croac",
+      "text": "¡Croac!",
+      "position": {
+        "left": 0.49,
+        "top": 0.85,
+        "width": 0.19
+      },
+      "motion": "illustrated",
+      "delay": 1.3
+    }
+  ]
+}

@@ -1,9 +1,9 @@
+---
+status: aprobado
+version: 2
+---
+
 # Pendaria
-
-**Estado editorial:** aprobado por el autor
-
-**Versión:** 1
-**Escala:** mundo planetario
 
 ## Identidad planetaria
 
@@ -51,6 +51,12 @@ Los habitantes prefieren construir y vivir en la zona coloreada por costumbres y
 
 La distribución del color coincide con el eje norte-sur del planeta.
 
+## Geografía y lugares
+
+Pendaria es el primer mundo de La Voz de los Cuentos. Villa a Medias es la primera localidad que conocemos de este planeta. La villa construida queda entera en el hemisferio sur y llega hasta el ecuador. Al norte habría ido la otra mitad del asentamiento, que quedó sin construir.
+
+En Villa a Medias están la panadería de Inés y la plaza donde Nora ensaya. Son dos escenarios de [La canción de Nora](/cuentos/la-cancion-de-nora/).
+
 ## Tiempo planetario
 
 Una hora de Pendaria dura 50 minutos y un día se compone de 23 horas. El cierre de los días puede quedar pendiente; la frontera entre un ciclo y el siguiente no siempre se completa. Estas duraciones y transiciones forman parte de la física del planeta y de los ritmos de quienes lo habitan.
@@ -67,11 +73,7 @@ La preferencia por vivir en la zona coloreada responde a tradiciones compartidas
 
 La Cosmoteca pertenece a Luna. Su investigación parte de observaciones concretas y las compara entre regiones y escalas para formular principios generales. Las notas recogen evidencia, diferencias y preguntas; una relación entre fenómenos no se declara ley hasta encontrar respaldo suficiente.
 
-### Propuesta de primera investigación: el ecuador del color
-
-En un minijuego, el niño marca el ecuador de Pendaria e intenta colorear la mitad norte. El pigmento aparece mientras dibuja, pero se va apagando hasta desaparecer, aunque vuelva a intentarlo. Luna registra lo ocurrido: el norte no conserva el color. La causa continúa desconocida.
-
-La causa de la pérdida de color permanece desconocida. También está abierta la relación entre el fenómeno cromático, la incompletitud heredada y las leyes geográficas, hidrológicas, atmosféricas y materiales. La investigación puede descubrir principios comunes o concluir que existen causas distintas.
+En [la investigación del color](/cosmoteca/?mundo=pendaria), Luna prueba a colorear la mitad norte. El pigmento aparece y se va apagando hasta desaparecer. La relación entre este fenómeno y las demás expresiones de la incompletitud sigue abierta.
 
 ## Misterios que permanecen abiertos
 
@@ -81,3 +83,11 @@ La causa de la pérdida de color permanece desconocida. También está abierta l
 - Qué determina que un estado intermedio se mantenga estable, continúe o se disperse.
 - Cómo se producen los días cuyo cierre queda pendiente.
 - Cómo se distribuyen las regiones coloreadas respecto a la asimetría norte-sur.
+
+## La Vega de los Tres Hilos
+
+Al suroeste de Villa a Medias, el camino de las huertas sigue el río occidental hasta una vega donde el agua se abre en tres brazos anchos. Los tres recorridos continúan por rumbos distintos. Un embarcadero bajo queda junto a una rama seca que el agua ha dejado atrás.
+
+Las casas de la Vega son de madera sobre pilotes bajos y se unen por galerías. Los tejados se cubren de junco. En las orillas crecen tresdedos de ribera, plantas de hojas flotantes con tres lóbulos, uno más corto. Entre esas hojas se puede observar la rana de la ceja corta, con una raya crema que termina a mitad del ojo.
+
+Aquí vive Lía y prepara una función que lleva tiempo esperando sus últimas costuras. Gregorio llega durante el viaje y termina el trabajo material que permite estrenar el teatro. La historia se cuenta en [Los pantalones del rey](/cuentos/los-pantalones-del-rey/).

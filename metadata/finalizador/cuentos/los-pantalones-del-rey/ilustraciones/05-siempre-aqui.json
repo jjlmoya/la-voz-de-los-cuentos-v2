@@ -1,0 +1,34 @@
+{
+  "id": "finalizador:ilustracion:rey-05-siempre-aqui",
+  "kind": "ilustracion",
+  "title": "05-siempre-aqui",
+  "status": "aprobado",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/finalizador/cuentos/los-pantalones-del-rey/imagenes/05-siempre-aqui.webp",
+  "alt": "La mano de Lía se detiene justo antes de la última puntada.",
+  "promptBrief": "La mano de Lía se detiene justo antes de la última puntada. Closeup of Lía alone black bob, plum dungarees ivory blouse, concentrating lips closed, her hand paused over loose final loop of red thread on a little red fabric pocket at wooden sewing table, tiny cork king watching her. No braid.",
+  "usedByBlocks": [
+    "05-el-ultimo-nudo-01",
+    "05-el-ultimo-nudo-02",
+    "05-el-ultimo-nudo-03"
+  ],
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "finalizador:cuento:los-pantalones-del-rey"
+    },
+    {
+      "relation": "lugar",
+      "id": "finalizador:lugar:muelle-de-los-tres-hilos"
+    }
+  ]
+}

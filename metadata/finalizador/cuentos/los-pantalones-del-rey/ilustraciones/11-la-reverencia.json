@@ -1,0 +1,50 @@
+{
+  "id": "finalizador:ilustracion:rey-11-la-reverencia",
+  "kind": "ilustracion",
+  "title": "11-la-reverencia",
+  "status": "aprobado",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/finalizador/cuentos/los-pantalones-del-rey/imagenes/11-la-reverencia.webp",
+  "alt": "Los primos se ríen con sus títeres junto a Lía y Gregorio.",
+  "promptBrief": "Lía junto tres tablillas terminadas secándose muelle, Gregorio; familia saliendo con carro, títeres reverencia y pantalones caen intencionado chiste. Referencias de identidad obligatorias para cada personaje presente: Lía conserva peto ciruela sobre camisa marfil, bob negro sencillo con flequillo ladeado y diastema central claramente visible cuando enseña los dientes. Gregorio conserva estatura baja, cuerpo robusto y mediana edad del retrato; pelo castaño con canas únicamente en las sienes y bigote corto. Vera conserva una única trenza cobriza sujeta con hilo marrón. Usa las fichas y los retratos propios para rostro, pelo, cuerpo y vestuario. Las páginas de Nora orientan únicamente el lenguaje gráfico; el reparto y la composición pertenecen a esta escena.",
+  "usedByBlocks": [
+    "11-la-reverencia-04",
+    "11-la-reverencia-05",
+    "11-la-reverencia-06",
+    "11-la-reverencia-07",
+    "11-la-reverencia-08"
+  ],
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "finalizador:cuento:los-pantalones-del-rey"
+    },
+    {
+      "relation": "lugar",
+      "id": "finalizador:lugar:muelle-de-los-tres-hilos"
+    }
+  ],
+  "layers": [
+    {
+      "type": "laugh",
+      "character": "finalizador:personaje:gregorio",
+      "position": {
+        "left": 0.493,
+        "top": 0.235,
+        "width": 0.15
+      },
+      "repeats": 3,
+      "deviation": 2,
+      "delay": 1.6
+    }
+  ]
+}

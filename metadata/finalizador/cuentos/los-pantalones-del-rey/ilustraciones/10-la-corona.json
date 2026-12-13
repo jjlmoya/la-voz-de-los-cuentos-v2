@@ -1,0 +1,38 @@
+{
+  "id": "finalizador:ilustracion:rey-10-la-corona",
+  "kind": "ilustracion",
+  "title": "10-la-corona",
+  "status": "aprobado",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/finalizador/cuentos/los-pantalones-del-rey/imagenes/10-la-corona.webp",
+  "alt": "El rey le ofrece la corona al ladrón.",
+  "promptBrief": "El rey le ofrece la corona al ladrón. Closeup of two little cork puppets on sunny riverbank with sparkling water behind. Bareheaded moustached cork king in dotted white underpants offers tiny golden crown to the masked cork thief wearing trousers on head. King holds crown out in little rope hand. No theater curtains.",
+  "usedByBlocks": [
+    "10-la-funcion-07",
+    "10-la-funcion-08",
+    "10-la-funcion-09",
+    "10-la-funcion-10",
+    "10-la-funcion-11",
+    "10-la-funcion-12",
+    "10-la-funcion-13"
+  ],
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "finalizador:cuento:los-pantalones-del-rey"
+    },
+    {
+      "relation": "lugar",
+      "id": "finalizador:lugar:muelle-de-los-tres-hilos"
+    }
+  ]
+}

@@ -4,6 +4,7 @@ import { catalog } from '../../lib/catalog';
 import CharacterNotebook from '../../components/CharacterNotebook.astro';
 import CharacterLifeAlbum from '../../components/CharacterLifeAlbum.astro';
 import CharacterAppearances from '../../components/CharacterAppearances.astro';
+import CharacterFamilyTree from '../../components/CharacterFamilyTree.astro';
 
 export function getStaticPaths() {
   return catalog.entities.filter(entity => entity.kind === 'personaje').map(character => ({ params: { slug: character.slug }, props: { character } }));
@@ -15,6 +16,7 @@ const stories = catalog.stories.filter(story => story.cast.includes(character.id
 <SiteLayout title={character.title} description={character.readerDescription}>
   <header class="character-album-heading" id="ficha"><a class="sheet-saga" href={`/sagas/${saga.slug}/`}>{saga.title}</a><p class="eyebrow">{character.tagline}</p><h1 id="character-name">{character.title}</h1><p>{character.readerDescription}</p></header>
   <CharacterLifeAlbum character={character}/>
+  <CharacterFamilyTree character={character}/>
   <CharacterNotebook character={character}/>
   <CharacterAppearances stories={stories}/>
 </SiteLayout>

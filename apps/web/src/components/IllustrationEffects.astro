@@ -8,7 +8,7 @@ const laughSyllables = layer => { const profile = catalog.get(layer.character).l
 <div class="illustration-layers" aria-hidden="true">
 {layers.map((layer, layerIndex) => {
 const rippleId = `sound-ripple-${sceneId}-${layerIndex}`;
-return <div class="illustration-layer" data-layer={layer.type}>
+return <div class="illustration-layer" data-layer={layer.type} data-cued={layer.delay != null ? "" : undefined} style={layer.delay != null ? `--cue-delay:${layer.delay}s` : undefined}>
 {layer.type === 'music' && <div class:list={['music-magic', `music-magic--${layer.style}`]} style={`--music-bpm:${layer.bpm ?? 0};--music-focus-x:${layer.position.left*100}%;--music-focus-y:${layer.position.top*100}%;`} data-zoom={layer.bpm >= 60 ? 'pulse' : undefined}>
   <svg viewBox="0 0 1000 1250" preserveAspectRatio="none"><path class="music-aura" d={musicPath(layer)}/><path class="music-ribbon" d={musicPath(layer)}/>
     {Array.from({length: 7}, (_, i) => <g class="music-flight" style={`offset-path:path('${musicPath(layer)}');--flight-delay:${i * -.83}s;--note-color:${['#fff2a3','#8ff5e3','#ffc7df'][i % 3]};`}><g class="music-note-shape"><ellipse cx="-10" cy="4" rx="12" ry="8"/><path d="M0 2 V-43 Q27 -35 15 -13 Q23 -31 0 -33"/></g></g>)}
@@ -21,7 +21,7 @@ return <div class="illustration-layer" data-layer={layer.type}>
     <div class="sound-distortion" style={`--sound-x:${layer.origin.left*100}%;--sound-y:${layer.origin.top*100}%;--sound-filter:url(#${rippleId}-filter);`}><img src={image} alt="" /></div>
     <div class="sound-origin" style={`left:${layer.origin.left*100}%;top:${layer.origin.top*100}%;`}>{Array.from({ length: 3 }, (_, index) => <span class="sound-origin-wave" style={`--sound-delay:${.2 + index * .24}s;`} />)}</div>
   </>}
-  {Array.from({ length: layer.repeats ?? 1 }, (_, index) => <div class:list={['sound-burst', `sound-burst--${layer.motion ?? 'playful'}`, { 'sound-burst--illustrated': layer.artwork }]} style={`left:${(layer.position.left + (layer.repeatDirection === 'same' ? 0 : index * (layer.position.width + (layer.spacing ?? 0)))) * 100}%;top:${(layer.position.top - (layer.repeatDirection === 'same' ? 0 : index * (layer.rise ?? 0))) * 100}%;width:${layer.position.width * 100}%;--sound-delay:${index * (layer.rhythm ?? .7)}s;--sound-loop:${layer.loop ?? 3.2}s;`}>
+  {Array.from({ length: layer.repeats ?? 1 }, (_, index) => <div class:list={['sound-burst', `sound-burst--${layer.motion ?? 'playful'}`, { 'sound-burst--illustrated': layer.artwork && layer.motion !== 'illustrated' }]} style={`left:${(layer.position.left + (layer.repeatDirection === 'same' ? 0 : index * (layer.position.width + (layer.spacing ?? 0)))) * 100}%;top:${(layer.position.top - (layer.repeatDirection === 'same' ? 0 : index * (layer.rise ?? 0))) * 100}%;width:${layer.position.width * 100}%;--sound-delay:${index * (layer.rhythm ?? .7)}s;--sound-loop:${layer.loop ?? 3.2}s;`}>
     {layer.artwork ? <Image src={illustrationImage(layer.artwork)} alt="" class="sound-burst-art" /> : [...layer.text].map((letter, letterIndex) => <span class="comic-letter" style={`--letter-index:${letterIndex};--letter-delay:${letterIndex * .13}s;`}>{letter}</span>)}
   </div>)}
 </>}

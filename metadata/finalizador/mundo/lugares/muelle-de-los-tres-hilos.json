@@ -1,0 +1,33 @@
+{
+  "id": "finalizador:lugar:muelle-de-los-tres-hilos",
+  "kind": "lugar",
+  "title": "El embarcadero de la Vega",
+  "status": "aprobado",
+  "version": 1,
+  "language": "es-ES",
+  "slug": "muelle-de-los-tres-hilos",
+  "world": "finalizador:mundo:principal",
+  "parent": "finalizador:lugar:vega-de-los-tres-hilos",
+  "locationType": "escenario",
+  "description": "Embarcadero bajo de tablas anchas junto a una rama seca del gran río. Al fondo se abren tres brazos anchos y las galerías de madera de la Vega.",
+  "readerDescription": "Entre sus tablas puede asomar una corona bordada.",
+  "rules": [
+    "Conservar tres brazos de río anchos, un embarcadero bajo y el carro turquesa en la ribera.",
+    "La trenza se recoge en la rendija del embarcadero antes de su entrega.",
+    "Los muelles y las galerías comparten madera cálida y soportes bajos, con tejados de junco en las casas de fondo."
+  ],
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "mundo",
+      "id": "finalizador:mundo:principal"
+    },
+    {
+      "relation": "lugar-padre",
+      "id": "finalizador:lugar:vega-de-los-tres-hilos"
+    }
+  ]
+}

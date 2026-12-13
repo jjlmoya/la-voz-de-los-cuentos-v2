@@ -1,0 +1,50 @@
+{
+  "id": "finalizador:lugar:vega-de-los-tres-hilos",
+  "kind": "lugar",
+  "title": "Vega de los Tres Hilos",
+  "status": "aprobado",
+  "version": 1,
+  "language": "es-ES",
+  "slug": "vega-de-los-tres-hilos",
+  "world": "finalizador:mundo:principal",
+  "parent": null,
+  "locationType": "territorio",
+  "description": "Una vega del suroeste de Pendaria donde tres brazos anchos de río reparten el agua entre juncales y embarcaderos. Sus casas de madera descansan sobre pilotes bajos y se comunican mediante galerías, bajo tejados de junco.",
+  "readerDescription": "Tres ríos, un teatrillo por terminar y una función que está a punto de empezar.",
+  "rules": [
+    "La Vega queda al suroeste de Villa a Medias, en el hemisferio sur.",
+    "Los tres brazos del río tienen cauces anchos y navegables.",
+    "El agua se reparte entre los brazos y sigue circulando.",
+    "La incompletitud de los trabajos cotidianos se conserva hasta que Gregorio los termina.",
+    "Las construcciones mantienen madera, pilotes bajos, galerías abiertas y tejados de junco.",
+    "El embarcadero está en una rama abandonada por el agua, junto al punto donde divergen los tres ríos.",
+    "Las acciones de los niños y los flotadores ocurren en recodos cercanos a tierra, con cordeles que permiten recuperar los títeres."
+  ],
+  "geography": {
+    "atlasPosition": {
+      "x": 0.285,
+      "y": 0.665
+    },
+    "relativeToVilla": "Aguas abajo hacia el suroeste, siguiendo el río occidental hasta su vega."
+  },
+  "mapIcon": "finalizador:ilustracion:mapa-vega-tres-hilos",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "mundo",
+      "id": "finalizador:mundo:principal"
+    },
+    {
+      "relation": "ilustracion-mapa",
+      "id": "finalizador:ilustracion:mapa-vega-tres-hilos"
+    }
+  ],
+  "about": [
+    "El camino de la ribera llega desde las huertas al suroeste de Villa a Medias. Aquí un gran río se reparte en tres brazos anchos que toman rumbos diferentes.",
+    "Las casas son de madera, con galerías abiertas y pilotes bajos para acompañar las crecidas. Los tejados se cubren con junco de la ribera.",
+    "Entre tablones, retales y cordeles por rematar, Lía prepara su teatro mientras Damián ata los últimos bultos del carro."
+  ]
+}

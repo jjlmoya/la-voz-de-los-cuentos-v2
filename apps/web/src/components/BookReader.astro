@@ -39,10 +39,10 @@ const endings = new Set(adventure ? adventure.routes.map(route => route.ending) 
         const requests = adventure?.items.filter(item => item.giveOn === spread.id) ?? [];
         return <article class="book-spread" data-spread={index} data-spread-id={spread.id} data-story-route={spread.route} data-active={index === 0 ? '' : undefined} aria-label={`Páginas ${index * 2 + 1} y ${index * 2 + 2}`}>
           <figure class="book-picture" data-motion={sound?.sceneMotion} data-motion-pattern={sound?.sceneMotionPattern} style={`--art-ratio:${art.image.width} / ${art.image.height};--scene-motion-scale:${sound?.sceneMotionZoom ?? 1.003};--scene-motion-duration:${sound?.sceneMotionDuration ?? 3.6}s;${sound?.sceneFocus || sound?.origin ? `--sound-origin-x:${(sound.sceneFocus ?? sound.origin).left * 100}%;--sound-origin-y:${(sound.sceneFocus ?? sound.origin).top * 100}%;` : ''}`}>
-            <div class="illustration-scene" data-laugh={laughter ? '' : undefined} style={laughter ? `--laugh-focus-x:${laughter.position.left * 100}%;--laugh-focus-y:${laughter.position.top * 100}%;` : undefined}>
+            <div class="illustration-scene" data-laugh={laughter && laughter.delay == null ? '' : undefined} style={laughter ? `--laugh-focus-x:${laughter.position.left * 100}%;--laugh-focus-y:${laughter.position.top * 100}%;` : undefined}>
             <div class="illustration-zoom" data-zoom={music?.camera ? 'pulse' : undefined} data-music-source-x={music?.camera ? music.position.left : undefined} data-music-source-y={music?.camera ? music.position.top : undefined} style={music?.camera ? `--music-zoom:${music.camera.zoom};--music-camera-duration:${music.camera.duration}s;--music-focus-x:${music.position.left * 100}%;--music-focus-y:${music.position.top * 100}%;` : undefined}>
             <div class:list={['illustration-artwork', { 'illustration-artwork--search': targets || objects.length || requests.length }]}>
-              <Image src={art.image} alt={art.entity.alt} widths={[480, 720, 1024]} sizes="(max-width: 850px) 100vw, (max-width: 1100px) 45vw, 470px" format="webp" quality={85} loading={index === 0 ? 'eager' : 'lazy'} fetchpriority={index === 0 ? 'high' : undefined} />
+              <Image src={art.image} alt={art.entity.alt} widths={[480, 720, 1024]} sizes="(max-width: 940px) min(100vw, 660px), min(50vw, 577px)" format="webp" quality={85} loading={index === 0 ? 'eager' : 'lazy'} fetchpriority={index === 0 ? 'high' : undefined} />
               {targets && <SpeciesDiscovery targets={targets} aspectRatio={art.image.width / art.image.height} />}
               {(objects.length > 0 || requests.length > 0) && <StoryObjects objects={objects} requests={requests} aspectRatio={art.image.width / art.image.height} />}
             </div>
@@ -55,7 +55,7 @@ const endings = new Set(adventure ? adventure.routes.map(route => route.ending) 
           </figure>
           <div class="book-copy story-prose"><div class="page-text">
             {spread.blocks.map((block, blockIndex) => <p id={block.id} class:list={['story-line', { dialogue: block.kind === 'dialogue', 'drop-cap': index === 0 && blockIndex === 0, 'sound-word': /^(¡[A-Z]|Clin,)/.test(block.text) }]}>{block.text}</p>)}
-            {requests.length > 0 && <noscript><p class="story-line">Gregorio volvió al banco de la panadería, encontró el arco y se lo llevó a Nora.</p></noscript>}
+            {requests.length > 0 && adventure?.fallbackText && <noscript><p class="story-line">{adventure.fallbackText}</p></noscript>}
             {endings.has(spread.id) && <div class="printed-end"><span aria-hidden="true">✦</span><p>Fin</p></div>}
           </div><span class="printed-page-number printed-page-number--text" aria-label={`Página ${index * 2 + 2}`}>{index * 2 + 2}</span></div>
         </article>;

@@ -1,11 +1,11 @@
+---
+status: borrador
+version: 1
+---
+
 # Lore de <nombre del mundo>
 
-**Estado editorial:** borrador / aprobado
-
-**Versión:** 1
-**Revisado por:**
-
-> Define el mundo a escala planetaria. No uses esta ficha para narrar un cuento ni para describir una sola localidad. Completa cada apartado o indica explícitamente que es una decisión abierta.
+<!-- Fuente editorial. Registra hechos confirmados, alcance, motivos que ayuden a mantener la coherencia y preguntas abiertas. -->
 
 ## Identidad planetaria
 
@@ -61,19 +61,6 @@ Para cada ley, definir:
 - Relaciones entre leyes que aún no están demostradas:
 - Preguntas que podrán guiar investigaciones futuras:
 
-## Dirección visual del mundo
+## Cuentos y lugares
 
-- Silueta y lectura visual del planeta:
-- Contrastes entre regiones:
-- Formas, materiales y patrones recurrentes:
-- Elementos visuales que deben evitarse:
-
-## Canon y decisiones pendientes
-
-### Aprobado
-
--
-
-### Pendiente de decisión
-
--
+- Localidades conocidas, su relación con el mundo y enlaces a los cuentos que las recorren:

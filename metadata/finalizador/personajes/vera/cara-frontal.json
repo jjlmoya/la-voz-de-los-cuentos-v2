@@ -1,0 +1,25 @@
+{
+  "id": "finalizador:ilustracion:cara-vera",
+  "kind": "ilustracion",
+  "title": "Cara frontal de Vera, mirando al lector.",
+  "status": "aprobado",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/finalizador/personajes/vera/imagenes/cara-frontal.webp",
+  "alt": "Cara frontal de Vera, mirando al lector.",
+  "promptBrief": "Nueve años, piel clara y proporciones infantiles naturales. Pelo cobrizo en una sola trenza larga, sujeta con un hilo marrón. Rebeca verde azulado sobre camisa crema. Falda de cuadros teja y zapatos azules. Cabeza completa, frontal y mirando al lector, sin cuello ni cuerpo, sobre fondo transparente.",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "personaje",
+      "id": "finalizador:personaje:vera"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    }
+  ]
+}

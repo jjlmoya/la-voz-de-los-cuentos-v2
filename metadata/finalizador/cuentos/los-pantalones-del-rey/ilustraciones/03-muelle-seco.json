@@ -1,0 +1,35 @@
+{
+  "id": "finalizador:ilustracion:rey-03-muelle-seco",
+  "kind": "ilustracion",
+  "title": "03-muelle-seco",
+  "status": "aprobado",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/finalizador/cuentos/los-pantalones-del-rey/imagenes/03-muelle-seco.webp",
+  "alt": "En las tablas del muelle, junto a Nico, queda una rendija donde se puede encontrar la Trenza del Rey.",
+  "promptBrief": "Encuadre tabla muelle con rendija x .53 y .7 libre para objeto externo; Nico junto sin pisarla. Balsa en arena, grandes ríos fondo. Referencias de identidad obligatorias para cada personaje presente: Lía conserva peto ciruela sobre camisa marfil, bob negro sencillo con flequillo ladeado y diastema central claramente visible cuando enseña los dientes. Gregorio conserva estatura baja, cuerpo robusto y mediana edad del retrato; pelo castaño con canas únicamente en las sienes y bigote corto. Vera conserva una única trenza cobriza sujeta con hilo marrón. Usa las fichas y los retratos propios para rostro, pelo, cuerpo y vestuario. Las páginas de Nora orientan únicamente el lenguaje gráfico; el reparto y la composición pertenecen a esta escena.",
+  "usedByBlocks": [
+    "03-muelle-seco-04",
+    "03-muelle-seco-05",
+    "03-muelle-seco-06",
+    "03-muelle-seco-07"
+  ],
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "finalizador:cuento:los-pantalones-del-rey"
+    },
+    {
+      "relation": "lugar",
+      "id": "finalizador:lugar:muelle-de-los-tres-hilos"
+    }
+  ]
+}

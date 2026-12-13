@@ -1,0 +1,25 @@
+{
+  "id": "finalizador:ilustracion:rey-efecto-croac",
+  "kind": "ilustracion",
+  "title": "¡Croac!",
+  "status": "aprobado",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/finalizador/cuentos/los-pantalones-del-rey/imagenes/efectos/croac.webp",
+  "alt": "La voz de la rana en letras verdes con gotas de agua.",
+  "promptBrief": "La voz de la rana en letras verdes con gotas de agua. Recorte pintado sobre fondo transparente.",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "finalizador:cuento:los-pantalones-del-rey"
+    }
+  ]
+}

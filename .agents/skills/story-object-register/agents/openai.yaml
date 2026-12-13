@@ -1,0 +1,4 @@
+interface:
+  display_name: "Registro de objetos de cuento"
+  short_description: "Consulta objetos pendientes y sus usos"
+  default_prompt: "Usa $story-object-register para mostrar los objetos de cuento que todavía no tienen un uso."

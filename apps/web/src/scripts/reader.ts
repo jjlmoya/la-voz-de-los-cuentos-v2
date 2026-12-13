@@ -113,7 +113,7 @@ async function showSpread(index: number, persist = true) {
   if (persist && target === current) return;
   const animate = persist && target !== previous && !matchMedia('(prefers-reduced-motion: reduce)').matches;
   const forward = target > previous;
-  const mobile = matchMedia('(max-width: 850px)').matches;
+  const mobile = matchMedia('(max-width: 940px)').matches;
   let leaf: HTMLElement | null = null;
   let stationary: HTMLElement | null = null;
   if (animate && !mobile) {

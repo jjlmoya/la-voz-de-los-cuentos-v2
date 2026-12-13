@@ -1,0 +1,181 @@
+{
+  "id": "finalizador:personaje:nico",
+  "kind": "personaje",
+  "title": "Nico",
+  "status": "aprobado",
+  "version": 1,
+  "language": "es-ES",
+  "slug": "nico",
+  "role": "personaje-del-cuento",
+  "description": "Tiene cinco años y le divierte aparecer por donde nadie lo espera. Puede esperar en silencio hasta que llega su gran frase.",
+  "readerDescription": "Tiene cinco años y le divierte aparecer por donde nadie lo espera. Puede esperar en silencio hasta que llega su gran frase.",
+  "tagline": "El cazador de remates",
+  "appearance": {
+    "build": "Cinco años, pequeño, de piel oscura y proporciones infantiles naturales.",
+    "hair": "Un mechón de rizos negros apretados.",
+    "clothes": [
+      "Peto verde hoja.",
+      "Camiseta amarillo pálido y botas pequeñas.",
+      "Calcetines de dos colores distintos."
+    ]
+  },
+  "voice": {
+    "direction": "Impaciente y alegre, conserva la pronunciación clara."
+  },
+  "portrait": "finalizador:ilustracion:personaje-nico",
+  "facePortrait": "finalizador:ilustracion:cara-nico",
+  "laughter": {
+    "repeat": "ja",
+    "defaultRepeats": 3
+  },
+  "about": [
+    "Tiene cinco años y quiere ver lo que hay detrás de cada cortina. Le gusta hacer preguntas en voz alta, incluso durante una función.",
+    "A veces se pone un calcetín de cada color. Así puede elegir dos favoritos el mismo día."
+  ],
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
+      "relation": "retrato",
+      "id": "finalizador:ilustracion:personaje-nico"
+    },
+    {
+      "relation": "cara",
+      "id": "finalizador:ilustracion:cara-nico"
+    },
+    {
+      "relation": "lugar",
+      "id": "finalizador:lugar:vega-de-los-tres-hilos"
+    },
+    {
+      "relation": "etapa-vida",
+      "id": "finalizador:ilustracion:nico-infancia"
+    },
+    {
+      "relation": "etapa-vida",
+      "id": "finalizador:ilustracion:nico-antes"
+    }
+  ],
+  "notebook": {
+    "editorialStatus": "propuesta",
+    "facts": [
+      {
+        "id": "edad",
+        "label": "Mi edad",
+        "value": "Cinco años."
+      },
+      {
+        "id": "calcetines",
+        "label": "Sus calcetines",
+        "value": "Le gusta llevar dos colores distintos."
+      },
+      {
+        "id": "teatro",
+        "label": "Su papel favorito",
+        "value": "El ladrón que se pone un pantalón por sombrero."
+      },
+      {
+        "id": "merienda",
+        "label": "Para merendar",
+        "value": "Pan tierno y gajos de mandarina."
+      },
+      {
+        "id": "mirada",
+        "label": "En qué se fija",
+        "value": "En lo que se mueve entre las plantas."
+      },
+      {
+        "id": "gesto",
+        "label": "Cuando tiene una idea",
+        "value": "Levanta la mano antes de decirla, casi siempre."
+      }
+    ],
+    "questions": [
+      {
+        "id": "calcetines",
+        "question": "¿Por qué llevas calcetines distintos?",
+        "answer": "Porque los dos querían salir. Si dejo uno en casa, luego me acuerdo de él todo el camino.",
+        "shortAnswer": "Porque los dos querían salir. Si dejo uno en casa, luego me acuerdo de él todo el camino."
+      },
+      {
+        "id": "ladron",
+        "question": "¿Te gusta hacer de ladrón?",
+        "answer": "Sí, porque puedo esconderme detrás de una cortina y salir cuando todo el mundo está mirando a otra parte.",
+        "shortAnswer": "Sí, porque puedo esconderme detrás de una cortina y salir cuando todo el mundo está mirando a otra parte."
+      },
+      {
+        "id": "sombrero",
+        "question": "¿Un pantalón sirve de sombrero?",
+        "answer": "Sirve si dejas un agujero para la nariz. Si no, el sombrero está muy oscuro por dentro.",
+        "shortAnswer": "Sirve si dejas un agujero para la nariz. Si no, el sombrero está muy oscuro por dentro."
+      },
+      {
+        "id": "hoja",
+        "question": "¿Por qué miras las hojas en el agua?",
+        "answer": "Porque van a algún sitio y no me lo han contado. Las sigo desde la orilla para descubrirlo.",
+        "shortAnswer": "Porque van a algún sitio y no me lo han contado. Las sigo desde la orilla para descubrirlo."
+      },
+      {
+        "id": "esperar",
+        "question": "¿Sabes esperar tu turno?",
+        "answer": "Estoy aprendiendo. A veces mi frase llega antes que mi turno y tengo que guardarla otra vez.",
+        "shortAnswer": "Estoy aprendiendo. A veces mi frase llega antes que mi turno y tengo que guardarla otra vez."
+      },
+      {
+        "id": "bolsillo",
+        "question": "¿Qué llevas en el bolsillo?",
+        "answer": "Una cosa pequeña que encontré. Hoy es una piedra. Ayer también. Creo que se ha quedado a vivir.",
+        "shortAnswer": "Una cosa pequeña que encontré. Hoy es una piedra. Ayer también. Creo que se ha quedado a vivir."
+      },
+      {
+        "id": "risa",
+        "question": "¿Qué te hace reír mucho?",
+        "answer": "Los sombreros que se caen, los ruidos de barriga y alguien que intenta decir una frase seria mientras se ríe.",
+        "shortAnswer": "Los sombreros que se caen, los ruidos de barriga y alguien que intenta decir una frase seria mientras se ríe."
+      },
+      {
+        "id": "saludo",
+        "question": "¿Cómo saludas al terminar una función?",
+        "answer": "Me inclino hasta ver mis botas. Luego vuelvo a subir para comprobar si todavía están aplaudiendo.",
+        "shortAnswer": "Me inclino hasta ver mis botas. Luego vuelvo a subir para comprobar si todavía están aplaudiendo."
+      }
+    ]
+  },
+  "lifeAlbum": {
+    "editorialStatus": "propuesta",
+    "birthday": {
+      "day": 16,
+      "month": 4
+    },
+    "favoriteColor": {
+      "name": "Amarillo miel",
+      "hex": "#e9aa26"
+    },
+    "stages": [
+      {
+        "id": "infancia",
+        "label": "De pequeño",
+        "age": 1,
+        "illustration": "finalizador:ilustracion:nico-infancia"
+      },
+      {
+        "id": "antes",
+        "label": "Antes",
+        "age": 3,
+        "illustration": "finalizador:ilustracion:nico-antes"
+      },
+      {
+        "id": "actual",
+        "label": "Ahora",
+        "age": 5,
+        "illustration": "finalizador:ilustracion:cara-nico"
+      }
+    ]
+  }
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Crear un cuento"
+  short_description: "Desarrolla cuentos con el equipo editorial"
+  default_prompt: "Usa $create-story y su equipo de especialistas para desarrollar un cuento de La Voz de los Cuentos."

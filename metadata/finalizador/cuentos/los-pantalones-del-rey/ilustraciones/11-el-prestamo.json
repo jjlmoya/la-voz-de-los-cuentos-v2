@@ -1,0 +1,34 @@
+{
+  "id": "finalizador:ilustracion:rey-11-el-prestamo",
+  "kind": "ilustracion",
+  "title": "11-el-prestamo",
+  "status": "aprobado",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/finalizador/cuentos/los-pantalones-del-rey/imagenes/11-el-prestamo.webp",
+  "alt": "Las tres tablillas y los títeres descansan en el muelle después de la función.",
+  "promptBrief": "Las tres tablillas y los títeres descansan en el muelle después de la función. Ilustración vertical a sangre en la Vega de los Tres Hilos.",
+  "usedByBlocks": [
+    "11-la-reverencia-01",
+    "11-la-reverencia-02",
+    "11-la-reverencia-03"
+  ],
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "finalizador:cuento:los-pantalones-del-rey"
+    },
+    {
+      "relation": "lugar",
+      "id": "finalizador:lugar:muelle-de-los-tres-hilos"
+    }
+  ]
+}

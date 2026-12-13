@@ -1,0 +1,25 @@
+{
+  "id": "finalizador:ilustracion:personaje-lia",
+  "kind": "ilustracion",
+  "title": "Retrato individual de Lía.",
+  "status": "aprobado",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/finalizador/personajes/lia/imagenes/retrato.webp",
+  "alt": "Retrato individual de Lía.",
+  "promptBrief": "Ocho años, proporciones infantiles naturales. Su rasgo distintivo es un diastema central visible entre los dos incisivos superiores cuando enseña los dientes. Pelo negro corto en bob sencillo, con flequillo ladeado. Peto ciruela sobre camisa marfil de mangas remangadas. Botas de cuero marrón con calcetines claros. Conservar el diastema central en cada sonrisa con dientes visibles. Su identidad se apoya en ese detalle, el bob negro y la ropa ciruela y marfil.",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "personaje",
+      "id": "finalizador:personaje:lia"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "finalizador:ilustracion:damian-antes",
+  "kind": "ilustracion",
+  "title": "Damián · antes",
+  "status": "aprobado",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/finalizador/personajes/damian/imagenes/antes.webp",
+  "alt": "Damián a los 19 años, con coleta baja y una sonrisa de medio lado.",
+  "promptBrief": "Damián a los 19 años, con coleta baja y una sonrisa de medio lado. Sin gorra ni bigote. Fondo transparente.",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "personaje",
+      "id": "finalizador:personaje:damian"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
+      "relation": "referencia-visual",
+      "id": "finalizador:ilustracion:personaje-damian"
+    }
+  ]
+}

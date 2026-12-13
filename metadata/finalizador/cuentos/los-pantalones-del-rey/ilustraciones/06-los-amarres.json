@@ -1,0 +1,35 @@
+{
+  "id": "finalizador:ilustracion:rey-06-los-amarres",
+  "kind": "ilustracion",
+  "title": "06-los-amarres",
+  "status": "aprobado",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/finalizador/cuentos/los-pantalones-del-rey/imagenes/06-los-amarres.webp",
+  "alt": "Con la Trenza del Rey recuperada, Gregorio termina las asas y los bolsillos del teatro.",
+  "promptBrief": "Gregorio cose presillas y asa, Lía sostiene trenza roja con corona, teatro entero intacto. Los otros tres niños distintos ayudan. Referencias de identidad obligatorias para cada personaje presente: Lía conserva peto ciruela sobre camisa marfil, bob negro sencillo con flequillo ladeado y diastema central claramente visible cuando enseña los dientes. Gregorio conserva estatura baja, cuerpo robusto y mediana edad del retrato; pelo castaño con canas únicamente en las sienes y bigote corto. Vera conserva una única trenza cobriza sujeta con hilo marrón. Usa las fichas y los retratos propios para rostro, pelo, cuerpo y vestuario. Las páginas de Nora orientan únicamente el lenguaje gráfico; el reparto y la composición pertenecen a esta escena.",
+  "usedByBlocks": [
+    "06-los-amarres-01",
+    "06-los-amarres-02",
+    "06-los-amarres-03",
+    "06-los-amarres-04"
+  ],
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "finalizador:cuento:los-pantalones-del-rey"
+    },
+    {
+      "relation": "lugar",
+      "id": "finalizador:lugar:muelle-de-los-tres-hilos"
+    }
+  ]
+}

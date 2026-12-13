@@ -1,0 +1,29 @@
+{
+  "id": "finalizador:ilustracion:simon-antes",
+  "kind": "ilustracion",
+  "title": "Simón · antes",
+  "status": "aprobado",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/finalizador/personajes/simon/imagenes/antes.webp",
+  "alt": "Simón a los 7 años.",
+  "promptBrief": "Etapa individual de Simón a los 7 años. Conservar su identidad y ajustar edad, proporciones, pelo y accesorios de forma verosímil según la referencia actual. Fondo transparente.",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "personaje",
+      "id": "finalizador:personaje:simon"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
+      "relation": "referencia-visual",
+      "id": "finalizador:ilustracion:personaje-simon"
+    }
+  ]
+}

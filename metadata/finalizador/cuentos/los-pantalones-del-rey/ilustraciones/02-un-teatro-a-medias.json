@@ -1,0 +1,34 @@
+{
+  "id": "finalizador:ilustracion:rey-02-un-teatro-a-medias",
+  "kind": "ilustracion",
+  "title": "02-un-teatro-a-medias",
+  "status": "aprobado",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/finalizador/cuentos/los-pantalones-del-rey/imagenes/02-un-teatro-a-medias.webp",
+  "alt": "Lía enseña a Gregorio los bolsillos a medio coser de su teatro mientras Damián carga un carro manual.",
+  "promptBrief": "Seis personajes claramente distintos; balsa de tres tablillas en suelo con bolsillos abiertos y cuerdas sin terminar. Damián delgado bigote gorra azul, Simón rizado rojo, Vera trenza cobre chaqueta verde azul, Nico oscuro peto verde. Referencias de identidad obligatorias para cada personaje presente: Lía conserva peto ciruela sobre camisa marfil, bob negro sencillo con flequillo ladeado y diastema central claramente visible cuando enseña los dientes. Gregorio conserva estatura baja, cuerpo robusto y mediana edad del retrato; pelo castaño con canas únicamente en las sienes y bigote corto. Vera conserva una única trenza cobriza sujeta con hilo marrón. Usa las fichas y los retratos propios para rostro, pelo, cuerpo y vestuario. Las páginas de Nora orientan únicamente el lenguaje gráfico; el reparto y la composición pertenecen a esta escena.",
+  "usedByBlocks": [
+    "02-un-teatro-a-medias-05",
+    "02-un-teatro-a-medias-06",
+    "02-un-teatro-a-medias-07"
+  ],
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "finalizador:cuento:los-pantalones-del-rey"
+    },
+    {
+      "relation": "lugar",
+      "id": "finalizador:lugar:muelle-de-los-tres-hilos"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "finalizador:ilustracion:rey-04-los-recodos",
+  "kind": "ilustracion",
+  "title": "04-los-recodos",
+  "status": "aprobado",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/finalizador/cuentos/los-pantalones-del-rey/imagenes/04-los-recodos.webp",
+  "alt": "Tres hojas siguen las curvas de la ribera.",
+  "promptBrief": "Tres hojas siguen las curvas de la ribera. High birds eye panorama of three broad turquoise river bends with a continuous winding pale gravel footpath along their bank, white pebbles, reeds, tree roots and timber stilt galleries, three floating green lobed leaves in foreground. No people.",
+  "usedByBlocks": [
+    "hojas-07",
+    "hojas-08",
+    "hojas-09"
+  ],
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "finalizador:cuento:los-pantalones-del-rey"
+    },
+    {
+      "relation": "lugar",
+      "id": "finalizador:lugar:muelle-de-los-tres-hilos"
+    }
+  ]
+}

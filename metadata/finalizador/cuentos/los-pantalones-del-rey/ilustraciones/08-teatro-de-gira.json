@@ -1,0 +1,55 @@
+{
+  "id": "finalizador:ilustracion:rey-08-teatro-de-gira",
+  "kind": "ilustracion",
+  "title": "08-teatro-de-gira",
+  "status": "aprobado",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/finalizador/cuentos/los-pantalones-del-rey/imagenes/08-teatro-de-gira.webp",
+  "alt": "El teatro sale de gira con Damián, Simón, Vera y Nico mientras Lía y Gregorio se ríen desde la curva.",
+  "promptBrief": "Lía y Gregorio se despiden, Damián tira carro, niños caminan y manipulan títeres de teatro, ladrón pantalones cabeza, rueda en movimiento. Carro sin caballo. Referencias de identidad obligatorias para cada personaje presente: Lía conserva peto ciruela sobre camisa marfil, bob negro sencillo con flequillo ladeado y diastema central claramente visible cuando enseña los dientes. Gregorio conserva estatura baja, cuerpo robusto y mediana edad del retrato; pelo castaño con canas únicamente en las sienes y bigote corto. Vera conserva una única trenza cobriza sujeta con hilo marrón. Usa las fichas y los retratos propios para rostro, pelo, cuerpo y vestuario. Las páginas de Nora orientan únicamente el lenguaje gráfico; el reparto y la composición pertenecen a esta escena.",
+  "usedByBlocks": [
+    "08-teatro-de-gira-07",
+    "08-teatro-de-gira-08",
+    "08-teatro-de-gira-09",
+    "08-teatro-de-gira-10",
+    "08-teatro-de-gira-11",
+    "08-teatro-de-gira-12"
+  ],
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "finalizador:cuento:los-pantalones-del-rey"
+    },
+    {
+      "relation": "lugar",
+      "id": "finalizador:lugar:muelle-de-los-tres-hilos"
+    },
+    {
+      "relation": "efecto-visual",
+      "id": "finalizador:ilustracion:onomatopeya-grriic-madera"
+    }
+  ],
+  "layers": [
+    {
+      "type": "onomatopoeia",
+      "artwork": "finalizador:ilustracion:onomatopeya-grriic-madera",
+      "text": "¡GRIIIIIC!",
+      "position": {
+        "left": 0.72,
+        "top": 0.679,
+        "width": 0.19
+      },
+      "motion": "illustrated",
+      "delay": 1.1
+    }
+  ]
+}

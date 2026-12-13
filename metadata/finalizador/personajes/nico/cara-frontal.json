@@ -1,0 +1,25 @@
+{
+  "id": "finalizador:ilustracion:cara-nico",
+  "kind": "ilustracion",
+  "title": "Cara frontal de Nico, mirando al lector.",
+  "status": "aprobado",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/finalizador/personajes/nico/imagenes/cara-frontal.webp",
+  "alt": "Cara frontal de Nico, mirando al lector.",
+  "promptBrief": "Cinco años, pequeño, de piel oscura y proporciones infantiles naturales. Un mechón de rizos negros apretados. Peto verde hoja. Camiseta amarillo pálido y botas pequeñas. Calcetines de dos colores distintos. Cabeza completa, frontal y mirando al lector, sin cuello ni cuerpo, sobre fondo transparente.",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "personaje",
+      "id": "finalizador:personaje:nico"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "finalizador:ilustracion:rey-03-la-arena",
+  "kind": "ilustracion",
+  "title": "03-la-arena",
+  "status": "aprobado",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/finalizador/cuentos/los-pantalones-del-rey/imagenes/03-la-arena.webp",
+  "alt": "La balsa espera en la arena, lejos del agua.",
+  "promptBrief": "La balsa espera en la arena, lejos del agua. Low angle from dry sand beneath empty old pier looking out to three wide river channels beyond sandbanks. Tiny raft of three oak slats side by side, one red cloth pocket sewn on each, unfinished loose handles. No people or braided object.",
+  "usedByBlocks": [
+    "03-muelle-seco-01",
+    "03-muelle-seco-02",
+    "03-muelle-seco-03"
+  ],
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "finalizador:cuento:los-pantalones-del-rey"
+    },
+    {
+      "relation": "lugar",
+      "id": "finalizador:lugar:muelle-de-los-tres-hilos"
+    }
+  ]
+}

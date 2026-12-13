@@ -35,7 +35,7 @@ test('dos sagas comparten catálogo conservando mundos, reparto y rutas independ
   const identities = groups.map(entities => new Set(entities.map(entity => entity.id)));
   const entities = groups.flat();
   const catalog = createCatalog(entities);
-  assert.equal(catalog.stories.length, 2);
+  assert.deepEqual(new Set(catalog.stories.map(story => story.id)), new Set(entities.filter(entity => entity.kind === 'cuento').map(entity => entity.id)));
   for (const story of catalog.stories) {
     const prefix = story.id.split(':')[0] + ':';
     assert.ok(story.cast.every(id => id.startsWith(prefix)));

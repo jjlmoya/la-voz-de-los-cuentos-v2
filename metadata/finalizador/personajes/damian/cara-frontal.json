@@ -1,0 +1,25 @@
+{
+  "id": "finalizador:ilustracion:cara-damian",
+  "kind": "ilustracion",
+  "title": "Cara frontal de Damián, mirando al lector.",
+  "status": "aprobado",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/finalizador/personajes/damian/imagenes/cara-frontal.webp",
+  "alt": "Cara frontal de Damián, mirando al lector.",
+  "promptBrief": "{'build': 'Adulto alto y muy delgado, piel morena, nariz larga y bigote negro fino.', 'hair': 'Pelo negro bajo una gorra índigo.', 'clothes': ['Camisa azul cielo con mangas arremangadas.', 'Chaleco añil gastado y pantalón marrón.'], 'signatureProp': 'Carro manual turquesa de dos ruedas.'}",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "personaje",
+      "id": "finalizador:personaje:damian"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    }
+  ]
+}

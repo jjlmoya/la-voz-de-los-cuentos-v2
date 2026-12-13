@@ -1,0 +1,35 @@
+{
+  "id": "finalizador:ilustracion:rey-02-las-maletas",
+  "kind": "ilustracion",
+  "title": "02-las-maletas",
+  "status": "aprobado",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/finalizador/cuentos/los-pantalones-del-rey/imagenes/02-las-maletas.webp",
+  "alt": "Damián se queda a un dedo de cerrar la correa de la última maleta.",
+  "promptBrief": "Damián se queda a un dedo de cerrar la correa de la última maleta. Ilustración vertical a sangre en la Vega de los Tres Hilos.",
+  "usedByBlocks": [
+    "02-un-teatro-a-medias-01",
+    "02-un-teatro-a-medias-02",
+    "02-un-teatro-a-medias-03",
+    "02-un-teatro-a-medias-04"
+  ],
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "finalizador:cuento:los-pantalones-del-rey"
+    },
+    {
+      "relation": "lugar",
+      "id": "finalizador:lugar:muelle-de-los-tres-hilos"
+    }
+  ]
+}

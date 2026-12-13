@@ -1304,7 +1304,8 @@
           "ending": "fiesta-sin-arco",
           "resolution": "Nora transforma su canción en un pizzicato acompañado por Gregorio e Inés y la termina en la fiesta."
         }
-      ]
+      ],
+      "fallbackText": "Gregorio volvió al banco de la panadería, encontró el arco y se lo llevó a Nora."
     }
   },
   "closure": {

@@ -52,7 +52,7 @@ Un marcador puede tener una ilustración cuyo anclaje es el centro superior. As�
 
 ## Publicación y referencias
 
-La vista local de un mapa todavía sin arte elegido puede usar una referencia vinculada, con noindex y `publication: no-publicar` en la metadata. Esto no aprueba la geografía. Cuando se fija arte y posiciones, la publicación debe pasar a `publicar`; el compilador normal ya no usa referencias como sustituto.
+La ruta del mundo genera una vista con `noindex` cuando el mapa raíz declara `publication: no-publicar`. Esa vista puede usar una referencia vinculada. El modo normal del compilador usa mapas marcados `publicar` con arte, versión y posiciones. La aprobación del arte para publicación y la fijación de una ubicación se registran de forma independiente.
 
 La geografía permanece visible. La disponibilidad de cuentos limita las localidades interactivas, no la extensión del planeta. Añadir un cuento normalmente añade un punto y sus vínculos; no obliga a regenerar el mapamundi. Las reparaciones y cambios de los cuentos se conservan en la continuidad.
 
@@ -79,3 +79,9 @@ La niebla es otra ilustración WebP con transparencia, enlazada desde el campo `
 Cada punto disponible abre un claro de bordes difuminados. Los parámetros `opacity`, `revealRadius` y `feather` se configuran en código. La máscara combina los claros para descubrir todos los lugares con historias, no solo el último; el tamaño sigue las coordenadas del mundo y no la pantalla. Las nubes conservan pequeñas transparencias que permiten intuir la extensión del planeta. Se respeta movimiento reducido.
 
 El aspecto de mundo inacabado pertenece a una versión del arte base. No se simula simplemente quitando color a la imagen ya acabada; la ilustración muestra dibujo de construcción y pintura sin terminar. Esto es independiente de qué lugares se han descubierto.
+
+## Vega de los Tres Hilos
+
+El cuento *Los pantalones del rey* incorpora el destino `finalizador:lugar:vega-de-los-tres-hilos` al atlas v2, en `x=0.285`, `y=0.665`. El punto cae en la ribera verde del río occidental, al suroeste de Villa a Medias. La entrada remite a la primera escena del nuevo cuento y comparte las capas del atlas existente. La ramificación de los tres brazos se detalla a escala local en las viñetas y en la ficha del lugar.
+
+La localidad mantiene una arquitectura propia de madera sobre pilotes bajos, galerías abiertas y tejados de junco. La pintura planetaria conserva su escala y el destino usa un icono independiente con el embarcadero y su entorno. Las escenas del muelle recorren el escenario hijo `finalizador:lugar:muelle-de-los-tres-hilos`, que también da evidencia narrativa del territorio padre.

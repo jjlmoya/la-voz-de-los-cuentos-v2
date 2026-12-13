@@ -1,6 +1,8 @@
 # Pendaria: mundo de El Finalizador
 
-Canon confirmado por el autor: el planeta se llama Pendaria; las cosas no se acaban y Gregorio nació con el don excepcional de acabarlas. Villa a Medias está junto al ecuador y solo se construyó la mitad de la villa, enteramente en un lado. El resto de decisiones geográficas permanece abierto. El esquema SVG se descarta; su distribución espacial no es canon. La generación de mapa iniciada antes de esta decisión no se integra ni fija canon.
+El lore planetario aprobado se recoge como referencia editorial en el [lore de Pendaria](../../../metadata/mundos/pendaria/lore.md). Pendaria es el primer mundo de La Voz de los Cuentos y El Finalizador es una de las sagas que pueden situarse en él. Gregorio nació con el don excepcional de acabar las cosas.
+
+La ubicación de Villa a Medias está fijada por el autor. La villa construida llega al ecuador desde el hemisferio sur y el anclaje en el arte v2 es `x=0.334, y=0.5`, registrado en el [mapamundi](../../../metadata/finalizador/mundo/mapa-mundo.json). La coordenada normalizada expresa una posición en esa pintura. Otros rasgos geográficos pueden definirse al ampliar el mundo. Las exploraciones iniciales conservan valor como historial de producción.
 
 ## Lo que ya establece el cuento
 
@@ -16,7 +18,7 @@ En todo Pendaria las cosas se quedan sin terminar. Gregorio es una excepción po
 
 ## Tres niveles de exploración
 
-1. Mundo de la saga: marco compartido de los viajes. Se llama Pendaria; su geografía completa sigue sin definir. El mapamundi debe representar continentes, océanos y relieve a escala planetaria. Su diseño se propone visualmente antes de fijarlo; no se inventan capitales, castillos ni asentamientos de futuros cuentos.
+1. Mundo de la saga: Pendaria es el marco compartido de los viajes. El atlas muestra continentes, océanos y relieve a escala planetaria. Los nuevos lugares concretan la geografía cuando una historia o descubrimiento los necesita.
 2. Localidad: Villa a Medias, primera parada conocida. Una misma localidad puede contener muchos cuentos.
 3. Escenarios: la panadería de Inés y la plaza, lugares recorridos por La canción de Nora.
 
@@ -45,9 +47,9 @@ Cada cuento termina su conflicto. El mapa puede seguir creciendo sin convertir e
 
 El catálogo distingue mundo, localidad y escenarios. Villa a Medias no tiene una URL pública propia; explorar su interior será un acercamiento dentro del mapa principal de Pendaria.
 
-## Orden de producción
+## Cartografía vigente
 
-Primero definir el mundo y su escala. Comparar cinco referencias de mapamundi completo: masas continentales, océanos, cordilleras e islas. Elegir y consolidar su geografía. Situar Villa a Medias como un punto pequeño inmediatamente al sur del ecuador. Después, si procede, desarrollar el mapa interior con sus escenarios; no confundirlo con la representación planetaria.
+El mapamundi v2 sitúa Villa a Medias como un punto pequeño con anclaje en el ecuador y extensión hacia el sur. La publicación del arte sigue el estado registrado en el mapa. El interior puede adquirir un plano propio cuando la exploración de sus escenarios lo justifique. Las cinco referencias iniciales documentan la exploración visual previa.
 
 ## Preguntas editoriales que siguen abiertas
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ampliar el universo"
+  short_description: "Amplía los mundos y mantiene su continuidad"
+  default_prompt: "Usa $expand-world para ampliar un mundo de La Voz de los Cuentos y documentar su impacto."

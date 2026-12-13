@@ -10,7 +10,7 @@ Cada cuento tiene su propia carpeta `cuentos/<slug>/`, con `cuento.json`, `image
 
 ## Identidad y enlaces
 
-Cada JSON describe una entidad con `id` estable, `kind`, `title`, `status`, `version`, `language` y `references`. Un enlace tiene la forma `{ "relation": "personaje", "id": "finalizador:personaje:gregorio" }`. Cada entidad, excepto la saga, incluye una referencia `saga`. Un mundo puede enlazar varias sagas: comparten su geografía y lugares sin duplicar la entidad del mundo.
+Cada JSON describe una entidad con `id` estable, `kind`, `title`, `status`, `version`, `language` y `references`. Un enlace tiene la forma `{ "relation": "personaje", "id": "finalizador:personaje:gregorio" }`. Las entidades de una saga incluyen su referencia `saga`. Las fichas de especie se vinculan al mundo. Un mundo puede enlazar varias sagas y compartir con ellas su geografía y lugares.
 
 El cargador deriva también los enlaces entrantes: permite consultar qué cuentos, imágenes o producciones utilizan un personaje sin duplicar listados manuales. Las relaciones gráficas se validan antes del build.
 
@@ -24,11 +24,13 @@ Los estados editoriales `propuesta`, `borrador`, `pendiente` y `aprobado` se con
 
 ## Lore de mundos
 
-Cada mundo tiene una definición planetaria aprobada en `metadata/mundos/<slug>/lore.md`. La plantilla y el proceso editorial están en [`metadata/mundos/README.md`](mundos/README.md). No se incorpora un mundo nuevo al catálogo antes de definir sus leyes, geografía, sistemas naturales, habitantes y culturas.
+Cada mundo tiene una definición planetaria editorial en `metadata/mundos/<slug>/lore.md`. La [plantilla de lore](mundos/README.md) y la [guía de integración](../docs/editorial/integracion-del-universo.md) explican cómo mantener esa fuente y preparar su contenido para las secciones públicas que correspondan.
 
 La identidad global de La Voz de los Cuentos está documentada en [`identidad/guia-visual.md`](identidad/guia-visual.md). Su emblema ilustrado maestro, compartido por la web, el audio y el vídeo, está en [`identidad/imagenes/emblema-voz-principal.webp`](identidad/imagenes/emblema-voz-principal.webp).
 
 ## Texto y libro ilustrado
+
+Consulta el [contrato técnico del cuento ilustrado](../docs/editorial/contrato-del-cuento-ilustrado.md) para sus datos, formatos de imagen, capas visuales, descubrimientos, objetos y recorridos.
 
 El texto vive una sola vez en `scenes[].blocks[]`. Cada bloque tiene un `id` y puede ser narración, diálogo con `speaker`, o indicación de sonido para la grabación del autor.
 

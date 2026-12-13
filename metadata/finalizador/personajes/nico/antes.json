@@ -1,0 +1,29 @@
+{
+  "id": "finalizador:ilustracion:nico-antes",
+  "kind": "ilustracion",
+  "title": "Nico · antes",
+  "status": "aprobado",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/finalizador/personajes/nico/imagenes/antes.webp",
+  "alt": "Nico a los 3 años.",
+  "promptBrief": "Etapa individual de Nico a los 3 años. Conservar su identidad y ajustar edad, proporciones, pelo y accesorios de forma verosímil según la referencia actual. Fondo transparente.",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "finalizador:saga"
+    },
+    {
+      "relation": "personaje",
+      "id": "finalizador:personaje:nico"
+    },
+    {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
+      "relation": "referencia-visual",
+      "id": "finalizador:ilustracion:personaje-nico"
+    }
+  ]
+}
