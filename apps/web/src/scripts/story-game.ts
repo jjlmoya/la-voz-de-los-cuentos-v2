@@ -1,15 +1,18 @@
 import type { GameOptions } from '@gamebob/nora-violin';
-import kingPoses from '@gamebob/the-kings-trousers/assets/poses.png?url';
-import kingVega from '@gamebob/the-kings-trousers/assets/vega.png?url';
-import kingDuel from '@gamebob/the-kings-trousers/assets/duel.png?url';
-import kingFinale from '@gamebob/the-kings-trousers/assets/finale.png?url';
-import kingCast from '@gamebob/the-kings-trousers/assets/cast.png?url';
-import kingRiver from '@gamebob/the-kings-trousers/assets/river.png?url';
-import kingViews from '@gamebob/the-kings-trousers/assets/views.png?url';
-import kingProps from '@gamebob/the-kings-trousers/assets/props.png?url';
 import { readerInventory } from '../lib/reader-inventory';
 import { recordDiscovery } from '../lib/world-progress';
 type GameHandle = { destroy(): void; pause(): void };
+
+const kingAssets = {
+  poses: '/games/king-trousers/poses.webp',
+  vega: '/games/king-trousers/vega.webp',
+  duel: '/games/king-trousers/duel.webp',
+  finale: '/games/king-trousers/finale.webp',
+  cast: '/games/king-trousers/cast.webp',
+  river: '/games/king-trousers/river.webp',
+  views: '/games/king-trousers/views.webp',
+  props: '/games/king-trousers/props.webp',
+};
 const loaders: Record<string, () => Promise<{ createGame: (options: GameOptions) => GameHandle }>> = {
   'nora-violin': async () => {
     const [runtime] = await Promise.all([import('@gamebob/nora-violin'), import('@gamebob/nora-violin/styles.css')]);
@@ -62,7 +65,7 @@ document.querySelectorAll<HTMLElement>('[data-story-game]').forEach(portal => {
       game = (runtime.createGame as unknown as (options: Record<string, unknown>) => GameHandle)({
         root: mount,
         locale,
-        assets: { poses: kingPoses, vega: kingVega, duel: kingDuel, finale: kingFinale, cast: kingCast, river: kingRiver, views: kingViews, props: kingProps },
+        assets: kingAssets,
         save,
         completed,
         onSave(value: unknown) {
