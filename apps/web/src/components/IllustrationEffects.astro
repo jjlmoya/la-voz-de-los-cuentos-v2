@@ -14,6 +14,7 @@ return <div class="illustration-layer" data-layer={layer.type} data-cued={layer.
     {Array.from({length: 7}, (_, i) => <g class="music-flight" style={`offset-path:path('${musicPath(layer)}');--flight-delay:${i * -.83}s;--note-color:${['#fff2a3','#8ff5e3','#ffc7df'][i % 3]};`}><g class="music-note-shape"><ellipse cx="-10" cy="4" rx="12" ry="8"/><path d="M0 2 V-43 Q27 -35 15 -13 Q23 -31 0 -33"/></g></g>)}
   </svg>
 </div>}
+{layer.type === 'dialogue' && <div class="illustration-dialogue" style={`left:${layer.position.left*100}%;top:${layer.position.top*100}%;width:${layer.position.width*100}%;`}><span>{layer.text}</span></div>}
 {layer.type === 'laugh' && <div class="character-laugh" style={`left:${layer.position.left*100}%;top:${layer.position.top*100}%;width:${layer.position.width*100}%;`}>{laughSyllables(layer).map((syllable, index) => <span class="laugh-syllable" style={`--syllable-index:${index};--syllable-drift:${index * (layer.deviation ?? 1.2)}cqi;`}>{syllable}</span>)}</div>}
 {layer.type === 'onomatopoeia' && <>
   {layer.origin && <>

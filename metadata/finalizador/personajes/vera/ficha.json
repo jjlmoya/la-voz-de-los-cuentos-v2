@@ -24,8 +24,9 @@
   "portrait": "finalizador:ilustracion:personaje-vera",
   "facePortrait": "finalizador:ilustracion:cara-vera",
   "laughter": {
-    "repeat": "ja",
-    "defaultRepeats": 3
+    "start": "¡Ji",
+    "repeat": "ji",
+    "defaultRepeats": 2
   },
   "about": [
     "Tiene nueve años y hace preguntas mientras mira cómo funcionan las cosas. Si puede abrir una tapa y volver a colocarla, quiere intentarlo.",

@@ -26,7 +26,8 @@
   "portrait": "finalizador:ilustracion:personaje-lia",
   "facePortrait": "finalizador:ilustracion:cara-lia",
   "laughter": {
-    "repeat": "ja",
+    "start": "¡He",
+    "repeat": "he",
     "defaultRepeats": 3
   },
   "about": [

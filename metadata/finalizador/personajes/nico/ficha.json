@@ -25,7 +25,8 @@
   "portrait": "finalizador:ilustracion:personaje-nico",
   "facePortrait": "finalizador:ilustracion:cara-nico",
   "laughter": {
-    "repeat": "ja",
+    "start": "¡Jo",
+    "repeat": "ju",
     "defaultRepeats": 3
   },
   "about": [

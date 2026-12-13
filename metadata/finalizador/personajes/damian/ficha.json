@@ -25,8 +25,9 @@
   "portrait": "finalizador:ilustracion:personaje-damian",
   "facePortrait": "finalizador:ilustracion:cara-damian",
   "laughter": {
-    "repeat": "ja",
-    "defaultRepeats": 3
+    "start": "¡Ho",
+    "repeat": "ho",
+    "defaultRepeats": 2
   },
   "about": [
     "Recorre la ribera con un carro manual turquesa y una gorra que conoce muchos caminos. Escucha las ruedas para saber si la carga va bien.",

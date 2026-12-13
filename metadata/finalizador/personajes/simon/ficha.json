@@ -24,8 +24,9 @@
   "portrait": "finalizador:ilustracion:personaje-simon",
   "facePortrait": "finalizador:ilustracion:cara-simon",
   "laughter": {
-    "repeat": "ja",
-    "defaultRepeats": 3
+    "start": "¡Hi",
+    "repeat": "hi",
+    "defaultRepeats": 4
   },
   "about": [
     "Tiene once años y una voz que puede llenar una plaza cuando hace de rey. Antes de hablar, suele probar la frase en voz muy baja.",

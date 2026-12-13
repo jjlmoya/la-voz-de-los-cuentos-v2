@@ -563,3 +563,62 @@ body.focus-mode .book-toolbar { visibility: hidden; }
   .book-spread[data-active] [data-cued] .sound-burst { animation: none; transform: translateY(-70%); }
   .book-spread[data-active] [data-cued] .laugh-syllable { animation: none; opacity: 0; }
 }
+
+/* A drawn sound lands with one soft bounce, then rests. */
+.book-spread[data-active] [data-cued] .sound-burst {
+  animation: illustrated-cue 1.25s var(--cue-delay) cubic-bezier(.2,.8,.25,1) both;
+}
+@keyframes illustrated-cue {
+  0% { opacity: 0; transform: translateY(3px) scale(.72) rotate(-4deg); }
+  45% { opacity: 1; transform: translateY(-2px) scale(1.12) rotate(2deg); }
+  68% { opacity: 1; transform: translateY(0) scale(.98) rotate(-1deg); }
+  82%, 100% { opacity: 1; transform: translateY(0) scale(1) rotate(0); }
+}
+/* Comic sound art gets a crisp outline and a lively, single entrance. */
+.sound-burst--illustrated { filter: drop-shadow(0 3px 0 #493923) drop-shadow(0 0 7px #fff3bb); }
+.book-spread[data-active] [data-cued] .sound-burst {
+  animation: illustrated-cue 1.35s var(--cue-delay) cubic-bezier(.18,.86,.27,1.18) both;
+}
+@keyframes illustrated-cue {
+  0% { opacity: 0; transform: translateY(9px) scale(.5) rotate(-9deg); }
+  46% { opacity: 1; transform: translateY(-4px) scale(1.2,1.13) rotate(4deg); }
+  66% { opacity: 1; transform: translateY(1px) scale(.94,1.03) rotate(-2deg); }
+  82%, 100% { opacity: 1; transform: translateY(0) scale(1) rotate(0); }
+}
+
+.illustration-dialogue {
+  position: absolute;
+  z-index: 4;
+  padding: clamp(9px, 1.5cqw, 18px) clamp(13px, 2cqw, 24px);
+  border: clamp(2px, .35cqw, 4px) solid #735036;
+  border-radius: 48% 46% 45% 42% / 42% 42% 50% 50%;
+  background: #fff8df;
+  color: #543b2b;
+  box-shadow: 0 4px 0 #d9b86f, 0 7px 14px #48372840, inset 0 0 0 2px #fff;
+  font: 700 clamp(13px, 2.3cqw, 28px)/1.16 Georgia, serif;
+  text-align: center;
+  transform-origin: 12% 100%;
+}
+.illustration-dialogue::after {
+  content: "";
+  position: absolute;
+  left: 8%;
+  bottom: -13px;
+  width: 18px;
+  height: 18px;
+  background: #fff8df;
+  border-left: 2px solid #735036;
+  border-bottom: 2px solid #735036;
+  transform: skew(-25deg) rotate(-35deg);
+}
+.book-spread[data-active] [data-layer="dialogue"] .illustration-dialogue {
+  animation: dialogue-arrive .58s cubic-bezier(.2,1.35,.35,1) var(--cue-delay, .3s) both;
+}
+@keyframes dialogue-arrive {
+  0% { opacity: 0; transform: scale(.25) rotate(-8deg) translateY(12px); }
+  70% { opacity: 1; transform: scale(1.06) rotate(2deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .book-spread[data-active] [data-layer="dialogue"] .illustration-dialogue { animation: none; }
+}

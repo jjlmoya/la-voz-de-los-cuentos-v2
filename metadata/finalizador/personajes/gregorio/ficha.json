@@ -182,8 +182,8 @@
     ]
   },
   "laughter": {
-    "start": "¡Jo",
-    "repeat": "jo",
-    "defaultRepeats": 3
+    "start": "¡Oh",
+    "repeat": "oh",
+    "defaultRepeats": 2
   }
 }

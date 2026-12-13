@@ -7,7 +7,7 @@
   "language": "es-ES",
   "file": "metadata/finalizador/cuentos/los-pantalones-del-rey/imagenes/01-el-grito.webp",
   "alt": "Lía levanta al rey de corcho en calzoncillos de lunares.",
-  "promptBrief": "Lía levanta al rey de corcho en calzoncillos de lunares. Close portrait of ONLY Lía (black bob, ivory shirt plum overalls, small gap between upper front teeth) holding the little crowned cork king in spotted underpants high, pretending to shout for him, other hand cupped beside mouth, dry sandy dock and stilt village.",
+  "promptBrief": "Lía levanta al rey de corcho en calzoncillos de lunares. Close portrait of ONLY Lía (black bob, ivory shirt plum overalls, small gap between upper front teeth) holding the little crowned cork king in spotted underpants high, pretending to shout for him, other hand cupped beside mouth, dry sandy dock and stilt village. Continuidad obligatoria del rey de corcho: calzoncillos blancos con lunares redondos ROJO CORAL/ROJO CEREZA, nunca negros; conservar el mismo rojo en todas las apariciones.",
   "usedByBlocks": [
     "01-la-vega-03",
     "01-la-vega-04",
@@ -31,6 +31,23 @@
     {
       "relation": "lugar",
       "id": "finalizador:lugar:muelle-de-los-tres-hilos"
+    },
+    {
+      "relation": "efecto-visual",
+      "id": "finalizador:ilustracion:rey-01-el-grito"
+    }
+  ],
+  "layers": [
+    {
+      "type": "dialogue",
+      "speaker": "Rey de corcho",
+      "text": "¡Me han robado los pantalones!",
+      "position": {
+        "left": 0.31,
+        "top": 0.035,
+        "width": 0.53
+      },
+      "delay": 0.45
     }
   ]
 }
