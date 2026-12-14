@@ -1,0 +1,56 @@
+<details class="family">
+  <summary>Lectores de este dispositivo</summary>
+  <p>Para conservar la aventura de invitado, elige «Elegir mi nombre» junto al título.</p>
+  <form id="switch-reader">
+    <label>¿Quién lee? <select id="reader-list"></select></label>
+    <button>Cambiar de lector</button>
+  </form>
+  <form id="new-reader">
+    <label>Nuevo lector <input id="new-alias" required maxlength="32" placeholder="Alias" /></label>
+    <button>Empezar de cero</button>
+  </form>
+  <button id="guest-reader" type="button">Leer como invitado</button>
+  <output id="family-status" role="status"></output>
+</details>
+<style>
+  .family { position:relative; margin:1rem auto; padding:1rem; border:1px solid currentColor; border-radius:1rem; }
+  summary { cursor:pointer; font-weight:800; }
+  form,label { display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; margin:.5rem 0; }
+  button,input,select { max-width:100%; min-height:44px; border:1px solid currentColor; background:transparent; color:inherit; border-radius:.8rem; font:inherit; padding:.45rem .8rem; }
+  option { color:CanvasText; background:Canvas; }
+  button { cursor:pointer; font-weight:800; }
+  button:hover { text-decoration:underline; }
+  output { display:block; margin-top:.5rem; }
+</style>
+<script>
+  import { readerId, profiles, createReader, activate } from '../lib/progress.ts';
+  const list = document.querySelector<HTMLSelectElement>('#reader-list')!;
+  const status = document.querySelector('#family-status')!;
+  function render() {
+    try {
+      list.replaceChildren(...profiles(localStorage).map(({id, name}, i) =>
+        new Option((i + 1) + '. ' + (name || 'Invitado'), id, false, id === readerId)));
+    } catch { status.textContent = 'El navegador no permite guardar lectores.'; }
+  }
+  function change(getId: () => string) {
+    try {
+      activate(localStorage, getId());
+      location.reload();
+    } catch { status.textContent = 'No se pudo cambiar de lector. Comprueba el espacio disponible.'; }
+  }
+  document.querySelector('#switch-reader')!.addEventListener('submit', event => {
+    event.preventDefault();
+    change(() => list.value);
+  });
+  document.querySelector('#new-reader')!.addEventListener('submit', event => {
+    event.preventDefault();
+    const name = document.querySelector<HTMLInputElement>('#new-alias')!.value.trim();
+    if (name) change(() => createReader(localStorage, name));
+    else status.textContent = 'Escribe un alias.';
+  });
+  document.querySelector('#guest-reader')!.addEventListener('click', () =>
+    change(() => profiles(localStorage).find(p => !p.name)?.id ?? createReader(localStorage, '')));
+  window.addEventListener('cuentos:profile-changed', render);
+  window.addEventListener('storage', render);
+  render();
+</script>

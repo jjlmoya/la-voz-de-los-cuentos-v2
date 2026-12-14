@@ -63,3 +63,30 @@ function browserStore(area: 'localStorage' | 'sessionStorage') {
 }
 export const progress = browserStore('localStorage');
 export const sessionProgress = browserStore('sessionStorage');
+
+export function profiles(storage: Storage) {
+  migrate(storage);
+  const ids = new Set(['guest']);
+  for (const key of keys(storage)) {
+    const match = /^lvc:v1:([a-z0-9-]{1,64}):cuentos:perfil:v1$/.exec(key);
+    if (match) ids.add(match[1]);
+  }
+  return [...ids].map(id => {
+    try {
+      const name = JSON.parse(profileStore(storage, id).getItem(identity) ?? '{}').name;
+      if (typeof name === 'string') return { id, name: name.trim().slice(0, 32) };
+    } catch {}
+    return { id, name: '' };
+  });
+}
+
+export function createReader(storage: Storage, name: string) {
+  const id = crypto.randomUUID();
+  profileStore(storage, id).setItem(identity, JSON.stringify({ name: name.trim().slice(0, 32) }));
+  return id;
+}
+
+export function activate(storage: Storage, id: string) {
+  if (!profiles(storage).some(reader => reader.id === id)) throw new Error('Perfil desconocido');
+  storage.setItem(activeKey, id);
+}
