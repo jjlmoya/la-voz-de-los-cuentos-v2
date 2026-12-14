@@ -20,7 +20,7 @@ function showTab(id: string) {
   }
   document.querySelectorAll<HTMLElement>('[data-profile-panel]').forEach(panel => { panel.hidden = panel.dataset.profilePanel !== selected.dataset.profileTab; });
   const pageNumber = document.querySelector('[data-journal-page-number]');
-  if (pageNumber) pageNumber.textContent = ['I', 'II', 'III', 'IV'][tabs.indexOf(selected)];
+  if (pageNumber) pageNumber.textContent = ['I', 'II', 'III', 'IV', 'V'][tabs.indexOf(selected)];
 }
 tabs.forEach((tab, index) => {
   tab.addEventListener('click', () => {

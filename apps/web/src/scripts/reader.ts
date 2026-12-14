@@ -1,8 +1,9 @@
+import { knownMemories, remember, type Memories } from '../lib/memories.ts';
 import { progress } from '../lib/progress.ts';
 import { storyPath, initialStorySpread } from '@cuentos/content/adventure';
 import { bindStoryAdventure, type AdventureState, type StoryAdventure } from './story-adventure';
 import { setStoryMissionComplete, startStory, type StoryMissionDefinition } from '../lib/reader-missions';
-type SavedReading = AdventureState & { saved?: boolean; finished?: boolean; readThrough?: boolean; spreadId?: string; furthestSpread?: number };
+type SavedReading = AdventureState & { memories?: Memories; saved?: boolean; finished?: boolean; readThrough?: boolean; spreadId?: string; furthestSpread?: number };
 const query = <T extends HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
 const all = <T extends HTMLElement>(selector: string) => Array.from(document.querySelectorAll<T>(selector));
 function readStorage<T>(key: string, fallback: T): T {
@@ -26,6 +27,15 @@ const allSpreads = all<HTMLElement>('[data-spread]');
 const book = query('[data-book]');
 const adventure: StoryAdventure | undefined = book.dataset.adventure ? JSON.parse(book.dataset.adventure) : undefined;
 const storyMissions: StoryMissionDefinition[] = book.dataset.missions ? JSON.parse(book.dataset.missions) : [];
+const memories = saved.memories = knownMemories(saved, adventure?.routes.map(route => route.ending) ?? []);
+function recordMemory(key:string) {
+  remember(memories,key,Date.now());
+  writeStorage(storageKey,saved);
+  notifyReadingProgress();
+}
+window.addEventListener('cuentos:species-discovered', event => {
+  recordMemory('species:' + (event as CustomEvent).detail.id);
+});
 const pages = allSpreads.map(element => ({ id: element.dataset.spreadId!, route: element.dataset.storyRoute, element }));
 let spreads: HTMLElement[] = [];
 let current = 0;
@@ -45,6 +55,8 @@ function refreshPath() {
 function persistReading() {
   const spreadId = spreads[current].dataset.spreadId!;
   startStory({ storyId: book.dataset.storyId!, title: book.dataset.storyTitle ?? 'Cuento', href: location.pathname }, storyMissions, { deliveredItemIds: saved.givenItems ?? [], storyFinished: saved.finished === true });
+  remember(memories,'arrival',Date.now());
+  if (adventure?.routes.some(route => route.ending === spreadId)) remember(memories,'end:' + spreadId,Date.now());
   saved.spreadId = spreadId;
   saved.furthestSpread = Math.max(saved.furthestSpread ?? 0, current);
   saved.pathSpreadIds = spreads.map(page => page.dataset.spreadId!);
@@ -57,7 +69,9 @@ function persistReading() {
 refreshPath();
 const adventureController = bindStoryAdventure(book, saved, {
   current: () => spreads[current].dataset.spreadId!, persist: persistReading, routeChanged: () => { refreshPath(); void showSpread(current, false); },
-  itemTransferred: (itemId, delivered) => storyMissions.filter(mission => mission.completion.type === 'item-delivered' && mission.completion.itemId === itemId).forEach(mission => setStoryMissionComplete(mission.id, delivered)),
+  itemTransferred: (itemId, delivered) => {
+    if (delivered) recordMemory('give:' + itemId);
+    storyMissions.filter(mission => mission.completion.type === 'item-delivered' && mission.completion.itemId === itemId).forEach(mission => setStoryMissionComplete(mission.id, delivered)); } ,
   message: toast,
 });
 function advance() {

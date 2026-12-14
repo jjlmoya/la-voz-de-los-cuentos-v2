@@ -1,4 +1,5 @@
 ---
+import ReaderDiary from '../../components/ReaderDiary.astro';
 import FamilyAccount from '../../components/FamilyAccount.astro';
 import FamilyReaders from '../../components/FamilyReaders.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
@@ -13,7 +14,7 @@ import { catalog, illustration, catalogAsset } from '../../lib/catalog';
 import { bestiaryHref, bestiaryWorlds, speciesInWorld } from '../../lib/bestiary';
 import { sagas, sagaOf, sagaHref } from '../../lib/discovery';
 import '../../styles/profile-journal.css';
-const tabs = [{ id: 'lecturas', label: 'Cuentos', icon: 'book' }, { id: 'misiones', label: 'Misiones', icon: 'mission' }, { id: 'bestiarios', label: 'Bestiarios', icon: 'leaf' }, { id: 'inventario', label: 'Inventario', icon: 'backpack' }];
+const tabs = [{ id: 'lecturas', label: 'Cuentos', icon: 'book' }, { id: 'misiones', label: 'Misiones', icon: 'mission' }, { id: 'bestiarios', label: 'Bestiarios', icon: 'leaf' }, { id: 'inventario', label: 'Inventario', icon: 'backpack' }, { id: 'diario', label: 'Diario', icon: 'book' }];
 const dayBackdrop = await getImage({ src: dayLibrary, width: 1920, format: 'webp', quality: 85 });
 ---
 <SiteLayout title="Mi perfil" description="Tus cuentos, misiones, bestiarios y objetos de viaje.">
@@ -79,6 +80,9 @@ const dayBackdrop = await getImage({ src: dayLibrary, width: 1920, format: 'webp
         </section>
         <section id="profile-panel-inventario" data-profile-panel="inventario" role="tabpanel" aria-labelledby="profile-tab-inventario" tabindex="0" hidden>
           <p class="journal-chapter">CAPÍTULO IV · EL EQUIPAJE</p><h2>Lo que viaja contigo</h2><p class="profile-section-copy">Pequeños objetos. Historias que todavía no han terminado.</p><InventoryContents id="profile"/>
+        </section>
+        <section id="profile-panel-diario" data-profile-panel="diario" role="tabpanel" aria-labelledby="profile-tab-diario" tabindex="0" hidden>
+          <h2>Mi diario ilustrado</h2><ReaderDiary/>
         </section>
         <div class="journal-page-signature" aria-hidden="true"><span>La aventura sigue al pasar la hoja</span><span data-journal-page-number>I</span></div>
       </div>

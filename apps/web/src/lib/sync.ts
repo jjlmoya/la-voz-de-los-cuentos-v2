@@ -23,7 +23,7 @@ export function mergeSnapshots(local: string, remote: string) {
     const a = JSON.parse(value), b = JSON.parse(right[key]);
     if (key.startsWith('cuentos:libro:')) {
       const routes = union([...(a.routesSeen ?? []),a.route], [...(b.routesSeen ?? []),b.route]).filter(Boolean);
-      data[key] = JSON.stringify({...a, routesSeen:routes,
+      data[key] = JSON.stringify({...a, memories:{...b.memories,...a.memories}, routesSeen:routes,
         finished:!!(a.finished || b.finished), readThrough:!!(a.readThrough || b.readThrough),
         saved:!!(a.saved || b.saved), givenItems:union(a.givenItems,b.givenItems)});
     } else if (['cuentos:inventario:v1','cuentos:historias-iniciadas:v1','cuentos:misiones:v2'].includes(key)) {

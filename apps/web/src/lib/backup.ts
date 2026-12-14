@@ -13,7 +13,7 @@ const schemas = new Map<string,z.ZodType>([
   ['cuentos:preferencias', z.object({theme:z.enum(['light','dark','warm']),font:z.number()}).partial()],
 ]);
 const reading = z.object({
-  routesSeen:strings, givenItems:strings, pathSpreadIds:strings, route:z.string(), spreadId:z.string(),
+  memories:z.record(z.string(),z.number().nullable()), routesSeen:strings, givenItems:strings, pathSpreadIds:strings, route:z.string(), spreadId:z.string(),
   finished:z.boolean(), saved:z.boolean(), readThrough:z.boolean(), furthestSpread:z.int().nonnegative(),
 }).partial();
 function schema(key: string) {

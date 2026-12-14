@@ -1,0 +1,73 @@
+---
+import { Image } from 'astro:assets';
+import { catalog, illustration } from '../lib/catalog';
+import { storyHref } from '../lib/discovery';
+import { speciesTargetsBySpread } from '../lib/bestiary';
+const cards = catalog.stories.flatMap(story => {
+  const adventure = story.book.adventure;
+  const targets = speciesTargetsBySpread(story);
+  const place = catalog.get(story.setting).title;
+  const make = (key, text, spread?) => ({
+    key, text, place, art:illustration(spread?.illustration ?? story.hero),
+    storage:'cuentos:libro:' + story.id + ':' + story.version,
+    endings:adventure?.routes.map(route => route.ending) ?? [],
+    href:storyHref(story), title:story.title,
+  });
+  const result = [make('arrival','Llegué a ' + place + '.'), make('finished','Llegué al final del cuento.')];
+  const seen = new Set();
+  for (const spread of story.book.spreads) {
+    for (const {species} of targets.get(spread.id) ?? []) {
+      if (seen.has(species.id)) continue;
+      seen.add(species.id);
+      result.push(make('species:' + species.id, 'Descubrí una especie. ¡' + species.title + '!',spread));
+    }
+    for (const item of adventure?.items ?? []) {
+      if (item.giveOn === spread.id) result.push(make('give:' + item.id,
+        'Entregué «' + item.title + '» a ' + catalog.get(item.recipient).title + '.',spread));
+    }
+    const route = adventure?.routes.find(route => route.ending === spread.id);
+    if (route) result.push(make('end:' + spread.id,route.resolution,spread));
+  }
+  return result;
+});
+---
+<p data-diary-empty>Abre un cuento para guardar tu primer recuerdo.</p>
+<div class="memories" data-memories>
+  {cards.map(card => <article hidden data-event={card.key} data-storage={card.storage} data-endings={JSON.stringify(card.endings)}>
+    <Image src={card.art.image} width={360} alt={card.art.entity.alt} loading="lazy"/>
+    <small>{card.place} · <time></time></small>
+    <p>{card.text}</p><a href={card.href}>{card.title}</a>
+  </article>)}
+</div>
+<style>
+  .memories { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap:1.2rem; }
+  article { padding:.8rem; border:1px solid #97734555; border-radius:1rem; }
+  img { width:100%; height:auto; border-radius:.6rem; margin-bottom:.6rem; }
+  a { color:inherit; font-weight:800; }
+</style>
+<script>
+  import { knownMemories } from '../lib/memories.ts';
+  import { progress } from '../lib/progress.ts';
+  function renderDiary() {
+    const grid = document.querySelector<HTMLElement>('[data-memories]')!;
+    const visible:HTMLElement[] = [];
+    for (const card of grid.querySelectorAll<HTMLElement>('[data-event]')) {
+      card.hidden = true;
+      try {
+        const saved = JSON.parse(progress.getItem(card.dataset.storage!) ?? '{}');
+        const entries = knownMemories(saved,JSON.parse(card.dataset.endings!));
+        const key = card.dataset.event!;
+        if (!Object.hasOwn(entries,key)) continue;
+        const date = entries[key];
+        card.querySelector('time')!.textContent = date ? new Date(date).toLocaleDateString('es-ES') : 'Sin fecha';
+        card.dataset.date = String(date ?? 0);
+        card.hidden = false;
+        visible.push(card);
+      } catch {}
+    }
+    grid.append(...visible.sort((a,b) => Number(b.dataset.date) - Number(a.dataset.date)));
+    document.querySelector<HTMLElement>('[data-diary-empty]')!.hidden = !!visible.length;
+  }
+  renderDiary();
+  for (const event of ['storage','pageshow','cuentos:reading-progress']) window.addEventListener(event,renderDiary);
+</script>
