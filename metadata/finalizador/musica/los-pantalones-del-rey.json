@@ -15,5 +15,9 @@
   ],
   "songwriting": {
     "title": "¡Me han robado los pantalones! La canción del rey en calzoncillos"
+  },
+  "playback": {
+    "provider": "suno",
+    "url": "https://suno.com/song/d0538d0b-99ba-4bf9-b4fe-f22fdb89bc47"
   }
 }

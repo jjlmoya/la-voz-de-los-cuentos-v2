@@ -21,10 +21,17 @@ const art = illustration(story.hero);
     const video = ref ? catalog.get(ref.id) : null;
     const youtube = video?.youtube?.url ?? video?.youtube?.previewUrl;
     const title = song.format === 'cancion-narrativa' ? song.title : song.songwriting?.title ?? song.title;
-    const embed = youtube ? `https://www.youtube-nocookie.com/embed/${new URL(youtube).searchParams.get('v')}?rel=0` : null;
+    const youtubeUrl = youtube ? new URL(youtube) : null;
+    const videoId = youtubeUrl ? youtubeUrl.hostname === 'youtu.be'
+      ? youtubeUrl.pathname.split('/').filter(Boolean)[0]
+      : youtubeUrl.searchParams.get('v') ?? youtubeUrl.pathname.match(/\/embed\/([^/]+)/)?.[1]
+      : null;
+    const embed = videoId ? `https://www.youtube-nocookie.com/embed/${videoId}?rel=0` : null;
+    const suno = song.playback?.url;
     return <article class="songbook-video-card">
       <header class="songbook-song-title"><div><p class="songbook-kicker">{song.format === 'cancion-narrativa' ? 'CANCIÓN ORIGINAL' : 'LA CANCIÓN DE NORA'}</p><h3>{title}</h3></div></header>
       <div class="songbook-video-stage">{embed ? <iframe src={embed} title={`Videoclip: ${title}`} allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen loading="lazy"/> : <div class="songbook-video-pending"><Icon name="music" size={40}/><span>Videoclip en camino</span></div>}</div>
+      {suno && <p class="songbook-suno-link"><a href={suno} target="_blank" rel="noopener noreferrer">Escuchar la canción en Suno</a></p>}
       {song.format !== 'cancion-narrativa' && <SongAudio song={song} />}
     </article>;
   })}</div>
