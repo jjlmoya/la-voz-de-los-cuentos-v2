@@ -77,7 +77,8 @@ async function synchronize(id:string, saved:Link) {
     window.dispatchEvent(new Event('cuentos:reading-progress'));
     window.dispatchEvent(new Event('cuentos:inventory-changed'));
   }
-  link(id,{reader:saved.reader,revision,fingerprint:await fingerprint(snapshot)});
+  const canonical = snapshot === original ? original : exportBackup(localStorage,id);
+  link(id,{reader:saved.reader,revision,fingerprint:await fingerprint(canonical)});
 }
 const linkKey = (id:string) => 'family:' + account + ':' + id;
 function link(id:string, value:Link) {
@@ -126,7 +127,7 @@ async function render(message = 'Sesión iniciada.') {
     if (!linked.has(reader)) button(row,'Traer al dispositivo',async () => {
       const {snapshot,revision} = await request('read',{reader});
       const id = restore(localStorage,snapshot);
-      link(id,{reader,revision,fingerprint:await fingerprint(snapshot)});
+      link(id,{reader,revision,fingerprint:await fingerprint(exportBackup(localStorage,id))});
       location.reload();
     });
     button(row,'Desvincular',async () => {

@@ -1,0 +1,7 @@
+{
+  "name": "lvc-local",
+  "compatibility_date": "2026-09-01",
+  "d1_databases": [
+    { "binding": "FAMILY_DB", "database_name": "family", "database_id": "FAMILY_DB" }
+  ]
+}

@@ -3,7 +3,7 @@ import { progress } from '../lib/progress.ts';
 import { storyPath, initialStorySpread } from '@cuentos/content/adventure';
 import { bindStoryAdventure, type AdventureState, type StoryAdventure } from './story-adventure';
 import { setStoryMissionComplete, startStory, type StoryMissionDefinition } from '../lib/reader-missions';
-type SavedReading = AdventureState & { memories?: Memories; saved?: boolean; finished?: boolean; readThrough?: boolean; spreadId?: string; furthestSpread?: number };
+type SavedReading = AdventureState & { routesSeen?:string[]; memories?: Memories; saved?: boolean; finished?: boolean; readThrough?: boolean; spreadId?: string; furthestSpread?: number };
 const query = <T extends HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
 const all = <T extends HTMLElement>(selector: string) => Array.from(document.querySelectorAll<T>(selector));
 function readStorage<T>(key: string, fallback: T): T {
@@ -45,8 +45,9 @@ document.addEventListener('play',event => {
 night.onchange = () => {
   applyNight();
   const latest = readStorage<{pendingAwards?:string[]}>('cuentos:preferencias',{});
-  if (!night.checked && latest.pendingAwards?.length) {
-    toast(latest.pendingAwards.join(' '));
+  if (!night.checked && Array.isArray(latest.pendingAwards) && latest.pendingAwards.length) {
+    const message = latest.pendingAwards.join(' ');
+    settings.addEventListener('close',() => toast(message),{once:true});
     delete latest.pendingAwards;
   }
   writeStorage('cuentos:preferencias',{...latest,night:night.checked});
@@ -90,7 +91,11 @@ function persistReading() {
   const spreadId = spreads[current].dataset.spreadId!;
   startStory({ storyId: book.dataset.storyId!, title: book.dataset.storyTitle ?? 'Cuento', href: location.pathname }, storyMissions, { deliveredItemIds: saved.givenItems ?? [], storyFinished: saved.finished === true });
   remember(memories,'arrival',Date.now());
-  if (adventure?.routes.some(route => route.ending === spreadId)) remember(memories,'end:' + spreadId,Date.now());
+  const ending = adventure?.routes.find(route => route.ending === spreadId);
+  if (ending) {
+    remember(memories,'end:' + spreadId,Date.now());
+    saved.routesSeen = [...new Set([...(Array.isArray(saved.routesSeen) ? saved.routesSeen : []),ending.id])];
+  }
   saved.spreadId = spreadId;
   saved.furthestSpread = Math.max(saved.furthestSpread ?? 0, current);
   saved.pathSpreadIds = spreads.map(page => page.dataset.spreadId!);

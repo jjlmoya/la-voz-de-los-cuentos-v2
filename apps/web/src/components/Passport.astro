@@ -20,7 +20,7 @@ const stamps = worlds.flatMap(world => {
   <p data-passport-empty>Explora un lugar en el mapa o empieza un cuento para conseguir tu primer sello.</p>
   <div data-passport-issued hidden>
     <p>«¡Ya tienes tu primer sello!», dice Almendra. Luna abre el mapa. «¿Adónde vamos ahora?»</p>
-    <h3><Cork/><span data-reader-name></span> <small data-since></small></h3>
+    <h3><Cork/><span data-passport-alias></span> <small data-since></small></h3>
     <div class="stamps">
       {stamps.map(({place,href,evidence}) => <a href={href} data-stamp={JSON.stringify(evidence)}>
         {place.mapIcon ? <Image src={illustrationImage(place.mapIcon)} width={88} alt=""/> :
@@ -48,6 +48,7 @@ const stamps = worlds.flatMap(world => {
   }
 </style>
 <script>
+  import { readerName } from '../scripts/profile-identity';
   import { listStartedStories } from '../lib/reader-missions';
   import { discoveries } from '../lib/world-progress';
   import { progress } from '../lib/progress.ts';
@@ -55,6 +56,7 @@ const stamps = worlds.flatMap(world => {
   const print = passport.querySelector<HTMLButtonElement>('[data-passport-print]')!;
   print.onclick = () => window.print();
   function refreshPassport() {
+    passport.querySelector('[data-passport-alias]')!.textContent = readerName() || 'Invitado';
     const started = listStartedStories();
     const dates = started.map(row => row?.startedAt).filter(date => Number.isFinite(date) && date > 0);
     const places = discoveries('places');
@@ -81,5 +83,5 @@ const stamps = worlds.flatMap(world => {
     print.hidden = !count || count !== stamps.length;
   }
   refreshPassport();
-  for (const event of ['storage','pageshow','cuentos:reading-progress']) window.addEventListener(event,refreshPassport);
+  for (const event of ['storage','pageshow','cuentos:profile-changed','cuentos:reading-progress']) window.addEventListener(event,refreshPassport);
 </script>

@@ -10,3 +10,4 @@ coverage/
 .astro/
 output/
 vendor/*.tgz
+.wrangler/
