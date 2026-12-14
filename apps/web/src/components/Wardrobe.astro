@@ -1,7 +1,7 @@
 ---
 import Cork from './Cork.astro';
 ---
-<h2>El taller de Lía</h2>
+<h2>El taller de Lía</h2><p>Al explorar Pendaria encontrarás más prendas. Aquí verás dónde conseguiste cada una.</p>
 <div class="wardrobe">
   <div id="fitting"><Cork/></div>
   <form id="wardrobe">
@@ -32,6 +32,11 @@ import Cork from './Cork.astro';
   const output = form.querySelector('output')!;
   const undo = form.querySelector<HTMLButtonElement>('#undo-style')!;
   const preview = document.querySelector<SVGElement>('#fitting svg')!;
+  import { rewards } from '../lib/wardrobe.ts';
+  for (const reward of rewards(progress)) {
+    const field = reward.slot === 'coat' ? coat : hat;
+    field.add(new Option(reward.title + ' · ' + reward.source,reward.value));
+  }
   const history:Outfit[] = [];
   let design = outfit();
   function show(next:Outfit) {
