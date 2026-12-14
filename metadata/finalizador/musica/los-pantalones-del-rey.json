@@ -1,0 +1,19 @@
+{
+  "id": "finalizador:musica:los-pantalones-del-rey",
+  "kind": "musica",
+  "title": "¡Me han robado los pantalones!",
+  "status": "aprobado",
+  "version": 1,
+  "language": "es-ES",
+  "format": "cancion-narrativa",
+  "brief": "Canción animada que cuenta el teatrillo de los pantalones del rey, con su búsqueda por palacio, el trato con el ladrón y la caída final.",
+  "references": [
+    { "relation": "saga", "id": "finalizador:saga" },
+    { "relation": "cuento", "id": "finalizador:cuento:los-pantalones-del-rey" },
+    { "relation": "videoclip", "id": "finalizador:video:los-pantalones-del-rey" },
+    { "relation": "estilo", "id": "finalizador:estilo:principal" }
+  ],
+  "songwriting": {
+    "title": "¡Me han robado los pantalones! La canción del rey en calzoncillos"
+  }
+}

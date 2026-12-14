@@ -1,0 +1,20 @@
+{
+  "id": "finalizador:video:los-pantalones-del-rey",
+  "kind": "video",
+  "title": "¡Me han robado los pantalones! · Videoclip",
+  "status": "aprobado",
+  "version": 1,
+  "language": "es-ES",
+  "format": "videoclip-musical-youtube",
+  "brief": "Videoclip animado con letra sincronizada de la canción del teatrillo Los pantalones del rey.",
+  "youtube": {
+    "status": "publicado",
+    "url": "https://youtu.be/CVD6M8GyM4I"
+  },
+  "references": [
+    { "relation": "saga", "id": "finalizador:saga" },
+    { "relation": "cuento", "id": "finalizador:cuento:los-pantalones-del-rey" },
+    { "relation": "musica", "id": "finalizador:musica:los-pantalones-del-rey" },
+    { "relation": "estilo", "id": "finalizador:estilo:principal" }
+  ]
+}

@@ -23,9 +23,9 @@ const art = illustration(story.hero);
     const title = song.format === 'cancion-narrativa' ? song.title : song.songwriting?.title ?? song.title;
     const embed = youtube ? `https://www.youtube-nocookie.com/embed/${new URL(youtube).searchParams.get('v')}?rel=0` : null;
     return <article class="songbook-video-card">
-      <header class="songbook-song-title"><div><p class="songbook-kicker">{song.format === 'cancion-narrativa' ? 'EL CUENTO CANTADO' : 'LA CANCIÓN DE NORA'}</p><h3>{title}</h3></div></header>
+      <header class="songbook-song-title"><div><p class="songbook-kicker">{song.format === 'cancion-narrativa' ? 'CANCIÓN ORIGINAL' : 'LA CANCIÓN DE NORA'}</p><h3>{title}</h3></div></header>
       <div class="songbook-video-stage">{embed ? <iframe src={embed} title={`Videoclip: ${title}`} allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen loading="lazy"/> : <div class="songbook-video-pending"><Icon name="music" size={40}/><span>Videoclip en camino</span></div>}</div>
-      <SongAudio song={song} />
+      {song.format !== 'cancion-narrativa' && <SongAudio song={song} />}
     </article>;
   })}</div>
 </section>}

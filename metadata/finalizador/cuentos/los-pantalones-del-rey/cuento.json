@@ -1004,6 +1004,10 @@
       "id": "finalizador:saga"
     },
     {
+      "relation": "cancion",
+      "id": "finalizador:musica:los-pantalones-del-rey"
+    },
+    {
       "relation": "estilo",
       "id": "finalizador:estilo:principal"
     },
