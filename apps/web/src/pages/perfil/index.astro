@@ -1,4 +1,5 @@
 ---
+import Passport from '../../components/Passport.astro';
 import ReaderDiary from '../../components/ReaderDiary.astro';
 import FamilyAccount from '../../components/FamilyAccount.astro';
 import FamilyReaders from '../../components/FamilyReaders.astro';
@@ -14,7 +15,7 @@ import { catalog, illustration, catalogAsset } from '../../lib/catalog';
 import { bestiaryHref, bestiaryWorlds, speciesInWorld } from '../../lib/bestiary';
 import { sagas, sagaOf, sagaHref } from '../../lib/discovery';
 import '../../styles/profile-journal.css';
-const tabs = [{ id: 'lecturas', label: 'Cuentos', icon: 'book' }, { id: 'misiones', label: 'Misiones', icon: 'mission' }, { id: 'bestiarios', label: 'Bestiarios', icon: 'leaf' }, { id: 'inventario', label: 'Inventario', icon: 'backpack' }, { id: 'diario', label: 'Diario', icon: 'book' }];
+const tabs = [{ id: 'lecturas', label: 'Cuentos', icon: 'book' }, { id: 'misiones', label: 'Misiones', icon: 'mission' }, { id: 'bestiarios', label: 'Bestiarios', icon: 'leaf' }, { id: 'inventario', label: 'Inventario', icon: 'backpack' }, { id: 'diario', label: 'Diario', icon: 'book' }, { id: 'pasaporte', label: 'Pasaporte', icon: 'compass' }];
 const dayBackdrop = await getImage({ src: dayLibrary, width: 1920, format: 'webp', quality: 85 });
 ---
 <SiteLayout title="Mi perfil" description="Tus cuentos, misiones, bestiarios y objetos de viaje.">
@@ -83,6 +84,9 @@ const dayBackdrop = await getImage({ src: dayLibrary, width: 1920, format: 'webp
         </section>
         <section id="profile-panel-diario" data-profile-panel="diario" role="tabpanel" aria-labelledby="profile-tab-diario" tabindex="0" hidden>
           <h2>Mi diario ilustrado</h2><ReaderDiary/>
+        </section>
+        <section id="profile-panel-pasaporte" data-profile-panel="pasaporte" role="tabpanel" aria-labelledby="profile-tab-pasaporte" tabindex="0" hidden>
+          <Passport/>
         </section>
         <div class="journal-page-signature" aria-hidden="true"><span>La aventura sigue al pasar la hoja</span><span data-journal-page-number>I</span></div>
       </div>

@@ -31,7 +31,7 @@ export function mergeSnapshots(local: string, remote: string) {
     } else if (/^cuentos:(album|secretos|preguntas):/.test(key)) {
       data[key] = JSON.stringify(union(a,b));
     } else if (key === 'cuentos:universo:v1') {
-      data[key] = JSON.stringify(Object.fromEntries(['places','laws','games'].map(group => [group,union(a[group],b[group])])));
+      data[key] = JSON.stringify(Object.fromEntries(['worlds','places','laws','games'].map(group => [group,union(a[group],b[group])])));
     } else if (key.endsWith(':completed')) data[key] = String(Math.max(a,b));
   }
   return JSON.stringify({app:'cuentos',version:1,data});

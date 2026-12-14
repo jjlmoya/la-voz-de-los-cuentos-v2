@@ -1,5 +1,5 @@
 import { progress } from '../lib/progress.ts';
-export type DiscoveryKind = 'places' | 'laws' | 'games';
+export type DiscoveryKind = 'worlds' | 'places' | 'laws' | 'games';
 const key = 'cuentos:universo:v1';
 const memory: Record<string, string[]> = {};
 
@@ -18,7 +18,7 @@ export function recordDiscovery(kind: DiscoveryKind, id: string) {
   if (ids.includes(id)) return;
   memory[kind] = [...ids, id];
   try {
-    progress.setItem(key, JSON.stringify(Object.fromEntries((['places', 'laws', 'games'] as const).map(category => [category, discoveries(category)]))));
+    progress.setItem(key, JSON.stringify(Object.fromEntries((['worlds', 'places', 'laws', 'games'] as const).map(category => [category, discoveries(category)]))));
   } catch {}
   window.dispatchEvent(new CustomEvent('cuentos:universe-changed'));
 }

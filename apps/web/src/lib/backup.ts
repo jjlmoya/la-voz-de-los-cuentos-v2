@@ -9,7 +9,7 @@ const schemas = new Map<string,z.ZodType>([
   ['cuentos:historias-iniciadas:v1', story.array()],
   ['cuentos:misiones:v2', story.extend({id:z.string(), status:z.enum(['active','completed']), description:z.string(), completion:z.object({type:z.enum(['story-ending','item-delivered'])})}).array()],
   ['cuentos:inventario:v1', z.object({id:z.string(),title:z.string(),image:path.optional(),sourceHref:path.optional(),state:z.enum(['held','delivered']).optional()}).array()],
-  ['cuentos:universo:v1', z.object({places:strings,laws:strings,games:strings}).partial()],
+  ['cuentos:universo:v1', z.object({worlds:strings,places:strings,laws:strings,games:strings}).partial()],
   ['cuentos:preferencias', z.object({theme:z.enum(['light','dark','warm']),font:z.number()}).partial()],
 ]);
 const reading = z.object({

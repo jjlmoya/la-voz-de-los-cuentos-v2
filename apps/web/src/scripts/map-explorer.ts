@@ -10,6 +10,8 @@ declare global { interface HTMLElement { atlasController?: AtlasController } }
 
 function mount(root: HTMLElement) {
   if (root.atlasController) return;
+  const world = document.querySelector<HTMLElement>('[data-world-id]')?.dataset.worldId;
+  if (world) recordDiscovery('worlds',world);
   const config = JSON.parse(root.querySelector('[data-atlas-config]')!.textContent!);
   const registry = parseMapRegistry(config.maps) as Map<string, MapView>;
   const canvas = root.querySelector<HTMLElement>('[data-atlas-canvas]')!;

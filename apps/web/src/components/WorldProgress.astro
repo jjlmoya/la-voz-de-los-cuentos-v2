@@ -21,7 +21,7 @@ const art = {
   games: game?.cardArt?.instrument ? catalogAsset(game.cardArt.instrument) : undefined,
 };
 ---
-<section class="world-progress" data-world-progress aria-labelledby="world-journey-title">
+<section class="world-progress" data-world-progress data-world-id={world.id} aria-labelledby="world-journey-title">
   <details class="world-progress-sheet" data-world-sheet>
     <summary class="journey-heading" aria-controls="world-journey-content">
       <h2 id="world-journey-title">Mi viaje</h2>
