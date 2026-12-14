@@ -18,12 +18,12 @@ const reading = z.object({
 }).partial();
 function schema(key: string) {
   if (schemas.has(key)) return schemas.get(key);
-  if (/^cuentos:libro:[\w-]+:[\w.-]+$/.test(key)) return reading;
-  if (/^cuentos:(album|secretos|preguntas):[\w-]+:[\w.-]+$/.test(key)) return strings;
+  if (/^cuentos:libro:[\w:-]+:[\w.-]+$/.test(key)) return reading;
+  if (/^cuentos:(album|secretos|preguntas):[\w:-]+:[\w.-]+$/.test(key)) return strings;
   if (/^cuentos:especie:[\w:-]+$/.test(key)) return z.literal(1);
   if (key === 'cuentos:juegos:idioma') return z.enum(['es','en']);
   if (key === 'lvc-cosmoteca:pendaria:color') return z.literal('complete');
-  if (/^cuentos:[\w-]+:[\w-]+:v1(:save|:completed)?$/.test(key))
+  if (key === 'cuentos:pendaria:entre-colores:v1' || /^cuentos:[\w-]+:cuento:[\w-]+:[\w-]+:juego:[\w-]+:v1(:save|:completed)?$/.test(key))
     return key.endsWith(':completed') ? z.number().nonnegative() : z.json();
 }
 

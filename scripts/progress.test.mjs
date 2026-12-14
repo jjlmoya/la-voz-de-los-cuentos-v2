@@ -84,3 +84,14 @@ test('failed imports leave the current reader intact', () => {
     assert.equal(target.getItem(identity),'{"name":"Ada"}');
   }
 });
+test('catalog IDs with saga and kind survive export, unrelated namespaces stay private', () => {
+  const db = memory();
+  const guest = profileStore(db,'guest');
+  const keys = ['libro:finalizador:cuento:la-cancion-de-nora:4','album:finalizador:personaje:nora:1','finalizador:cuento:la-cancion-de-nora:finalizador:juego:nora-violin:v1'];
+  for (const key of keys) guest.setItem('cuentos:' + key,key.startsWith('album') ? '[]' : '{}');
+  guest.setItem('cuentos:cuenta:token:v1','"secret"');
+  const text = exportBackup(db,'guest');
+  assert.ok(!text.includes('secret'));
+  const restored = profileStore(db,restore(db,text));
+  for (const key of keys) assert.equal(restored.getItem('cuentos:' + key),guest.getItem('cuentos:' + key));
+});
