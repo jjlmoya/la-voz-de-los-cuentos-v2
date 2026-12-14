@@ -1,3 +1,4 @@
+import { mergeSnapshots } from '../lib/sync.ts';
 import { profiles } from '../lib/progress.ts';
 import { exportBackup, restore } from '../lib/backup.ts';
 
@@ -48,7 +49,36 @@ function button(parent: HTMLElement, label: string, action: () => Promise<void>)
 }
 
 type Remote = {reader:string; name:string; revision:number};
-type Link = {reader:string; revision:number};
+type Link = {reader:string; revision:number; fingerprint?:string; failed?:boolean};
+async function fingerprint(snapshot:string) {
+  const digest = await crypto.subtle.digest('SHA-256',new TextEncoder().encode(snapshot));
+  return [...new Uint8Array(digest)].join('.');
+}
+async function synchronize(id:string, saved:Link) {
+  const original = exportBackup(localStorage,id);
+  const changed = await fingerprint(original) !== saved.fingerprint;
+  let revision = saved.revision;
+  let snapshot = original;
+  if (revision) {
+    const remote = await request('read',{reader:saved.reader});
+    if (remote.revision !== revision) {
+      snapshot = changed ? mergeSnapshots(original,remote.snapshot) : remote.snapshot;
+      revision = remote.revision;
+    }
+  }
+  if (changed || !revision) {
+    const result = await request('save',{reader:saved.reader,revision,snapshot});
+    revision = result.revision;
+  }
+  if (snapshot !== original) {
+    if (exportBackup(localStorage,id) !== original) throw new Error('La lectura ha cambiado. Vuelve a sincronizar.');
+    restore(localStorage,snapshot,id,false);
+    window.dispatchEvent(new Event('cuentos:profile-changed'));
+    window.dispatchEvent(new Event('cuentos:reading-progress'));
+    window.dispatchEvent(new Event('cuentos:inventory-changed'));
+  }
+  link(id,{reader:saved.reader,revision,fingerprint:await fingerprint(snapshot)});
+}
 const linkKey = (id:string) => 'family:' + account + ':' + id;
 function link(id:string, value:Link) {
   localStorage.setItem(linkKey(id),JSON.stringify(value));
@@ -68,14 +98,24 @@ async function render(message = 'Sesión iniciada.') {
   for (const {id,name} of profiles(localStorage)) {
     const saved:Link = JSON.parse(localStorage.getItem(linkKey(id)) ?? 'null') ??
       {reader:crypto.randomUUID(),revision:0};
-    const exists = readers.some(r => r.reader === saved.reader);
-    if (exists) linked.set(saved.reader,id);
-    button(local, (exists ? 'Guardar cambios de ' : 'Vincular a ') + (name || 'Invitado'), async () => {
-      if (!exists) saved.revision = 0;
+    const found = readers.find(r => r.reader === saved.reader);
+    if (found) linked.set(saved.reader,id);
+    let status = 'Vincular';
+    if (found) {
+      const current = await fingerprint(exportBackup(localStorage,id));
+      status = saved.failed ? 'Fallido · Reintentar' :
+        found.revision !== saved.revision || saved.fingerprint !== current ? 'Pendiente · Sincronizar' : 'Guardado · Comprobar';
+    }
+    button(local, status + ' · ' + (name || 'Invitado'), async () => {
+      if (!found) saved.revision = 0;
       link(id,saved);
-      const snapshot = exportBackup(localStorage,id);
-      const {revision} = await request('save',{...saved,snapshot});
-      link(id,{reader:saved.reader,revision});
+      try {
+        await synchronize(id,saved);
+      } catch (error) {
+        saved.failed = true;
+        link(id,saved);
+        throw error;
+      }
       await render('Guardado en la cuenta y en el dispositivo.');
     });
   }
@@ -86,7 +126,7 @@ async function render(message = 'Sesión iniciada.') {
     if (!linked.has(reader)) button(row,'Traer al dispositivo',async () => {
       const {snapshot,revision} = await request('read',{reader});
       const id = restore(localStorage,snapshot);
-      link(id,{reader,revision});
+      link(id,{reader,revision,fingerprint:await fingerprint(snapshot)});
       location.reload();
     });
     button(row,'Desvincular',async () => {

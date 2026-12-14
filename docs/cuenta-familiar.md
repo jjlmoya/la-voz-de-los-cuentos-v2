@@ -12,3 +12,7 @@ En Mi perfil, el adulto crea una cuenta y guarda por separado los códigos de ac
 La cuenta guarda hashes de códigos aleatorios y sesiones, alias y las copias elegidas. Desvincular borra la copia remota. Eliminar la cuenta borra en cascada sesiones y aventuras. Las copias locales y archivos descargados permanecen. Si se pierden ambos códigos se puede crear otra cuenta desde las copias locales.
 
 Antes de habilitar en público, configurar límites de solicitudes en el perímetro para altas y escrituras. La prueba scripts/family.test.mjs ejecuta la función con SQLite local. Queda verificar la configuración real de D1 en un entorno de prueba.
+
+## Sincronización manual
+
+Tras leer sin conexión, retomar sesión en Mi perfil y pulsar Sincronizar junto al lector. Cada vínculo conserva la revisión y una huella de la última copia compartida. Una revisión remota más reciente sustituye una copia local sin cambios. Si ambas cambiaron, se combinan las rutas y colecciones, prevalecen las entregas y se mantiene la página local. Para preferencias y partidas de juego simultáneas prevalece el dispositivo que sincroniza. Las escrituras concurrentes devuelven conflicto para reintentar desde la última revisión. No se requiere conexión durante la lectura de un libro ya abierto.

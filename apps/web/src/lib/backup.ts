@@ -13,7 +13,7 @@ const schemas = new Map<string,z.ZodType>([
   ['cuentos:preferencias', z.object({theme:z.enum(['light','dark','warm']),font:z.number()}).partial()],
 ]);
 const reading = z.object({
-  givenItems:strings, pathSpreadIds:strings, route:z.string(), spreadId:z.string(),
+  routesSeen:strings, givenItems:strings, pathSpreadIds:strings, route:z.string(), spreadId:z.string(),
   finished:z.boolean(), saved:z.boolean(), readThrough:z.boolean(), furthestSpread:z.int().nonnegative(),
 }).partial();
 function schema(key: string) {
@@ -45,12 +45,13 @@ export function exportBackup(storage: Storage, id: string) {
   migrate(storage);
   const data = Object.fromEntries(profileStore(storage,id).entries().filter(([key]) => schema(key)));
   data[identity] ??= JSON.stringify({name:''});
-  const text = JSON.stringify({app:'cuentos',version:1,data});
+  const sorted = Object.fromEntries(Object.keys(data).sort().map(key => [key,data[key]]));
+  const text = JSON.stringify({app:'cuentos',version:1,data:sorted});
   parseBackup(text);
   return text;
 }
 
-export function restore(storage: Storage, text: string, replace?: string) {
+export function restore(storage: Storage, text: string, replace?: string, select = true) {
   const data = parseBackup(text);
   const id = replace ?? crypto.randomUUID();
   const target = profileStore(storage,id);
@@ -58,7 +59,7 @@ export function restore(storage: Storage, text: string, replace?: string) {
   try {
     for (const [key] of before) target.removeItem(key);
     for (const [key,value] of Object.entries(data)) target.setItem(key,value);
-    storage.setItem(activeKey,id);
+    if (select) storage.setItem(activeKey,id);
     return id;
   } catch (error) {
     for (const [key] of target.entries()) target.removeItem(key);
