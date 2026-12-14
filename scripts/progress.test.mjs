@@ -59,3 +59,28 @@ test('naming the guest retains its adventure across reader changes', () => {
   assert.deepEqual(profiles(db).map(p => p.name), ['Luz','Sol']);
   assert.throws(() => activate(db, 'missing'));
 });
+
+import { exportBackup, restore } from '../apps/web/src/lib/backup.ts';
+test('portable backup omits unrelated credentials and restores as new or replaces', () => {
+  const db = memory(), device = memory();
+  const guest = profileStore(db,'guest');
+  guest.setItem('cuentos:libro:nora:v1','{"route":"arco"}');
+  guest.setItem('token','secret');
+  const text = exportBackup(db,'guest');
+  assert.ok(!text.includes('secret'));
+  const id = restore(device,text);
+  assert.deepEqual(JSON.parse(exportBackup(device,id)),JSON.parse(text));
+  profileStore(device,id).setItem('cuentos:especie:pez','1');
+  restore(device,text,id);
+  assert.equal(profileStore(device,id).getItem('cuentos:especie:pez'),null);
+});
+test('failed imports leave the current reader intact', () => {
+  const db = memory();
+  const text = exportBackup(db,'guest');
+  const target = profileStore(db,'guest');
+  target.setItem(identity,'{"name":"Ada"}');
+  for (const bad of ['{', text.replace('"version":1','"version":2'),text.replace('perfil','token')]) {
+    assert.throws(() => restore(db,bad,'guest'));
+    assert.equal(target.getItem(identity),'{"name":"Ada"}');
+  }
+});

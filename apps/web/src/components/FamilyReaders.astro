@@ -10,6 +10,14 @@
     <button>Empezar de cero</button>
   </form>
   <button id="guest-reader" type="button">Leer como invitado</button>
+  <h3>Copia de la aventura actual</h3>
+  <button id="backup-download">Descargar copia</button>
+  <label>Abrir una copia <input id="backup-file" type="file" accept=".json,application/json" /></label>
+  <div id="backup-preview" hidden>
+    <p></p>
+    <button id="backup-new">Importar como otro lector</button>
+    <button id="backup-replace">Sustituir mi aventura</button>
+  </div>
   <output id="family-status" role="status"></output>
 </details>
 <style>
@@ -24,6 +32,48 @@
 </style>
 <script>
   import { readerId, profiles, createReader, activate } from '../lib/progress.ts';
+  import { exportBackup, parseBackup, restore } from '../lib/backup.ts';
+  import { identity } from '../lib/progress.ts';
+  const file = document.querySelector<HTMLInputElement>('#backup-file')!;
+  const preview = document.querySelector<HTMLElement>('#backup-preview')!;
+  let selected = '';
+  document.querySelector('#backup-download')!.addEventListener('click', () => {
+    try {
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(new Blob([exportBackup(localStorage,readerId)], {type:'application/json'}));
+      link.download = 'mi-aventura.json';
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 10000);
+    } catch { status.textContent = 'No se pudo crear una copia válida. Revisa los datos del lector.'; }
+  });
+  file.addEventListener('change', async () => {
+    preview.hidden = true;
+    selected = '';
+    status.textContent = '';
+    const source = file.files?.[0];
+    if (!source) return;
+    try {
+      if (source.size > 32000000) throw new Error();
+      const text = await source.text();
+      if (file.files?.[0] !== source) return;
+      const data = parseBackup(text);
+      const name = JSON.parse(data[identity]).name || 'Invitado';
+      const stories = Object.keys(data).filter(key => key.startsWith('cuentos:libro:')).length;
+      const items = JSON.parse(data['cuentos:inventario:v1'] || '[]').length;
+      preview.querySelector('p')!.textContent = name + ' · ' + stories + ' cuentos · ' + items + ' objetos';
+      selected = text;
+      preview.hidden = false;
+    } catch { status.textContent = 'Copia dañada o incompatible. Tu aventura sigue intacta.'; }
+  });
+  function load(replace: boolean) {
+    if (!selected || (replace && !confirm('Se borrará el progreso actual de este lector. ¿Sustituirlo por la copia?'))) return;
+    try {
+      restore(localStorage, selected, replace ? readerId : undefined);
+      location.reload();
+    } catch { status.textContent = 'No se pudo importar la copia. Comprueba el espacio disponible.'; }
+  }
+  document.querySelector('#backup-new')!.addEventListener('click', () => load(false));
+  document.querySelector('#backup-replace')!.addEventListener('click', () => load(true));
   const list = document.querySelector<HTMLSelectElement>('#reader-list')!;
   const status = document.querySelector('#family-status')!;
   function render() {
