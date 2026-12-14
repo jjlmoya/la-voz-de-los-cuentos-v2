@@ -21,6 +21,7 @@ async function* walk(directory) {
     throw error;
   }
   for (const entry of entries) {
+    if (directory === root && entry.name === 'output' && entry.isDirectory()) continue;
     if (entry.isDirectory() && ignoredDirectories.has(entry.name)) continue;
     const path = join(directory, entry.name);
     if (entry.isDirectory()) yield* walk(path);
@@ -28,26 +29,32 @@ async function* walk(directory) {
   }
 }
 
+export function isYoutubeThumbnail(name) {
+  return /^metadata\/[^/]+\/cuentos\/[^/]+\/miniaturas\/youtube\/candidatas\/[^/]+\.jpe?g$/i.test(name.replaceAll('\\', '/'));
+}
+
 export async function inspectImageAssets() {
   const issues = [];
   for await (const path of walk(root)) {
     const name = relative(root, path);
     const extension = extname(path);
-    if (imageExtension.test(extension)) {
+    const thumbnail = isYoutubeThumbnail(name);
+    const format = thumbnail ? 'jpeg' : 'webp';
+    if (!thumbnail && imageExtension.test(extension)) {
       issues.push(`${name}: usa .webp; se encontró ${extension}. ${fixHint}`);
       continue;
     }
-    if (extension.toLowerCase() !== '.webp') continue;
+    if (!thumbnail && extension.toLowerCase() !== '.webp') continue;
 
     const file = await stat(path);
     let metadata;
     try {
       metadata = await sharp(path).metadata();
     } catch {
-      issues.push(`${name}: no se puede leer como imagen WebP. ${fixHint}`);
+      issues.push(`${name}: no se puede leer como imagen ${format}. ${fixHint}`);
       continue;
     }
-    if (metadata.format !== 'webp') issues.push(`${name}: la extensión .webp no coincide con su formato real. ${fixHint}`);
+    if (metadata.format !== format) issues.push(`${name}: la extensión ${extension} no coincide con su formato real. ${fixHint}`);
     if (metadata.width > maxDimension || metadata.height > maxDimension) {
       issues.push(`${name}: ${metadata.width}x${metadata.height} excede ${maxDimension}px. ${fixHint}`);
     }
@@ -64,6 +71,6 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     console.error(`Reglas de imagen incumplidas (${issues.length}):\n- ${issues.join('\n- ')}`);
     process.exitCode = 1;
   } else {
-    console.log('Todas las imágenes del repositorio son WebP y cumplen los límites de optimización.');
+    console.log('Las imágenes cumplen las reglas de formato y optimización.');
   }
 }
