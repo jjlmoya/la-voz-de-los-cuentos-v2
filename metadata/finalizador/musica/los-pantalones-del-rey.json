@@ -18,6 +18,7 @@
   },
   "playback": {
     "provider": "suno",
+    "embedUrl": "https://suno.com/embed/d0538d0b-99ba-4bf9-b4fe-f22fdb89bc47",
     "url": "https://suno.com/song/d0538d0b-99ba-4bf9-b4fe-f22fdb89bc47"
   }
 }
