@@ -1,3 +1,4 @@
+import { progress as readerStore } from '../lib/progress.ts';
 import { listStartedStories } from '../lib/reader-missions';
 import { hasDiscoveredSpecies } from './species-progress';
 
@@ -18,7 +19,7 @@ function updateHeroStory() {
     const choice = choices.find(story => story.id === item.storyId);
     if (!choice) return false;
     try {
-      const progress: unknown = JSON.parse(localStorage.getItem(`cuentos:libro:${choice.id}:${choice.version}`) ?? '{}');
+      const progress: unknown = JSON.parse(readerStore.getItem(`cuentos:libro:${choice.id}:${choice.version}`) ?? '{}');
       return !progress || typeof progress !== 'object' || (progress as { finished?: unknown }).finished !== true;
     } catch { return true; }
   });

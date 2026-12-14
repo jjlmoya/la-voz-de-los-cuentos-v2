@@ -1,3 +1,4 @@
+import { progress } from '../lib/progress.ts';
 import { worldProgress, completedLocations } from '@cuentos/content/world-progress';
 import { discoveries } from '../lib/world-progress';
 import { listStoryMissions } from '../lib/reader-missions';
@@ -7,7 +8,7 @@ function refresh() {
   document.querySelectorAll<HTMLElement>('[data-world-progress]').forEach(root => {
     const { manifest, stories, locations } = JSON.parse(root.querySelector('[data-world-manifest]')!.textContent!);
     const read = stories.filter(story => {
-      try { return JSON.parse(localStorage.getItem(`cuentos:libro:${story.id}:${story.version}`) ?? '{}')?.finished === true; } catch { return false; }
+      try { return JSON.parse(progress.getItem(`cuentos:libro:${story.id}:${story.version}`) ?? '{}')?.finished === true; } catch { return false; }
     }).map(story => story.id);
     const completed = {
       places: discoveries('places'), laws: discoveries('laws'), games: discoveries('games'), stories: read,

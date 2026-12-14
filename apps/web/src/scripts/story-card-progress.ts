@@ -1,12 +1,6 @@
 import { listStoryMissions } from '../lib/reader-missions';
 
-function discovered(id: string) {
-  for (const storageName of ['localStorage', 'sessionStorage'] as const) {
-    try { if (window[storageName].getItem(`cuentos:especie:${id}`) === '1') return true; }
-    catch {}
-  }
-  return false;
-}
+import { hasDiscoveredSpecies as discovered } from './species-progress';
 
 function renderCard(card: HTMLElement) {
   const key = card.dataset.readingKey;

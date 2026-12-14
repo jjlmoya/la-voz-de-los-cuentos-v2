@@ -32,7 +32,10 @@ const links = [{ href: '/', label: 'Inicio' }, { href: '/cuentos/', label: 'Cuen
     <link rel="icon" type="image/png" href={brandFavicon.src} />
     <script is:inline>
       try {
-        const preferences = JSON.parse(localStorage.getItem('cuentos:preferencias') || '{}');
+        const active = localStorage.getItem('lvc:v1:active');
+        const id = active && /^[a-z0-9-]{1,64}$/.test(active) && localStorage.getItem('lvc:v1:' + active + ':cuentos:perfil:v1') ? active : 'guest';
+        const legacy = id === 'guest' && !localStorage.getItem('lvc:v1:migrated');
+        const preferences = JSON.parse(localStorage.getItem('lvc:v1:' + id + ':cuentos:preferencias') || (legacy && localStorage.getItem('cuentos:preferencias')) || '{}');
         if (['light', 'warm', 'dark'].includes(preferences.theme)) document.documentElement.dataset.theme = preferences.theme;
       } catch {}
     </script>

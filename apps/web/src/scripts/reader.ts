@@ -1,3 +1,4 @@
+import { progress } from '../lib/progress.ts';
 import { storyPath, initialStorySpread } from '@cuentos/content/adventure';
 import { bindStoryAdventure, type AdventureState, type StoryAdventure } from './story-adventure';
 import { setStoryMissionComplete, startStory, type StoryMissionDefinition } from '../lib/reader-missions';
@@ -5,11 +6,11 @@ type SavedReading = AdventureState & { saved?: boolean; finished?: boolean; read
 const query = <T extends HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
 const all = <T extends HTMLElement>(selector: string) => Array.from(document.querySelectorAll<T>(selector));
 function readStorage<T>(key: string, fallback: T): T {
-  try { const result = JSON.parse(localStorage.getItem(key) ?? 'null'); return result && typeof result === 'object' && !Array.isArray(result) ? result : fallback; }
+  try { const result = JSON.parse(progress.getItem(key) ?? 'null'); return result && typeof result === 'object' && !Array.isArray(result) ? result : fallback; }
   catch { return fallback; }
 }
 function writeStorage(key: string, value: unknown) {
-  try { localStorage.setItem(key, JSON.stringify(value)); } catch {}
+  try { progress.setItem(key, JSON.stringify(value)); } catch {}
 }
 function notifyReadingProgress() {
   window.dispatchEvent(new CustomEvent('cuentos:reading-progress'));

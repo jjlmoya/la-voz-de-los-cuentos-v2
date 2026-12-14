@@ -1,3 +1,4 @@
+import { progress } from '../lib/progress.ts';
 type SitePreferences = { theme?: string; font?: number };
 const preferenceKey = 'cuentos:preferencias';
 const validThemes = ['light', 'warm', 'dark'] as const;
@@ -5,7 +6,7 @@ const themeColors = { light: '#f0f5f7', warm: '#eee0c2', dark: '#102a43' };
 
 function readPreferences(): SitePreferences {
   try {
-    const value = JSON.parse(localStorage.getItem(preferenceKey) ?? '{}');
+    const value = JSON.parse(progress.getItem(preferenceKey) ?? '{}');
     return value && typeof value === 'object' && !Array.isArray(value) ? value : {};
   } catch { return {}; }
 }
@@ -26,7 +27,7 @@ document.querySelectorAll<HTMLButtonElement>('[data-theme-choice]').forEach(butt
     const latest = readPreferences();
     const theme = validThemes.find(candidate => candidate === button.dataset.themeChoice);
     if (!theme) return;
-    try { localStorage.setItem(preferenceKey, JSON.stringify({ ...latest, theme })); } catch {}
+    try { progress.setItem(preferenceKey, JSON.stringify({ ...latest, theme })); } catch {}
     applyTheme();
     const picker = button.closest<HTMLDetailsElement>('[data-color-picker]');
     if (picker) {
@@ -47,4 +48,4 @@ document.addEventListener('keydown', event => {
     picker.querySelector<HTMLElement>('summary')?.focus();
   });
 });
-window.addEventListener('storage', event => { if (event.key === preferenceKey) applyTheme(); });
+window.addEventListener('storage', event => { if (event.key === progress.key(preferenceKey)) applyTheme(); });

@@ -1,6 +1,7 @@
+import { progress } from '../lib/progress.ts';
 export function readerName() {
   try {
-    const profile = JSON.parse(localStorage.getItem('cuentos:perfil:v1') ?? 'null');
+    const profile = JSON.parse(progress.getItem('cuentos:perfil:v1') ?? 'null');
     return typeof profile?.name === 'string' ? profile.name.trim().slice(0, 32) : '';
   } catch { return ''; }
 }

@@ -1,3 +1,4 @@
+import { progress } from '../lib/progress.ts';
 import { hasDiscoveredSpecies } from './species-progress';
 import { readerName } from './profile-identity';
 import { listStartedStories, listStoryMissions, startStory, type StoryMissionDefinition } from '../lib/reader-missions';
@@ -39,7 +40,7 @@ showTab(location.hash.slice(1));
 window.addEventListener('hashchange', () => showTab(location.hash.slice(1)));
 
 function read(key: string) {
-  try { const saved = JSON.parse(localStorage.getItem(key) ?? 'null'); return saved && typeof saved === 'object' && !Array.isArray(saved) ? saved : null; }
+  try { const saved = JSON.parse(progress.getItem(key) ?? 'null'); return saved && typeof saved === 'object' && !Array.isArray(saved) ? saved : null; }
   catch { return null; }
 }
 function renderMissions() {
@@ -157,7 +158,7 @@ document.querySelector<HTMLFormElement>('[data-profile-form]')!.addEventListener
   const input = document.querySelector<HTMLInputElement>('#reader-name')!;
   const status = document.querySelector('[data-profile-name-status]')!;
   try {
-    localStorage.setItem('cuentos:perfil:v1', JSON.stringify({ name: input.value.trim().slice(0, 32) }));
+    progress.setItem('cuentos:perfil:v1', JSON.stringify({ name: input.value.trim().slice(0, 32) }));
     status.textContent = 'Nombre guardado.';
     window.dispatchEvent(new CustomEvent('cuentos:profile-changed'));
     refresh();

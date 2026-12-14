@@ -1,3 +1,4 @@
+import { progress } from '../lib/progress.ts';
 document.querySelectorAll<HTMLElement>('[data-character-quest]').forEach(quest => {
   const cards = [...quest.querySelectorAll<HTMLButtonElement>('[data-discovery-id]')];
   const slots = [...quest.querySelectorAll<HTMLElement>('[data-quest-slot]')];
@@ -7,7 +8,7 @@ document.querySelectorAll<HTMLElement>('[data-character-quest]').forEach(quest =
   let page = 0;
   const pageSize=Number(quest.dataset.pageSize) || cards.length;
   try {
-    const saved: unknown = JSON.parse(localStorage.getItem(key) ?? '[]');
+    const saved: unknown = JSON.parse(progress.getItem(key) ?? '[]');
     if (Array.isArray(saved)) saved.forEach(id => {
       if (typeof id === 'string' && cards.some(card=>card.dataset.discoveryId===id)) found.add(id);
     });
@@ -37,7 +38,7 @@ document.querySelectorAll<HTMLElement>('[data-character-quest]').forEach(quest =
     const fresh=flipped && !found.has(card.dataset.discoveryId!);
     if(flipped) {
       found.add(card.dataset.discoveryId!);
-      try {localStorage.setItem(key,JSON.stringify([...found]));} catch {}
+      try {progress.setItem(key,JSON.stringify([...found]));} catch {}
     }
     card.dataset.fresh=String(fresh);
     turn(card,flipped);

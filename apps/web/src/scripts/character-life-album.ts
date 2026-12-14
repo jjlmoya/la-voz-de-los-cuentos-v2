@@ -1,9 +1,10 @@
+import { progress } from '../lib/progress.ts';
 document.querySelectorAll<HTMLElement>('[data-life-album]').forEach(album => {
   const stages = [...album.querySelectorAll<HTMLElement>('[data-scratch-stage]')];
   const key = `cuentos:album:${album.dataset.character}:${album.dataset.version}`;
   const discovered = new Set<string>();
   try {
-    const saved: unknown = JSON.parse(localStorage.getItem(key) ?? '[]');
+    const saved: unknown = JSON.parse(progress.getItem(key) ?? '[]');
     if (Array.isArray(saved)) saved.forEach(id=>{
       if (typeof id==='string' && stages.some(stage=>stage.dataset.scratchStage===id)) discovered.add(id);
     });
@@ -26,7 +27,7 @@ document.querySelectorAll<HTMLElement>('[data-life-album]').forEach(album => {
       stage.classList.remove('is-scratching');
       revealButton.hidden=true;
       discovered.add(id);
-      try {localStorage.setItem(key,JSON.stringify([...discovered]));} catch {}
+      try {progress.setItem(key,JSON.stringify([...discovered]));} catch {}
       if(celebrate) {
         stage.classList.add('is-celebrating');
         stage.querySelector('[data-scratch-announcement]')!.textContent='¡Etapa descubierta!';

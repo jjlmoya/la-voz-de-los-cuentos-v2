@@ -1,3 +1,4 @@
+import { progress } from '../lib/progress.ts';
 export type MissionCompletion = { type: 'story-ending' } | { type: 'item-delivered'; itemId: string };
 
 export type StoryMissionDefinition = {
@@ -29,7 +30,7 @@ const storiesKey = 'cuentos:historias-iniciadas:v1';
 
 function readArray<T>(key: string): T[] {
   try {
-    const value: unknown = JSON.parse(localStorage.getItem(key) ?? '[]');
+    const value: unknown = JSON.parse(progress.getItem(key) ?? '[]');
     return Array.isArray(value) ? value as T[] : [];
   } catch { return []; }
 }
@@ -50,7 +51,7 @@ export function startStory(story: Omit<StartedStory, 'startedAt'>, missions: Sto
   const stories = listStartedStories();
   if (!stories.some(entry => entry.storyId === story.storyId)) {
     try {
-      localStorage.setItem(storiesKey, JSON.stringify([...stories, { ...story, startedAt: Date.now() }]));
+      progress.setItem(storiesKey, JSON.stringify([...stories, { ...story, startedAt: Date.now() }]));
       notify();
     } catch {}
   }
@@ -77,7 +78,7 @@ export function startStory(story: Omit<StartedStory, 'startedAt'>, missions: Sto
     changed = true;
   }
   if (changed) {
-    try { localStorage.setItem(missionsKey, JSON.stringify(updated)); notify(); } catch {}
+    try { progress.setItem(missionsKey, JSON.stringify(updated)); notify(); } catch {}
   }
 }
 
@@ -88,5 +89,5 @@ export function setStoryMissionComplete(id: string, complete: boolean) {
   const updated = records.map(mission => mission.id === id
     ? { ...mission, status: complete ? 'completed' as const : 'active' as const, ...(complete ? { completedAt: Date.now() } : { completedAt: undefined }) }
     : mission);
-  try { localStorage.setItem(missionsKey, JSON.stringify(updated)); notify(); } catch {}
+  try { progress.setItem(missionsKey, JSON.stringify(updated)); notify(); } catch {}
 }

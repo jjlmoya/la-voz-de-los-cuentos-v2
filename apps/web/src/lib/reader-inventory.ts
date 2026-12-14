@@ -1,3 +1,4 @@
+import { progress } from '../lib/progress.ts';
 export type InventoryItem = {
   id: string;
   title: string;
@@ -76,7 +77,7 @@ let browserStore: ReturnType<typeof createInventoryStore> | undefined;
 export function readerInventory() {
   if (!browserStore) {
     let storage: StoragePort | undefined;
-    try { storage = window.localStorage; } catch {}
+    try { storage = progress; } catch {}
     browserStore = createInventoryStore(storage);
   }
   return browserStore;

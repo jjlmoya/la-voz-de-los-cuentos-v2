@@ -1,3 +1,4 @@
+import { progress } from '../lib/progress.ts';
 import { recordDiscovery } from '../lib/world-progress';
 import type { GameHandle } from '@gamebob/entre-colores';
 
@@ -13,7 +14,7 @@ document.querySelectorAll<HTMLElement>('[data-research-world]').forEach(world =>
   const progressKey = 'cuentos:pendaria:entre-colores:v1';
   let levelsCompleted = 0;
   try {
-    const saved = JSON.parse(localStorage.getItem(progressKey) ?? 'null');
+    const saved = JSON.parse(progress.getItem(progressKey) ?? 'null');
     if (Number.isInteger(saved?.levelsCompleted)) levelsCompleted = Math.max(0, Math.min(5, saved.levelsCompleted));
   } catch { /* A fresh expedition also works without storage. */ }
   let generation = 0;
@@ -26,7 +27,7 @@ document.querySelectorAll<HTMLElement>('[data-research-world]').forEach(world =>
   document.addEventListener('visibilitychange', syncVisibility);
   let locale: 'es' | 'en' = 'es';
   try {
-    const saved = localStorage.getItem('cuentos:juegos:idioma');
+    const saved = progress.getItem('cuentos:juegos:idioma');
     if (saved === 'en') locale = 'en';
   } catch { /* Optional preferences. */ }
 
@@ -63,9 +64,9 @@ document.querySelectorAll<HTMLElement>('[data-research-world]').forEach(world =>
         game = runtime.createGame({
           root: mount!, locale, progressKey,
           storage: {
-            load(key) { try { return JSON.parse(localStorage.getItem(key) ?? 'null'); } catch { return null; } },
+            load(key) { try { return JSON.parse(progress.getItem(key) ?? 'null'); } catch { return null; } },
             save(key, value) {
-              try { localStorage.setItem(key, JSON.stringify(value)); } catch {}
+              try { progress.setItem(key, JSON.stringify(value)); } catch {}
               if (key === progressKey && value && typeof value === 'object' && 'levelsCompleted' in value && Number.isInteger(value.levelsCompleted)) {
                 levelsCompleted = Math.max(0, Math.min(5, value.levelsCompleted as number));
                 showCompletion();
@@ -74,11 +75,11 @@ document.querySelectorAll<HTMLElement>('[data-research-world]').forEach(world =>
           },
           onLocaleChange(next, nextGame) {
             locale = next;
-            try { localStorage.setItem('cuentos:juegos:idioma', next); } catch {}
+            try { progress.setItem('cuentos:juegos:idioma', next); } catch {}
             if (nextGame) game = nextGame;
           },
           onComplete() {
-            try { localStorage.setItem('lvc-cosmoteca:pendaria:color', 'complete'); } catch {}
+            try { progress.setItem('lvc-cosmoteca:pendaria:color', 'complete'); } catch {}
             recordDiscovery('games', 'finalizador:juego:entre-colores');
             showCompletion();
           },
