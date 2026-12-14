@@ -1,0 +1,106 @@
+---
+import { catalog } from '../lib/catalog';
+import { storyHref } from '../lib/discovery';
+const species = catalog.entities.filter(e => e.kind === 'especie');
+const games = catalog.entities.filter(e => e.kind === 'juego');
+---
+<details id="simulator">
+  <summary>Simular aventura</summary>
+  <button type="button" id="reset-simulation">Salir y borrar la simulación</button>
+  {catalog.stories.map(story => <form data-sim={JSON.stringify({
+    id:story.id,version:story.version,title:story.title,href:storyHref(story),world:catalog.get(story.world).title,
+    adventure:story.book.adventure,missions:story.book.missions ?? [],
+    games:games.filter(game => game.story === story.id).map(game => game.id),
+  })}>
+    <h3>{story.title}</h3>
+    <label>Hoja <select name="spread">
+      <option value="">Final de la ruta</option>
+      {story.book.spreads.map(page => <option value={page.id} data-route={page.route}>{page.id}</option>)}
+    </select></label>
+    {story.book.adventure?.items.map(item => <label>{item.title}
+      <select name={item.id}>
+        <option value="missing">Sin recoger</option><option value="held">En la mochila</option>
+        <option value="delivered">Entregado</option>
+      </select>
+    </label>)}
+    <label>Ruta <select name="route">
+      {story.book.adventure?.routes.map(route => <option value={route.id}>{route.id}</option>)}
+    </select></label>
+    {story.book.missions?.map(m => <label><input type="checkbox" name="mission" value={m.id}/>{m.title}</label>)}
+    <label>Especies <select multiple name="species">
+      {species.map(item => <option value={item.id}>{item.title}</option>)}
+    </select></label>
+    <label>Niveles de juego <input type="number" min="0" max="5" name="levels" value="0"/></label>
+    <button>Iniciar prueba aislada</button>
+  </form>)}
+</details>
+<style>
+  form { border-bottom:1px solid; padding-bottom:1rem; }
+  label { display:block; margin:.6rem 0; }
+  button,select,input { max-width:100%; min-height:36px; vertical-align:middle; }
+</style>
+<script is:inline>
+(() => {
+  const prefix = 'lvc:v1:simulation:';
+  const reset = () => {
+    for (const key of Object.keys(sessionStorage)) if (key.startsWith(prefix)) sessionStorage.removeItem(key);
+    sessionStorage.removeItem('author-session');
+  };
+  if (sessionStorage.getItem('author-session')) {
+    document.querySelector('#author-tools > summary').textContent = 'Autor · simulación activa';
+    for (const element of document.querySelectorAll('.family,.cloud')) {
+      element.hidden = true;
+      element.inert = true;
+    }
+  }
+  document.querySelector('#reset-simulation').onclick = () => { reset(); location.assign('/perfil/'); };
+  for (const form of document.querySelectorAll('[data-sim]')) {
+    const story = JSON.parse(form.dataset.sim);
+    const {fork,items,routes} = story.adventure;
+    const field = name => form.elements.namedItem(name);
+    const route = field('route');
+    const item = field(fork.item);
+    const spread = field('spread');
+    function reconcile() {
+      if (route.value === fork.whenGiven) item.value = 'delivered';
+      else if (item.value === 'delivered') item.value = 'held';
+      for (const option of spread.options) option.disabled = !!option.dataset.route && option.dataset.route !== route.value;
+      if (spread.selectedOptions[0]?.disabled) spread.value = '';
+    }
+    route.onchange = reconcile;
+    item.onchange = () => {
+      route.value = item.value === 'delivered' ? fork.whenGiven : fork.otherwise;
+      reconcile();
+    };
+    reconcile();
+    form.onsubmit = event => {
+      event.preventDefault();
+      reset();
+      const put = (key,value) => sessionStorage.setItem(prefix + 'cuentos:' + key,JSON.stringify(value));
+      const data = new FormData(form);
+      const bag = items.filter(i => data.get(i.id) !== 'missing').map(i => ({
+        id:i.id,title:i.title,description:i.description,image:i.image,sourceHref:story.href,world:story.world,
+        state:data.get(i.id),deliveryStory:data.get(i.id) === 'delivered' ? story.id : undefined,
+      }));
+      const givenItems = bag.filter(i => i.state === 'delivered').map(i => i.id);
+      const ending = routes.find(r => r.id === route.value).ending;
+      const spreadId = spread.value || ending;
+      put('inventario:v1',bag);
+      put('perfil:v1',{name:'Prueba'});
+      put('libro:' + story.id + ':' + story.version,{route:route.value,givenItems,spreadId,finished:spreadId === ending});
+      put('misiones:v2',story.missions.map(m => ({...m,id:story.id + ':' + m.id,storyId:story.id,
+        href:story.href,startedAt:Date.now(),status:data.getAll('mission').includes(m.id) ? 'completed' : 'active'})));
+      for (const id of data.getAll('species')) put('especie:' + id,1);
+      const levelsCompleted = Number(data.get('levels'));
+      for (const id of story.games) {
+        const key = story.id + ':' + id + ':v1';
+        put(key + ':completed',levelsCompleted);
+        put(key,{levelsCompleted});
+      }
+      put('universo:v1',{games:levelsCompleted === 5 ? story.games : []});
+      sessionStorage.setItem('author-session','1');
+      location.assign(story.href + '?hoja=' + encodeURIComponent(spreadId));
+    };
+  }
+})();
+</script>

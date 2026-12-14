@@ -1,4 +1,5 @@
 ---
+import Simulator from './Simulator.astro';
 import { fileURLToPath } from 'node:url';
 import { catalog } from '../lib/catalog';
 import { storyHref } from '../lib/discovery';
@@ -36,6 +37,7 @@ const appearances = stories.flatMap(book => {
 <details id="author-tools" open={!!Astro.params.ficha}>
   <summary>Modo autor</summary>
   <div class="author-body">
+    <Simulator/>
     <form onsubmit="event.preventDefault(); location.href=this.elements.ficha.value"><label>Ficha del catálogo <select name="ficha">
       {entries.map(item => <option value={href(item.id)} selected={selected === item.id}>{item.title} · {item.kind}</option>)}
     </select></label><button>Abrir ficha</button></form>

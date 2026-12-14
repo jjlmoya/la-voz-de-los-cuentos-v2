@@ -1,4 +1,4 @@
-import { progress } from '../lib/progress.ts';
+import { progress, readerId } from '../lib/progress.ts';
 export type MissionCompletion = { type: 'story-ending' } | { type: 'item-delivered'; itemId: string };
 
 export type StoryMissionDefinition = {
@@ -56,6 +56,7 @@ export function startStory(story: Omit<StartedStory, 'startedAt'>, missions: Sto
     } catch {}
   }
 
+  if (import.meta.env?.DEV && readerId === 'simulation') return;
   const records = listStoryMissions();
   let changed = false;
   const updated = [...records];
@@ -83,6 +84,7 @@ export function startStory(story: Omit<StartedStory, 'startedAt'>, missions: Sto
 }
 
 export function setStoryMissionComplete(id: string, complete: boolean) {
+  if (import.meta.env?.DEV && readerId === 'simulation') return;
   const records = listStoryMissions();
   const existing = records.find(mission => mission.id === id);
   if (!existing || (existing.status === 'completed') === complete) return;
