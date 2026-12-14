@@ -23,6 +23,40 @@ function saveFontPreference(fontSize: number) {
 const storageKey = 'cuentos:libro:' + document.body.dataset.storyId + ':' + document.body.dataset.storyVersion;
 const saved = readStorage<SavedReading>(storageKey, {});
 const preferences = readStorage<{ theme?: string; font?: number }>('cuentos:preferencias', {});
+const night = query<HTMLInputElement>('[data-night]');
+const media = new Map<HTMLMediaElement,boolean>();
+function silence(element:HTMLMediaElement) {
+  if (!media.has(element)) media.set(element,element.muted);
+  element.muted = true;
+}
+function applyNight() {
+  document.documentElement.toggleAttribute('data-night',night.checked);
+  if (night.checked) all<HTMLMediaElement>('audio,video').forEach(silence);
+  else {
+    media.forEach((muted,element) => { element.muted = muted; });
+    media.clear();
+  }
+}
+night.checked = readStorage<{night?:boolean}>('cuentos:preferencias',{}).night === true;
+applyNight();
+document.addEventListener('play',event => {
+  if (night.checked && event.target instanceof HTMLMediaElement) silence(event.target);
+},true);
+night.onchange = () => {
+  applyNight();
+  const latest = readStorage<{pendingAwards?:string[]}>('cuentos:preferencias',{});
+  if (!night.checked && latest.pendingAwards?.length) {
+    toast(latest.pendingAwards.join(' '));
+    delete latest.pendingAwards;
+  }
+  writeStorage('cuentos:preferencias',{...latest,night:night.checked});
+};
+function announceEnding() {
+  const title = book.dataset.storyTitle!;
+  const latest = readStorage<{pendingAwards?:string[]}>('cuentos:preferencias',{});
+  const pendingAwards = [...new Set([...(latest.pendingAwards ?? []),'¡Has terminado ' + title + '!'])];
+  writeStorage('cuentos:preferencias',{...latest,pendingAwards});
+}
 const allSpreads = all<HTMLElement>('[data-spread]');
 const book = query('[data-book]');
 const adventure: StoryAdventure | undefined = book.dataset.adventure ? JSON.parse(book.dataset.adventure) : undefined;
@@ -126,7 +160,7 @@ async function showSpread(index: number, persist = true, scrollOnMobile = true) 
   const previous = current;
   const target = Math.max(0, Math.min(spreads.length - 1, index));
   if (persist && target === current) return;
-  const animate = persist && target !== previous && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const animate = !night.checked && persist && target !== previous && !matchMedia('(prefers-reduced-motion: reduce)').matches;
   const forward = target > previous;
   const mobile = matchMedia('(max-width: 940px)').matches;
   let leaf: HTMLElement | null = null;
@@ -217,6 +251,7 @@ async function showSpread(index: number, persist = true, scrollOnMobile = true) 
     }
   }
   if (last && persist && !saved.finished) {
+    if (night.checked) announceEnding();
     saved.finished = true;
     saved.readThrough = true;
     storyMissions.filter(mission => mission.completion.type === 'story-ending').forEach(mission => setStoryMissionComplete(mission.id, true));
@@ -248,7 +283,7 @@ query('[data-restart]').addEventListener('click', async () => {
   refreshPath();
   await showSpread(0, false);
   persistReading();
-  query('#lectura').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  query('#lectura').scrollIntoView({ behavior: night.checked ? 'instant' : 'smooth', block: 'start' });
 });
 const settings = query<HTMLDialogElement>('[data-settings-dialog]');
 document.addEventListener('keydown', event => {
