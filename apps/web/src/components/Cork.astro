@@ -7,14 +7,14 @@ type Piece = [string,string,string,Rect,Rect];
 const refEyes = 'url(#'+id('eyes')+')';
 const refBody = 'url(#'+id('romper')+')';
 const pieces:Piece[] = [
-  ['coat','rey-calzones','calzones',[104,286,412,230],[104,286,412,230]],
-  ['accessory','nora-violin','violin',[186,244,248,244],[186,244,248,244]],
+  ['coat','rey-calzones','calzones',[76,208,472,210],[123,198,378,418]],
   ['shoes','boots','botas',[176,524,272,110],[176,524,272,110]],
   ['coat','jardin','jardin',[111,291,402,76],[105,245,414,277]],
   ['hat','paja','paja',[82,-48,460,216],[82,-48,460,216]],
   ['accessory','gafas','gafas',[161,151,308,29],[165,123,300,114]],
   ['coat','luna','luna',[127,291,370,66],[124,266,376,249]],
   ['coat','#33847e','vestido',[127,291,370,66],[124,266,376,249]],
+  ['accessory','nora-violin','violin',[-185,-191,900,900],[-185,-191,900,900]],
   ['accessory','panuelo','panuelo',[174,242,276,60],[170,253,284,171]],
   ['accessory','estrella','estrella',[179,263,266,54],[174,252,276,120]],
   ['hat','mago','mago',[109,12,406,67],[106,-201,412,289]],
@@ -23,6 +23,7 @@ const pieces:Piece[] = [
 ---
 <svg class="cork" data-cork viewBox="0 -215 620 850" aria-hidden="true">
   <defs>
+    <clipPath id={id('violin-back')}><rect x="0" y="0" width="620" height="404"/></clipPath>
     <clipPath id={id('eyes')}><circle cx="247" cy="179" r="28"/><circle cx="383" cy="179" r="28"/></clipPath>
     <clipPath id={id('feet')}><path d="M170 558H214Q233 548 258 558H365Q386 548 407 558H450V635H170Z"/></clipPath>
     <clipPath id={id('bib')}><path d="M90 240H211Q245 275 261 307Q312 311 368 307Q390 275 423 240H530V530H90Z"/></clipPath>
@@ -33,7 +34,8 @@ const pieces:Piece[] = [
   <g data-layer="back">
     {pieces.map(([slot,value,file,[x,y,width,height]]) =>
       <image data-slot={slot} data-value={value}
-        href={file === 'rey-calzones' ? '/armario/calzones-detras.webp' : file === 'nora-violin' ? '/armario/violin-detras.webp' : file === 'gafas' ? '/armario/patillas.webp' : '/armario/'+file+'-bordado-detras.webp'}
+        clip-path={file === 'violin' ? 'url(#'+id('violin-back')+')' : undefined}
+        href={file === 'calzones' ? '/armario/calzones-detras.webp' : file === 'violin' ? '/armario/violin-delante.webp' : file === 'gafas' ? '/armario/patillas.webp' : '/armario/'+file+'-bordado-detras.webp'}
         x={x} y={y} width={width} height={height} preserveAspectRatio="none"
         display="none"/>)}
   </g>
@@ -52,7 +54,7 @@ const pieces:Piece[] = [
   <g data-layer="front">
     {pieces.map(([slot,value,file,,[x,y,width,height]]) =>
       <image data-slot={slot} data-value={value}
-        href={file === 'rey-calzones' ? '/armario/calzones-delante.webp' : file === 'nora-violin' ? '/armario/violin-delante.webp' : '/armario/'+(file === 'jardin' ? 'peto' : file)+'-bordado.webp'}
+        href={file === 'calzones' ? '/armario/calzones-delante.webp' : file === 'violin' ? '/armario/correa-violin.webp' : '/armario/'+(file === 'jardin' ? 'peto' : file)+'-bordado.webp'}
         clip-path={file === 'jardin' ? 'url(#'+id('bib')+')' : undefined}
         x={x} y={y} width={width} height={height} preserveAspectRatio="none"
         class="contact" display="none"/>)}
@@ -60,7 +62,7 @@ const pieces:Piece[] = [
 </svg>
 <style>
   .cork { display:block; width:var(--portrait,42px); height:auto; pointer-events:none; overflow:visible; isolation:isolate; }
-  .cork:has([data-value="jardin"][display="inline"]) [data-body] { clip-path:var(--romper); }
+  .cork:has(:is([data-value="jardin"],[data-value="rey-calzones"])[display="inline"]) [data-body] { clip-path:var(--romper); }
   .cork { background:center/cover; }
   .cork:not([data-shape=round],[data-shape=star]) .original-eyes { display:none; }
   [data-shape=round][data-buttons=natural] .buttons, [data-shoes=boots] .shoes, [data-shoes=natural] .shoes, .cork:not([data-buttons]) .buttons, .cork:not([data-shoes]) .shoes { display:none; }

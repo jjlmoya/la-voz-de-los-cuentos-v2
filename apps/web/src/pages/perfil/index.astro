@@ -68,8 +68,13 @@ const dayBackdrop = await getImage({ src: dayLibrary, width: 1920, format: 'webp
           <div class="profile-empty" data-profile-reading-empty><Icon name="book" size={42}/><h3>Una aventura te espera</h3><p>Cuando empieces un cuento, lo encontrarás aquí.</p><a class="profile-action" href="/cuentos/">Elegir un cuento</a></div>
         </section>
         <section id="profile-panel-misiones" data-profile-panel="misiones" role="tabpanel" aria-labelledby="profile-tab-misiones" tabindex="0" hidden>
-          <template data-mission-mark-template><Icon name="mission" size={20}/></template>
-          <p class="journal-chapter">CAPÍTULO II · TUS AVENTURAS</p><h2>Cuaderno de misiones</h2><p class="profile-section-copy">Los cuentos que empiezas se quedan aquí, junto a sus misiones y objetivos.</p>
+          <template data-mission-mark-template><Icon name="star" size={18}/></template>
+          <h2>Mis misiones</h2>
+          <div class="mission-filters" role="group" aria-label="Mostrar misiones" hidden>
+            <button data-missions="all" aria-pressed="true">Todas <b></b></button>
+            <button data-missions="active" aria-pressed="false">Pendientes <b></b></button>
+            <button data-missions="prizes" aria-pressed="false">Premios <b></b></button>
+          </div>
           <div class="mission-list" data-mission-list></div>
           <div class="mission-empty" data-mission-empty><span aria-hidden="true">✦</span><h3>Aún no has empezado ningún cuento</h3><p>Cuando empieces uno, lo encontrarás aquí junto a sus misiones.</p><a href="/cuentos/">Elegir un cuento</a></div>
         </section>

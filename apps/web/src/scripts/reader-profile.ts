@@ -47,65 +47,100 @@ function read(key: string) {
   try { const saved = JSON.parse(progress.getItem(key) ?? 'null'); return saved && typeof saved === 'object' && !Array.isArray(saved) ? saved : null; }
   catch { return null; }
 }
+const filters = document.querySelectorAll<HTMLButtonElement>('.mission-filters button[data-missions]');
+let mode = 'all';
+const expanded = new Map<string,boolean>();
+for (const button of filters) button.onclick = () => {
+  mode = button.dataset.missions!;
+  renderMissions();
+};
+
 function renderMissions() {
-  const list = document.querySelector<HTMLElement>('[data-mission-list]');
-  const empty = document.querySelector<HTMLElement>('[data-mission-empty]');
-  if (!list || !empty) return;
+  const list = document.querySelector<HTMLElement>('[data-mission-list]')!;
   const records = listStoryMissions();
-  const stories = listStartedStories().sort((a, b) => b.startedAt - a.startedAt);
-  const missionMarkTemplate = document.querySelector<HTMLTemplateElement>('[data-mission-mark-template]');
+  const prizes = new Map(wardrobe.filter(item=>item.condition==='mission').map(item=>[String(item.missionId),item] as const));
+  const pending = records.filter(m=>m.status==='active');
+  const earned = records.filter(m=>m.status==='completed' && prizes.has(m.id));
+  const visible = mode==='active' ? pending : mode==='prizes' ? earned : records;
+  document.querySelector<HTMLElement>('.mission-filters')!.hidden = !records.length;
+  document.querySelector<HTMLElement>('[data-mission-empty]')!.hidden = !!records.length;
+  filters.forEach((button,index)=>{
+    button.setAttribute('aria-pressed',String(button.dataset.missions===mode));
+    button.querySelector('b')!.textContent = String([records,pending,earned][index].length);
+  });
+  const covers = new Map(Array.from(document.querySelectorAll<HTMLElement>('[data-profile-story] [data-library-id]'),card=>
+    [card.dataset.libraryId,card.querySelector<HTMLImageElement>('.story-card-image-link img')?.src] as const));
+  const unfinished = new Set(pending.map(m=>m.storyId));
+  const stories = listStartedStories().sort((a,b)=>Number(unfinished.has(b.storyId))-Number(unfinished.has(a.storyId)) || b.startedAt-a.startedAt);
+  const star = document.querySelector<HTMLTemplateElement>('[data-mission-mark-template]')!.content;
   list.replaceChildren();
+  if (!visible.length && records.length) list.textContent = mode==='active' ? '¡Todo hecho!' : 'Aún no tienes premios.';
   for (const story of stories) {
-    const group = document.createElement('section');
-    group.className = 'mission-story-group';
-    const heading = document.createElement('header');
-    heading.className = 'mission-story-heading';
-    const title = document.createElement('h3');
+    const rows = visible.filter(m=>m.storyId===story.storyId);
+    if (!rows.length) continue;
+    const all = records.filter(m=>m.storyId===story.storyId);
+    const done = all.filter(m=>m.status==='completed').length;
+    const group = document.createElement('details');
+    const key = mode + story.storyId;
+    group.open = expanded.get(key) ?? (mode!=='all' || done<all.length || stories.length<=2);
+    group.ontoggle = () => { if(group.isConnected) expanded.set(key,group.open); };
+    const heading = document.createElement('summary');
+    const cover = document.createElement('img');
+    cover.alt = '';
+    cover.src = covers.get(story.storyId) || '/armario/teatro.webp';
+    const title = document.createElement('strong');
     title.textContent = story.title;
-    const link = document.createElement('a');
-    link.className = 'mission-entry-link';
-    link.href = story.href;
-    link.textContent = 'Ir al cuento';
-    heading.append(title, link);
+    const score = document.createElement('span');
+    score.append(star.cloneNode(true),done+'/'+all.length);
+    score.setAttribute('aria-label',done+' de '+all.length+' completadas');
+    heading.append(cover,title,score);
     group.append(heading);
-    const storyMissions = records.filter(mission => mission.storyId === story.storyId).sort((a, b) => b.startedAt - a.startedAt);
-    if (storyMissions.length) {
-      const objectives = document.createElement('div');
-      objectives.className = 'mission-story-objectives';
-      for (const mission of storyMissions) {
-        const entry = document.createElement('article');
-        entry.className = 'mission-entry' + (mission.status === 'completed' ? ' is-complete' : '');
-        const mark = document.createElement('span');
-        mark.className = 'mission-entry-mark';
-        mark.setAttribute('aria-hidden', 'true');
-        mark.dataset.completed = String(mission.status === 'completed');
-        const markIcon = missionMarkTemplate?.content.firstElementChild?.cloneNode(true);
-        if (markIcon) mark.append(markIcon);
-        const copy = document.createElement('div');
-        copy.className = 'mission-entry-copy';
-        const status = document.createElement('span');
-        status.className = 'mission-entry-status';
-        status.textContent = mission.status === 'completed' ? 'Completada' : 'En marcha';
-        status.setAttribute('role', 'status');
-        const missionTitle = document.createElement('h4');
-        missionTitle.textContent = mission.title;
-        const description = document.createElement('p');
-        description.textContent = mission.description;
-        copy.append(status, missionTitle, description);
-        entry.append(mark, copy);
-        objectives.append(entry);
+    for (const mission of rows.sort((a,b)=>a.status.localeCompare(b.status))) {
+      const completed = mission.status==='completed';
+      const reward = completed && prizes.get(mission.id);
+      const row = document.createElement('details');
+      row.className = 'mission-row';
+      row.classList.toggle('earned',completed);
+      const summary = document.createElement('summary');
+      const stamp = document.createElement('span');
+      stamp.append(star.cloneNode(true));
+      stamp.setAttribute('role','img');
+      stamp.setAttribute('aria-label',completed?'Completada':'Pendiente');
+      summary.append(stamp,mission.title);
+      row.append(summary);
+      const link = document.createElement('a');
+      link.href = story.href;
+      link.textContent = 'Ir al cuento';
+      if (reward) {
+        const art = document.createElement('img');
+        art.src = '/armario/'+reward.thumbnail+'.webp';
+        art.alt = '';
+        const name = document.createElement('strong');
+        name.textContent = reward.title;
+        link.className = 'mission-reward';
+        link.href = '#armario';
+        link.replaceChildren(art,'Has conseguido',name);
+        link.setAttribute('aria-label','Has conseguido '+reward.title+'. Ver en el armario');
+        link.onclick = event => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          document.querySelector<HTMLButtonElement>('[data-profile-tab="armario"]')?.click();
+          document.querySelector<HTMLButtonElement>(`[data-category="${reward.slot}"]`)?.click();
+          document.querySelector<HTMLButtonElement>(`[data-wear="${reward.slot}"][data-piece="${reward.value}"]`)?.focus();
+        };
+        const prize = document.createElement('div');
+        prize.className = 'mission-row earned';
+        prize.append(stamp,link);
+        group.append(prize);
+      } else {
+        const hint = document.createElement('p');
+        hint.append(mission.description,' ',link);
+        row.append(hint);
+        group.append(row);
       }
-      group.append(objectives);
-    } else {
-      const note = document.createElement('p');
-      note.className = 'mission-story-note';
-      note.textContent = 'Este cuento todavía no tiene misiones asociadas.';
-      group.append(note);
     }
     list.append(group);
   }
-  list.hidden = stories.length === 0;
-  empty.hidden = stories.length > 0;
 }
 const filter = document.querySelector<HTMLSelectElement>('[data-reading-filter]')!;
 filter.addEventListener('change', refresh);
