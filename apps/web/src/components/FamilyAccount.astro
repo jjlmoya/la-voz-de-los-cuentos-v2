@@ -1,0 +1,31 @@
+<details class="cloud">
+  <summary>Cuenta familiar opcional · Solo adultos</summary>
+  <p>La lectura funciona sin cuenta. Guarda tus dos códigos en un lugar privado. Si pierdes ambos, no podremos recuperar la cuenta.</p>
+  <div id="family-login">
+    <button data-cloud="create">Crear cuenta familiar</button>
+    <label>Código de adulto <input id="adult-code" type="password" autocomplete="off" /></label>
+    <button data-cloud="login">Entrar con código de acceso</button>
+    <button data-cloud="recover">Usar código de recuperación</button>
+    <button data-cloud="list">Retomar sesión</button>
+  </div>
+  <div id="family-session" hidden>
+    <pre id="adult-keys"></pre>
+    <button data-cloud="hide">Ocultar códigos</button>
+    <p>Elige qué aventuras compartir con los dispositivos de esta cuenta. Se incluyen alias, lecturas, hallazgos, juegos y preferencias. Se conserva la copia local.</p>
+    <div id="family-local"></div>
+    <h3>En la cuenta</h3>
+    <div id="family-remote"></div>
+    <button data-cloud="logout">Cerrar sesión</button>
+    <button data-cloud="delete">Eliminar cuenta y copias del servidor</button>
+  </div>
+  <output id="cloud-state" role="status"></output>
+</details>
+<style>
+  .cloud { position:relative; margin:1rem auto; padding:1rem; border:1px solid currentColor; border-radius:1rem; }
+  summary { cursor:pointer; font-weight:800; }
+  pre { white-space:pre-wrap; overflow-wrap:anywhere; user-select:all; }
+  label,output { display:block; margin:.6rem 0; }
+  .cloud :global(button),input { margin:.3rem; max-width:100%; min-height:44px; border:1px solid currentColor; background:transparent; color:inherit; border-radius:.8rem; font:inherit; padding:.45rem .8rem; }
+  .cloud :global(button) { cursor:pointer; font-weight:800; }
+</style>
+<script src="../scripts/family.ts"></script>

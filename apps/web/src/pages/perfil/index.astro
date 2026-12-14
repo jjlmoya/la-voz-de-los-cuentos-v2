@@ -1,4 +1,5 @@
 ---
+import FamilyAccount from '../../components/FamilyAccount.astro';
 import FamilyReaders from '../../components/FamilyReaders.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { Image, getImage } from 'astro:assets';
@@ -26,6 +27,7 @@ const dayBackdrop = await getImage({ src: dayLibrary, width: 1920, format: 'webp
     </header>
     <p class="sr-only" data-profile-status role="status"></p>
     <FamilyReaders/>
+    <FamilyAccount/>
     <div class="profile-layout">
       <aside class="journal-left-leaf">
         <div class="journal-bookplate"><span>CUADERNO DE VIAJE</span><p>Tu aventura,<br/>hoja a hoja.</p><svg viewBox="0 0 160 32" aria-hidden="true"><path d="M8 16h48m48 0h48M63 16l17-10 17 10-17 10-17-10Z" fill="none" stroke="currentColor"/><circle cx="80" cy="16" r="3" fill="currentColor"/></svg><small>Hay historias que se quedan contigo.</small></div>
