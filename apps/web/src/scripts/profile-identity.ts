@@ -18,3 +18,8 @@ refreshIdentity();
 window.addEventListener('pageshow', refreshIdentity);
 window.addEventListener('storage', refreshIdentity);
 window.addEventListener('cuentos:profile-changed', refreshIdentity);
+import { portraits } from './cork';
+portraits();
+window.addEventListener('pageshow', portraits);
+window.addEventListener('storage', portraits);
+window.addEventListener('cuentos:profile-changed', portraits);

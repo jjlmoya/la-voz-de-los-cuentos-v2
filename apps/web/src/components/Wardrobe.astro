@@ -1,0 +1,59 @@
+---
+import Cork from './Cork.astro';
+---
+<h2>El taller de Lía</h2>
+<div class="wardrobe">
+  <div id="fitting"><Cork/></div>
+  <form id="wardrobe">
+    <label>Chaqueta <select name="coat">
+      <option value="#33847e">Verde río</option><option value="#be5943">Teja</option>
+    </select></label>
+    <label>Accesorio <select name="hat">
+      <option value="sin">Sin accesorio</option><option value="boina">Boina</option>
+    </select></label>
+    <button type="button" id="undo-style">Deshacer</button>
+    <button>Guardar retrato</button>
+    <output role="status"></output>
+  </form>
+</div>
+<style>
+  .wardrobe { display:flex; flex-wrap:wrap; gap:1rem; align-items:center; }
+  #fitting { --portrait:180px; border-radius:50%; background:#dbac5e33; padding:1rem; }
+  label, output { display:block; margin:.6rem 0; }
+  button,select { min-height:44px; margin:.3rem; padding:.5rem; border:1px solid currentColor; border-radius:.6rem; font:inherit; }
+  button { cursor:pointer; }
+</style>
+<script>
+  import { dress, outfit, outfitKey, portraits, type Outfit } from '../scripts/cork';
+  import { progress } from '../lib/progress.ts';
+  const form = document.querySelector<HTMLFormElement>('#wardrobe')!;
+  const coat = form.querySelector<HTMLSelectElement>('[name=coat]')!;
+  const hat = form.querySelector<HTMLSelectElement>('[name=hat]')!;
+  const output = form.querySelector('output')!;
+  const undo = form.querySelector<HTMLButtonElement>('#undo-style')!;
+  const preview = document.querySelector<SVGElement>('#fitting svg')!;
+  const history:Outfit[] = [];
+  let design = outfit();
+  function show(next:Outfit) {
+    design = next;
+    coat.value = design.coat;
+    hat.value = design.hat;
+    dress(preview,design);
+    undo.disabled = !history.length;
+    output.textContent = '';
+  }
+  show(design);
+  form.onchange = () => {
+    history.push(design);
+    show({coat:coat.value,hat:hat.value});
+  };
+  undo.onclick = () => show(history.pop() ?? design);
+  form.onsubmit = event => {
+    event.preventDefault();
+    try {
+      progress.setItem(outfitKey,JSON.stringify(design));
+      portraits();
+      output.textContent = 'Retrato guardado.';
+    } catch { output.textContent = 'No se pudo guardar el retrato.'; }
+  };
+</script>

@@ -10,12 +10,13 @@ import StoryCard from '../../components/StoryCard.astro';
 import InventoryContents from '../../components/InventoryContents.astro';
 import BackpackMark from '../../components/BackpackMark.astro';
 import Icon from '../../components/Icon.astro';
-import FireflyMark from '../../components/FireflyMark.astro';
+import Cork from '../../components/Cork.astro';
+import Wardrobe from '../../components/Wardrobe.astro';
 import { catalog, illustration, catalogAsset } from '../../lib/catalog';
 import { bestiaryHref, bestiaryWorlds, speciesInWorld } from '../../lib/bestiary';
 import { sagas, sagaOf, sagaHref } from '../../lib/discovery';
 import '../../styles/profile-journal.css';
-const tabs = [{ id: 'lecturas', label: 'Cuentos', icon: 'book' }, { id: 'misiones', label: 'Misiones', icon: 'mission' }, { id: 'bestiarios', label: 'Bestiarios', icon: 'leaf' }, { id: 'inventario', label: 'Inventario', icon: 'backpack' }, { id: 'diario', label: 'Diario', icon: 'book' }, { id: 'pasaporte', label: 'Pasaporte', icon: 'compass' }];
+const tabs = [{ id: 'lecturas', label: 'Cuentos', icon: 'book' }, { id: 'misiones', label: 'Misiones', icon: 'mission' }, { id: 'bestiarios', label: 'Bestiarios', icon: 'leaf' }, { id: 'inventario', label: 'Inventario', icon: 'backpack' }, { id: 'diario', label: 'Diario', icon: 'book' }, { id: 'pasaporte', label: 'Pasaporte', icon: 'compass' }, { id: 'armario', label: 'Armario', icon: 'backpack' }];
 const dayBackdrop = await getImage({ src: dayLibrary, width: 1920, format: 'webp', quality: 85 });
 ---
 <SiteLayout title="Mi perfil" description="Tus cuentos, misiones, bestiarios y objetos de viaje.">
@@ -23,7 +24,7 @@ const dayBackdrop = await getImage({ src: dayLibrary, width: 1920, format: 'webp
   <div class="journal-motes" aria-hidden="true">{Array.from({ length: 12 }, (_, index) => <i style={`--mote-index:${index};--mote-left:${8 + (index * 37) % 87}%;--mote-top:${5 + (index * 23) % 80}%`}></i>)}</div>
   <section class="reader-profile" aria-labelledby="profile-title">
     <header class="profile-intro">
-      <span class="profile-emblem" aria-hidden="true"><FireflyMark size={78}/></span>
+      <span class="profile-emblem" aria-hidden="true"><Cork/></span>
       <div><p class="eyebrow">EL CUADERNO DE</p><h1 id="profile-title" data-reader-name data-reader-page-title>Mi perfil</h1><p class="profile-greeting" data-profile-name>Tu aventura continúa aquí.</p></div>
       <details class="profile-name-editor"><summary data-profile-edit-label>Elegir mi nombre</summary><form data-profile-form><label for="reader-name">¿Cómo te llamas?</label><div><input id="reader-name" name="name" maxlength="32" autocomplete="nickname" placeholder="Tu nombre"/><button type="submit">Guardar</button></div><p data-profile-name-status role="status"></p></form></details>
     </header>
@@ -87,6 +88,9 @@ const dayBackdrop = await getImage({ src: dayLibrary, width: 1920, format: 'webp
         </section>
         <section id="profile-panel-pasaporte" data-profile-panel="pasaporte" role="tabpanel" aria-labelledby="profile-tab-pasaporte" tabindex="0" hidden>
           <Passport/>
+        </section>
+        <section id="profile-panel-armario" data-profile-panel="armario" role="tabpanel" aria-labelledby="profile-tab-armario" tabindex="0" hidden>
+          <Wardrobe/>
         </section>
         <div class="journal-page-signature" aria-hidden="true"><span>La aventura sigue al pasar la hoja</span><span data-journal-page-number>I</span></div>
       </div>

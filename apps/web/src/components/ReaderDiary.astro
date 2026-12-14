@@ -1,4 +1,5 @@
 ---
+import Cork from './Cork.astro';
 import { Image } from 'astro:assets';
 import { catalog, illustration } from '../lib/catalog';
 import { storyHref } from '../lib/discovery';
@@ -35,7 +36,7 @@ const cards = catalog.stories.flatMap(story => {
 <div class="memories" data-memories>
   {cards.map(card => <article hidden data-event={card.key} data-storage={card.storage} data-endings={JSON.stringify(card.endings)}>
     <Image src={card.art.image} width={360} alt={card.art.entity.alt} loading="lazy"/>
-    <small>{card.place} · <time></time></small>
+    <Cork/><small>{card.place} · <time></time></small>
     <p>{card.text}</p><a href={card.href}>{card.title}</a>
   </article>)}
 </div>

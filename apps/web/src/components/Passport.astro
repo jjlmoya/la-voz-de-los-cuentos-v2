@@ -1,4 +1,5 @@
 ---
+import Cork from './Cork.astro';
 import { Image } from 'astro:assets';
 import { catalog, illustrationImage } from '../lib/catalog';
 import { worlds, worldHref } from '../lib/discovery';
@@ -19,7 +20,7 @@ const stamps = worlds.flatMap(world => {
   <p data-passport-empty>Explora un lugar en el mapa o empieza un cuento para conseguir tu primer sello.</p>
   <div data-passport-issued hidden>
     <p>«¡Ya tienes tu primer sello!», dice Almendra. Luna abre el mapa. «¿Adónde vamos ahora?»</p>
-    <h3><span data-reader-name></span> <small data-since></small></h3>
+    <h3><Cork/><span data-reader-name></span> <small data-since></small></h3>
     <div class="stamps">
       {stamps.map(({place,href,evidence}) => <a href={href} data-stamp={JSON.stringify(evidence)}>
         {place.mapIcon ? <Image src={illustrationImage(place.mapIcon)} width={88} alt=""/> :

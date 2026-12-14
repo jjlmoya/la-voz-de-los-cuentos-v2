@@ -1,5 +1,6 @@
 import L from 'leaflet';
-import { recordDiscovery } from '../lib/world-progress';
+import { dress, outfit } from './cork';
+import { discoveries, recordDiscovery } from '../lib/world-progress';
 import 'leaflet/dist/leaflet.css';
 import { parseMapRegistry, toMapPoint, discoveryMask } from '@cuentos/maps/model';
 
@@ -115,6 +116,16 @@ function mount(root: HTMLElement) {
         const drawing = document.createElement('img');drawing.src=spot.icon.src;drawing.alt='';drawing.className='atlas-place-art';const frame=document.createElement('span');frame.className='atlas-place-art-frame';frame.append(drawing);label.append(frame);
       }
       const name=document.createElement('span');name.className='atlas-label';name.textContent=spot.label;label.append(name);
+      const visited = discoveries('places');
+      const latest = [...visited].reverse().find(place => current.spots.some(candidate => candidate.place === place));
+      if (spot.place === latest || (!latest && spot === current.spots[0])) {
+        const avatar = document.querySelector<HTMLTemplateElement>('#traveler')?.content.querySelector('svg')?.cloneNode(true) as SVGElement;
+        if (avatar) {
+          dress(avatar,outfit());
+          avatar.style.cssText += ';position:absolute;bottom:100%;left:0;--portrait:32px';
+          label.append(avatar);
+        }
+      }
       const marker = L.marker(point(spot.position), { title: spot.label, alt: spot.label, keyboard: true, icon: L.divIcon({ className: 'atlas-marker', html: label, iconSize: [160, 120], iconAnchor: [80, 0] }) });
       marker.on('click', () => activate(spot));
       marker.on('add', () => marker.getElement()?.setAttribute('aria-label', spot.label));

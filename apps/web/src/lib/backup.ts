@@ -5,6 +5,7 @@ const strings = z.array(z.string());
 const path = z.string().regex(/^\/(?!\/)[^\s\\]*$/);
 const story = z.object({storyId:z.string(), title:z.string(), href:path, startedAt:z.number()});
 const schemas = new Map<string,z.ZodType>([
+  ['cuentos:corcho:v1',z.strictObject({coat:z.string().regex(/^#[0-9a-f]{6}$/i),hat:z.enum(['sin','boina','copa','lazo','pluma'])})],
   [identity, z.strictObject({name:z.string().max(32)})],
   ['cuentos:historias-iniciadas:v1', story.array()],
   ['cuentos:misiones:v2', story.extend({id:z.string(), status:z.enum(['active','completed']), description:z.string(), completion:z.object({type:z.enum(['story-ending','item-delivered'])})}).array()],
