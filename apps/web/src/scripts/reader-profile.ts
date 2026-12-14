@@ -2,6 +2,7 @@ import { progress } from '../lib/progress.ts';
 import { hasDiscoveredSpecies } from './species-progress';
 import { readerName } from './profile-identity';
 import { listStartedStories, listStoryMissions, startStory, type StoryMissionDefinition } from '../lib/reader-missions';
+import { wardrobe } from '../lib/wardrobe';
 
 const tabs = [...document.querySelectorAll<HTMLButtonElement>('[data-profile-tab]')];
 const compactJournal = matchMedia('(max-width: 700px)');
@@ -131,6 +132,7 @@ function refresh() {
       startStory({ storyId: card.dataset.libraryId, title: card.dataset.storyTitle, href: wrapper.querySelector<HTMLAnchorElement>('.story-open')?.pathname ?? '/cuentos/' }, missions, {
         deliveredItemIds: Array.isArray(saved.givenItems) ? saved.givenItems : [],
         storyFinished: saved.finished === true,
+        wardrobeDropIds: wardrobe.filter(item=>item.condition==='mission' && progress.getItem('cuentos:armario:drop:'+item.dropId)==='1').map(item=>item.dropId),
       });
     }
   }

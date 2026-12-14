@@ -6,15 +6,16 @@ import Icon from './Icon.astro';
 import { illustration } from '../lib/catalog';
 import { sagaOf, sagaHref, storyHref } from '../lib/discovery';
 import { speciesTargetsBySpread } from '../lib/bestiary';
+import { storyWardrobeMissions } from '../lib/wardrobe';
 const { story } = Astro.props;
 const art = illustration(story.hero);
 const saga = sagaOf(story);
 const speciesIds = [...new Set([...speciesTargetsBySpread(story).values()].flat().map(({ species }) => species.id))];
 const defaultPath = storyPath(story.book.spreads, story.book.adventure).map(spread => spread.id);
 const spreadIds = story.book.spreads.map(spread => spread.id);
-const missions = story.book.missions ?? [];
-const missionIds = missions.map(mission => `${story.id}:${mission.id}`);
-const missionDefinitions = missions.map(mission => ({ ...mission, id: `${story.id}:${mission.id}`, storyId: story.id }));
+const missions = [...(story.book.missions ?? []).map(mission => ({ ...mission, id: `${story.id}:${mission.id}`, storyId: story.id })), ...storyWardrobeMissions(story.id)];
+const missionIds = missions.map(mission => mission.id);
+const missionDefinitions = missions;
 ---
 <article class="discovery-card story-card" data-library-id={story.id} data-saga={saga.slug} data-story-progress data-story-title={story.title} data-reading-key={`cuentos:libro:${story.id}:${story.version}`} data-mission-ids={missionIds.join(' ')} data-missions={JSON.stringify(missionDefinitions)} data-total-spreads={defaultPath.length} data-default-path={defaultPath.join(' ')} data-spread-ids={spreadIds.join(' ')} data-discovery-ids={speciesIds.join(' ')}>
   <div class="card-art story-card-art">

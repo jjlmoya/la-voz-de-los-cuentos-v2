@@ -61,13 +61,17 @@ export function startStory(story: Omit<StartedStory, 'startedAt'>, missions: Sto
   let changed = false;
   const updated = [...records];
   for (const definition of missions) {
-    const existing = updated.find(mission => mission.id === definition.id);
+    const existingIndex = updated.findIndex(mission => mission.id === definition.id || (
+      definition.completion.type === 'wardrobe-drop' && mission.storyId === definition.storyId &&
+      mission.completion.type === 'wardrobe-drop' && mission.completion.dropId === definition.completion.dropId
+    ));
+    const existing = existingIndex < 0 ? undefined : updated[existingIndex];
     const completed = definition.completion.type === 'item-delivered'
       ? state.deliveredItemIds.includes(definition.completion.itemId)
       : definition.completion.type === 'wardrobe-drop'
         ? (state.wardrobeDropIds ?? []).includes(definition.completion.dropId) || existing?.status === 'completed'
         : state.storyFinished || existing?.status === 'completed';
-    if (existing && existing.status === (completed ? 'completed' : 'active')) continue;
+    if (existing && existing.id === definition.id && existing.status === (completed ? 'completed' : 'active')) continue;
     const now = Date.now();
     const mission: StoryMission = {
       ...definition,
@@ -76,7 +80,7 @@ export function startStory(story: Omit<StartedStory, 'startedAt'>, missions: Sto
       startedAt: existing?.startedAt ?? now,
       ...(completed ? { completedAt: existing?.completedAt ?? now } : {}),
     };
-    if (existing) updated[updated.indexOf(existing)] = mission;
+    if (existing) updated[existingIndex] = mission;
     else updated.push(mission);
     changed = true;
   }

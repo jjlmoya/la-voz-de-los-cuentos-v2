@@ -12,7 +12,7 @@ const clothes = [
   ['coat','jardin','peto','Peto de jardín'],
   ['accessory','gafas','gafas','Gafas redondas'],
   ...wardrobe.filter(item=>item.condition === 'mission').map(item=>[
-    item.slot,item.value,item.value === 'nora-violin' ? 'violin-delante' : 'calzones-delante',item.title,item.missionId,
+    item.slot,item.value,item.value === 'nora-violin' ? 'violin-delante' : 'calzones-delante',item.title,item.missionId,item.dropId,
   ]),
 ];
 const colors = [['natural','Marrón'],['azul','Azul'],['verde','Verde'],['rojo','Rojo']];
@@ -53,7 +53,8 @@ const sections = [
     <div class="wardrobe-sections">
       <div class="categories" role="group" aria-label="Categorías">
         {sections.map(([title,slot]) => <button data-category={slot} aria-controls={'options-'+slot} aria-pressed={slot==='coat'}>
-          <img alt="" src={thumbnail(slot,clothes.find(item=>item[0]===slot)![2])}/>{title}
+          <img alt="" src={thumbnail(slot,clothes.find(item=>item[0]===slot)![2])}/><span>{title}</span>
+          <span class="new-reward" data-new-reward hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.2 6.1L21 10l-5.3 3.8.2 6.6-5.4-3.8-6.1 2.1 2.1-6.1L2 7.8l6.5.2L12 2Z"/></svg>Nuevo</span>
         </button>)}
       </div>
       {sections.map(([title,slot]) => <section id={'options-'+slot} hidden={slot!=='coat'} aria-label={title}>
@@ -64,8 +65,8 @@ const sections = [
             </button>)}
         </div>}
         <div class="pieces" role="group" aria-label={slot === 'buttons' ? 'Color de ojos' : title}>
-          {clothes.filter(([category]) => category === slot).map(([category,value,file,itemTitle,rewardKey]) =>
-            <button data-wear={category} data-piece={value} data-reward-mission={rewardKey} hidden={!!rewardKey} title={itemTitle} aria-label={itemTitle} aria-pressed="false">
+          {clothes.filter(([category]) => category === slot).map(([category,value,file,itemTitle,rewardKey,rewardDrop]) =>
+            <button data-wear={category} data-piece={value} data-reward-mission={rewardKey} data-reward-drop={rewardDrop} hidden={!!rewardKey} title={itemTitle} aria-label={itemTitle} aria-pressed="false">
               <img src={thumbnail(category,file)} alt="" draggable="false" width="120" height="120"/>
             </button>
           )}
@@ -95,6 +96,11 @@ const sections = [
   .categories { padding-bottom:16px; border-bottom:1px solid var(--journal-rule); margin-bottom:16px; }
   .categories button { border-radius:15px; padding:8px 0; gap:4px; font:700 .75rem var(--font-ui); }
   .categories img { width:68%; height:46px; object-fit:contain; pointer-events:none; }
+  .categories button { position:relative; }
+  .new-reward { position:absolute; z-index:2; top:-10px; right:-7px; display:flex; align-items:center; gap:3px; padding:4px 7px; border:1px solid #fff4c8; border-radius:20px; color:#fff9e7; background:linear-gradient(135deg,#9a55ce,#e3943e 72%); box-shadow:0 2px 8px #66428b88,0 0 0 2px #f4d99e; font:900 .58rem/1 var(--font-ui); animation:new-glow 1.8s ease-in-out infinite; }
+  .new-reward svg { width:12px; height:12px; fill:#ffe68d; stroke:#fff5cb; stroke-width:.8; }
+  @keyframes new-glow { 50% { transform:translateY(-2px) scale(1.05); filter:brightness(1.15); } }
+  @media(prefers-reduced-motion:reduce) { .new-reward { animation:none; } }
   .categories [aria-pressed=true] { background:#d5ecdc; box-shadow:inset 0 0 0 2px #286357; color:#18443e; }
   .wardrobe-sections section { min-height:110px; }
   .pieces:has(:nth-child(5)) { grid-template-columns:repeat(5,minmax(0,1fr)); }
@@ -145,6 +151,8 @@ const sections = [
         option.setAttribute('aria-pressed',String(option === button));
         document.getElementById(option.getAttribute('aria-controls')!)!.hidden = option !== button;
       }
+      pieces.filter(piece=>piece.dataset.wear===button.dataset.category && piece.dataset.rewardMission && !piece.hidden).forEach(piece=>progress.setItem('cuentos:armario:visto:'+piece.dataset.piece,'1'));
+      refreshNewIndicators();
     };
   }
   const undo = document.querySelector<HTMLButtonElement>('#undo-style')!;
@@ -157,10 +165,21 @@ const sections = [
     try { return new Set((JSON.parse(progress.getItem('cuentos:misiones:v2') ?? '[]') as {id:string;status:string}[]).filter(mission=>mission.status==='completed').map(mission=>mission.id)); }
     catch { return new Set<string>(); }
   }
+  function refreshNewIndicators() {
+    for (const category of categories) {
+      const unlocked = pieces.filter(piece=>piece.dataset.wear===category.dataset.category && piece.dataset.rewardMission && !piece.hidden);
+      const isNew = unlocked.some(piece=>progress.getItem('cuentos:armario:visto:'+piece.dataset.piece)!=='1');
+      category.querySelector<HTMLElement>('[data-new-reward]')!.hidden = !isNew;
+      category.classList.toggle('has-new',isNew);
+    }
+  }
   function show(next:Outfit, animate=true) {
     design = next;
     const completed = completedMissions();
-    for (const piece of pieces) if (piece.dataset.rewardMission) piece.hidden = !completed.has(piece.dataset.rewardMission);
+    for (const piece of pieces) if (piece.dataset.rewardMission) {
+      if (piece.dataset.rewardDrop && progress.getItem('cuentos:armario:drop:'+piece.dataset.rewardDrop)==='1') completed.add(piece.dataset.rewardMission);
+      piece.hidden = !completed.has(piece.dataset.rewardMission);
+    }
     dress(preview,design);
     for (const piece of pieces) {
       const slot = piece.dataset.wear as keyof Outfit;
@@ -179,6 +198,7 @@ const sections = [
       button.querySelector('img')!.src = current.querySelector('img')!.src;
       button.dataset.piece = current.dataset.piece;
     }
+    refreshNewIndicators();
     undo.disabled = !history.length;
     label.textContent = 'Usar en mi perfil';
     if (animate && !matchMedia('(prefers-reduced-motion: reduce)').matches)
