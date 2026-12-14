@@ -89,7 +89,8 @@ function refreshPath() {
 }
 function persistReading() {
   const spreadId = spreads[current].dataset.spreadId!;
-  startStory({ storyId: book.dataset.storyId!, title: book.dataset.storyTitle ?? 'Cuento', href: location.pathname }, storyMissions, { deliveredItemIds: saved.givenItems ?? [], storyFinished: saved.finished === true });
+  const wardrobeDropIds = ['nora-violin','rey-calzones'].filter(id=>progress.getItem('cuentos:armario:drop:'+id)==='1');
+  startStory({ storyId: book.dataset.storyId!, title: book.dataset.storyTitle ?? 'Cuento', href: location.pathname }, storyMissions, { deliveredItemIds: saved.givenItems ?? [], storyFinished: saved.finished === true, wardrobeDropIds });
   remember(memories,'arrival',Date.now());
   const ending = adventure?.routes.find(route => route.ending === spreadId);
   if (ending) {

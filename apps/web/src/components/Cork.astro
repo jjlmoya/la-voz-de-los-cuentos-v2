@@ -7,6 +7,8 @@ type Piece = [string,string,string,Rect,Rect];
 const refEyes = 'url(#'+id('eyes')+')';
 const refBody = 'url(#'+id('romper')+')';
 const pieces:Piece[] = [
+  ['coat','rey-calzones','calzones',[104,286,412,230],[104,286,412,230]],
+  ['accessory','nora-violin','violin',[186,244,248,244],[186,244,248,244]],
   ['shoes','boots','botas',[176,524,272,110],[176,524,272,110]],
   ['coat','jardin','jardin',[111,291,402,76],[105,245,414,277]],
   ['hat','paja','paja',[82,-48,460,216],[82,-48,460,216]],
@@ -31,7 +33,7 @@ const pieces:Piece[] = [
   <g data-layer="back">
     {pieces.map(([slot,value,file,[x,y,width,height]]) =>
       <image data-slot={slot} data-value={value}
-        href={file === 'gafas' ? '/armario/patillas.webp' : '/armario/'+file+'-bordado-detras.webp'}
+        href={file === 'rey-calzones' ? '/armario/calzones-detras.webp' : file === 'nora-violin' ? '/armario/violin-detras.webp' : file === 'gafas' ? '/armario/patillas.webp' : '/armario/'+file+'-bordado-detras.webp'}
         x={x} y={y} width={width} height={height} preserveAspectRatio="none"
         display="none"/>)}
   </g>
@@ -50,7 +52,7 @@ const pieces:Piece[] = [
   <g data-layer="front">
     {pieces.map(([slot,value,file,,[x,y,width,height]]) =>
       <image data-slot={slot} data-value={value}
-        href={'/armario/'+(file === 'jardin' ? 'peto' : file)+'-bordado.webp'}
+        href={file === 'rey-calzones' ? '/armario/calzones-delante.webp' : file === 'nora-violin' ? '/armario/violin-delante.webp' : '/armario/'+(file === 'jardin' ? 'peto' : file)+'-bordado.webp'}
         clip-path={file === 'jardin' ? 'url(#'+id('bib')+')' : undefined}
         x={x} y={y} width={width} height={height} preserveAspectRatio="none"
         class="contact" display="none"/>)}

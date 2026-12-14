@@ -8,6 +8,7 @@ import BookCompletion from './BookCompletion.astro';
 import SpeciesDiscovery from './SpeciesDiscovery.astro';
 import StoryObjects from './StoryObjects.astro';
 import StoryObjectSpeech from './StoryObjectSpeech.astro';
+import WardrobeDrop from './WardrobeDrop.astro';
 import { speciesTargetsBySpread } from '../lib/bestiary';
 import '../styles/story-adventure.css';
 
@@ -15,7 +16,12 @@ const { story } = Astro.props;
 const spreads = paginateStory(story);
 const speciesTargets = speciesTargetsBySpread(story);
 const adventure = story.book.adventure ? { ...story.book.adventure, items: story.book.adventure.items.map(item => ({ ...item, recipientName: catalog.get(item.recipient).title })) } : undefined;
-const missions = (story.book.missions ?? []).map(mission => ({ ...mission, id: `${story.id}:${mission.id}`, storyId: story.id }));
+const wardrobeMission = story.id === 'finalizador:cuento:la-cancion-de-nora'
+  ? [{id:'hallar-violin',storyId:story.id,title:'Encuentra el violín de Nora',description:'Busca el violín escondido entre las páginas.',completion:{type:'wardrobe-drop',dropId:'nora-violin'}}]
+  : story.id === 'finalizador:cuento:los-pantalones-del-rey'
+    ? [{id:'hallar-calzones',storyId:story.id,title:'Encuentra los calzoncillos del rey',description:'Busca la prenda perdida entre las páginas.',completion:{type:'wardrobe-drop',dropId:'rey-calzones'}}]
+    : [];
+const missions = [...(story.book.missions ?? []).map(mission => ({ ...mission, id: `${story.id}:${mission.id}`, storyId: story.id })), ...wardrobeMission];
 const endings = new Set(adventure ? adventure.routes.map(route => route.ending) : [spreads.at(-1).id]);
 ---
 <section class="reading-area" id="lectura" aria-label="Libro ilustrado">
@@ -37,6 +43,8 @@ const endings = new Set(adventure ? adventure.routes.map(route => route.ending) 
         const targets = speciesTargets.get(spread.id);
         const objects = adventure?.items.filter(item => item.foundOn === spread.id) ?? [];
         const requests = adventure?.items.filter(item => item.giveOn === spread.id) ?? [];
+        const noraDrop = story.id === 'finalizador:cuento:la-cancion-de-nora' && spread.id === '03-una-musica-pequenita';
+        const kingDrop = story.id === 'finalizador:cuento:los-pantalones-del-rey' && spread.id === '02-las-maletas';
         return <article class="book-spread" data-spread={index} data-spread-id={spread.id} data-story-route={spread.route} data-active={index === 0 ? '' : undefined} aria-label={`Páginas ${index * 2 + 1} y ${index * 2 + 2}`}>
           <figure class="book-picture" data-motion={sound?.sceneMotion} data-motion-pattern={sound?.sceneMotionPattern} style={`--art-ratio:${art.image.width} / ${art.image.height};--scene-motion-scale:${sound?.sceneMotionZoom ?? 1.003};--scene-motion-duration:${sound?.sceneMotionDuration ?? 3.6}s;${sound?.sceneFocus || sound?.origin ? `--sound-origin-x:${(sound.sceneFocus ?? sound.origin).left * 100}%;--sound-origin-y:${(sound.sceneFocus ?? sound.origin).top * 100}%;` : ''}`}>
             <div class="illustration-scene" data-laugh={laughter && laughter.delay == null ? '' : undefined} style={laughter ? `--laugh-focus-x:${laughter.position.left * 100}%;--laugh-focus-y:${laughter.position.top * 100}%;` : undefined}>
@@ -45,6 +53,8 @@ const endings = new Set(adventure ? adventure.routes.map(route => route.ending) 
               <Image src={art.image} alt={art.entity.alt} widths={[480, 720, 1024]} sizes="(max-width: 940px) min(100vw, 660px), min(50vw, 577px)" format="webp" quality={85} loading={index === 0 ? 'eager' : 'lazy'} fetchpriority={index === 0 ? 'high' : undefined} />
               {targets && <SpeciesDiscovery targets={targets} aspectRatio={art.image.width / art.image.height} />}
               {(objects.length > 0 || requests.length > 0) && <StoryObjects objects={objects} requests={requests} aspectRatio={art.image.width / art.image.height} />}
+              {noraDrop && <WardrobeDrop item="nora-violin" label="el violín de Nora" x={78} y={71}/>}
+              {kingDrop && <WardrobeDrop item="rey-calzones" label="los calzoncillos del rey" x={82} y={72}/>}
             </div>
             <IllustrationEffects layers={art.entity.layers} image={art.image.src} sceneId={`spread-${index}`} />
             </div>

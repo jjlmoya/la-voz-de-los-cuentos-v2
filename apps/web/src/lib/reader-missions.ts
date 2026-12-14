@@ -1,5 +1,5 @@
 import { progress, readerId } from '../lib/progress.ts';
-export type MissionCompletion = { type: 'story-ending' } | { type: 'item-delivered'; itemId: string };
+export type MissionCompletion = { type: 'story-ending' } | { type: 'item-delivered'; itemId: string } | { type:'wardrobe-drop'; dropId:string };
 
 export type StoryMissionDefinition = {
   id: string;
@@ -23,7 +23,7 @@ export type StartedStory = {
   startedAt: number;
 };
 
-export type StoryMissionState = { deliveredItemIds: string[]; storyFinished: boolean };
+export type StoryMissionState = { deliveredItemIds: string[]; storyFinished: boolean; wardrobeDropIds?:string[] };
 
 const missionsKey = 'cuentos:misiones:v2';
 const storiesKey = 'cuentos:historias-iniciadas:v1';
@@ -64,7 +64,9 @@ export function startStory(story: Omit<StartedStory, 'startedAt'>, missions: Sto
     const existing = updated.find(mission => mission.id === definition.id);
     const completed = definition.completion.type === 'item-delivered'
       ? state.deliveredItemIds.includes(definition.completion.itemId)
-      : state.storyFinished || existing?.status === 'completed';
+      : definition.completion.type === 'wardrobe-drop'
+        ? (state.wardrobeDropIds ?? []).includes(definition.completion.dropId) || existing?.status === 'completed'
+        : state.storyFinished || existing?.status === 'completed';
     if (existing && existing.status === (completed ? 'completed' : 'active')) continue;
     const now = Date.now();
     const mission: StoryMission = {

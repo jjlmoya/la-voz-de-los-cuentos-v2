@@ -12,3 +12,18 @@ test('existing discoveries unlock exactly one wearable per milestone', () => {
   }
   assert.equal(new Set(rewards(storage).map(item => item.value)).size,3);
 });
+
+test('story garments unlock only when their matching mission is completed', () => {
+  const values = new Map();
+  const storage = { getItem:key => values.get(key) };
+  const missionKey = 'cuentos:misiones:v2';
+  const garments = wardrobe.filter(item => item.condition === 'mission');
+  assert.equal(garments.length,2);
+  assert.deepEqual(rewards(storage),[]);
+  values.set(missionKey,JSON.stringify(garments.map(item=>({id:item.missionId,status:'active'}))));
+  assert.deepEqual(rewards(storage),[]);
+  values.set(missionKey,JSON.stringify([{id:garments[0].missionId,status:'completed'},{id:garments[1].missionId,status:'active'}]));
+  assert.deepEqual(rewards(storage),[garments[0]]);
+  values.set(missionKey,JSON.stringify(garments.map(item=>({id:item.missionId,status:'completed'}))));
+  assert.deepEqual(rewards(storage),garments);
+});

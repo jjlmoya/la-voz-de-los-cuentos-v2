@@ -1,5 +1,6 @@
 ---
 import Cork from './Cork.astro';
+import { wardrobe } from '../lib/wardrobe';
 const clothes = [
   ['hat','corona','corona','Corona'],
   ['coat','#33847e','vestido','Vestido bordado'],
@@ -10,6 +11,9 @@ const clothes = [
   ['hat','paja','paja','Sombrero de margarita'],
   ['coat','jardin','peto','Peto de jardín'],
   ['accessory','gafas','gafas','Gafas redondas'],
+  ...wardrobe.filter(item=>item.condition === 'mission').map(item=>[
+    item.slot,item.value,item.value === 'nora-violin' ? 'violin-delante' : 'calzones-delante',item.title,item.missionId,
+  ]),
 ];
 const colors = [['natural','Marrón'],['azul','Azul'],['verde','Verde'],['rojo','Rojo']];
 for (const [value,name] of colors) {
@@ -20,6 +24,8 @@ clothes.push(['shape','mate','mate','Redondos mate'], ['shape','mate-star','mate
 clothes.push(['scene','teatro','teatro','Teatro'],['scene','bosque','bosque','Bosque'],['scene','observatorio','observatorio','Observatorio']);
 function thumbnail(slot:string,file:string) {
   if (file === 'paja') return '/armario/canotier.webp';
+  if (file === 'violin-delante') return '/armario/violin-delante.webp';
+  if (file === 'calzones-delante') return '/armario/calzones-delante.webp';
   return '/armario/'+file+(['buttons','shape','shoes','scene'].includes(slot)?'':'-bordado')+'.webp';
 }
 const sections = [
@@ -58,8 +64,8 @@ const sections = [
             </button>)}
         </div>}
         <div class="pieces" role="group" aria-label={slot === 'buttons' ? 'Color de ojos' : title}>
-          {clothes.filter(([category]) => category === slot).map(([category,value,file,itemTitle]) =>
-            <button data-wear={category} data-piece={value} title={itemTitle} aria-label={itemTitle} aria-pressed="false">
+          {clothes.filter(([category]) => category === slot).map(([category,value,file,itemTitle,rewardKey]) =>
+            <button data-wear={category} data-piece={value} data-reward-mission={rewardKey} hidden={!!rewardKey} title={itemTitle} aria-label={itemTitle} aria-pressed="false">
               <img src={thumbnail(category,file)} alt="" draggable="false" width="120" height="120"/>
             </button>
           )}
@@ -147,8 +153,14 @@ const sections = [
   const output = document.querySelector('.closet output')!;
   const history:Outfit[] = [];
   let design = outfit();
+  function completedMissions() {
+    try { return new Set((JSON.parse(progress.getItem('cuentos:misiones:v2') ?? '[]') as {id:string;status:string}[]).filter(mission=>mission.status==='completed').map(mission=>mission.id)); }
+    catch { return new Set<string>(); }
+  }
   function show(next:Outfit, animate=true) {
     design = next;
+    const completed = completedMissions();
+    for (const piece of pieces) if (piece.dataset.rewardMission) piece.hidden = !completed.has(piece.dataset.rewardMission);
     dress(preview,design);
     for (const piece of pieces) {
       const slot = piece.dataset.wear as keyof Outfit;
@@ -216,7 +228,7 @@ const sections = [
     const next = {...design};
     const slots = new Set(pieces.map(piece => piece.dataset.wear as keyof Outfit));
     for (const slot of slots) {
-      const available = pieces.filter(piece => piece.dataset.wear === slot && !piece.disabled);
+      const available = pieces.filter(piece => piece.dataset.wear === slot && !piece.disabled && !piece.hidden);
       if (available.length) next[slot] = available[Math.floor(Math.random()*available.length)].dataset.piece!;
     }
     show(next);
@@ -231,4 +243,6 @@ const sections = [
   };
   show(design,false);
   window.addEventListener('cuentos:profile-changed',()=>show(outfit(),false));
+  window.addEventListener('cuentos:wardrobe-drop',()=>show(design,false));
+  window.addEventListener('cuentos:missions-changed',()=>show(design,false));
 </script>
