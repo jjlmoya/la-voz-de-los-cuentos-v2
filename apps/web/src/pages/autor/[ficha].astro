@@ -1,0 +1,10 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { catalog } from '../../lib/catalog';
+export function getStaticPaths() {
+  return import.meta.env.DEV ? catalog.entities.map(entity => ({params:{ficha:entity.id}})) : [];
+}
+---
+<SiteLayout title="Continuidad" description="Consulta del catálogo">
+  <h1>{catalog.get(Astro.params.ficha).title}</h1>
+</SiteLayout>
