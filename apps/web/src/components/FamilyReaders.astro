@@ -1,16 +1,18 @@
-<details class="family">
-  <summary>Lectores de este dispositivo</summary>
-  <p>Para conservar la aventura de invitado, elige «Elegir mi nombre» junto al título.</p>
+<section class="family" data-desk-page="lectores"><h3>¿Quién va a leer?</h3>
   <form id="switch-reader">
-    <label>¿Quién lee? <select id="reader-list"></select></label>
+    <label>En este dispositivo <select id="reader-list"></select></label>
     <button>Cambiar de lector</button>
   </form>
   <form id="new-reader">
-    <label>Nuevo lector <input id="new-alias" required maxlength="32" placeholder="Alias" /></label>
-    <button>Empezar de cero</button>
+    <label>Nuevo lector <input id="new-alias" required maxlength="32" placeholder="Nombre o apodo" /></label>
+    <button>Crear lector</button>
   </form>
   <button id="guest-reader" type="button">Leer como invitado</button>
-  <h3>Copia de la aventura actual</h3>
+  <p>Si ya has empezado como invitado, usa «Elegir mi nombre» en el perfil para conservar tu aventura.</p>
+</section>
+<section class="family" data-desk-page="copias" hidden>
+  <h3>Guarda tu aventura</h3>
+  <p>Descarga las lecturas, recuerdos y objetos del lector actual para llevarlos a otro dispositivo.</p>
   <button id="backup-download">Descargar copia</button>
   <label>Abrir una copia <input id="backup-file" type="file" accept=".json,application/json" /></label>
   <div id="backup-preview" hidden>
@@ -18,18 +20,9 @@
     <button id="backup-new">Importar como otro lector</button>
     <button id="backup-replace">Sustituir mi aventura</button>
   </div>
+</section>
   <output id="family-status" role="status"></output>
-</details>
-<style>
-  .family { position:relative; margin:1rem auto; padding:1rem; border:1px solid currentColor; border-radius:1rem; }
-  summary { cursor:pointer; font-weight:800; }
-  form,label { display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; margin:.5rem 0; }
-  button,input,select { max-width:100%; min-height:44px; border:1px solid currentColor; background:transparent; color:inherit; border-radius:.8rem; font:inherit; padding:.45rem .8rem; }
-  option { color:CanvasText; background:Canvas; }
-  button { cursor:pointer; font-weight:800; }
-  button:hover { text-decoration:underline; }
-  output { display:block; margin-top:.5rem; }
-</style>
+
 <script>
   import { readerId, profiles, createReader, activate } from '../lib/progress.ts';
   import { exportBackup, parseBackup, restore } from '../lib/backup.ts';

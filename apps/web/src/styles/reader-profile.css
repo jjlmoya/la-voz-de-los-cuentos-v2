@@ -144,3 +144,6 @@
 }
 @media print { .backpack-toggle,.backpack-panel,.profile-name-editor { display:none!important; } }
 @media (prefers-reduced-motion:reduce) { .backpack-toggle,.backpack-tooltip { transition:none; } }
+.profile-link-avatar:has([data-cork]) { overflow:hidden; width:36px; height:36px; background:#f7dfb3; }
+.profile-link-avatar svg[data-cork] { width:48px; max-width:none; transform:translate(-6px,-10px); }
+.completion-medal-core svg[data-cork] { width:36px; height:auto; }

@@ -48,7 +48,7 @@ const games = catalog.entities.filter(e => e.kind === 'juego');
   };
   if (sessionStorage.getItem('author-session')) {
     document.querySelector('#author-tools > summary').textContent = 'Autor · simulación activa';
-    for (const element of document.querySelectorAll('.family,.cloud')) {
+    for (const element of document.querySelectorAll('#family-open,.family,.cloud')) {
       element.hidden = true;
       element.inert = true;
     }

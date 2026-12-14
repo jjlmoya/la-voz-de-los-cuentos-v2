@@ -26,6 +26,9 @@ tabs.forEach((tab, index) => {
   tab.addEventListener('click', () => {
     history.replaceState(null, '', '#' + tab.dataset.profileTab);
     showTab(tab.dataset.profileTab!);
+    if (compactJournal.matches && tab.dataset.profileTab === 'armario') {
+      document.getElementById('profile-panel-armario')?.scrollIntoView({block:'start',behavior:'instant'});
+    }
   });
   tab.addEventListener('keydown', event => {
     const step = event.key === 'ArrowDown' || event.key === 'ArrowRight' ? 1 : event.key === 'ArrowUp' || event.key === 'ArrowLeft' ? -1 : 0;

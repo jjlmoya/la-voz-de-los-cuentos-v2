@@ -1,8 +1,8 @@
 ---
 import Passport from '../../components/Passport.astro';
 import ReaderDiary from '../../components/ReaderDiary.astro';
-import FamilyAccount from '../../components/FamilyAccount.astro';
-import FamilyReaders from '../../components/FamilyReaders.astro';
+import FamilyDesk from '../../components/FamilyDesk.astro';
+
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { Image, getImage } from 'astro:assets';
 import dayLibrary from '../../theme/imagenes/biblioteca-diurna.webp';
@@ -16,7 +16,7 @@ import { catalog, illustration, catalogAsset } from '../../lib/catalog';
 import { bestiaryHref, bestiaryWorlds, speciesInWorld } from '../../lib/bestiary';
 import { sagas, sagaOf, sagaHref } from '../../lib/discovery';
 import '../../styles/profile-journal.css';
-const tabs = [{ id: 'lecturas', label: 'Cuentos', icon: 'book' }, { id: 'misiones', label: 'Misiones', icon: 'mission' }, { id: 'bestiarios', label: 'Bestiarios', icon: 'leaf' }, { id: 'inventario', label: 'Inventario', icon: 'backpack' }, { id: 'diario', label: 'Diario', icon: 'book' }, { id: 'pasaporte', label: 'Pasaporte', icon: 'compass' }, { id: 'armario', label: 'Armario', icon: 'backpack' }];
+const tabs = [{ id: 'lecturas', label: 'Cuentos', icon: 'book' }, { id: 'misiones', label: 'Misiones', icon: 'mission' }, { id: 'bestiarios', label: 'Bestiarios', icon: 'leaf' }, { id: 'inventario', label: 'Inventario', icon: 'backpack' }, { id: 'diario', label: 'Diario', icon: 'journal' }, { id: 'pasaporte', label: 'Pasaporte', icon: 'compass' }, { id: 'armario', label: 'Armario', icon: 'hanger' }];
 const dayBackdrop = await getImage({ src: dayLibrary, width: 1920, format: 'webp', quality: 85 });
 ---
 <SiteLayout title="Mi perfil" description="Tus cuentos, misiones, bestiarios y objetos de viaje.">
@@ -24,13 +24,11 @@ const dayBackdrop = await getImage({ src: dayLibrary, width: 1920, format: 'webp
   <div class="journal-motes" aria-hidden="true">{Array.from({ length: 12 }, (_, index) => <i style={`--mote-index:${index};--mote-left:${8 + (index * 37) % 87}%;--mote-top:${5 + (index * 23) % 80}%`}></i>)}</div>
   <section class="reader-profile" aria-labelledby="profile-title">
     <header class="profile-intro">
-      <span class="profile-emblem" aria-hidden="true"><Cork/></span>
-      <div><p class="eyebrow">EL CUADERNO DE</p><h1 id="profile-title" data-reader-name data-reader-page-title>Mi perfil</h1><p class="profile-greeting" data-profile-name>Tu aventura continúa aquí.</p></div>
-      <details class="profile-name-editor"><summary data-profile-edit-label>Elegir mi nombre</summary><form data-profile-form><label for="reader-name">¿Cómo te llamas?</label><div><input id="reader-name" name="name" maxlength="32" autocomplete="nickname" placeholder="Tu nombre"/><button type="submit">Guardar</button></div><p data-profile-name-status role="status"></p></form></details>
+      <a class="profile-emblem" href="#armario" aria-label="Vestir mi corcho"><Cork/></a>
+      <div><h1 id="profile-title" data-reader-name data-reader-page-title>Mi perfil</h1><p class="profile-greeting" data-profile-name>Tu aventura continúa aquí.</p></div>
+      <section class="reader-actions" aria-label="Gestionar lectores"><details class="profile-name-editor"><summary data-profile-edit-label>Elegir mi nombre</summary><form data-profile-form><label for="reader-name">¿Cómo te llamas?</label><div><input id="reader-name" name="name" maxlength="32" autocomplete="nickname" placeholder="Tu nombre"/><button type="submit">Guardar</button></div><p data-profile-name-status role="status"></p></form></details><FamilyDesk/></section>
     </header>
     <p class="sr-only" data-profile-status role="status"></p>
-    <FamilyReaders/>
-    <FamilyAccount/>
     <div class="profile-layout">
       <aside class="journal-left-leaf">
         <div class="journal-bookplate"><span>CUADERNO DE VIAJE</span><p>Tu aventura,<br/>hoja a hoja.</p><svg viewBox="0 0 160 32" aria-hidden="true"><path d="M8 16h48m48 0h48M63 16l17-10 17 10-17 10-17-10Z" fill="none" stroke="currentColor"/><circle cx="80" cy="16" r="3" fill="currentColor"/></svg><small>Hay historias que se quedan contigo.</small></div>
@@ -93,7 +91,7 @@ const dayBackdrop = await getImage({ src: dayLibrary, width: 1920, format: 'webp
           <p class="journal-chapter">CAPÍTULO IV · EL EQUIPAJE</p><h2>Lo que viaja contigo</h2><p class="profile-section-copy">Pequeños objetos. Historias que todavía no han terminado.</p><InventoryContents id="profile"/>
         </section>
         <section id="profile-panel-diario" data-profile-panel="diario" role="tabpanel" aria-labelledby="profile-tab-diario" tabindex="0" hidden>
-          <h2>Mi diario ilustrado</h2><ReaderDiary/>
+          <ReaderDiary/>
         </section>
         <section id="profile-panel-pasaporte" data-profile-panel="pasaporte" role="tabpanel" aria-labelledby="profile-tab-pasaporte" tabindex="0" hidden>
           <Passport/>

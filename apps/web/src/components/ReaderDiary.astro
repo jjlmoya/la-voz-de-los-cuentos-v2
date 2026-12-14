@@ -1,74 +1,123 @@
 ---
-import Cork from './Cork.astro';
-import { Image } from 'astro:assets';
-import { catalog, illustration } from '../lib/catalog';
+import '@fontsource/patrick-hand/latin-400.css';
+import { catalog } from '../lib/catalog';
 import { storyHref } from '../lib/discovery';
 import { speciesTargetsBySpread } from '../lib/bestiary';
 const cards = catalog.stories.flatMap(story => {
   const adventure = story.book.adventure;
   const targets = speciesTargetsBySpread(story);
   const place = catalog.get(story.setting).title;
-  const make = (key, text, spread?) => ({
-    key, text, place, art:illustration(spread?.illustration ?? story.hero),
+  const make = (key, text) => ({
+    key, text, place,
     storage:'cuentos:libro:' + story.id + ':' + story.version,
     endings:adventure?.routes.map(route => route.ending) ?? [],
     href:storyHref(story), title:story.title,
   });
-  const result = [make('arrival','Llegué a ' + place + '.'), make('finished','Llegué al final del cuento.')];
+  const result = [make('arrival','Hoy viajé a ' + place + '.'), make('finished','¡Me lo leí hasta el final!')];
   const seen = new Set();
   for (const spread of story.book.spreads) {
     for (const {species} of targets.get(spread.id) ?? []) {
       if (seen.has(species.id)) continue;
       seen.add(species.id);
-      result.push(make('species:' + species.id, 'Descubrí una especie. ¡' + species.title + '!',spread));
+      result.push(make('species:' + species.id, species.title));
     }
     for (const item of adventure?.items ?? []) {
       if (item.giveOn === spread.id) result.push(make('give:' + item.id,
-        'Entregué «' + item.title + '» a ' + catalog.get(item.recipient).title + '.',spread));
+        item.title === 'Arco de Nora' ? 'Le di a Nora su arco.' : 'Le di «' + item.title + '» a ' + catalog.get(item.recipient).title + '.'));
     }
     const route = adventure?.routes.find(route => route.ending === spread.id);
-    if (route) result.push(make('end:' + spread.id,route.resolution,spread));
+    if (route) result.push(make('end:' + spread.id,({'con-arco':'Nora tocó con el arco.', 'sin-arco':'Nora tocó en pizzicato.', 'con-trenza':'El teatro salió de gira.', 'sin-trenza':'Hubo función en los tres ríos.'})[route.id] ?? 'Llegué al final.'));
   }
   return result;
 });
 ---
-<p data-diary-empty>Abre un cuento para guardar tu primer recuerdo.</p>
-<div class="memories" data-memories>
-  {cards.map(card => <article hidden data-event={card.key} data-storage={card.storage} data-endings={JSON.stringify(card.endings)}>
-    <Image src={card.art.image} width={360} alt={card.art.entity.alt} loading="lazy"/>
-    <Cork/><small>{card.place} · <time></time></small>
-    <p>{card.text}</p><a href={card.href}>{card.title}</a>
-  </article>)}
+<div class="notebook">
+  <h2>Mi diario</h2>
+  <div data-diary-empty>Querido diario,<br/>¡Esta es mi primera página!<br/><a href="/cuentos/">Voy a elegir un cuento.</a></div>
+  <div data-memories data-cards={JSON.stringify(cards)}></div>
 </div>
 <style>
-  .memories { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap:1.2rem; }
-  article { padding:.8rem; border:1px solid #97734555; border-radius:1rem; }
-  img { width:100%; height:auto; border-radius:.6rem; margin-bottom:.6rem; }
-  a { color:inherit; font-weight:800; }
+  .notebook {
+    --line:clamp(32px,3vw,39px);
+    --margin:clamp(14px,5%,46px);
+    padding:0 6px calc(var(--line)*3) calc(var(--margin) + 14px);
+    background:linear-gradient(to right,transparent var(--margin),#d87b7770 var(--margin) calc(var(--margin) + 1px),transparent 0),
+      repeating-linear-gradient(transparent 0 calc(var(--line) - 1px),#6298b340 calc(var(--line) - 1px) var(--line));
+    color:#294973;
+    font:400 clamp(1.25rem,2vw,1.58rem)/var(--line) 'Patrick Hand',cursive;
+    overflow-wrap:anywhere;
+  }
+  .notebook h2 { display:inline-block; margin:0; color:#294973; font:400 1.65em/calc(var(--line)*2) 'Patrick Hand',cursive; transform:rotate(-2deg); text-decoration:underline #b85556 2px; text-underline-offset:6px; }
+  .notebook :global(time) { display:block; text-align:right; color:#a03c45; font-size:.9em; }
+  .notebook :global(p) { margin:0; font:inherit; color:inherit; }
+  .notebook :global(article) { padding-bottom:var(--line); }
+  .notebook :global(a) { font:inherit; color:#17645c; text-decoration:underline 1px; text-underline-offset:4px; }
+  .notebook :global(a:hover) { text-decoration-thickness:2px; }
 </style>
 <script>
   import { knownMemories } from '../lib/memories.ts';
   import { progress } from '../lib/progress.ts';
+  const page = document.querySelector<HTMLElement>('[data-memories]')!;
+  type Card = {storage:string; endings:string[]; key:string; href:string; title:string; text:string};
+  const cards:Card[] = JSON.parse(page.dataset.cards!);
+  const format = new Intl.DateTimeFormat('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   function renderDiary() {
-    const grid = document.querySelector<HTMLElement>('[data-memories]')!;
-    const visible:HTMLElement[] = [];
-    for (const card of grid.querySelectorAll<HTMLElement>('[data-event]')) {
-      card.hidden = true;
+    const stories = new Map<string,ReturnType<typeof knownMemories>>();
+    const days = new Map<string,Map<string,Card[]>>();
+    const events = cards.flatMap(card => {
       try {
-        const saved = JSON.parse(progress.getItem(card.dataset.storage!) ?? '{}');
-        const entries = knownMemories(saved,JSON.parse(card.dataset.endings!));
-        const key = card.dataset.event!;
-        if (!Object.hasOwn(entries,key)) continue;
-        const date = entries[key];
-        card.querySelector('time')!.textContent = date ? new Date(date).toLocaleDateString('es-ES') : 'Sin fecha';
-        card.dataset.date = String(date ?? 0);
-        card.hidden = false;
-        visible.push(card);
+        if (!stories.has(card.storage)) stories.set(card.storage,knownMemories(JSON.parse(progress.getItem(card.storage) ?? '{}'),card.endings));
+        const entries = stories.get(card.storage)!;
+        if (Object.hasOwn(entries,card.key)) return [{card,date:entries[card.key] || 0}];
       } catch {}
+      return [];
+    });
+    for (const {card,date} of events.sort((a,b)=>a.date-b.date)) {
+      const day = date ? format.format(date) : 'Otro día';
+      if (!days.has(day)) days.set(day,new Map());
+      const group = days.get(day)!;
+      if (!group.has(card.storage)) group.set(card.storage,[]);
+      group.get(card.storage)!.push(card);
     }
-    grid.append(...visible.sort((a,b) => Number(b.dataset.date) - Number(a.dataset.date)));
-    document.querySelector<HTMLElement>('[data-diary-empty]')!.hidden = !!visible.length;
+    page.replaceChildren();
+    for (const [day,group] of [...days].reverse()) {
+      const article = document.createElement('article');
+      const time = document.createElement('time');
+      time.textContent = day.charAt(0).toUpperCase()+day.slice(1);
+      const greeting = document.createElement('p');
+      greeting.textContent = 'Querido diario,';
+      article.append(time,greeting);
+      for (const entries of group.values()) {
+        const first = entries[0];
+        const link = document.createElement('a');
+        link.href = first.href;
+        link.textContent = first.title;
+        const paragraph = document.createElement('p');
+        paragraph.append('Leí ',link,'.');
+        article.append(paragraph);
+        const names:string[] = [];
+        let ending = false;
+        const story = document.createElement('p');
+        for (const entry of entries) {
+          if (entry.key.startsWith('species:')) {
+            names.push(entry.text[0].toLocaleLowerCase('es')+entry.text.slice(1));
+            continue;
+          }
+          if (entry.key.startsWith('end:') && ending) story.append('¡Y encontré otro final! ');
+          if (entry.key.startsWith('end:')) ending = true;
+          story.append(entry.text+' ');
+        }
+        if (story.textContent) article.append(story);
+        if (names.length) {
+          const note = document.createElement('p');
+          note.textContent = 'Que no se me olvide lo que vi: '+new Intl.ListFormat('es').format(names)+'.';
+          article.append(note);
+        }
+      }
+      page.append(article);
+    }
+    document.querySelector<HTMLElement>('[data-diary-empty]')!.hidden = days.size > 0;
   }
   renderDiary();
-  for (const event of ['storage','pageshow','cuentos:reading-progress']) window.addEventListener(event,renderDiary);
+  for (const event of ['storage','pageshow','cuentos:reading-progress','cuentos:profile-changed']) window.addEventListener(event,renderDiary);
 </script>

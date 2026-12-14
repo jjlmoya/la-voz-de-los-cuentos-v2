@@ -1,64 +1,234 @@
 ---
 import Cork from './Cork.astro';
+const clothes = [
+  ['hat','corona','corona','Corona'],
+  ['coat','#33847e','vestido','Vestido bordado'],
+  ['accessory','panuelo','panuelo','Pañuelo'],
+  ['hat','mago','mago','Gorro de mago'],
+  ['coat','luna','luna','Vestido de luna'],
+  ['accessory','estrella','estrella','Lazo de estrella'],
+  ['hat','paja','paja','Sombrero de margarita'],
+  ['coat','jardin','peto','Peto de jardín'],
+  ['accessory','gafas','gafas','Gafas redondas'],
+];
+const colors = [['natural','Marrón'],['azul','Azul'],['verde','Verde'],['rojo','Rojo']];
+for (const [value,name] of colors) {
+  clothes.push(['buttons',value,'boton', 'Ojos · '+name],['shoes',value,'zapatos','Zapatos · '+name]);
+}
+clothes.push(['shape','round','boton','Botones redondos'], ['shape','star','boton-estrella','Botones de estrella'], ['shoes','boots','botas','Botas de explorador']);
+clothes.push(['shape','mate','mate','Redondos mate'], ['shape','mate-star','mate-star','Estrellas mate'], ['shape','esmalte','esmalte','Estrellas esmaltadas']);
+clothes.push(['scene','teatro','teatro','Teatro'],['scene','bosque','bosque','Bosque'],['scene','observatorio','observatorio','Observatorio']);
+function thumbnail(slot:string,file:string) {
+  if (file === 'paja') return '/armario/canotier.webp';
+  return '/armario/'+file+(['buttons','shape','shoes','scene'].includes(slot)?'':'-bordado')+'.webp';
+}
+const sections = [
+  ['Gorro','hat'],
+  ['Vestido','coat'],
+  ['Accesorio','accessory'],
+  ['Ojos','buttons'], ['Zapatos','shoes'], ['Fondo','scene'],
+];
 ---
-<h2>El taller de Lía</h2><p>Al explorar Pendaria encontrarás más prendas. Aquí verás dónde conseguiste cada una.</p>
-<div class="wardrobe">
-  <div id="fitting"><Cork/></div>
-  <form id="wardrobe">
-    <label>Chaqueta <select name="coat">
-      <option value="#33847e">Verde río</option><option value="#be5943">Teja</option>
-    </select></label>
-    <label>Accesorio <select name="hat">
-      <option value="sin">Sin accesorio</option><option value="boina">Boina</option>
-    </select></label>
-    <button type="button" id="undo-style">Deshacer</button>
-    <button>Guardar retrato</button>
-    <output role="status"></output>
-  </form>
+<div class="closet">
+  <header>
+    <h2>Mi corcho</h2>
+    <button id="undo-style" disabled aria-label="Deshacer" title="Deshacer">
+      <svg viewBox="0 0 24 24"><path d="M9 4 3 10l6 6M4 10h10q7 0 7 9"/></svg>
+    </button>
+    <button id="wear-all-style" aria-label="Conjunto al azar" title="Conjunto al azar">
+      <svg viewBox="0 0 28 28" aria-hidden="true">
+        <g transform="rotate(-16 9 10)"><rect x="2" y="3" width="13" height="13" rx="3"/><path d="M6 7h.1M9 10h.1M12 13h.1"/></g>
+        <g transform="rotate(12 19 19)"><rect x="12" y="12" width="14" height="14" rx="3" fill="var(--journal-card)"/><path d="M16 16h.1M22 16h.1M19 19h.1M16 22h.1M22 22h.1"/></g>
+      </svg>
+    </button>
+  </header>
+  <div class="game">
+    <div id="fitting"><Cork/></div>
+    <div class="wardrobe-sections">
+      <div class="categories" role="group" aria-label="Categorías">
+        {sections.map(([title,slot]) => <button data-category={slot} aria-controls={'options-'+slot} aria-pressed={slot==='coat'}>
+          <img alt="" src={thumbnail(slot,clothes.find(item=>item[0]===slot)![2])}/>{title}
+        </button>)}
+      </div>
+      {sections.map(([title,slot]) => <section id={'options-'+slot} hidden={slot!=='coat'} aria-label={title}>
+        {slot === 'buttons' && <div class="pieces shapes" role="group" aria-label="Forma de los ojos">
+          {clothes.filter(([category]) => category === 'shape').map(([category,value,file,itemTitle]) =>
+            <button data-wear={category} data-piece={value} title={itemTitle} aria-label={itemTitle} aria-pressed="false">
+              <img src={thumbnail(category,file)} alt="" draggable="false" width="120" height="120"/>
+            </button>)}
+        </div>}
+        <div class="pieces" role="group" aria-label={slot === 'buttons' ? 'Color de ojos' : title}>
+          {clothes.filter(([category]) => category === slot).map(([category,value,file,itemTitle]) =>
+            <button data-wear={category} data-piece={value} title={itemTitle} aria-label={itemTitle} aria-pressed="false">
+              <img src={thumbnail(category,file)} alt="" draggable="false" width="120" height="120"/>
+            </button>
+          )}
+        </div>
+      </section>)}
+    </div>
+  </div>
+  <footer>
+    <button id="save-style"><svg viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span>Usar en mi perfil</span></button>
+    <output class="sr-only" aria-live="polite"></output>
+  </footer>
 </div>
 <style>
-  .wardrobe { display:flex; flex-wrap:wrap; gap:1rem; align-items:center; }
-  #fitting { --portrait:180px; border-radius:50%; background:#dbac5e33; padding:1rem; }
-  label, output { display:block; margin:.6rem 0; }
-  button,select { min-height:44px; margin:.3rem; padding:.5rem; border:1px solid currentColor; border-radius:.6rem; font:inherit; }
-  button { cursor:pointer; }
+  .closet { max-width:790px; margin:auto; }
+  header,footer { display:flex; align-items:center; gap:9px; }
+  header { margin-bottom:18px; }
+  h2 { margin-right:auto; }
+  button { cursor:pointer; display:grid; place-items:center; background:var(--journal-card); color:var(--journal-heading); border:1px solid var(--journal-rule); box-shadow:0 3px 0 #896d4238; border-radius:50%; padding:0; touch-action:manipulation; }
+  button:disabled { opacity:.4; cursor:default; }
+  button:focus-visible { outline:3px solid var(--journal-teal); outline-offset:3px; }
+  button:active:not(:disabled) { transform:translateY(2px); }
+  header button { width:44px; height:44px; }
+  button svg { width:23px; height:23px; fill:none; stroke:currentColor; stroke-width:2; stroke-linejoin:round; stroke-linecap:round; }
+  .game { display:grid; grid-template-columns:1.13fr 1fr; gap:clamp(14px,2vw,28px); align-items:center; }
+  .wardrobe-sections { min-width:0; }
+  .categories,.pieces { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+  .categories { padding-bottom:16px; border-bottom:1px solid var(--journal-rule); margin-bottom:16px; }
+  .categories button { border-radius:15px; padding:8px 0; gap:4px; font:700 .75rem var(--font-ui); }
+  .categories img { width:68%; height:46px; object-fit:contain; pointer-events:none; }
+  .categories [aria-pressed=true] { background:#d5ecdc; box-shadow:inset 0 0 0 2px #286357; color:#18443e; }
+  .wardrobe-sections section { min-height:110px; }
+  .pieces:has(:nth-child(5)) { grid-template-columns:repeat(5,minmax(0,1fr)); }
+  #options-buttons .pieces { grid-template-columns:repeat(4,minmax(0,1fr)); max-width:284px; margin:auto; }
+  #options-buttons .shapes { grid-template-columns:repeat(5,minmax(0,1fr)); max-width:320px; margin-bottom:10px; }
+  #options-buttons img { width:62%; }
+  [data-wear=scene] img, [data-category=scene] img { border-radius:8px; object-fit:cover; }
+  #fitting { display:grid; place-items:center; position:relative; isolation:isolate; aspect-ratio:4/5; background:url('/armario/teatro.webp') center/100% 100%; border-radius:14px; box-shadow:0 5px 8px #55351133; }
+  #fitting:before { content:''; position:absolute; width:45%; height:5%; bottom:13%; background:#63350c55; border-radius:50%; filter:blur(4px); z-index:-1; }
+  #fitting :global(svg) { width:65%; filter:drop-shadow(3px 5px 2px #4f321838); transform-origin:50% 95%; }
+  #fitting.over { box-shadow:0 0 0 4px #d7992c; }
+  .pieces { display:grid; gap:10px; }
+  .pieces button { cursor:grab; position:relative; width:100%; aspect-ratio:1; border-radius:18%; background:radial-gradient(ellipse,#fffcf2,#f4e3bf); border:1px solid #c8a772; outline:1px dashed #aa865782; outline-offset:-5px; touch-action:none; user-select:none; }
+  .pieces button:focus-visible { outline:3px solid var(--journal-teal); outline-offset:2px; }
+  .pieces button[aria-pressed=true] { background:#d5ecdc; border-color:#286357; box-shadow:inset 0 0 0 2px #286357,0 3px 0 #20482f33; }
+  .pieces button[aria-pressed=true]:after { content:''; position:absolute; right:3px; bottom:3px; width:18%; aspect-ratio:1; border-radius:50%; background:radial-gradient(circle,#fff 23%,#185650 26%); }
+  .pieces img { width:76%; height:76%; object-fit:contain; filter:drop-shadow(1px 3px 1px #67422438); pointer-events:none; }
+  @media(hover:hover) {
+    .pieces button:hover img { transform:scale(1.09) rotate(-5deg); }
+  }
+  footer { justify-content:center; padding-top:20px; }
+  #save-style { display:flex; align-items:center; justify-content:center; gap:10px; min-height:48px; border-radius:30px; background:#1b5754; color:#fff9df; font:800 1rem var(--font-ui); padding:10px 24px; box-shadow:inset 0 0 0 3px #1b5754,inset 0 0 0 4px #e8c67b99,0 3px 0 #0f3936; }
+  #save-style svg { color:#f8d78e; }
+  @media(max-width:820px) {
+    .categories { gap:4px; padding-bottom:8px; margin-bottom:8px; }
+    .categories img { height:26px; }
+    .categories button { padding:5px 0; font-size:.68rem; }
+    .wardrobe-sections section { min-height:0; }
+    .pieces { max-width:280px; margin:auto; }
+    .game { grid-template-columns:1fr; }
+    #fitting { width:min(100%,290px,35dvh); margin:auto; }
+    .wardrobe-sections { width:min(100%,400px); margin:auto; gap:12px; }
+    .wardrobe-sections h3 { margin-bottom:6px; }
+    header { margin-bottom:12px; }
+    footer { padding-top:14px; }
+  }
 </style>
 <script>
-  import { dress, outfit, outfitKey, portraits, type Outfit } from '../scripts/cork';
+  import { paintButton, dress, outfit, outfitKey, portraits, type Outfit } from '../scripts/cork';
   import { progress } from '../lib/progress.ts';
-  const form = document.querySelector<HTMLFormElement>('#wardrobe')!;
-  const coat = form.querySelector<HTMLSelectElement>('[name=coat]')!;
-  const hat = form.querySelector<HTMLSelectElement>('[name=hat]')!;
-  const output = form.querySelector('output')!;
-  const undo = form.querySelector<HTMLButtonElement>('#undo-style')!;
-  const preview = document.querySelector<SVGElement>('#fitting svg')!;
-  import { rewards } from '../lib/wardrobe.ts';
-  for (const reward of rewards(progress)) {
-    const field = reward.slot === 'coat' ? coat : hat;
-    field.add(new Option(reward.title + ' · ' + reward.source,reward.value));
+  const stage = document.querySelector<HTMLElement>('#fitting')!;
+  const preview = stage.querySelector('svg')!;
+  const pieces = [...document.querySelectorAll<HTMLButtonElement>('[data-wear]')];
+  const categories = [...document.querySelectorAll<HTMLButtonElement>('[data-category]')];
+  for (const button of categories) {
+    button.onclick = () => {
+      for (const option of categories) {
+        option.setAttribute('aria-pressed',String(option === button));
+        document.getElementById(option.getAttribute('aria-controls')!)!.hidden = option !== button;
+      }
+    };
   }
+  const undo = document.querySelector<HTMLButtonElement>('#undo-style')!;
+  const save = document.querySelector<HTMLButtonElement>('#save-style')!;
+  const label = save.querySelector('span')!;
+  const output = document.querySelector('.closet output')!;
   const history:Outfit[] = [];
   let design = outfit();
-  function show(next:Outfit) {
+  function show(next:Outfit, animate=true) {
     design = next;
-    coat.value = design.coat;
-    hat.value = design.hat;
     dress(preview,design);
+    for (const piece of pieces) {
+      const slot = piece.dataset.wear as keyof Outfit;
+      if (slot === 'shape' || slot === 'buttons') {
+        paintButton(piece.querySelector('img')!, slot === 'shape' ? piece.dataset.piece! : design.shape, slot === 'buttons' ? piece.dataset.piece! : design.buttons);
+      }
+      piece.setAttribute('aria-pressed',String(design[slot] === piece.dataset.piece));
+    }
+    for (const button of categories) {
+      const group = pieces.filter(p=>p.dataset.wear === button.dataset.category);
+      const current = group.find(p=>p.getAttribute('aria-pressed')==='true') ?? group[0];
+      if (button.dataset.category === 'buttons') {
+        paintButton(button.querySelector('img')!,design.shape,design.buttons);
+        continue;
+      }
+      button.querySelector('img')!.src = current.querySelector('img')!.src;
+      button.dataset.piece = current.dataset.piece;
+    }
     undo.disabled = !history.length;
-    output.textContent = '';
+    label.textContent = 'Usar en mi perfil';
+    if (animate && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+      preview.animate([{transform:'scale(1)'},{transform:'scale(1.035) rotate(-3deg)'},{transform:'scale(1)'}],{duration:270});
   }
-  show(design);
-  form.onchange = () => {
+  function wear(piece:HTMLButtonElement,drop=false) {
+    const slot = piece.dataset.wear as keyof Outfit;
+    const value = piece.dataset.piece!;
     history.push(design);
-    show({coat:coat.value,hat:hat.value});
-  };
+    show({...design,[slot]:!drop && ['hat','coat','accessory'].includes(slot) && design[slot] === value ? 'sin' : value});
+  }
+  for (const piece of pieces) {
+    let drag:HTMLImageElement | undefined;
+    let x = 0, y = 0, moved = false;
+    const over = (e:PointerEvent) => {
+      const box = stage.getBoundingClientRect();
+      return e.clientX >= box.left && e.clientX <= box.right && e.clientY >= box.top && e.clientY <= box.bottom;
+    };
+    piece.onpointerdown = e => {
+      if (!e.isPrimary || e.button !== 0) return;
+      piece.setPointerCapture(e.pointerId);
+      x=e.clientX; y=e.clientY; moved=false;
+    };
+    piece.onpointermove = e => {
+      if (!piece.hasPointerCapture(e.pointerId)) return;
+      if (!drag && Math.hypot(e.clientX-x,e.clientY-y)>7) {
+        moved=true;
+        drag = piece.querySelector('img')!.cloneNode() as HTMLImageElement;
+        drag.style.filter=getComputedStyle(piece.querySelector('img')!).filter;
+        drag.style.cssText +='position:fixed;z-index:10000;width:90px;height:90px;object-fit:contain;pointer-events:none;transform:translate(-50%,-55%) rotate(6deg)';
+        document.body.append(drag);
+      }
+      if (drag) {
+        drag.style.left=e.clientX+'px'; drag.style.top=e.clientY+'px';
+        stage.classList.toggle('over',over(e));
+      }
+    };
+    piece.onpointerup = e => { if (drag && over(e)) wear(piece,true); };
+    piece.onlostpointercapture = () => {
+      drag?.remove(); drag=undefined; stage.classList.remove('over');
+    };
+    piece.onclick = e => { if (!moved || !e.detail) wear(piece); };
+  }
   undo.onclick = () => show(history.pop() ?? design);
-  form.onsubmit = event => {
-    event.preventDefault();
+  document.querySelector<HTMLButtonElement>('#wear-all-style')!.onclick = () => {
+    history.push(design);
+    const next = {...design};
+    const slots = new Set(pieces.map(piece => piece.dataset.wear as keyof Outfit));
+    for (const slot of slots) {
+      const available = pieces.filter(piece => piece.dataset.wear === slot && !piece.disabled);
+      if (available.length) next[slot] = available[Math.floor(Math.random()*available.length)].dataset.piece!;
+    }
+    show(next);
+  };
+  save.onclick = () => {
     try {
       progress.setItem(outfitKey,JSON.stringify(design));
       portraits();
-      output.textContent = 'Retrato guardado.';
-    } catch { output.textContent = 'No se pudo guardar el retrato.'; }
+      label.textContent = 'Guardado';
+    } catch { label.textContent = 'No se pudo guardar'; }
+    output.textContent = label.textContent;
   };
+  show(design,false);
+  window.addEventListener('cuentos:profile-changed',()=>show(outfit(),false));
 </script>

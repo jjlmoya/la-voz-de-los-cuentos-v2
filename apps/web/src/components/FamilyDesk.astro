@@ -1,0 +1,82 @@
+---
+import FamilyReaders from './FamilyReaders.astro';
+import FamilyAccount from './FamilyAccount.astro';
+---
+<button id="family-open" aria-haspopup="dialog" aria-controls="family-desk">
+  <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+    <circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a7 5 0 0 1 14 0v1M16 5a3 3 0 0 1 0 6m2 3q4 1 4 6"/>
+  </svg>Familia
+</button>
+<dialog id="family-desk" aria-labelledby="desk-title">
+  <header>
+    <div><small>CUADERNO DE VIAJE</small><h2 id="desk-title">En familia</h2></div>
+    <form method="dialog"><button aria-label="Cerrar"><svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M5 5l10 10M5 15 15 5"/></svg></button></form>
+  </header>
+  <nav aria-label="Opciones de familia">
+    <button data-section="lectores" aria-pressed="true">Lectores</button>
+    <button data-section="copias" aria-pressed="false">Copias</button>
+    <button data-section="cuenta" aria-pressed="false">Cuenta</button>
+  </nav>
+  <div class="desk-content"><FamilyReaders/><FamilyAccount/></div>
+</dialog>
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('#family-desk')!;
+  const buttons = dialog.querySelectorAll<HTMLButtonElement>('[data-section]');
+  function select(button:HTMLButtonElement) {
+    for (const other of buttons) other.setAttribute('aria-pressed',String(other === button));
+    for (const page of dialog.querySelectorAll<HTMLElement>('[data-desk-page]')) page.hidden = page.dataset.deskPage !== button.dataset.section;
+    dialog.querySelector('#family-status')!.textContent = '';
+  }
+  for (const button of buttons) button.onclick = () => select(button);
+  document.querySelector<HTMLButtonElement>('#family-open')!.onclick = () => {
+    document.querySelector<HTMLDetailsElement>('.profile-name-editor')!.open = false;
+    select(buttons[0]);
+    dialog.showModal();
+  };
+  dialog.addEventListener('close', () => {
+    dialog.querySelector('#adult-keys')!.textContent = '';
+    dialog.querySelector<HTMLInputElement>('#adult-code')!.value = '';
+  });
+</script>
+<style is:global>
+  .reader-actions { display:flex; align-items:center; gap:10px; margin-left:auto; }
+  .profile-sanctuary .reader-actions .profile-name-editor summary, #family-open {
+    display:inline-flex; justify-content:center; align-items:center; gap:9px; min-height:46px; padding:0 18px;
+    background:#fff3d8; color:#473721; border:1px solid #c8a265; border-radius:24px;
+    font:800 .88rem/1.2 var(--font-ui); box-shadow:0 3px 0 #75502b55,0 5px 15px #35220822; cursor:pointer;
+  }
+  #family-open { color:#fff6dc; background:#1c5051; border-color:#ecc57e; box-shadow:inset 0 0 0 3px #1c5051,inset 0 0 0 4px #f4d18c66,0 3px 0 #143835; }
+  #family-open svg { color:#f8d78e; }
+  .reader-actions summary:hover,#family-open:hover { transform:translateY(-1px); }
+  #family-desk { width:min(480px,calc(100vw - 28px)); max-height:90dvh; margin:auto; padding:0; border:1px solid #b59059; border-radius:18px; background:var(--journal-paper); color:var(--journal-ink); box-shadow:0 18px 80px #06152166; font:500 .94rem/1.5 var(--font-ui); }
+  #family-desk::backdrop { background:#091e30a8; backdrop-filter:blur(4px); }
+  #family-desk header { display:flex; align-items:center; justify-content:space-between; padding:20px 24px; background:#194649; color:#fff2d6; border-bottom:3px double #dbb977; }
+  #family-desk header small { color:#f1ce88; letter-spacing:.2em; font-size:.65rem; font-weight:800; }
+  #family-desk h2 { font-size:2rem; color:inherit; margin:0; }
+  #family-desk h3 { font-size:1.45rem; color:inherit; margin:0 0 12px; }
+  #family-desk nav { display:flex; margin:16px 22px 0; border-bottom:1px solid var(--journal-rule); }
+  #family-desk button,#family-desk input,#family-desk select { max-width:100%; min-width:0; min-height:44px; padding:9px 13px; font:inherit; border:1px solid var(--journal-rule); border-radius:10px; background:var(--journal-card); color:inherit; }
+  #family-desk button { cursor:pointer; font-weight:800; }
+  #family-desk button:hover { text-decoration:underline; }
+  #family-desk header button { display:grid; place-items:center; border-radius:50%; background:#ffffff0d; padding:0; width:44px; }
+  #family-desk nav button { flex:1; padding:6px; background:none; border:0; border-radius:0; }
+  #family-desk nav [aria-pressed=true] { color:var(--journal-teal); box-shadow:inset 0 -3px var(--journal-teal); }
+  .desk-content { padding:18px 24px 24px; }
+  .desk-content form { display:flex; flex-wrap:wrap; align-items:end; gap:10px; padding:0 0 18px; margin-bottom:16px; border-bottom:1px dashed var(--journal-rule); }
+  .desk-content label { display:grid; flex:1 1 160px; min-width:0; font-weight:700; gap:5px; }
+  #family-desk .desk-content form button,#family-desk #backup-download,#family-desk [data-cloud=create] { background:#20595a; color:#fff6da; }
+  .desk-content p,.desk-content output { display:block; font-size:.89rem; margin:.8rem 0; }
+  .desk-content output:empty { display:none; }
+  .desk-content pre { white-space:pre-wrap; overflow-wrap:anywhere; user-select:all; }
+  .desk-content :is(.cloud,[data-desk-page=copias]) :is(button,label) { width:100%; margin:5px 0; }
+  #family-desk [data-cloud=delete],#family-desk #backup-replace { color:#fff6e3; background:#873e31; }
+  @media(max-width:700px) {
+    .reader-actions { flex-basis:100%; justify-content:center; position:relative; }
+    .profile-sanctuary .reader-actions .profile-name-editor { margin:0; position:static; }
+    .profile-sanctuary .reader-actions .profile-name-editor form { left:50%; transform:translateX(-50%); right:auto; }
+    .profile-sanctuary .reader-actions .profile-name-editor summary,#family-open { padding:0 12px; font-size:.8rem; }
+    .desk-content { padding:16px; }
+    .desk-content form button { width:100%; }
+  }
+  @media print { .reader-actions { display:none; } }
+</style>

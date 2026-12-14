@@ -5,7 +5,7 @@ const strings = z.array(z.string());
 const path = z.string().regex(/^\/(?!\/)[^\s\\]*$/);
 const story = z.object({storyId:z.string(), title:z.string(), href:path, startedAt:z.number()});
 const schemas = new Map<string,z.ZodType>([
-  ['cuentos:corcho:v1',z.strictObject({coat:z.string().regex(/^#[0-9a-f]{6}$/i),hat:z.enum(['sin','boina','copa','lazo','pluma'])})],
+  ['cuentos:corcho:v1',z.strictObject({coat:z.union([z.string().regex(/^#[0-9a-f]{6}$/i),z.enum(['sin','peto','luna','jardin'])]),hat:z.enum(['sin','boina','copa','lazo','pluma','magia','corona','mago','paja']),accessory:z.enum(['sin','panuelo','estrella','gafas']).optional(),neck:z.enum(['sin','lazo','panuelo']).optional(),shape:z.enum(['round','star','mate','mate-star','esmalte']).optional(),buttons:z.enum(['natural','azul','verde','rojo','star']).optional(),shoes:z.enum(['natural','azul','verde','rojo','boots']).optional(),scene:z.enum(['teatro','bosque','observatorio']).optional(),eyes:z.enum(['sin','gafas']).optional()})],
   [identity, z.strictObject({name:z.string().max(32)})],
   ['cuentos:historias-iniciadas:v1', story.array()],
   ['cuentos:misiones:v2', story.extend({id:z.string(), status:z.enum(['active','completed']), description:z.string(), completion:z.object({type:z.enum(['story-ending','item-delivered'])})}).array()],
