@@ -312,3 +312,10 @@
 .mission-entry-mark svg { width:20px;height:20px; }
 .mission-entry-mark[data-completed='true'] { color:#fff5d5;border-color:#416b58;background:#456b5c; }
 @media (max-width:700px) { .mission-story-group { padding:12px; }.mission-story-heading { align-items:flex-start;flex-direction:column;gap:9px; }.mission-story-heading h3 { font-size:1.2rem; }.mission-entry { grid-template-columns:38px minmax(0,1fr);gap:12px;padding:16px; }.mission-entry-mark { width:36px;height:36px; }.mission-entry-copy h3,.mission-entry-copy h4 { font-size:1.12rem; }.mission-entry-copy p { font-size:.8rem; }.mission-entry-link { grid-column:2;justify-self:start;min-height:36px;padding:6px 12px; } }
+
+.reading-filter { display:flex; flex-wrap:wrap; align-items:center; gap:.75rem; margin-block:1rem; }
+.reading-filter select { padding:.5rem; border-radius:.6rem; min-height:44px; font:inherit; }
+@media (max-width:700px) {
+  .profile-sanctuary .profile-tabs { flex-wrap:wrap; }
+  .profile-sanctuary .profile-tabs button { flex:1 1 7rem; }
+}

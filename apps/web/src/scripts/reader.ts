@@ -71,7 +71,7 @@ const adventureController = bindStoryAdventure(book, saved, {
   current: () => spreads[current].dataset.spreadId!, persist: persistReading, routeChanged: () => { refreshPath(); void showSpread(current, false); },
   itemTransferred: (itemId, delivered) => {
     if (delivered) recordMemory('give:' + itemId);
-    storyMissions.filter(mission => mission.completion.type === 'item-delivered' && mission.completion.itemId === itemId).forEach(mission => setStoryMissionComplete(mission.id, delivered)); } ,
+    storyMissions.filter(mission => mission.completion.type === 'item-delivered' && mission.completion.itemId === itemId).forEach(mission => setStoryMissionComplete(mission.id, delivered)); },
   message: toast,
 });
 function advance() {
@@ -220,7 +220,7 @@ async function showSpread(index: number, persist = true, scrollOnMobile = true) 
     saved.finished = true;
     saved.readThrough = true;
     storyMissions.filter(mission => mission.completion.type === 'story-ending').forEach(mission => setStoryMissionComplete(mission.id, true));
-    saved.saved = true;
+
     writeStorage(storageKey, saved);
     notifyReadingProgress();
     renderSaved();
