@@ -22,10 +22,10 @@ export type Outfit = {coat:string; hat:string; accessory:string; buttons:string;
 function color(value?:string) {
   return value === 'azul' || value === 'verde' || value === 'rojo' ? value : 'natural';
 }
-export function outfit():Outfit {
+export function outfit(source:Pick<Storage, "getItem"> = progress):Outfit {
   let value:Partial<Outfit> = {};
   try {
-    const saved = JSON.parse(progress.getItem(outfitKey) ?? '{}');
+    const saved = JSON.parse(source.getItem(outfitKey) ?? '{}');
     if (saved && typeof saved === 'object' && !Array.isArray(saved)) value = saved;
   } catch {}
   return {
@@ -55,5 +55,5 @@ export function dress(node:SVGElement, design:Outfit) {
 }
 export function portraits() {
   const design = outfit();
-  document.querySelectorAll<SVGElement>('[data-cork]:not(#fitting svg)').forEach(node => dress(node,design));
+  document.querySelectorAll<SVGElement>('[data-cork]:not(#fitting svg, [data-reader-gallery] svg)').forEach(node => dress(node,design));
 }

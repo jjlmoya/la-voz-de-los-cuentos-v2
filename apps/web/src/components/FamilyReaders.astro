@@ -1,15 +1,40 @@
-<section class="family" data-desk-page="lectores"><h3>¿Quién va a leer?</h3>
-  <form id="switch-reader">
-    <label>En este dispositivo <select id="reader-list"></select></label>
-    <button>Cambiar de lector</button>
+---
+import Cork from './Cork.astro';
+---
+<section class="family" data-desk-page="lectores" data-reader-gallery>
+  <template id="reader-model"><Cork/></template>
+  <div id="choose-reader">
+    <h3>¿Quién va a leer?</h3>
+    <div class="gallery" id="reader-list"></div>
+    <button id="guest-reader" type="button">Leer como invitado</button>
+  </div>
+  <form id="new-reader" hidden>
+    <h3>Tu primer corcho</h3>
+    <div class="gallery" id="starters" role="group" aria-label="Elige tu corcho"></div>
+    <label>Tu nombre<input id="new-alias" required maxlength="32" placeholder="Nombre o apodo" autocomplete="off"/></label>
+    <div class="actions"><button type="button" id="cancel-reader">Volver</button><button>Crear lector</button></div>
   </form>
-  <form id="new-reader">
-    <label>Nuevo lector <input id="new-alias" required maxlength="32" placeholder="Nombre o apodo" /></label>
-    <button>Crear lector</button>
-  </form>
-  <button id="guest-reader" type="button">Leer como invitado</button>
-  <p>Si ya has empezado como invitado, usa «Elegir mi nombre» en el perfil para conservar tu aventura.</p>
 </section>
+<style is:global>
+  #family-desk [data-reader-gallery] h3 { text-align:center; font:1.75rem var(--font-display); margin:4px 0 20px; }
+  #family-desk .gallery { display:flex; flex-wrap:wrap; justify-content:center; align-items:start; gap:18px 12px; width:100%; }
+  #family-desk .gallery button { display:grid; gap:9px; justify-items:center; background:none; color:var(--journal-ink); padding:0; border:0; box-shadow:none; width:min(128px,calc(33.33% - 9px)); font:800 1rem/1.2 var(--font-ui); overflow-wrap:anywhere; border-radius:14px; }
+  #family-desk .gallery span { max-width:100%; min-width:0; }
+  #family-desk .gallery .portrait { position:relative; width:100%; aspect-ratio:4/5; display:grid; place-items:center; background:center/cover; border-radius:16px; border:3px solid #fff9ec; box-shadow:0 3px 8px #51300d33; transition:transform .15s; }
+  #family-desk .portrait .cork { --portrait:78%; background:none!important; filter:drop-shadow(1px 3px 2px #35180244); }
+  #family-desk .gallery .add { background:var(--journal-left); color:var(--journal-teal); border:2px dashed currentColor; font:400 3rem var(--font-ui); }
+  #family-desk .gallery button:is([aria-current=true],[aria-pressed=true]) .portrait { outline:3px solid var(--journal-teal); }
+  #family-desk .gallery button:is([aria-current=true],[aria-pressed=true]) .portrait:after { content:''; position:absolute; right:5px; bottom:5px; width:15px; height:15px; background:radial-gradient(circle,#fff 25%,#185650 30%); border-radius:50%; }
+  #family-desk .gallery button:is(:hover,:focus-visible) .portrait { transform:translateY(-3px); }
+  #family-desk #guest-reader:not([hidden]) { display:block; margin:20px auto 0; }
+  #family-desk #new-reader[hidden],#family-desk #guest-reader[hidden] { display:none; }
+  #family-desk #new-reader:not([hidden]) { display:grid; justify-items:center; gap:16px; padding:0; border:0; margin:0; }
+  #family-desk #new-reader h3 { margin:0; }
+  #family-desk #new-reader label { width:min(100%,320px); }
+  #family-desk .actions { display:flex; gap:10px; }
+  #family-desk #cancel-reader { background:transparent; color:var(--journal-ink); }
+  @media(max-width:480px) { #family-desk #reader-list button { width:calc(50% - 10px); } #family-desk .actions button { width:auto; } }
+</style>
 <section class="family" data-desk-page="copias" hidden>
   <h3>Guarda tu aventura</h3>
   <p>Descarga las lecturas, recuerdos y objetos del lector actual para llevarlos a otro dispositivo.</p>
@@ -24,7 +49,8 @@
   <output id="family-status" role="status"></output>
 
 <script>
-  import { readerId, profiles, createReader, activate } from '../lib/progress.ts';
+  import { dress, outfit, outfitKey, type Outfit } from "../scripts/cork";
+  import { profileStore, readerId, profiles, createReader, activate } from '../lib/progress.ts';
   import { exportBackup, parseBackup, restore } from '../lib/backup.ts';
   import { identity } from '../lib/progress.ts';
   const file = document.querySelector<HTMLInputElement>('#backup-file')!;
@@ -67,12 +93,85 @@
   }
   document.querySelector('#backup-new')!.addEventListener('click', () => load(false));
   document.querySelector('#backup-replace')!.addEventListener('click', () => load(true));
-  const list = document.querySelector<HTMLSelectElement>('#reader-list')!;
+  const list = document.querySelector<HTMLElement>('#reader-list')!;
   const status = document.querySelector('#family-status')!;
+  const chooser = document.querySelector<HTMLElement>('#choose-reader')!;
+  const creator = document.querySelector<HTMLFormElement>('#new-reader')!;
+  const alias = document.querySelector<HTMLInputElement>('#new-alias')!;
+  const starters = document.querySelector<HTMLElement>('#starters')!;
+  const model = document.querySelector<HTMLTemplateElement>('#reader-model')!;
+  const base = outfit({getItem:()=>null});
+  const looks = [
+    {name:'Corona',design:base},
+    {name:'Magia',design:{...base,hat:'mago',coat:'luna',accessory:'estrella',scene:'observatorio'}},
+    {name:'Jardín',design:{...base,hat:'paja',coat:'jardin',accessory:'gafas',scene:'bosque'}},
+  ];
+  let chosen = 0;
+  let serial = 0;
+  function tile(name:string,design?:Outfit) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    const portrait = document.createElement('span');
+    portrait.className = 'portrait';
+    if (design) {
+      // SVG clip paths and body references must belong to this portrait.
+      const copy = model.content.cloneNode(true) as DocumentFragment;
+      const svg = copy.querySelector<SVGSVGElement>('svg')!;
+      const prefix = 'reader-'+(++serial)+'-';
+      for (const element of svg.querySelectorAll('*')) {
+        for (const attr of [...element.attributes]) {
+          if (attr.value.includes('doll-')) attr.value = attr.value.replaceAll('doll-',prefix);
+        }
+      }
+      portrait.append(svg);
+      portrait.style.backgroundImage = 'url(/armario/'+design.scene+'.webp)';
+      dress(svg,design);
+    } else {
+      portrait.classList.add('add');
+      portrait.textContent = '+';
+      portrait.setAttribute('aria-hidden','true');
+    }
+    const label = document.createElement('span');
+    label.textContent = name;
+    button.append(portrait,label);
+    return button;
+  }
+  function selectLook(index:number) {
+    chosen = index;
+    [...starters.children].forEach((el,i)=>el.setAttribute('aria-pressed',String(i===index)));
+  }
+  for (const [index,look] of looks.entries()) {
+    const button = tile(look.name,look.design);
+    button.onclick = () => selectLook(index);
+    starters.append(button);
+  }
+  selectLook(0);
+  const add = tile('Crear lector');
+  add.onclick = () => {
+    chooser.hidden = true;
+    creator.hidden = false;
+    alias.focus();
+  };
+  function reset() {
+    creator.reset();
+    creator.hidden = true;
+    chooser.hidden = false;
+    selectLook(0);
+    status.textContent = '';
+  }
+  document.querySelector<HTMLButtonElement>('#cancel-reader')!.onclick = () => { reset(); add.focus(); };
+  const dialog = list.closest('dialog')!;
+  dialog.addEventListener('close',reset);
   function render() {
     try {
-      list.replaceChildren(...profiles(localStorage).map(({id, name}, i) =>
-        new Option((i + 1) + '. ' + (name || 'Invitado'), id, false, id === readerId)));
+      const readers = profiles(localStorage);
+      document.querySelector<HTMLElement>('#guest-reader')!.hidden = readers.some(reader=>!reader.name);
+      list.replaceChildren(...readers.map(({id,name})=>{
+        const button = tile(name || 'Invitado',outfit(profileStore(localStorage,id)));
+        if (id === readerId) button.setAttribute('aria-current','true');
+        button.onclick = () => id === readerId ? dialog.close() : change(()=>id);
+        return button;
+      }),add);
     } catch { status.textContent = 'El navegador no permite guardar lectores.'; }
   }
   function change(getId: () => string) {
@@ -81,19 +180,20 @@
       location.reload();
     } catch { status.textContent = 'No se pudo cambiar de lector. Comprueba el espacio disponible.'; }
   }
-  document.querySelector('#switch-reader')!.addEventListener('submit', event => {
-    event.preventDefault();
-    change(() => list.value);
-  });
-  document.querySelector('#new-reader')!.addEventListener('submit', event => {
+  creator!.addEventListener('submit', event => {
     event.preventDefault();
     const name = document.querySelector<HTMLInputElement>('#new-alias')!.value.trim();
-    if (name) change(() => createReader(localStorage, name));
+    if (name) change(() => {
+      const id = createReader(localStorage,name);
+      profileStore(localStorage,id).setItem(outfitKey,JSON.stringify(looks[chosen].design));
+      return id;
+    });
     else status.textContent = 'Escribe un alias.';
   });
   document.querySelector('#guest-reader')!.addEventListener('click', () =>
     change(() => profiles(localStorage).find(p => !p.name)?.id ?? createReader(localStorage, '')));
   window.addEventListener('cuentos:profile-changed', render);
   window.addEventListener('storage', render);
+  document.querySelector('#family-open')!.addEventListener('click',render);
   render();
 </script>
