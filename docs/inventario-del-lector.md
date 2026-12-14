@@ -1,6 +1,6 @@
 # Perfil y mochila del lector
 
-El perfil vive en `/perfil/`. Reutiliza las lecturas `cuentos:libro:*` y los descubrimientos `cuentos:especie:*` existentes. El nombre opcional se guarda en `cuentos:perfil:v1`. Todo el progreso pertenece a este navegador; no se ha añadido autenticación ni sincronización.
+El perfil vive en `/perfil/`. Reutiliza las lecturas `cuentos:libro:*` y los descubrimientos `cuentos:especie:*` existentes. El nombre opcional se guarda en `cuentos:perfil:v1`. Cada lector tiene un [almacén local](progreso-local.md) y puede vincularse a una [cuenta familiar](cuenta-familiar.md).
 
 El nombre guardado sustituye a «Mi perfil» en la cabecera, el título del perfil y el título de la pestaña. Guardarlo cierra el formulario. La sección Cuentos muestra el porcentaje de cuentos terminados por saga; Bestiarios muestra el porcentaje de especies aprobadas encontradas por mundo. Cada colección enlaza con su saga o bestiario. Las colecciones vacías se muestran sin porcentaje.
 
@@ -31,3 +31,9 @@ La selección en la mochila permite consultar descripción y procedencia. Junto 
 La aventura de Nora se declara en `book.adventure` y cada hoja posterior a la decisión indica su `route`. Entregar el arco conduce a `con-arco`; continuar sin entregarlo conduce a `sin-arco`, incluso si el lector lo ha recogido. Ambas rutas tienen su propio final completo. La elección, las entregas y las hojas del recorrido se guardan con el progreso del cuento; las tarjetas calculan el avance sobre ese recorrido. «Leer otra vez» reinicia la elección y permite volver a encontrar el arco entregado. Los demás objetos de la mochila se conservan.
 
 La versión interactiva del cuento es la 4; las lecturas de la versión 3 siguen en su clave anterior. La nueva narración se revisó con dos agentes dedicados a edición literaria y cuentos infantiles, manteniendo el humor del original y una extensión por hoja semejante. Las seis nuevas ilustraciones están en `metadata/finalizador/cuentos/la-cancion-de-nora/imagenes/`; los prompts y las rutas de los originales generados se registraron en `output/implementation/nora-art-manifest.json`.
+
+## Zonas opcionales del mapa
+
+La propiedad gates de MapExplorer asocia un mapa y un lugar a requisitos de cuento de origen y objeto o ruta. Se comprueban todos, en cualquier orden, sin impedir el acceso a un cuento. Un objeto prestado queda indisponible. Con consume se entrega al mapa, queda registrado en la mochila y la visita conserva la apertura. Sin consume basta con mostrarlo. Las partidas antiguas sin pruebas mantienen la zona oculta.
+
+La llave de tres piedras vive solo en scripts/gates.test.mjs. El catálogo publicado no otorga esas piedras.

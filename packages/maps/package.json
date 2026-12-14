@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "exports": {
+    "./gates": "./gates.mjs",
     "./model": "./model.mjs",
     "./catalog": "./catalog.mjs"
   },

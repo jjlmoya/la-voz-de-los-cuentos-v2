@@ -1,4 +1,7 @@
 import L from 'leaflet';
+import { gateState } from '@cuentos/maps/gates';
+import { progress } from '../lib/progress.ts';
+import { readerInventory, markInventoryItem } from '../lib/reader-inventory';
 import { dress, outfit } from './cork';
 import { discoveries, recordDiscovery } from '../lib/world-progress';
 import 'leaflet/dist/leaflet.css';
@@ -31,7 +34,18 @@ function mount(root: HTMLElement) {
   let image: L.ImageOverlay;
   const point = (p: [number, number]) => L.latLng(toMapPoint(p, current.image.width, current.image.height) as [number, number]);
 
+  function eligibility(spot:Spot) {
+    const gate = config.gates.find((rule:{map:string;place:string}) => rule.map === current.id && rule.place === spot.place);
+    if (!gate) return {available:true,consume:[]};
+    return gateState(gate,readerInventory().list(),(key:string) => {
+      try { return JSON.parse(progress.getItem(key) ?? 'null'); } catch { return null; }
+    },discoveries('places'));
+  }
+
   function activate(spot: Spot) {
+    const result = eligibility(spot);
+    if (!result.available) return;
+    for (const id of result.consume) markInventoryItem(id,'delivered',current.id);
     recordDiscovery('places', spot.place);
     if (spot.target?.kind === 'map') {
       if (spot.target.id === current.id || stack.some(entry => entry.id === spot.target!.id)) return;
@@ -110,6 +124,7 @@ function mount(root: HTMLElement) {
       layers.addLayer(L.polyline(equator, { color: '#fff4cb', weight: .65, interactive: false, opacity: .9 }));
     }
     current.spots.forEach(spot => {
+      if (!eligibility(spot).available) return;
       const label = document.createElement('span');
       label.className = 'atlas-place' + (spot.cutNorth ? ' atlas-place-cut-north' : '');
       if (spot.icon) {

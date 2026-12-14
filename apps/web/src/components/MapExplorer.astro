@@ -1,4 +1,6 @@
 ---
+import { compileGates } from '@cuentos/maps/gates';
+import { catalog } from '../lib/catalog';
 import Cork from './Cork.astro';
 import { parseMapRegistry } from '@cuentos/maps/model';
 import Icon from './Icon.astro';
@@ -6,7 +8,8 @@ import '../styles/maps.css';
 const { maps, root = maps[0].id, bestiaryUrl } = Astro.props;
 const registry = parseMapRegistry(maps);
 if (!registry.has(root)) throw new Error('Mapa raíz desconocido');
-const data = JSON.stringify({ maps, root }).replaceAll('<', '\u003c');
+const gates = compileGates(Astro.props.gates ?? [],catalog.stories,maps);
+const data = JSON.stringify({ maps, root, gates }).replaceAll('<', '\u003c');
 ---
 <template id="traveler"><Cork/></template><section class="map-explorer" data-map-explorer aria-label="Explorar el mundo">
   <img class="atlas-underlay" data-atlas-underlay src={registry.get(root).image.src} alt="" aria-hidden="true" loading="eager" fetchpriority="high"/>
