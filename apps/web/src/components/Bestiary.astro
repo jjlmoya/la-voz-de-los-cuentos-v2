@@ -14,6 +14,7 @@ const sagasForSpecies = entry => [...new Set(entry.sightings.map(sighting => {
   return saga ? catalog.get(saga.id).slug : undefined;
 }).filter(Boolean))];
 const specimen = selectedSpecies;
+const currentWorldId = world?.id ?? (bestiaryWorlds.length === 1 ? bestiaryWorlds[0].id : undefined);
 const categories = [
   { id: 'fauna', title: 'Fauna' },
   { id: 'flora', title: 'Flora' },
@@ -26,7 +27,7 @@ const appearances = [...storyIds].map(id => catalog.get(id));
   <nav class="bestiary-worlds" aria-label="Mundos del bestiario">
     {bestiaryWorlds.map(item => {
       const species = speciesInWorld(item.id).map(entry => entry.id);
-      return <a href={bestiaryHref(item)} aria-current={(world?.id ?? (bestiaryWorlds.length === 1 ? item.id : undefined)) === item.id ? 'true' : undefined}>
+      return <a href={bestiaryHref(item)} aria-current={currentWorldId === item.id ? specimen ? 'location' : world ? 'page' : 'true' : undefined}>
         <span class="bestiary-world-name">{item.title}</span>
         <span class="bestiary-count" data-count-species={JSON.stringify(species)}>0/{species.length}</span>
       </a>;
