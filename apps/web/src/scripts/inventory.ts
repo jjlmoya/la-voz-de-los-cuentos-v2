@@ -82,7 +82,7 @@ function render(root: HTMLElement, items: InventoryItem[]) {
     else source.removeAttribute('href');
     separator.hidden = !selected.world || source.hidden;
   }
-  root.querySelector('[data-inventory-status]')!.textContent = `${visible.length} de ${items.length} objetos`;
+  root.querySelector('[data-inventory-status]')!.textContent = `${visible.length} de ${items.length} ${items.length === 1 ? 'objeto' : 'objetos'}`;
 }
 function refresh() {
   const items = readerInventory().list();
