@@ -47,7 +47,7 @@ const links = [{ href: '/', label: 'Inicio' }, { href: '/cuentos/', label: 'Cuen
     <a class="skip-link" href={story ? '#lectura' : '#contenido'}>{story ? 'Ir al cuento' : 'Ir al contenido'}</a>
     {!immersive && <header class="site-header">
       <a href="/" class="brand" aria-label="La Voz de los Cuentos, inicio"><BrandMark/><span class="brand-wordmark"><span class="brand-wordmark-main">La <strong>Voz</strong></span><span class="brand-wordmark-sub">de los Cuentos</span></span></a>
-      <nav class="main-nav" aria-label="Navegación principal">{links.map(link => <a aria-current={(link.href === '/' ? path === '/' : path.startsWith(link.href)) ? 'page' : undefined} class:list={{ active: link.href === '/' ? path === '/' : path.startsWith(link.href) }} href={link.href}>{link.label}</a>)}</nav>
+      <nav class="main-nav" aria-label="Navegación principal">{links.map(link => <a aria-current={path === link.href ? 'page' : link.href !== '/' && path.startsWith(link.href) ? 'location' : undefined} class:list={{ active: link.href === '/' ? path === '/' : path.startsWith(link.href) }} href={link.href}>{link.label}</a>)}</nav>
       <details class="color-picker" data-color-picker>
         <summary aria-label="Cambiar los colores de la web" title="Colores"><span class="palette-preview" aria-hidden="true"><i></i><i></i><i></i></span></summary>
         <div class="color-picker-panel" role="group" aria-label="Colores de toda la web">
