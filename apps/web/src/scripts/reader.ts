@@ -100,9 +100,6 @@ function persistReading() {
   saved.spreadId = spreadId;
   saved.furthestSpread = Math.max(saved.furthestSpread ?? 0, current);
   saved.pathSpreadIds = spreads.map(page => page.dataset.spreadId!);
-  const url = new URL(location.href);
-  url.searchParams.set('hoja', spreadId);
-  history.replaceState(history.state, '', url);
   writeStorage(storageKey, saved);
   notifyReadingProgress();
 }
@@ -268,7 +265,7 @@ async function showSpread(index: number, persist = true, scrollOnMobile = true) 
   }
 }
 const requestedSpread = new URLSearchParams(location.search).get('hoja');
-const initialId = initialStorySpread(pages, adventure, saved, requestedSpread, saved.spreadId);
+const initialId = initialStorySpread(pages, adventure, saved, requestedSpread);
 showSpread(Math.max(0, spreads.findIndex(spread => spread.dataset.spreadId === initialId)), false);
 persistReading();
 all('[data-next], [data-mobile-next]').forEach(button => button.addEventListener('click', advance));
