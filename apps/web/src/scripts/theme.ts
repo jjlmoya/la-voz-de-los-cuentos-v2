@@ -11,9 +11,9 @@ function readPreferences(): SitePreferences {
   } catch { return {}; }
 }
 
-function applyTheme() {
+function applyTheme(preferred?: string) {
   const saved = readPreferences();
-  const theme = validThemes.find(candidate => candidate === saved.theme) ?? 'light';
+  const theme = validThemes.find(candidate => candidate === preferred) ?? validThemes.find(candidate => candidate === saved.theme) ?? 'light';
   document.documentElement.dataset.theme = theme;
   document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')?.setAttribute('content', themeColors[theme]);
   document.querySelectorAll<HTMLButtonElement>('[data-theme-choice]').forEach(button => {
@@ -28,7 +28,7 @@ document.querySelectorAll<HTMLButtonElement>('[data-theme-choice]').forEach(butt
     const theme = validThemes.find(candidate => candidate === button.dataset.themeChoice);
     if (!theme) return;
     try { progress.setItem(preferenceKey, JSON.stringify({ ...latest, theme })); } catch {}
-    applyTheme();
+    applyTheme(theme);
     const picker = button.closest<HTMLDetailsElement>('[data-color-picker]');
     if (picker) {
       picker.open = false;
