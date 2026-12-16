@@ -265,7 +265,9 @@ async function showSpread(index: number, persist = true, scrollOnMobile = true) 
   }
 }
 const requestedSpread = new URLSearchParams(location.search).get('hoja');
-const initialId = initialStorySpread(pages, adventure, saved, requestedSpread);
+const navigationType = performance.getEntriesByType('navigation')[0]?.type;
+const reloadSpread = navigationType === 'reload' ? saved.spreadId : undefined;
+const initialId = initialStorySpread(pages, adventure, saved, requestedSpread, reloadSpread);
 showSpread(Math.max(0, spreads.findIndex(spread => spread.dataset.spreadId === initialId)), false);
 persistReading();
 all('[data-next], [data-mobile-next]').forEach(button => button.addEventListener('click', advance));
