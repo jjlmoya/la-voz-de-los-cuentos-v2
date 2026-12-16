@@ -71,8 +71,8 @@ const endings = new Set(adventure ? adventure.routes.map(route => route.ending) 
       <button class="book-corner next-corner" data-next aria-label="Pasar la hoja"><span class="fold" aria-hidden="true"></span><span class="corner-star" aria-hidden="true">✦</span></button>
     </div>
     <nav class="book-markers" data-book-markers aria-label="Atajos del cuento" aria-hidden="true">
-      <button class="book-marker book-marker--start" data-marker="start" data-first-page aria-label="Volver a la primera hoja" title="Volver a la primera hoja" disabled><span class="book-marker-number" aria-hidden="true">1</span></button>
-      {adventure && forkItem && <a class="book-marker book-marker--branch" data-marker="fork" href={`?hoja=${encodeURIComponent(adventure.fork.spread)}`} aria-label={`Ir a la bifurcación marcada por ${forkItem.title}`} title={`Ir a la bifurcación marcada por ${forkItem.title}`}><img src={forkItem.image} alt="" width="28" height="24" loading="lazy" /></a>}
+      <button class="book-marker book-marker--start" data-marker="start" data-first-page aria-label="Volver a la primera hoja" disabled><span class="book-marker-number" aria-hidden="true">1</span></button>
+      {adventure && forkItem && <a class="book-marker book-marker--branch" data-marker="fork" href={`?hoja=${encodeURIComponent(adventure.fork.spread)}`} aria-label={`Ir a la bifurcación marcada por ${forkItem.title}`}><img src={forkItem.image} alt="" width="28" height="24" loading="lazy" /></a>}
     </nav>
     <p class="sr-only" aria-live="polite" data-page-announcement></p>
     <BookCompletion />
