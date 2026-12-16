@@ -214,7 +214,7 @@ document.querySelector<HTMLFormElement>('[data-profile-form]')!.addEventListener
   const status = document.querySelector('[data-profile-name-status]')!;
   try {
     progress.setItem('cuentos:perfil:v1', JSON.stringify({ name: input.value.trim().slice(0, 32) }));
-    status.textContent = 'Nombre guardado.';
+    status.textContent = '';
     window.dispatchEvent(new CustomEvent('cuentos:profile-changed'));
     refresh();
     const editor = document.querySelector<HTMLDetailsElement>('.profile-name-editor')!;
