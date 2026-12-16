@@ -14,7 +14,7 @@ if (panel && toggle) {
     toggle.setAttribute('aria-expanded', 'false');
     toggle.setAttribute('aria-label', 'Abrir navegación');
     document.documentElement.classList.remove('mobile-navigation-open');
-    if (!matchMedia('(min-width: 1101px)').matches) toggle.focus({ preventScroll: true });
+    if (!matchMedia('(min-width: 1201px)').matches) toggle.focus({ preventScroll: true });
   });
   panel.querySelector('[data-mobile-menu-close]')?.addEventListener('click', () => panel.close());
   panel.addEventListener('keydown', event => {
@@ -38,6 +38,6 @@ if (panel && toggle) {
       if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) panel.close();
     }
   });
-  const desktop = matchMedia('(min-width: 1101px)');
+  const desktop = matchMedia('(min-width: 1201px)');
   desktop.addEventListener('change', () => { if (desktop.matches && panel.open) panel.close(); });
 }
