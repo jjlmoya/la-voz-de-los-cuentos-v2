@@ -85,7 +85,7 @@ h1 { font: 400 clamp(2.6rem, 4vw, 3.8rem)/1.15 var(--font-display); letter-spaci
 .book-marker[data-visible] { pointer-events:auto;opacity:1;transform:translateY(0);visibility:visible;transition:transform .28s ease,opacity .2s ease,visibility 0s; }
 .book-marker-number { display:grid;width:30px;height:30px;place-items:center;border-radius:50%;color:var(--page-ink);background:color-mix(in srgb,var(--page) 88%,transparent);font:600 13px/1 var(--font-story);box-shadow:0 1px 5px #392b251f; }
 .book-marker--branch { width:52px;height:52px; }
-.book-marker--branch img { display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center;background:none;border:0;border-radius:0; }
+.book-marker--branch img { display:block;width:28px;height:24px;object-fit:contain;object-position:center;background:none;border:0;border-radius:0; }
 .book-marker:disabled { opacity:.42;cursor:default; }
 .type-icon { font: 1.25rem Georgia, serif; }
 
