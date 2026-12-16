@@ -279,6 +279,11 @@ async function showSpread(index: number, persist = true, scrollOnMobile = true, 
     renderSaved();
   }
 }
+async function moveToSpread(target: number, scrollOnMobile = true) {
+  while (target >= 0 && current !== target && !turning) {
+    await showSpread(current + Math.sign(target - current), true, scrollOnMobile);
+  }
+}
 const requestedSpread = new URLSearchParams(location.search).get('hoja');
 const navigationType = performance.getEntriesByType('navigation')[0]?.type;
 const reloadSpread = !requestedSpread && navigationType === 'reload' ? saved.spreadId : undefined;
@@ -293,15 +298,13 @@ all('[data-next], [data-mobile-next]').forEach(button => button.addEventListener
 all('[data-previous], [data-mobile-previous]').forEach(button => button.addEventListener('click', () => showSpread(current - 1)));
 all('[data-first-page]').forEach(button => button.addEventListener('click', async () => {
   if (turning || current === 0) return;
-  await showSpread(0, true, false);
+  await moveToSpread(0, false);
 }));
 forkMarker?.addEventListener('click', async event => {
   event.preventDefault();
   if (turning || !adventure) return;
   const target = spreads.findIndex(spread => spread.dataset.spreadId === adventure.fork.spread);
-  while (target >= 0 && current !== target && !turning) {
-    await showSpread(current + Math.sign(target - current));
-  }
+  await moveToSpread(target);
 });
 const mobileToolbar = query<HTMLElement>('.book-toolbar');
 if ('IntersectionObserver' in window) {
