@@ -58,13 +58,13 @@ const endings = new Set(adventure ? adventure.routes.map(route => route.ending) 
             </div>
             {requests.length > 0 && <StoryObjectSpeech requests={requests} />}
             <span class="picture-corner" aria-hidden="true">✦</span>
-            <span class="printed-page-number printed-page-number--art" aria-label={`Página ${index * 2 + 1}`}>{index * 2 + 1}</span>
+            <span class="printed-page-number printed-page-number--art">{index * 2 + 1}</span>
           </figure>
           <div class="book-copy story-prose"><div class="page-text">
             {spread.blocks.map((block, blockIndex) => <p id={block.id} class:list={['story-line', { dialogue: block.kind === 'dialogue', 'drop-cap': index === 0 && blockIndex === 0, 'sound-word': /^(¡[A-Z]|Clin,)/.test(block.text) }]}>{block.text}</p>)}
             {requests.length > 0 && adventure?.fallbackText && <noscript><p class="story-line">{adventure.fallbackText}</p></noscript>}
             {endings.has(spread.id) && <div class="printed-end"><span aria-hidden="true">✦</span><p>Fin</p></div>}
-          </div><span class="printed-page-number printed-page-number--text" aria-label={`Página ${index * 2 + 2}`}>{index * 2 + 2}</span></div>
+          </div><span class="printed-page-number printed-page-number--text">{index * 2 + 2}</span></div>
         </article>;
       })}
       <button class="book-corner previous-corner" data-previous aria-label="Volver a la hoja anterior" disabled><span class="fold" aria-hidden="true"></span></button>
