@@ -7,7 +7,6 @@ img, svg { display: block; }
 [hidden] { display: none !important; }
 
 body {
-  min-width: 320px;
   color: var(--site-ink);
   background-color: var(--site-bg);
   background-image: var(--site-background-image);
