@@ -375,11 +375,12 @@ all('[data-font]').forEach(button => button.addEventListener('click', () => {
   saveFontPreference(font); applyPreferences();
 }));
 function setFocus(enabled: boolean) {
+  if (document.body.classList.contains('focus-mode') === enabled) return;
   document.body.classList.toggle('focus-mode', enabled);
   query('[data-focus]').setAttribute('aria-pressed', String(enabled));
   query('[data-exit-focus]').hidden = !enabled;
   document.getElementById('lectura')?.scrollIntoView({ behavior: 'instant', block: 'start' });
-  if (enabled) query('[data-exit-focus]').focus({ preventScroll: true });
+  query(enabled ? '[data-exit-focus]' : '[data-focus]').focus({ preventScroll: true });
 }
 query('[data-focus]').addEventListener('click', () => setFocus(!document.body.classList.contains('focus-mode')));
 query('[data-exit-focus]').addEventListener('click', () => setFocus(false));
