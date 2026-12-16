@@ -52,7 +52,7 @@ const appearances = [...storyIds].map(id => catalog.get(id));
           </li>)}</ul>
         </section>;
         })}
-        <p class="bestiary-no-match" data-species-no-match hidden role="status">No hay especies con ese nombre.</p>
+        <p class="bestiary-no-match" data-species-no-match hidden role="status">No hay especies con esos filtros.</p>
       </nav>
     </div>}
     {specimen ? <>
@@ -128,7 +128,9 @@ const appearances = [...storyIds].map(id => catalog.get(id));
   const sagaFilter = new URLSearchParams(location.search).get('saga');
   if (sagaFilter) {
     for (const sticker of document.querySelectorAll<HTMLElement>('[data-sticker-species][data-sagas]')) {
-      sticker.classList.toggle('saga-filter-hidden', !sticker.dataset.sagas?.split(' ').includes(sagaFilter));
+      const matchesSaga = Boolean(sticker.dataset.sagas?.split(' ').includes(sagaFilter));
+      sticker.classList.toggle('saga-filter-hidden', !matchesSaga);
+      sticker.hidden = !matchesSaga;
     }
     for (const group of document.querySelectorAll<HTMLElement>('.bestiary-index-group')) {
       group.classList.toggle('saga-filter-hidden', !group.querySelector('[data-sticker-species]:not(.saga-filter-hidden)'));
@@ -150,16 +152,19 @@ const appearances = [...storyIds].map(id => catalog.get(id));
 
   const search = document.querySelector<HTMLElement>('[data-species-search]');
   const input = search?.querySelector('input');
-  const catalog = search?.closest('[data-species-catalog]');
+  const catalog = document.querySelector<HTMLElement>('[data-species-catalog]');
+  const stickers = catalog ? [...catalog.querySelectorAll<HTMLElement>('[data-sticker-species]')] : [];
+  const empty = catalog?.querySelector<HTMLElement>('[data-species-no-match]');
+  if (empty) empty.hidden = stickers.some(sticker => !sticker.hidden);
   if (search && input && catalog) {
-    const stickers = [...catalog.querySelectorAll<HTMLElement>('[data-sticker-species]')];
-    const empty = catalog.querySelector<HTMLElement>('[data-species-no-match]');
     const normalize = (value: string) => value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLocaleLowerCase('es');
     search.hidden = false;
     input.addEventListener('input', () => {
       const query = normalize(input.value.trim());
       for (const sticker of stickers) {
-        sticker.hidden = Boolean(query) && (sticker.dataset.discovered !== 'true' || !normalize(sticker.dataset.speciesName ?? '').includes(query));
+        const matchesSaga = !sagaFilter || Boolean(sticker.dataset.sagas?.split(' ').includes(sagaFilter));
+        const matchesSearch = !query || (sticker.dataset.discovered === 'true' && normalize(sticker.dataset.speciesName ?? '').includes(query));
+        sticker.hidden = !matchesSaga || !matchesSearch;
       }
       if (empty) empty.hidden = stickers.some(sticker => !sticker.hidden);
     });
