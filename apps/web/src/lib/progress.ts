@@ -35,7 +35,6 @@ export function migrate(storage: Storage) {
 // Pin the reader for the document lifetime so stale tabs cannot write to another profile.
 export const readerId = (() => {
   try {
-    if (import.meta.env?.DEV && sessionStorage.getItem('author-session')) return 'simulation';
     const id = localStorage.getItem(activeKey);
     if (id && validId(id) && profileStore(localStorage, id).getItem(identity)) return id;
   } catch {}
@@ -46,7 +45,6 @@ function browserStore(area: 'localStorage' | 'sessionStorage') {
   let store: ReturnType<typeof profileStore> | undefined;
   function open() {
     if (!store) {
-      if (import.meta.env?.DEV && readerId === 'simulation') return profileStore(sessionStorage,readerId);
       const storage = window[area];
       migrate(storage);
       store = profileStore(storage, readerId);
