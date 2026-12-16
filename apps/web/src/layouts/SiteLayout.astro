@@ -26,7 +26,7 @@ const links = [{ href: '/', label: 'Inicio' }, { href: '/cuentos/', label: 'Cuen
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#102a43" />
+    <meta name="theme-color" content="#f0f5f7" />
     <slot name="head" />
     <title>{title} · La Voz de los Cuentos</title>
     <link rel="icon" type="image/png" href={brandFavicon.src} />
@@ -36,7 +36,10 @@ const links = [{ href: '/', label: 'Inicio' }, { href: '/cuentos/', label: 'Cuen
         const id = active && /^[a-z0-9-]{1,64}$/.test(active) && localStorage.getItem('lvc:v1:' + active + ':cuentos:perfil:v1') ? active : 'guest';
         const legacy = id === 'guest' && !localStorage.getItem('lvc:v1:migrated');
         const preferences = JSON.parse(localStorage.getItem('lvc:v1:' + id + ':cuentos:preferencias') || (legacy && localStorage.getItem('cuentos:preferencias')) || '{}');
-        if (['light', 'warm', 'dark'].includes(preferences.theme)) document.documentElement.dataset.theme = preferences.theme;
+        const theme = ['light', 'warm', 'dark'].includes(preferences.theme) ? preferences.theme : 'light';
+        const colors = { light: '#f0f5f7', warm: '#eee0c2', dark: '#102a43' };
+        document.documentElement.dataset.theme = theme;
+        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', colors[theme]);
       } catch {}
     </script>
   </head>
