@@ -57,7 +57,7 @@ const links = [{ href: '/', label: 'Inicio' }, { href: '/cuentos/', label: 'Cuen
       {story && <button class="save-button" data-save aria-pressed="false"><Icon name="bookmark" size={18} /><span data-save-label>Guardar</span></button>}
       <MobileNavigation links={links} path={path} story={story}/>
     </header>}
-    <main id="contenido"><slot /></main>
+    <main id="contenido" tabindex="-1"><slot /></main>
     {!immersive && <footer class="site-footer" data-footer-parallax>
       <div class="footer-scene" aria-hidden="true">
         <svg class="footer-ground" viewBox="0 0 1440 220" preserveAspectRatio="none"><path d="M0 28C70 43 112 56 184 49S300 18 378 28 514 65 600 51 728 22 808 28 955 62 1032 50 1160 19 1234 27 1360 55 1440 36V220H0Z" /></svg>
