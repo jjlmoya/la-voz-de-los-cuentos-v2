@@ -19,12 +19,16 @@ function render(root: HTMLElement, items: InventoryItem[]) {
   root.querySelector<HTMLElement>('[data-inventory-no-match]')!.hidden = items.length === 0 || visible.length > 0;
   const grid = root.querySelector<HTMLElement>('[data-inventory-grid]')!;
   grid.hidden = !visible.length;
+  const activeItemId = document.activeElement instanceof HTMLButtonElement && grid.contains(document.activeElement)
+    ? document.activeElement.dataset.inventoryItem
+    : undefined;
   grid.replaceChildren();
   const selected = visible.find(item => item.id === selections.get(root));
   for (const item of visible) {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'inventory-item';
+    button.dataset.inventoryItem = item.id;
     button.setAttribute('aria-pressed', String(item.id === selected?.id));
     if (item.image) {
       const image = document.createElement('img');
@@ -55,6 +59,13 @@ function render(root: HTMLElement, items: InventoryItem[]) {
       grid.querySelectorAll<HTMLButtonElement>('button')[index]?.focus({ preventScroll: true });
     });
     grid.append(button);
+  }
+  if (activeItemId) {
+    const buttons = [...grid.querySelectorAll<HTMLButtonElement>('.inventory-item')];
+    const focused = buttons.find(button => button.dataset.inventoryItem === activeItemId);
+    const searchInput = root.querySelector<HTMLInputElement>('[data-inventory-search]');
+    const fallback = buttons[0] ?? (searchInput?.getClientRects().length ? searchInput : root.querySelector<HTMLAnchorElement>('[data-inventory-empty] a'));
+    (focused ?? fallback)?.focus({ preventScroll: true });
   }
   const detail = root.querySelector<HTMLElement>('[data-inventory-detail]')!;
   detail.hidden = !selected;
