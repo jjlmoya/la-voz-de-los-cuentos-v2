@@ -161,7 +161,7 @@ const stamps = worlds.flatMap(world => {
     }
     previous.disabled = page === 0;
     next.disabled = page + 1 >= pages;
-    passport.querySelector('output')!.textContent = (page+1)+' / '+pages;
+    passport.querySelector('output')!.textContent = 'Página '+(page+1)+' de '+pages;
   }
   previous.onclick = () => { page--; showPage(); };
   next.onclick = () => { page++; showPage(); };
