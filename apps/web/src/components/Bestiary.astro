@@ -107,7 +107,7 @@ const appearances = [...storyIds].map(id => catalog.get(id));
       const ids: string[] = JSON.parse(counter.dataset.countSpecies ?? '[]');
       const found = ids.filter(hasDiscoveredSpecies).length;
       counter.textContent = `${found}/${ids.length}`;
-      counter.setAttribute('aria-label', `${found} de ${ids.length} especies descubiertas`);
+      counter.setAttribute('aria-label', `${found} de ${ids.length} ${ids.length === 1 ? 'especie descubierta' : 'especies descubiertas'}`);
     }
 
     for (const item of document.querySelectorAll<HTMLElement>('[data-sticker-species]')) {
