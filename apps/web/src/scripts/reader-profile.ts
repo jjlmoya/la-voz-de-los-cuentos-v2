@@ -182,7 +182,9 @@ function refresh() {
   readingHeading.textContent = started > 0 ? 'Vuelve a tus cuentos' : 'Tus cuentos guardados';
   document.querySelector('[data-profile-finished]')!.textContent = String(finished);
   document.querySelector('[data-profile-reading-label]')!.textContent = finished === 1 ? 'cuento leído' : 'cuentos leídos';
-  document.querySelector<HTMLElement>('[data-filter-empty]')!.hidden = entries === 0 || matches > 0;
+  const filterEmpty = document.querySelector<HTMLElement>('[data-filter-empty]')!;
+  filterEmpty.textContent = filter.value === 'started' ? 'No tienes cuentos en progreso.' : filter.value === 'finished' ? 'Aún no has terminado ningún cuento.' : filter.value === 'saved' ? 'Aún no has guardado cuentos como favoritos.' : 'No hay cuentos en esta sección.';
+  filterEmpty.hidden = entries === 0 || matches > 0;
   let completedBestiaries = 0;
   for (const collection of document.querySelectorAll<HTMLElement>('[data-saga-progress], [data-bestiary-progress]')) {
     const bestiary = collection.hasAttribute('data-bestiary-progress');

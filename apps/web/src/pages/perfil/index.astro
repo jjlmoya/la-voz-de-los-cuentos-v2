@@ -63,7 +63,7 @@ const dayBackdrop = await getImage({ src: dayLibrary, width: 1920, format: 'webp
               <option value="saved">Favoritos</option>
             </select>
           </label>
-          <p data-filter-empty hidden>Todavía no hay cuentos en esta sección.</p>
+          <p data-filter-empty hidden role="status">Todavía no hay cuentos en esta sección.</p>
           <div class="profile-stories">{catalog.stories.map(story => <div data-profile-story hidden><StoryCard story={story}/></div>)}</div>
           <div class="profile-empty" data-profile-reading-empty><Icon name="book" size={42}/><h3>Una aventura te espera</h3><p>Cuando empieces un cuento, lo encontrarás aquí.</p><a class="profile-action" href="/cuentos/">Elegir un cuento</a></div>
         </section>
