@@ -79,8 +79,8 @@ h1 { font: 400 clamp(2.6rem, 4vw, 3.8rem)/1.15 var(--font-display); letter-spaci
 .tools-right { display: flex; gap: 16px; }
 .quiet-button { display: flex; min-width: 40px; min-height: 40px; align-items: center; justify-content: center; gap: 7px; padding: 7px; color: var(--site-ink); font-size: .8rem; }
 .quiet-button:hover { color: var(--highlight); }
-.book-markers { position:relative;z-index:0;display:flex;height:0;align-items:flex-start;justify-content:flex-start;gap:5px;margin:0 22px 18px;pointer-events:none;transition:height .28s ease,margin-top .28s ease; }
-.book-markers[data-visible] { height:60px;margin-top:-1px; }
+.book-markers { position:relative;z-index:0;display:flex;height:0;align-items:flex-start;justify-content:flex-start;gap:5px;margin:0 22px;pointer-events:none;transition:height .28s ease,margin .28s ease; }
+.book-markers[data-visible] { height:60px;margin:-1px 22px 18px; }
 .book-marker { display:grid;pointer-events:none;width:52px;height:52px;place-items:center;padding:0;color:var(--page-ink);background:var(--fold-light);border:1px solid var(--fold-mid);border-top:0;border-radius:0 0 11px 11px;box-shadow:0 2px 6px var(--book-shadow);opacity:0;transform:translateY(-100%);visibility:hidden;transition:transform .28s ease,opacity .2s ease,visibility 0s linear .28s; }
 .book-marker[data-visible] { pointer-events:auto;opacity:1;transform:translateY(0);visibility:visible;transition:transform .28s ease,opacity .2s ease,visibility 0s; }
 .book-marker-number { display:grid;width:30px;height:30px;place-items:center;border-radius:50%;color:var(--page-ink);background:color-mix(in srgb,var(--page) 88%,transparent);font:600 13px/1 var(--font-story);box-shadow:0 1px 5px #392b251f; }
