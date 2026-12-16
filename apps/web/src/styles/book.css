@@ -530,7 +530,7 @@ body.focus-mode .book-toolbar { visibility: hidden; }
 }
 @media print {
   body { color: #111; background: white; }
-  body::before, .site-header, .book-toolbar, .book-corner, .book-completion, .world-section, .universe-section, .site-footer, .exit-focus { display: none !important; }
+  body::before, .site-header, .book-toolbar, .book-corner, .book-markers, .book-completion, .world-section, .universe-section, .site-footer, .exit-focus { display: none !important; }
   .reading-area { display: block; max-width: none; padding: 0; }
   .storybook { padding: 0; background: white; border: 0; box-shadow: none; }
   .book-spread:not([data-active]), .book-spread[hidden] { display: grid !important; margin: 0; break-after: page; }
