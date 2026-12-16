@@ -61,6 +61,9 @@ function announceEnding() {
 const allSpreads = all<HTMLElement>('[data-spread]');
 const book = query('[data-book]');
 const adventure: StoryAdventure | undefined = book.dataset.adventure ? JSON.parse(book.dataset.adventure) : undefined;
+const startMarker = query<HTMLElement>('[data-marker="start"]');
+const forkMarker = document.querySelector<HTMLElement>('[data-marker="fork"]');
+const markerNav = query<HTMLElement>('[data-book-markers]');
 const storyMissions: StoryMissionDefinition[] = book.dataset.missions ? JSON.parse(book.dataset.missions) : [];
 const memories = saved.memories = knownMemories(saved, adventure?.routes.map(route => route.ending) ?? []);
 function recordMemory(key:string) {
@@ -101,8 +104,18 @@ function persistReading() {
   saved.furthestSpread = Math.max(saved.furthestSpread ?? 0, current);
   saved.pathSpreadIds = spreads.map(page => page.dataset.spreadId!);
   writeStorage(storageKey, saved);
+  syncMarkers();
   notifyReadingProgress();
 }
+function syncMarkers() {
+  const startSeen = (saved.furthestSpread ?? 0) > 0 || (!!saved.spreadId && saved.spreadId !== allSpreads[0]?.dataset.spreadId);
+  const forkIndex = adventure ? spreads.findIndex(spread => spread.dataset.spreadId === adventure.fork.spread) : -1;
+  const forkSeen = !!forkMarker && forkIndex >= 0 && (saved.furthestSpread ?? -1) >= forkIndex;
+  startMarker.toggleAttribute('data-visible', startSeen);
+  if (forkMarker) forkMarker.toggleAttribute('data-visible', forkSeen);
+  markerNav.toggleAttribute('data-visible', startSeen || forkSeen);
+}
+syncMarkers();
 refreshPath();
 const adventureController = bindStoryAdventure(book, saved, {
   current: () => spreads[current].dataset.spreadId!, persist: persistReading, routeChanged: () => { refreshPath(); void showSpread(current, false); },
@@ -217,7 +230,9 @@ async function showSpread(index: number, persist = true, scrollOnMobile = true, 
   all<HTMLButtonElement>('[data-next], [data-mobile-next]').forEach(button => { button.disabled = last; });
   query('[data-book-end]').hidden = !last;
   query('[data-page-announcement]').textContent = last ? 'Última hoja. Fin del cuento.' : 'Hoja ' + (current + 1);
-  query('[data-reading-progress]').textContent = 'Hoja ' + (current + 1) + ' de ' + spreads.length;
+  const readingProgress = query('[data-reading-progress]');
+  readingProgress.textContent = (current + 1) + '/' + spreads.length;
+  readingProgress.setAttribute('aria-label', 'Hoja ' + (current + 1) + ' de ' + spreads.length);
   query('.book-toolbar').style.setProperty('--reading-progress', ((current + 1) / spreads.length * 100) + '%');
   if ((persist || animateInitial) && mobile && scrollOnMobile) {
     book.scrollIntoView({ behavior: 'instant', block: 'start' });
@@ -280,6 +295,14 @@ all('[data-first-page]').forEach(button => button.addEventListener('click', asyn
   if (turning || current === 0) return;
   await showSpread(0, true, false);
 }));
+forkMarker?.addEventListener('click', async event => {
+  event.preventDefault();
+  if (turning || !adventure) return;
+  const target = spreads.findIndex(spread => spread.dataset.spreadId === adventure.fork.spread);
+  while (target >= 0 && current !== target && !turning) {
+    await showSpread(current + Math.sign(target - current));
+  }
+});
 const mobileToolbar = query<HTMLElement>('.book-toolbar');
 if ('IntersectionObserver' in window) {
   new IntersectionObserver(([entry]) => {

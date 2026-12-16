@@ -17,6 +17,7 @@ const { story } = Astro.props;
 const spreads = paginateStory(story);
 const speciesTargets = speciesTargetsBySpread(story);
 const adventure = story.book.adventure ? { ...story.book.adventure, items: story.book.adventure.items.map(item => ({ ...item, recipientName: catalog.get(item.recipient).title })) } : undefined;
+const forkItem = adventure ? adventure.items.find(item => item.id === adventure.fork.item) : undefined;
 const missions = [...(story.book.missions ?? []).map(mission => ({ ...mission, id: `${story.id}:${mission.id}`, storyId: story.id })), ...storyWardrobeMissions(story.id)];
 const endings = new Set(adventure ? adventure.routes.map(route => route.ending) : [spreads.at(-1).id]);
 ---
@@ -25,10 +26,10 @@ const endings = new Set(adventure ? adventure.routes.map(route => route.ending) 
     <div class="book-toolbar">
       <div class="mobile-page-controls" role="group" aria-label="Cambiar de hoja">
         <button data-mobile-previous aria-label="Volver a la hoja anterior" disabled><Icon name="arrow-left" size={28} /></button>
-        <span class="reading-progress" data-reading-progress>Hoja 1 de {spreads.length}</span>
+        <span class="reading-progress" data-reading-progress aria-label={`Hoja 1 de ${spreads.length}`}>1/{spreads.length}</span>
         <button data-mobile-next aria-label="Pasar a la hoja siguiente"><Icon name="arrow-right" size={28} /></button>
       </div>
-      <div class="tools-right"><button class="quiet-button first-page-button" data-first-page aria-label="Volver a la primera hoja" title="Volver a la primera hoja"><Icon name="book" size={19} /><span>Inicio</span></button><button class="quiet-button" data-focus aria-pressed="false" aria-label="Ver solo el libro"><Icon name="focus" size={18} /></button><button class="quiet-button" data-settings aria-haspopup="dialog" aria-label="Ajustar letra y luz"><span class="type-icon">Aa</span></button></div>
+      <div class="tools-right"><button class="quiet-button" data-focus aria-pressed="false" aria-label="Ver solo el libro"><Icon name="focus" size={18} /></button><button class="quiet-button" data-settings aria-haspopup="dialog" aria-label="Ajustar letra y luz"><span class="type-icon">Aa</span></button></div>
     </div>
     <div class="storybook" data-book data-adventure={adventure ? JSON.stringify(adventure) : undefined} data-missions={JSON.stringify(missions)} data-story-id={story.id} data-story-title={story.title} data-world-title={catalog.get(story.world).title} tabindex="0" aria-label={`${story.title}, libro ilustrado`}>
       {spreads.map((spread, index) => {
@@ -69,6 +70,10 @@ const endings = new Set(adventure ? adventure.routes.map(route => route.ending) 
       <button class="book-corner previous-corner" data-previous aria-label="Volver a la hoja anterior" disabled><span class="fold" aria-hidden="true"></span></button>
       <button class="book-corner next-corner" data-next aria-label="Pasar la hoja"><span class="fold" aria-hidden="true"></span><span class="corner-star" aria-hidden="true">✦</span></button>
     </div>
+    <nav class="book-markers" data-book-markers aria-label="Atajos del cuento">
+      <button class="book-marker book-marker--start" data-marker="start" data-first-page aria-label="Volver a la primera hoja" title="Volver a la primera hoja" disabled><span class="book-marker-number" aria-hidden="true">1</span></button>
+      {adventure && forkItem && <a class="book-marker book-marker--branch" data-marker="fork" href={`?hoja=${encodeURIComponent(adventure.fork.spread)}`} aria-label={`Ir a la bifurcación marcada por ${forkItem.title}`} title={`Ir a la bifurcación marcada por ${forkItem.title}`}><img src={forkItem.image} alt="" width="28" height="24" loading="lazy" /></a>}
+    </nav>
     <p class="sr-only" aria-live="polite" data-page-announcement></p>
     <BookCompletion />
     <noscript><style>.book-toolbar,.book-corner{display:none!important}.storybook{display:block}.storybook>.book-spread:not([data-active]){visibility:visible;pointer-events:auto}.book-spread{margin-bottom:24px}</style></noscript>
