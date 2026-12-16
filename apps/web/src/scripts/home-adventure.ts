@@ -48,6 +48,7 @@ if (root) {
     const meter = root.querySelector<HTMLElement>('[data-home-bestiary-progress]');
     if (meter) {
       meter.setAttribute('aria-valuenow', String(percent));
+      meter.setAttribute('aria-valuetext', `${discovered} de ${speciesIds.length}, ${percent} por ciento`);
       meter.style.setProperty('--bestiary-progress', `${percent}%`);
     }
   };
