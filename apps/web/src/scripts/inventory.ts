@@ -85,7 +85,7 @@ function render(root: HTMLElement, items: InventoryItem[]) {
     worldLabel.hidden = !selected.world;
     const state = root.querySelector<HTMLElement>('[data-inventory-state]')!;
     state.hidden = selected.state !== 'delivered';
-    state.textContent = selected.state === 'delivered' ? 'Entregado a Nora' : '';
+    state.textContent = selected.state === 'delivered' ? 'Entregado' : '';
     const source = root.querySelector<HTMLAnchorElement>('[data-inventory-source]')!;
     source.hidden = !selected.sourceHref || !selected.sourceTitle;
     source.textContent = selected.sourceTitle ?? '';
