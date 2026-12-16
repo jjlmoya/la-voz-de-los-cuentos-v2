@@ -380,7 +380,11 @@ function setFocus(enabled: boolean) {
   query('[data-focus]').setAttribute('aria-pressed', String(enabled));
   query('[data-exit-focus]').hidden = !enabled;
   document.getElementById('lectura')?.scrollIntoView({ behavior: 'instant', block: 'start' });
-  query(enabled ? '[data-exit-focus]' : '[data-focus]').focus({ preventScroll: true });
+  if (enabled) query('[data-exit-focus]').focus({ preventScroll: true });
+  else {
+    const focusToggle = query<HTMLElement>('[data-focus]');
+    (focusToggle.getClientRects().length ? focusToggle : book).focus({ preventScroll: true });
+  }
 }
 query('[data-focus]').addEventListener('click', () => setFocus(!document.body.classList.contains('focus-mode')));
 query('[data-exit-focus]').addEventListener('click', () => setFocus(false));
