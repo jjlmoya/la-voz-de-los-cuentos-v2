@@ -324,7 +324,8 @@ query('[data-restart]').addEventListener('click', async () => {
 });
 const settings = query<HTMLDialogElement>('[data-settings-dialog]');
 document.addEventListener('keydown', event => {
-  if (settings.open || document.querySelector('#reader-backpack:popover-open, #mobile-site-menu[open]') || event.altKey || event.ctrlKey || event.metaKey || (event.target as HTMLElement)?.closest('input,textarea,select')) return;
+  const target = event.target;
+  if (!(target instanceof HTMLElement) || settings.open || document.querySelector('#reader-backpack:popover-open, #mobile-site-menu[open]') || event.altKey || event.ctrlKey || event.metaKey || target.closest('input,textarea,select,button,a,[contenteditable="true"]') || (target !== document.body && !book.contains(target))) return;
   if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
     event.preventDefault();
     if (event.key === 'ArrowRight') advance();
