@@ -160,7 +160,10 @@ function refresh() {
     if (hasReading) started++;
     if (saved?.finished === true) finished++;
     const link = wrapper.querySelector<HTMLAnchorElement>('.story-open');
-    if (link) link.search = !saved?.finished && typeof saved?.spreadId === 'string' ? '?hoja=' + encodeURIComponent(saved.spreadId) : '';
+    if (link) {
+      link.search = '';
+      link.hash = !saved?.finished && typeof saved?.spreadId === 'string' ? 'lectura' : '';
+    }
     if (link) link.textContent = saved?.finished ? 'Volver a leer' : 'Continuar';
     if (hasStartedReading && card.dataset.libraryId && card.dataset.storyTitle) {
       const missions = JSON.parse(card.dataset.missions ?? '[]') as StoryMissionDefinition[];
