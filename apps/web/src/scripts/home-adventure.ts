@@ -28,6 +28,7 @@ function updateHeroStory() {
   const image = hero.querySelector<HTMLImageElement>('[data-home-hero-art]');
   if (link) {
     link.href = selected.href;
+    if (ongoing?.storyId === selected.id) link.hash = 'lectura';
     link.textContent = unread ? 'Leer un cuento' : ongoing ? 'Seguir leyendo' : 'Volver a leer';
   }
   if (image && image.getAttribute('src') !== selected.image) {

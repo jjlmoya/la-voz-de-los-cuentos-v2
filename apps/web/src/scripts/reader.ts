@@ -286,8 +286,8 @@ async function moveToSpread(target: number, scrollOnMobile = true) {
 }
 const requestedSpread = new URLSearchParams(location.search).get('hoja');
 const navigationType = performance.getEntriesByType('navigation')[0]?.type;
-const reloadSpread = !requestedSpread && navigationType === 'reload' ? saved.spreadId : undefined;
-const initialId = initialStorySpread(pages, adventure, saved, requestedSpread, reloadSpread);
+const resumeSpread = !requestedSpread && (navigationType === 'reload' || location.hash === '#lectura') ? saved.spreadId : undefined;
+const initialId = initialStorySpread(pages, adventure, saved, requestedSpread, resumeSpread);
 const initialIndex = Math.max(0, spreads.findIndex(spread => spread.dataset.spreadId === initialId));
 async function openInitialSpread() {
   for (let index = 1; index <= initialIndex; index++) await showSpread(index, false, true, true, true);
