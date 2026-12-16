@@ -171,7 +171,7 @@ for (const zoom of all<HTMLElement>('.illustration-zoom[data-zoom="pulse"][data-
   zoom.querySelector(':scope > img')?.addEventListener('load', syncMusicFocalPoints);
 }
 window.addEventListener('resize', syncMusicFocalPoints, { passive: true });
-async function showSpread(index: number, persist = true, scrollOnMobile = true, animateInitial = false) {
+async function showSpread(index: number, persist = true, scrollOnMobile = true, animateInitial = false, fast = false) {
   if (turning) return;
   const previous = current;
   const target = Math.max(0, Math.min(spreads.length - 1, index));
@@ -242,7 +242,7 @@ async function showSpread(index: number, persist = true, scrollOnMobile = true, 
         await spreads[current].animate([
           { opacity: .35, transform: 'translateX(' + (forward ? 16 : -16) + 'px)' },
           { opacity: 1, transform: 'translateX(0)' },
-        ], { duration: 180, easing: 'ease-out' }).finished;
+        ], { duration: fast ? 70 : 180, easing: 'ease-out' }).finished;
       } finally {
         turning = false;
       }
@@ -259,7 +259,7 @@ async function showSpread(index: number, persist = true, scrollOnMobile = true, 
         { offset: .42, transform: 'rotateY(' + direction * 65 + 'deg)' },
         { offset: .68, transform: 'rotateY(' + direction * 125 + 'deg)' },
         { transform: 'rotateY(' + direction * 180 + 'deg)' },
-      ], { duration: 520, easing: 'cubic-bezier(.42,.05,.25,1)', fill: 'forwards' }).finished;
+      ], { duration: fast ? 120 : 520, easing: 'cubic-bezier(.42,.05,.25,1)', fill: 'forwards' }).finished;
     } finally {
       leaf.remove();
       stationary?.remove();
@@ -281,7 +281,7 @@ async function showSpread(index: number, persist = true, scrollOnMobile = true, 
 }
 async function moveToSpread(target: number, scrollOnMobile = true) {
   while (target >= 0 && current !== target && !turning) {
-    await showSpread(current + Math.sign(target - current), true, scrollOnMobile);
+    await showSpread(current + Math.sign(target - current), true, scrollOnMobile, false, true);
   }
 }
 const requestedSpread = new URLSearchParams(location.search).get('hoja');
@@ -290,7 +290,7 @@ const reloadSpread = !requestedSpread && navigationType === 'reload' ? saved.spr
 const initialId = initialStorySpread(pages, adventure, saved, requestedSpread, reloadSpread);
 const initialIndex = Math.max(0, spreads.findIndex(spread => spread.dataset.spreadId === initialId));
 async function openInitialSpread() {
-  for (let index = 1; index <= initialIndex; index++) await showSpread(index, false, true, true);
+  for (let index = 1; index <= initialIndex; index++) await showSpread(index, false, true, true, true);
   persistReading();
 }
 void openInitialSpread();
