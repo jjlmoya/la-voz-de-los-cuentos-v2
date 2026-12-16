@@ -146,6 +146,7 @@ const filter = document.querySelector<HTMLSelectElement>('[data-reading-filter]'
 filter.addEventListener('change', refresh);
 function refresh() {
   let matches = 0;
+  let entries = 0;
   let started = 0;
   let finished = 0;
   for (const wrapper of document.querySelectorAll<HTMLElement>('[data-profile-story]')) {
@@ -157,7 +158,8 @@ function refresh() {
       (filter.value === 'finished' && saved?.finished) || (filter.value === 'saved' && saved?.saved);
     wrapper.hidden = !hasReading || !include;
     if (!wrapper.hidden) matches++;
-    if (hasReading) started++;
+    if (hasReading) entries++;
+    if (hasStartedReading) started++;
     if (saved?.finished === true) finished++;
     const link = wrapper.querySelector<HTMLAnchorElement>('.story-open');
     if (link) {
@@ -174,11 +176,13 @@ function refresh() {
       });
     }
   }
-  document.querySelector<HTMLElement>('[data-profile-reading-empty]')!.hidden = started > 0;
-  document.querySelector<HTMLElement>('[data-profile-reading-heading]')!.hidden = started === 0;
+  document.querySelector<HTMLElement>('[data-profile-reading-empty]')!.hidden = entries > 0;
+  const readingHeading = document.querySelector<HTMLElement>('[data-profile-reading-heading]')!;
+  readingHeading.hidden = entries === 0;
+  readingHeading.textContent = started > 0 ? 'Vuelve a tus cuentos' : 'Tus cuentos guardados';
   document.querySelector('[data-profile-finished]')!.textContent = String(finished);
   document.querySelector('[data-profile-reading-label]')!.textContent = finished === 1 ? 'cuento leído' : 'cuentos leídos';
-  document.querySelector<HTMLElement>('[data-filter-empty]')!.hidden = !started || matches > 0;
+  document.querySelector<HTMLElement>('[data-filter-empty]')!.hidden = entries === 0 || matches > 0;
   let completedBestiaries = 0;
   for (const collection of document.querySelectorAll<HTMLElement>('[data-saga-progress], [data-bestiary-progress]')) {
     const bestiary = collection.hasAttribute('data-bestiary-progress');
