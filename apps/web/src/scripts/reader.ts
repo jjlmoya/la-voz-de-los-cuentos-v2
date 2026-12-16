@@ -113,7 +113,9 @@ function syncMarkers() {
   const forkSeen = !!forkMarker && forkIndex >= 0 && (saved.furthestSpread ?? -1) >= forkIndex;
   startMarker.toggleAttribute('data-visible', startSeen);
   if (forkMarker) forkMarker.toggleAttribute('data-visible', forkSeen);
-  markerNav.toggleAttribute('data-visible', startSeen || forkSeen);
+  const markersVisible = startSeen || forkSeen;
+  markerNav.toggleAttribute('data-visible', markersVisible);
+  markerNav.setAttribute('aria-hidden', String(!markersVisible));
 }
 syncMarkers();
 refreshPath();
