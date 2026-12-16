@@ -164,7 +164,7 @@ function refresh() {
       link.search = '';
       link.hash = !saved?.finished && typeof saved?.spreadId === 'string' ? 'lectura' : '';
     }
-    if (link) link.textContent = saved?.finished ? 'Volver a leer' : 'Continuar';
+    if (link) link.textContent = saved?.finished ? 'Volver a leer' : typeof saved?.spreadId === 'string' ? 'Continuar' : 'Leer';
     if (hasStartedReading && card.dataset.libraryId && card.dataset.storyTitle) {
       const missions = JSON.parse(card.dataset.missions ?? '[]') as StoryMissionDefinition[];
       startStory({ storyId: card.dataset.libraryId, title: card.dataset.storyTitle, href: wrapper.querySelector<HTMLAnchorElement>('.story-open')?.pathname ?? '/cuentos/' }, missions, {
