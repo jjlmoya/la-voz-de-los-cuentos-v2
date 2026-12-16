@@ -158,12 +158,12 @@ for (const zoom of all<HTMLElement>('.illustration-zoom[data-zoom="pulse"][data-
   zoom.querySelector(':scope > img')?.addEventListener('load', syncMusicFocalPoints);
 }
 window.addEventListener('resize', syncMusicFocalPoints, { passive: true });
-async function showSpread(index: number, persist = true, scrollOnMobile = true) {
+async function showSpread(index: number, persist = true, scrollOnMobile = true, animateInitial = false) {
   if (turning) return;
   const previous = current;
   const target = Math.max(0, Math.min(spreads.length - 1, index));
   if (persist && target === current) return;
-  const animate = !night.checked && persist && target !== previous && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const animate = !night.checked && (persist || animateInitial) && target !== previous && !matchMedia('(prefers-reduced-motion: reduce)').matches;
   const forward = target > previous;
   const mobile = matchMedia('(max-width: 940px)').matches;
   let leaf: HTMLElement | null = null;
@@ -219,7 +219,7 @@ async function showSpread(index: number, persist = true, scrollOnMobile = true) 
   query('[data-page-announcement]').textContent = last ? 'Última hoja. Fin del cuento.' : 'Hoja ' + (current + 1);
   query('[data-reading-progress]').textContent = 'Hoja ' + (current + 1) + ' de ' + spreads.length;
   query('.book-toolbar').style.setProperty('--reading-progress', ((current + 1) / spreads.length * 100) + '%');
-  if (persist && mobile && scrollOnMobile) {
+  if ((persist || animateInitial) && mobile && scrollOnMobile) {
     book.scrollIntoView({ behavior: 'instant', block: 'start' });
     if (animate) {
       turning = true;
@@ -227,7 +227,7 @@ async function showSpread(index: number, persist = true, scrollOnMobile = true) 
         await spreads[current].animate([
           { opacity: .35, transform: 'translateX(' + (forward ? 16 : -16) + 'px)' },
           { opacity: 1, transform: 'translateX(0)' },
-        ], { duration: 280, easing: 'ease-out' }).finished;
+        ], { duration: 180, easing: 'ease-out' }).finished;
       } finally {
         turning = false;
       }
@@ -244,7 +244,7 @@ async function showSpread(index: number, persist = true, scrollOnMobile = true) 
         { offset: .42, transform: 'rotateY(' + direction * 65 + 'deg)' },
         { offset: .68, transform: 'rotateY(' + direction * 125 + 'deg)' },
         { transform: 'rotateY(' + direction * 180 + 'deg)' },
-      ], { duration: 950, easing: 'cubic-bezier(.42,.05,.25,1)', fill: 'forwards' }).finished;
+      ], { duration: 520, easing: 'cubic-bezier(.42,.05,.25,1)', fill: 'forwards' }).finished;
     } finally {
       leaf.remove();
       stationary?.remove();
@@ -266,10 +266,14 @@ async function showSpread(index: number, persist = true, scrollOnMobile = true) 
 }
 const requestedSpread = new URLSearchParams(location.search).get('hoja');
 const navigationType = performance.getEntriesByType('navigation')[0]?.type;
-const reloadSpread = navigationType === 'reload' ? saved.spreadId : undefined;
+const reloadSpread = !requestedSpread && navigationType === 'reload' ? saved.spreadId : undefined;
 const initialId = initialStorySpread(pages, adventure, saved, requestedSpread, reloadSpread);
-showSpread(Math.max(0, spreads.findIndex(spread => spread.dataset.spreadId === initialId)), false);
-persistReading();
+const initialIndex = Math.max(0, spreads.findIndex(spread => spread.dataset.spreadId === initialId));
+async function openInitialSpread() {
+  for (let index = 1; index <= initialIndex; index++) await showSpread(index, false, true, true);
+  persistReading();
+}
+void openInitialSpread();
 all('[data-next], [data-mobile-next]').forEach(button => button.addEventListener('click', advance));
 all('[data-previous], [data-mobile-previous]').forEach(button => button.addEventListener('click', () => showSpread(current - 1)));
 all('[data-first-page]').forEach(button => button.addEventListener('click', async () => {
