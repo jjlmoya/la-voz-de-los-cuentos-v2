@@ -4,29 +4,19 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
 import { catalog, illustration } from '../../lib/catalog';
 import { worlds } from '../../lib/discovery';
 import luna from '../../theme/imagenes/cosmoteca-luna-v2.webp';
-import lunaPendaria from '../../theme/imagenes/cosmoteca-luna-pendaria.webp';
+import { atlases, cosmotecaWorlds } from '../../data/cosmoteca';
 import asiEs from '../../theme/imagenes/cosmoteca-asi-es-v2.webp';
 import leyes from '../../theme/imagenes/cosmoteca-leyes-v2.webp';
 import investigar from '../../theme/imagenes/cosmoteca-investigar-v2.webp';
 import ColorInvestigation from '../../components/ColorInvestigation.astro';
 import notas from '../../theme/imagenes/cosmoteca-notas-v2.webp';
+import CosmotecaAtlas from '../../components/CosmotecaAtlas.astro';
 
-const lunaNotes = [
-  {state:'certain', title:'A medias no siempre se rompe', text:'Hay cosas que siguen funcionando aunque les falte algo.'},
-  {state:'certain', title:'El hemisferio norte no tiene color', text:'Hacia el norte, el color se va apagando poco a poco.'},
-  {state:'certain', title:'En el sur, los ríos se separan', text:'Algunos se abren en varios caminos. El agua sigue corriendo.'},
-  {state:'certain', title:'Las montañas no se cortan de golpe', text:'En el norte bajan poco a poco y se abren en lomas.'},
-  {state:'certain', title:'El viento no da toda la vuelta', text:'A veces empieza a girar, pero se deshace antes de terminar.'},
-  {state:'doubt', title:'¿Puede quedarse así?', text:'Algunos materiales siguen mucho tiempo a medio cambio. ¿Será que pueden vivir así?'},
-  {state:'certain', title:'Ellos nacen con la incompletitud', text:'Está en el ADN de los habitantes. Yo soy de fuera y quiero entender cómo viven con ella.'},
-  {state:'certain', title:'Viven en el color por tradición', text:'La gente prefiere la zona coloreada porque siempre lo ha hecho.'},
-  {state:'certain', title:'Una hora dura 50 minutos', text:'El día tiene 23 horas. A veces, el final no llega.'},
-  {state:'question', title:'¿Por qué se va el color?', text:'En el hemisferio norte ya no hay. No sé qué se lo lleva.'},
-];
+
 
 const available = worlds.flatMap(world => {
   const map = catalog.get(world.map);
-  return map.artwork ? [{ world, art: illustration(map.artwork) }] : [];
+  return map.artwork ? [{ world, art: illustration(map.artwork), research: cosmotecaWorlds[world.slug] }] : [];
 });
 
 // Put the first world on the near side of its orbit.
@@ -47,7 +37,7 @@ const positions = [
   <section class="cosmoteca-solar" aria-label="Sistema solar de la Cosmoteca">
     <div class="solar-orbits" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="solar-star" aria-hidden="true"></div>
-    <div class="cosmoteca-intro"><h1>Cosmoteca</h1><a href="#research">Investigar</a></div>
+    <div class="cosmoteca-intro"><h1>Cosmoteca</h1><a href="#research">Investigar</a>{atlases.map(world => <a href={`#${world.slug}`}>{world.title} · borrador</a>)}</div>
     {positions.map(([x, y, scale, mobileX, mobileY], index) => {
       const plate = available[index];
       return (
@@ -67,10 +57,10 @@ const positions = [
   </section>
   <section class="research" id="research" aria-label="Investigación de los mundos">
     <div class="research-empty" data-research-empty>Elige un planeta para explorar</div>
-    {available.map(({ world, art }) => (
+    {available.map(({ world, research }) => (
       <div class="research-world" data-research-world={world.slug} hidden>
         <header class="research-header">
-            <div class="research-identity"><Image src={world.slug === 'pendaria' ? lunaPendaria : luna} alt="Luna" width={480} /><div><h2>{world.title}</h2><p>Con Luna</p></div></div>
+            <div class="research-identity"><Image src={research?.portrait ?? luna} alt="Luna" width={480} /><div><h2>{world.title}</h2><p>Con Luna</p></div></div>
           <nav class="research-nav" aria-label={`Explorar ${world.title}`}>
             {[['explore','Investigar',investigar],['about','Así es',asiEs],['laws','Leyes físicas',leyes],['notes','Notas de Luna',notas]].map(([id,label,image], index) => (
               <button type="button" data-research-tab={id} aria-pressed={index === 0 ? 'true' : 'false'} disabled={index !== 0 && id !== 'notes'}>
@@ -82,7 +72,7 @@ const positions = [
         <div class="research-stage" data-research-stage>
           <div class="research-copy" data-research-panel="about" hidden><p>{world.cosmotecaDescription ?? world.readerDescription}</p></div>
           <div class="research-copy" data-research-panel="laws" hidden><p>Las leyes de este mundo esperan ser descubiertas.</p></div>
-          {world.slug === 'pendaria' && <section class="investigation-library" data-research-panel="explore" aria-label="Investigaciones de Pendaria">
+          {research?.investigation === 'color' && <section class="investigation-library" data-research-panel="explore" aria-label={`Investigaciones de ${world.title}`}>
             <ColorInvestigation />
             <section class="color-investigation" data-color-investigation aria-label="Entre colores: el experimento del color" hidden>
               <header class="color-investigation-header">
@@ -94,14 +84,14 @@ const positions = [
               <p data-entre-colores-status role="status"></p>
             </section>
           </section>}
-          <section class="luna-notes-panel" data-research-panel="notes" aria-label="Notas de Luna sobre Pendaria" hidden>
+          <section class="luna-notes-panel" data-research-panel="notes" aria-label={`Notas de Luna sobre ${world.title}`} hidden>
             <header class="luna-notes-key" aria-label="Clave de color de Luna">
               <span><i class="key-certain" aria-hidden="true">✓</i>Certeza</span>
               <span><i class="key-doubt" aria-hidden="true">~</i>Duda</span>
               <span><i class="key-question" aria-hidden="true">?</i>Pregunta</span>
             </header>
             <div class="luna-notes-grid">
-              {lunaNotes.map((note, index) => (
+              {research?.notes.map((note, index) => (
                 <article class="luna-note" data-note-state={note.state}>
                   <header><span class="luna-note-mark" aria-hidden="true">{note.state === 'certain' ? '✓' : note.state === 'doubt' ? '~' : '?'}</span><span class="luna-note-number">{String(index + 1).padStart(2, '0')}</span></header>
                   <h2>{note.title}</h2>
@@ -114,6 +104,7 @@ const positions = [
       </div>
     ))}
   </section>
+  {atlases.map(world => <CosmotecaAtlas world={world} />)}
 </SiteLayout>
 <script>
   import '../../scripts/color-investigation';
