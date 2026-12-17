@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Boceto del mapa plano de Vastoria</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, sans-serif; color: #233a3b; background: #f4efe2; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    h1 { margin: 1.25rem clamp(1rem, 4vw, 4rem) .5rem; font-size: clamp(1.4rem, 3vw, 2.5rem); }
+    .status { margin: 0 clamp(1rem, 4vw, 4rem) 1rem; color: #506969; }
+    figure { margin: 0; width: 100%; }
+    .map { position: relative; width: 100%; aspect-ratio: 1776 / 1024; overflow: hidden; }
+    .map img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .label { position: absolute; transform: translate(-50%, -50%); max-width: 22%; padding: .3em .55em; border: 1px solid rgba(255,255,255,.82); border-radius: 999px; background: rgba(26, 62, 66, .86); color: white; font-size: clamp(9px, 1.05vw, 16px); line-height: 1.2; text-align: center; box-shadow: 0 1px 5px #172f3266; }
+    figcaption { padding: .9rem clamp(1rem, 4vw, 4rem); background: #fffaf0; }
+    .legend { display: flex; flex-wrap: wrap; gap: .55rem 1.2rem; margin: .4rem 0; }
+    .legend span { white-space: nowrap; }
+    .review { margin: .65rem 0 0; max-width: 75rem; color: #536462; }
+    @media (max-width: 560px) { .label { font-size: 9px; padding: .2em .4em; } }
+  </style>
+</head>
+<body>
+  <h1>Vastoria · mapa plano de exploración</h1>
+  <p class="status">Boceto para revisión de la autora · regiones, nombres y paleta son propuestas.</p>
+  <figure>
+    <div class="map">
+      <img src="mapa-plano-vastoria-v1.webp" alt="Mapa plano global de Vastoria: océanos, mares polares, bosques, ríos, montañas, meseta ventosa y una región de salinas con arcos antiguos. Las costas quedan dentro del mapa y el océano cubre sus bordes laterales para que la longitud pueda continuar al envolver el planeta." width="1776" height="1024">
+      <span class="label" style="left:16%;top:24%">Bosques húmedos</span>
+      <span class="label" style="left:47%;top:25%">Cordillera central</span>
+      <span class="label" style="left:76%;top:23%">Meseta ventosa</span>
+      <span class="label" style="left:38%;top:64%">Cuenca de los ríos</span>
+      <span class="label" style="left:68%;top:45%">Salinas de los arcos</span>
+      <span class="label" style="left:49%;top:5%">Mar polar norte</span>
+      <span class="label" style="left:54%;top:94%">Mar polar sur</span>
+    </div>
+    <figcaption>
+      <strong>Lectura de la propuesta</strong>
+      <div class="legend" aria-label="Leyenda propuesta">
+        <span>❄️ bandas polares frías</span><span>🌿 bosques y cuencas húmedas</span><span>⛰️ relieve alto y nacientes</span><span>☀️ meseta seca y ventosa</span><span>🏛️ ruinas de origen desconocido</span>
+      </div>
+      <p class="review">La vista es una proyección plana de un planeta esférico, no un globo. El océano ocupa los bordes izquierdo y derecho: al unirlos, la longitud continúa sobre agua y no corta continentes. Los bordes superior e inferior son bandas polares deliberadas. La imagen comunica escala planetaria, pero no fija distancias numéricas. Los nombres, las regiones, el clima y la ubicación de las ruinas siguen pendientes de revisión.</p>
+    </figcaption>
+  </figure>
+</body>
+</html>
