@@ -540,6 +540,10 @@ body.focus-mode .book-toolbar { visibility: hidden; }
   .mobile-page-controls button { width: 40px; min-height: 40px; }
   .book-toolbar .tools-right { padding-left: 4px; }
   .book-toolbar .quiet-button { min-width: 40px; min-height: 40px; padding: 4px; }
+  .world-section .character-card { gap: 10px; }
+  .world-section .individual-portrait { width: 64px; height: 64px; flex-basis: 64px; }
+  .world-section .character-card-copy { flex: 1; min-width: 0; }
+  .world-section .character-card h3 { font-size: 1.2rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition-duration: .01ms !important; }
