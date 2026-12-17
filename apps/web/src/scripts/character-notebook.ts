@@ -32,7 +32,7 @@ document.querySelectorAll<HTMLElement>('[data-character-quest]').forEach(quest =
     });
     stars.forEach((star,index)=>star.classList.toggle('is-earned',index<found.size));
     quest.querySelector('[data-quest-count]')!.textContent=`${found.size} de ${cards.length}`;
-    quest.querySelector('[data-quest-progress]')!.textContent=`${found.size} de ${cards.length} descubrimientos en ${quest.querySelector('h3')!.textContent}`;
+    quest.querySelector('[data-quest-progress]')!.textContent=`${found.size} de ${cards.length} tarjetas exploradas.`;
     quest.querySelector<HTMLElement>('[data-quest-complete]')!.hidden=found.size!==cards.length;
   }
   cards.forEach(card=>card.addEventListener('click',()=>{
