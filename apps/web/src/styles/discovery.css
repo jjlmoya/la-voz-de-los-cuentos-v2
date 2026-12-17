@@ -19,9 +19,9 @@
 .section-intro > p:not(.eyebrow) {color:var(--muted);font:1rem/1.8 var(--font-story);}
 .discovery-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:28px;}
 .discovery-grid:has(> .story-card) {grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;}
-.discovery-grid:has(> .story-card:only-child) > .story-card {grid-column:2;}
 .discovery-grid--single {grid-template-columns:1fr!important;}
 .discovery-grid--single > .story-card {grid-column:1;width:min(100%,430px);justify-self:center;}
+.discovery-grid--pair {grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:800px;margin-inline:auto;}
 .saga-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,450px),1fr));gap:32px;}
 .discovery-card {overflow:hidden;border-radius:18px;background:var(--surface);box-shadow:0 10px 36px var(--book-shadow);}
 .discovery-card.saga-filter-hidden,.character-card.saga-filter-hidden {display:none;}
@@ -94,7 +94,7 @@
 @keyframes saga-dust {from{opacity:.42;filter:brightness(.85)}to{opacity:.95;filter:brightness(1.3)}}
 @media (prefers-reduced-motion:reduce) {.saga-card--finalizador::after {animation:none;}}
 @media (max-width:900px) {.discovery-grid:has(> .story-card) {grid-template-columns:repeat(2,minmax(0,1fr));}.discovery-grid:has(> .story-card:only-child) > .story-card {grid-column:1 / -1;width:min(100%,430px);justify-self:center;}}
-@media (max-width:600px) {.discovery-grid:has(> .story-card) {grid-template-columns:1fr;}.discovery-grid:has(> .story-card:only-child) > .story-card {grid-column:auto;width:100%;}}
+@media (max-width:600px) {.discovery-grid:has(> .story-card) {grid-template-columns:1fr;}.discovery-grid:has(> .story-card:only-child) > .story-card {grid-column:auto;width:100%;}.discovery-grid--pair {grid-template-columns:1fr!important;width:100%;max-width:none;}}
 .invitation-panel {max-width:1120px;margin:70px auto;padding:48px 40px;text-align:center;border-radius:30px;background:var(--accent-soft);}
 .invitation-panel > span {font-size:2rem;color:var(--highlight);}
 .invitation-panel p {max-width:650px;line-height:1.8;margin:0 auto 20px;}
