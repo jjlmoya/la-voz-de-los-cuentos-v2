@@ -40,7 +40,7 @@ const sagaGames = catalog.entities.filter(entity => entity.kind === 'juego' && e
           <a class="home-saga-label" href={sagaHref(saga)}>{saga.title}</a>
           <h3><a href={storyHref(story)}>{story.title}</a></h3>
           <p>{story.description}</p>
-          <a class="home-text-link" href={storyHref(story)}>Leer · {readingMinutes(story)} min</a>
+          <a class="home-text-link" href={storyHref(story)} aria-label={`Leer ${story.title} · ${readingMinutes(story)} min`}>Leer · {readingMinutes(story)} min</a>
           {otherStories.length > 0 && <div class="home-next-stories"><span>También puedes abrir</span>{otherStories.map(item => <a href={storyHref(item)}>{item.title}</a>)}</div>}
         </div>
       </article>
