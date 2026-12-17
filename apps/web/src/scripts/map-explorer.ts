@@ -33,7 +33,23 @@ function mount(root: HTMLElement) {
   let current = registry.get(config.root)!;
   let bounds: L.LatLngBounds;
   let image: L.ImageOverlay;
+  let activeMarkers: L.Marker[] = [];
   const point = (p: [number, number]) => L.latLng(toMapPoint(p, current.image.width, current.image.height) as [number, number]);
+
+  function alignMarkerLabels() {
+    const edge = canvas.getBoundingClientRect();
+    activeMarkers.forEach(marker => {
+      const label = marker.getElement()?.querySelector<HTMLElement>('.atlas-label');
+      if (!label) return;
+      label.style.transform = '';
+      const rect = label.getBoundingClientRect();
+      const left = edge.left + 8 - rect.left;
+      const right = edge.right - 8 - rect.right;
+      const offset = left > 0 ? left : right < 0 ? right : 0;
+      label.style.transform = offset ? `translateX(${Math.round(offset)}px)` : '';
+    });
+  }
+  map.on('moveend zoomend resize', alignMarkerLabels);
 
   function eligibility(spot:Spot) {
     const gate = config.gates.find((rule:{map:string;place:string}) => rule.map === current.id && rule.place === spot.place);
@@ -118,6 +134,7 @@ function mount(root: HTMLElement) {
     }
     title.textContent = current.title;
     back.hidden = stack.length === 0;
+    activeMarkers = [];
     if (current.equator !== undefined) {
       const equator = [point([0, current.equator]), point([1, current.equator])];
       layers.addLayer(L.polyline(equator, { color: '#996a32', weight: 5, interactive: false, opacity: .3 }));
@@ -146,6 +163,7 @@ function mount(root: HTMLElement) {
       marker.on('click', () => activate(spot));
       marker.on('add', () => marker.getElement()?.setAttribute('aria-label', spot.label));
       layers.addLayer(marker);
+      activeMarkers.push(marker);
       if (spot.polygon) {
         const polygon = L.polygon(spot.polygon.map(point), { weight: 0, fillOpacity: 0, interactive: true });
         polygon.on('click', () => activate(spot));
@@ -159,6 +177,7 @@ function mount(root: HTMLElement) {
     });
     if (camera) { map.setView(camera.center, Math.max(camera.zoom, minimumZoom()), { animate: false }); constrainCamera(); }
     else fit();
+    alignMarkerLabels();
     status.textContent = current.title;
     root.dispatchEvent(new CustomEvent('atlas:change', { detail: current }));
   }
