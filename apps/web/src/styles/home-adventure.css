@@ -1,7 +1,7 @@
 .site-header:has(+ main > .portal-hero) { position: absolute; z-index: 20; top: 0; left: 0; width: 100%; --header-bg: #17364499; --header-ink: #fff5df; --header-border: #fff5df80; --nav-ink: #fff4db; --header-accent: #f1ce8a; background: linear-gradient(180deg,#102a4399 0%,#102a4333 78%,transparent 100%); border-bottom-color: transparent; box-shadow: none; }
 .site-header:has(+ main > .portal-hero) .brand-wordmark-main strong { color: #f2c276; }
 .site-header:has(+ main > .portal-hero) .main-nav a.active::after { background: #f1ce8a; }
-@media (max-width:600px) { body:has(.portal-hero) .backpack-toggle { display: none; } }
+body:has(.portal-hero) .backpack-toggle { display: none; }
 .portal-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
 .portal-choice-link { min-height: 48px; display: inline-flex; align-items: center; color: #fff4db; font: 700 .95rem var(--font-ui); text-underline-offset: 5px; }
 .portal-choice-link:hover { color: #f5ca74; }
