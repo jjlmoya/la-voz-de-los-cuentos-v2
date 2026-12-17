@@ -14,6 +14,7 @@
 .songbook-kicker{display:block;font:800 .65rem/1.5 var(--font-ui);letter-spacing:.13em;margin:0;color:var(--accent)}
 .songbook-videos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .songbook-video-card{min-width:0;padding:24px}
+.songbook-video-card:only-child{grid-column:1/-1;width:100%;max-width:640px;justify-self:center}
 .songbook-video-card+.songbook-video-card{border-left:1px solid var(--line)}
 .songbook-song-title{display:flex;align-items:center;gap:14px;min-height:78px;margin-bottom:15px}
 .songbook-song-title h3{font:clamp(1.4rem,2.3vw,1.8rem)/1.13 var(--font-display);color:var(--site-ink);margin:5px 0 0;text-wrap:balance}
