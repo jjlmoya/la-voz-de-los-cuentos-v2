@@ -45,8 +45,8 @@ const appearances = [...storyIds].map(id => catalog.get(id));
           const species = entries.filter(entry => entry.category === group.id);
           return species.length > 0 && <section class="bestiary-index-group" data-category={group.id} aria-labelledby={`bestiary-index-${group.id}`}>
           <h2 id={`bestiary-index-${group.id}`}>{group.title}</h2>
-          <ul>{species.map(entry => <li data-species-name={entry.title} data-sticker-species={entry.id} data-sagas={sagasForSpecies(entry).join(' ')} data-discovered="false">
-            <a href={bestiaryHref(speciesWorld(entry), entry)} aria-label="Especie por descubrir"
+          <ul>{species.map(entry => <li data-species-name={entry.title} data-locked-label={`Especie por descubrir: ${group.title.toLocaleLowerCase('es')} de ${speciesWorld(entry).title}`} data-sticker-species={entry.id} data-sagas={sagasForSpecies(entry).join(' ')} data-discovered="false">
+            <a href={bestiaryHref(speciesWorld(entry), entry)} aria-label={`Especie por descubrir: ${group.title.toLocaleLowerCase('es')} de ${speciesWorld(entry).title}`}
               aria-current={entry.id === specimen?.id ? 'page' : undefined}>
               <Image src={catalogAsset(entry.file)} alt="" width={144} height={144} fit="contain" format="webp" loading="lazy" />
             </a>
@@ -114,7 +114,7 @@ const appearances = [...storyIds].map(id => catalog.get(id));
     for (const item of document.querySelectorAll<HTMLElement>('[data-sticker-species]')) {
       const found = hasDiscoveredSpecies(item.dataset.stickerSpecies ?? '');
       item.dataset.discovered = String(found);
-      item.querySelector('a')?.setAttribute('aria-label', found ? item.dataset.speciesName ?? '' : 'Especie por descubrir');
+      item.querySelector('a')?.setAttribute('aria-label', found ? item.dataset.speciesName ?? '' : item.dataset.lockedLabel ?? 'Especie por descubrir');
     }
 
     const entry = document.querySelector<HTMLElement>('[data-found-entry]');
