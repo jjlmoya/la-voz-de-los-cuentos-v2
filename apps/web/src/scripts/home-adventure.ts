@@ -28,7 +28,7 @@ function updateHeroStory() {
   const image = hero.querySelector<HTMLImageElement>('[data-home-hero-art]');
   if (link) {
     link.href = selected.href;
-    if (ongoing?.storyId === selected.id) link.hash = 'lectura';
+    link.hash = ongoing?.storyId === selected.id ? 'lectura' : '';
     const action = unread ? 'Leer' : ongoing ? 'Seguir leyendo' : 'Volver a leer';
     link.querySelector<HTMLElement>('[data-home-read-action]')!.textContent = action;
     link.querySelector<HTMLElement>('[data-home-read-title]')!.textContent = selected.title;
