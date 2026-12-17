@@ -15,6 +15,9 @@
     radial-gradient(ellipse at 50% 2%, var(--atlas-light), transparent 68%),
     var(--atlas-desk);
 }
+@media (min-width: 701px) {
+  .bestiary--landing { min-block-size: auto; grid-template-rows: auto auto; }
+}
 [data-theme='warm'] .bestiary {
   --atlas-desk: #e0cba6;
   --atlas-light: #fff0c8b3;

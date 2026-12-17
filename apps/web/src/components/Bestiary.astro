@@ -23,7 +23,7 @@ const category = categories.find(item => item.id === specimen?.category);
 const storyIds = new Set<string>(specimen?.sightings.map(sighting => sighting.story) ?? []);
 const appearances = [...storyIds].map(id => catalog.get(id));
 ---
-<section class="bestiary" aria-label="Bestiario">
+<section class:list={["bestiary", { "bestiary--landing": !specimen }]} aria-label="Bestiario">
   <nav class="bestiary-worlds" aria-label="Mundos del bestiario">
     {bestiaryWorlds.map(item => {
       const species = speciesInWorld(item.id).map(entry => entry.id);
