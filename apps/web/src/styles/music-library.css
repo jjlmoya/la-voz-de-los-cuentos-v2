@@ -35,3 +35,4 @@
 .songbook-story-tag::before{content:'';position:absolute;inset:0 6px 10px;border-left:1px dashed #95632b66;border-right:1px dashed #95632b66;z-index:-1}
 .songbook-story-tag>span{font:3.3rem/.9 var(--font-display);transform:rotate(-5deg);text-shadow:0 2px 0 #fff0c4}
 @media(max-width:760px){.songbook-heading{padding-left:78px;min-height:140px}.songbook-story-tag{left:15px;width:48px;height:85px;padding-bottom:12px}.songbook-story-tag>span{font-size:2.6rem}.songbook-heading-copy{flex-basis:calc(100% - 83px)}.songbook-read{margin-left:0}}
+@media(max-width:360px){.music-opening h1{font-size:2.3rem}.songbook-heading{display:grid;grid-template-columns:48px minmax(0,1fr);padding:22px 18px;gap:12px 15px}.songbook-story-portrait{grid-column:2;grid-row:1;width:80px;height:80px}.songbook-heading-copy{grid-column:1/-1;flex-basis:auto;margin:0}.songbook-heading h2{font-size:1.5rem}.songbook-read{grid-column:1/-1;margin:0;justify-self:start}}
