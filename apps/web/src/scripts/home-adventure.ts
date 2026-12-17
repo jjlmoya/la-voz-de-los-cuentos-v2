@@ -29,7 +29,9 @@ function updateHeroStory() {
   if (link) {
     link.href = selected.href;
     if (ongoing?.storyId === selected.id) link.hash = 'lectura';
-    link.textContent = unread ? 'Leer un cuento' : ongoing ? 'Seguir leyendo' : 'Volver a leer';
+    const action = unread ? 'Leer' : ongoing ? 'Seguir leyendo' : 'Volver a leer';
+    link.querySelector<HTMLElement>('[data-home-read-action]')!.textContent = action;
+    link.querySelector<HTMLElement>('[data-home-read-title]')!.textContent = selected.title;
   }
   if (image && image.getAttribute('src') !== selected.image) {
     image.removeAttribute('srcset');

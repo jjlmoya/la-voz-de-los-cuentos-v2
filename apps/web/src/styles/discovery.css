@@ -10,7 +10,8 @@
 .portal-copy .eyebrow {color:#f1ce8a;font-size:.75rem;letter-spacing:.2em;}
 .portal-copy h1 { font-size:clamp(3.2rem,6.1vw,6rem);line-height:1.04;max-width:780px;margin:20px 0 25px;text-shadow:0 3px 25px #0e253a66; }
 .portal-copy > p:not(.eyebrow) {font:1.2rem/1.8 var(--font-story);max-width:450px;margin-bottom:32px;}
-.storybook-button { display:inline-flex;align-items:center;justify-content:center;gap:22px;min-height:52px;padding:14px 25px;border-radius:12px;background:#edc681;color:#43331d;box-shadow:0 4px 0 #ad7a3a,0 8px 24px #172a3e19;font:1.05rem var(--font-display);transition:transform .2s,box-shadow .2s; }
+.storybook-button { display:inline-flex;align-items:center;justify-content:center;flex-direction:column;gap:2px;min-height:52px;padding:11px 25px;border-radius:12px;background:#edc681;color:#43331d;box-shadow:0 4px 0 #ad7a3a,0 8px 24px #172a3e19;font:1.05rem var(--font-display);transition:transform .2s,box-shadow .2s; }
+.storybook-button [data-home-read-title] { max-width:100%;font:700 .74rem/1.2 var(--font-ui);text-align:center; }
 .storybook-button:hover {transform:translateY(-2px);box-shadow:0 6px 0 #ad7a3a,0 10px 24px #172a3e22;}
 .discovery-section {width:min(1180px,100% - 64px);margin:65px auto;}
 .section-intro {text-align:center;max-width:730px;margin:0 auto 34px;}
