@@ -39,9 +39,9 @@ const positions = [
     <div class="cosmoteca-intro"><h1>Cosmoteca</h1><a href="#research">Investigar</a></div>
     {positions.map(([x, y, scale, mobileX, mobileY], index) => {
       const plate = available[index];
-      const orbit = plate && cosmotecaWorlds[plate.world.slug]?.orbit;
+      const orbitScale = plate && cosmotecaWorlds[plate.world.slug]?.orbitScale;
       return (
-        <div class="planet-position" style={`--x:${orbit?.x ?? x}%;--y:${orbit?.y ?? y}%;--size:${orbit?.scale ?? scale};--mobile-x:${orbit?.mobileX ?? mobileX}%;--mobile-y:${orbit?.mobileY ?? mobileY}%`}>
+        <div class="planet-position" style={`--x:${x}%;--y:${y}%;--size:${orbitScale ?? scale};--mobile-x:${mobileX}%;--mobile-y:${mobileY}%`}>
           {plate ? (
             <>
               <span class="planet-name" hidden>{plate.world.title}</span>
@@ -60,7 +60,7 @@ const positions = [
     {available.map(({ world, research }) => (
       <div class="research-world" data-research-world={world.slug} hidden>
         <header class="research-header">
-            <div class="research-identity"><Image src={research?.portrait ?? luna} alt="Luna" width={480} /><div><h2>{world.title}</h2><p>Con Luna</p></div></div>
+            <div class="research-identity"><Image src={research?.portrait ?? luna} alt="Luna" width={480} /><div class="research-identity-title"><h2>{world.title}</h2><p>Con Luna</p></div></div>
           <nav class="research-nav" aria-label={`Explorar ${world.title}`}>
             {[['explore','Investigar',investigar],['about','Así es',asiEs],['laws','Leyes físicas',leyes],['notes','Notas de Luna',notas]].map(([id,label,image], index) => (
               <button type="button" data-research-tab={id} aria-pressed={index === 0 ? 'true' : 'false'} disabled={(id === 'about' && !research?.about) || (id === 'laws' && !research?.laws)}>
@@ -70,11 +70,11 @@ const positions = [
           </nav>
         </header>
         <div class="research-stage" data-research-stage>
-          <div class="research-copy" data-research-panel="about" hidden><p>{research?.about ?? world.readerDescription}</p></div>
+          <div class="research-copy research-about" data-research-panel="about" hidden>{(research?.about ?? [world.readerDescription]).map(paragraph => <p>{paragraph}</p>)}</div>
           <div class="research-copy research-laws" data-research-panel="laws" hidden>
             {research?.laws?.map(law => <article><h3>{law.title}</h3><p>{law.text}</p></article>)}
           </div>
-          {research?.investigationPrompt && <div class="research-copy" data-research-panel="explore"><p>{research.investigationPrompt}</p></div>}
+          {!research?.investigation && <div class="research-copy research-empty-state" data-research-panel="explore"><p>Todavía no hay juegos de investigación.</p></div>}
           {research?.investigation === 'color' && <section class="investigation-library" data-research-panel="explore" aria-label={`Investigaciones de ${world.title}`}>
             <ColorInvestigation />
             <section class="color-investigation" data-color-investigation aria-label="Entre colores: el experimento del color" hidden>
@@ -378,9 +378,10 @@ const positions = [
   .research-header { display: flex; align-items: end; gap: clamp(10px,2vw,28px); min-height: 205px; position: relative; }
   .research-identity { flex: 1 1 410px; display: flex; align-items: center; min-width: 300px; align-self: stretch; position: relative; padding-left: clamp(190px,19vw,275px); }
   .research-identity img { position: absolute; z-index: 1; bottom: -55px; left: -52px; width: clamp(265px,28vw,405px); height: 325px; object-fit: contain; object-position: center bottom; }
+  .research-identity-title { position: relative; z-index: 2; text-shadow: 0 2px 6px var(--site-bg), 0 0 12px var(--site-bg); }
   .research-identity h2 { font: clamp(1.7rem,2.7vw,2.6rem)/1.1 var(--font-display); margin: 0; }
   .research-identity p { margin: 3px 0 0; color: var(--highlight); font: italic 1.1rem var(--font-story); }
-  .research-nav { display: grid; grid-template-columns: repeat(4,minmax(85px,1fr)); gap: 8px; flex: 1 1 720px; padding-bottom: 16px; }
+  .research-nav { position: relative; z-index: 3; display: grid; grid-template-columns: repeat(4,minmax(85px,1fr)); gap: 8px; flex: 1 1 720px; padding-bottom: 16px; }
   .research-nav button { display: grid; justify-items: center; align-content: end; min-width: 0; min-height: 155px; padding: 7px; color: var(--site-ink); font: 1rem var(--font-display); border: 1px solid transparent; border-radius: 15px; cursor: pointer; }
   .research-nav button img { width: 100%; height: 112px; object-fit: contain; }
   .research-nav button[aria-pressed=true] { border-color: var(--highlight); background: var(--surface-alt); box-shadow: inset 0 -3px var(--highlight); }
@@ -390,7 +391,12 @@ const positions = [
   .research-stage [hidden] { display: none !important; }
   .research-copy { display: grid; min-height: 300px; place-items: center; padding: 30px; color: var(--site-ink); text-align: center; }
   .research-laws { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1.5rem; align-items: start; text-align: left; }
-  .research-laws h3 { font-family: var(--font-display); }
+  .research-laws article { width: 100%; height: 100%; padding: 1.4rem; border: 1px solid var(--line); border-top: 4px solid var(--highlight); border-radius: 16px; background: var(--surface-alt); }
+  .research-laws h3 { margin: 0 0 .65rem; font: 1.45rem var(--font-display); }
+  .research-laws article p { margin: 0; font-size: 1.2rem; }
+  .research-about { align-content: center; gap: 1rem; text-align: left; }
+  .research-about p { width: min(100%, 56ch); margin: 0; }
+  .research-empty-state p { color: var(--muted); }
   .research-copy p { max-width: 50ch; font: clamp(1.35rem,2vw,2rem)/1.4 var(--font-story); }
   .investigation-library { padding: 0; color: var(--site-ink); }
   .color-game-back:focus-visible { outline: 3px solid var(--highlight); outline-offset: 3px; }
@@ -431,7 +437,7 @@ const positions = [
   .luna-note p { max-width: 48ch; margin: 0; font: 1.2rem/1.4 var(--font-story); }
   @media(max-width:850px) { .luna-notes-grid { grid-template-columns: 1fr; }.luna-note { min-height: 0; } }
   @media(max-width:500px) { .luna-notes-panel { padding: 15px 12px; }.luna-notes-key { gap: 8px 14px; font-size: .82rem; }.luna-note { padding: 15px 17px 18px; }.luna-note h2 { font-size: 1.3rem; }.luna-note p { font-size: 1.08rem; } }
-  @media(max-width:850px) { .research-header { flex-direction: column; align-items: stretch; gap: 0; min-width: 0; }.research-identity { flex: auto; min-width: 0; min-height: 170px; padding-left: 180px; }.research-identity img { height: 240px; width: 260px; left: -40px; bottom: -20px; }.research-nav { flex: auto; position: relative; z-index: 2; min-width: 0; }.research-stage { min-height: 320px; }.research { grid-template-columns: minmax(0,1fr); min-height: 760px; }.research-world { min-width: 0; } }
+  @media(max-width:850px) { .research-header { flex-direction: column; align-items: stretch; gap: 0; min-width: 0; }.research-identity { flex: auto; min-width: 0; min-height: 170px; padding-left: 180px; }.research-identity img { height: 240px; width: 260px; left: -40px; bottom: -20px; }.research-nav { flex: auto; min-width: 0; }.research-stage { min-height: 320px; }.research { grid-template-columns: minmax(0,1fr); min-height: 760px; }.research-world { min-width: 0; } }
   @media(max-width:650px) {
     .research-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .research-nav button { min-height: 116px; }

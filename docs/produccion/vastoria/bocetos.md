@@ -34,3 +34,4 @@ El globo gira con el mapa catalogado como textura. En la órbita, Vastoria tiene
 ![Retrato transparente de Luna con una cinta graduada y una plomada.](../../../apps/web/src/theme/imagenes/vastoria/luna-recorte.webp)
 
 El retrato superpuesto conserva el pelo azul del diseño base. La plomada es el rasgo propuesto para esta variante y permite ver hacia dónde tira la gravedad.
+`Así es` describe el paisaje a la altura de sus habitantes. Las leyes se leen en tarjetas y las siete notas distinguen certezas, hipótesis y preguntas. Investigar muestra un estado vacío hasta que haya juegos. La órbita usa las posiciones compartidas de Cosmoteca.
