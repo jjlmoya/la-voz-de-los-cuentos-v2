@@ -19,7 +19,7 @@ const art = illustration(story.hero);
   <div class="songbook-videos">{songs.map(song => {
     const ref = song.references.find(ref => ref.relation === 'videoclip');
     const video = ref ? catalog.get(ref.id) : null;
-    const youtube = video?.youtube?.url ?? video?.youtube?.previewUrl;
+    const youtube = video?.youtube?.url;
     const title = song.format === 'cancion-narrativa' ? song.title : song.songwriting?.title ?? song.title;
     const youtubeUrl = youtube ? new URL(youtube) : null;
     const videoId = youtubeUrl ? youtubeUrl.hostname === 'youtu.be'

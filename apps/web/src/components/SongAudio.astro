@@ -2,7 +2,7 @@
 import Icon from './Icon.astro';
 const { song } = Astro.props;
 const title = song.songwriting?.title ?? song.title;
-const audio = song.playback?.embedUrl;
+const audio = song.playback?.status === 'mock' ? undefined : song.playback?.embedUrl;
 ---
 <div class="songbook-audio" role="group" aria-label={`Escuchar ${title}`}>
   {audio ? <iframe src={audio} title={`Audio: ${title}`} allow="autoplay; encrypted-media" loading="lazy"/> : <div class="songbook-audio-pending"><button disabled aria-label={`Audio de ${title} próximamente`}><Icon name="play" size={22}/></button><div><span>Audio próximamente</span><span class="songbook-audio-rail" aria-hidden="true"><i></i></span></div><span class="songbook-audio-time" aria-hidden="true">—:—</span></div>}
