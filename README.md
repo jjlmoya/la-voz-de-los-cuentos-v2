@@ -49,11 +49,12 @@ La web se genera en `apps/web/dist/`. Las imágenes son WebP, las fuentes se sir
 Usa la cola local para dejar cambios pendientes de revisar y abrir directamente la pantalla afectada. Añade notas para explicar qué comprobar y guarda la cola solo en este equipo:
 
 ```sh
+npm run qa:init
 npm run qa:add -- --summary "Mejora de ejemplo" --url http://127.0.0.1:4321/ --details "Abre la portada y comprueba la mejora en móvil y escritorio."
 npm run qa:serve
 ```
 
-En la bandeja puedes cambiar el orden y la actualización automática, desplegar las notas y marcar cada revisión. Para borrar solo las revisadas:
+`qa:init` registra la carpeta local y conserva la skill existente. En la bandeja puedes cambiar el orden y la actualización automática, desplegar las notas y marcar cada revisión. Para borrar solo las revisadas:
 
 ```sh
 npm run qa:clear -- --dry-run

@@ -20,13 +20,14 @@
     "test:maps": "node --test packages/maps/*.test.mjs",
     "qa:clear": "ai-qa-inbox clear",
     "qa:add": "ai-qa-inbox add",
-    "qa:serve": "ai-qa-inbox serve"
+    "qa:serve": "ai-qa-inbox serve",
+    "qa:init": "ai-qa-inbox init"
   },
   "dependencies": {
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "ai-qa-inbox": "^0.2.0",
+    "ai-qa-inbox": "^0.3.0",
     "node": "22.23.4"
   }
 }
