@@ -425,7 +425,7 @@ const positions = [
   .luna-note p { max-width: 48ch; margin: 0; font: 1.2rem/1.4 var(--font-story); }
   @media(max-width:850px) { .luna-notes-grid { grid-template-columns: 1fr; }.luna-note { min-height: 0; } }
   @media(max-width:500px) { .luna-notes-panel { padding: 15px 12px; }.luna-notes-key { gap: 8px 14px; font-size: .82rem; }.luna-note { padding: 15px 17px 18px; }.luna-note h2 { font-size: 1.3rem; }.luna-note p { font-size: 1.08rem; } }
-  @media(max-width:850px) { .research-header { flex-direction: column; align-items: stretch; gap: 0; }.research-identity { flex: auto; min-height: 170px; padding-left: 180px; }.research-identity img { height: 240px; width: 260px; left: -40px; bottom: -20px; }.research-nav { flex: auto; position: relative; z-index: 2; }.research-stage { min-height: 320px; }.research { min-height: 760px; } }
+  @media(max-width:850px) { .research-header { flex-direction: column; align-items: stretch; gap: 0; min-width: 0; }.research-identity { flex: auto; min-width: 0; min-height: 170px; padding-left: 180px; }.research-identity img { height: 240px; width: 260px; left: -40px; bottom: -20px; }.research-nav { flex: auto; position: relative; z-index: 2; min-width: 0; }.research-stage { min-height: 320px; }.research { grid-template-columns: minmax(0,1fr); min-height: 760px; }.research-world { min-width: 0; } }
   @media(max-width:650px) {
     .research-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .research-nav button { min-height: 116px; }
@@ -434,6 +434,14 @@ const positions = [
     .color-investigation-header h2 { grid-column: 1; grid-row: 1; text-align: left; }
     .color-game-back { grid-column: 1; grid-row: 2; }
     .color-game-status { grid-column: 2; grid-row: 1 / span 2; font-size: .76rem; }
+  }
+  @media(max-width:350px) {
+    .research-identity { min-height: 150px; padding-left: 134px; }
+    .research-identity img { height: 205px; width: 205px; left: -32px; bottom: -18px; }
+    .research-identity h1 { font-size: 1.45rem; }
+    .research-nav { gap: 6px; }
+    .research-nav button { min-height: 100px; padding: 4px; font-size: .95rem; }
+    .research-nav button img { height: 60px; }
   }
   @media (max-width: 650px) {
     .planet-position { left: var(--mobile-x); top: var(--mobile-y); width: calc(clamp(124px, 40vw, 186px) * var(--size)); }
