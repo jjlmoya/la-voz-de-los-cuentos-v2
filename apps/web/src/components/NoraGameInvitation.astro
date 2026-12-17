@@ -1,9 +1,12 @@
 ---
-import { catalogAsset } from '../lib/catalog';
+import { catalog, catalogAsset } from '../lib/catalog';
+import { storyHref } from '../lib/discovery';
 import Icon from './Icon.astro';
 import '../styles/nora-game-invitation.css';
 
 const { game } = Astro.props;
+const gameStory = catalog.get(game.story);
+const showStoryLink = Astro.url.pathname.startsWith('/juegos/');
 const violin = catalogAsset(game.cardArt.instrument);
 const bow = catalogAsset(game.cardArt.bow);
 const noraPlaying = catalogAsset(game.cardArt.character);
@@ -75,6 +78,7 @@ const paint = (part: string) => `url(#${ids(part)})`;
       <div class="nora-game-locked__message">
         <strong>¡Hay un juego escondido!</strong>
         <p role="status">¿No has encontrado el arco? Encuéntralo para desbloquear este juego.</p>
+        {showStoryLink && <a class="nora-game-locked__story" href={storyHref(gameStory)}>Leer {gameStory.title}</a>}
       </div>
     </div>
     <div data-game-unlocked hidden>

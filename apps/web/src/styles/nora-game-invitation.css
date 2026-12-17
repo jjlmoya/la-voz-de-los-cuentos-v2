@@ -274,6 +274,8 @@
 .nora-game-locked__message strong { display: block; margin-bottom: 6px; color: #8b562c; font: 800 1.08rem/1.2 var(--font-display); }
 :root[data-theme='dark'] .nora-game-locked__message strong { color: #f3ca79; }
 .nora-game-locked__message p { margin: 0; color: inherit; font-size: 0.96rem; line-height: 1.45; }
+.nora-game-locked__story { display: inline-flex; min-height: 44px; align-items: center; margin-top: 12px; padding: 0 15px; border: 1px solid var(--game-card-gesture-border); border-radius: 18px 18px 18px 5px; background: var(--game-card-gesture-bg); color: var(--game-card-gesture-ink); font: 800 0.9rem/1.2 var(--font-ui); text-decoration: none; }
+.nora-game-locked__story:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
 [data-game-unlocked][hidden], [data-game-locked][hidden] { display: none !important; }
 
 @keyframes nora-plaza-breathe {
