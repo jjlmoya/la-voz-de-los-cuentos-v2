@@ -3,12 +3,12 @@ import { Image } from 'astro:assets';
 import { illustration } from '../lib/catalog';
 import Icon from './Icon.astro';
 
-const { game, compact = false } = Astro.props;
+const { game } = Astro.props;
 const scene = illustration(game.poster);
 const king = illustration('finalizador:ilustracion:rey-corcho-juego-personaje');
 ---
 
-<div class:list={["king-game-invitation", { "king-game-invitation--compact": compact }]} data-game-invitation>
+<div class="king-game-invitation" data-game-invitation>
   <div class="king-game-art">
     <Image class="king-game-art__scene" src={scene.image} alt={scene.entity.alt} widths={[480, 720, 1024]} sizes="(max-width:680px) 100vw, 46vw" quality={85} />
     <span class="king-game-art__wash" aria-hidden="true"></span>
@@ -19,9 +19,9 @@ const king = illustration('finalizador:ilustracion:rey-corcho-juego-personaje');
     <span class="king-game-art__plaque" aria-hidden="true">LA VEGA · TRES RÍOS · UNOS PANTALONES PERDIDOS</span>
   </div>
   <div class="king-game-copy">
-    {!compact && <span class="king-game-copy__label"><Icon name="star" size={17} /> Un juego escondido en el cuento</span>}
+    <span class="king-game-copy__label"><Icon name="star" size={17} /> Un juego escondido en el cuento</span>
     <h2>{game.title}</h2>
-    {!compact && <p class="king-game-copy__description">{game.description}</p>}
+    <p class="king-game-copy__description">{game.description}</p>
     <div class="king-game-locked" data-game-locked>
       <span class="king-game-lock" aria-hidden="true">
         <svg viewBox="0 0 80 80" focusable="false">
@@ -33,12 +33,13 @@ const king = illustration('finalizador:ilustracion:rey-corcho-juego-personaje');
         </svg>
       </span>
       <div class="king-game-locked__copy">
-        {!compact && <><strong>¡Hay un juego escondido!</strong><p>¿Aún no conoces al emblemático rey corcho? ¿Y a sus pantalones?</p></>}
-        <a href="/cuentos/los-pantalones-del-rey/">{compact ? 'Lee el cuento para jugar' : 'Lee el cuento para descubrirlo'} <Icon name="arrow-right" size={18} /></a>
+        <strong>¡Hay un juego escondido!</strong>
+        <p>¿Aún no conoces al emblemático rey corcho? ¿Y a sus pantalones?</p>
+        <a href="/cuentos/los-pantalones-del-rey/">Lee el cuento para descubrirlo <Icon name="arrow-right" size={18} /></a>
       </div>
     </div>
     <div class="king-game-unlocked" data-game-unlocked hidden>
-      {!compact && <p>¡Has encontrado el secreto! El Rey Corcho te espera en la Vega.</p>}
+      <p>¡Has encontrado el secreto! El Rey Corcho te espera en la Vega.</p>
       <button class="king-game-launch" type="button" data-game-launch><Icon name="play" size={22} /><span>¡A por los pantalones!</span></button>
     </div>
     <span class="king-game-status" role="status" data-game-status></span>

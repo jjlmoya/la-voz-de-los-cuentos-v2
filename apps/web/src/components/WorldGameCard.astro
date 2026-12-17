@@ -8,7 +8,9 @@ const world = catalog.get(game.world);
 <article class="world-game-card" aria-labelledby="world-game-title">
   <Image src={poster.image} alt={poster.entity.alt} width={950} />
   <div class="world-game-card-copy">
+    <p class="eyebrow">INVESTIGACIÓN · {world.title}</p>
     <h2 id="world-game-title">{game.title}</h2>
+    <p>{game.description}</p>
     <a href={`/cosmoteca/?mundo=${world.slug}#research`}>Abrir la investigación</a>
   </div>
 </article>

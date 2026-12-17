@@ -10,7 +10,7 @@ const games = catalog.entities.filter(entity => entity.kind === 'juego');
 <SiteLayout title="Juegos" description="Todos los juegos de La Voz de los Cuentos.">
   <section class="game-catalog" aria-labelledby="games-title">
     <header class="game-catalog-heading"><h1 id="games-title">Juegos</h1></header>
-    {games.map(game => game.world ? <WorldGameCard game={game} /> : <StoryGame game={game} compact />)}
+    {games.map(game => game.world ? <WorldGameCard game={game} /> : <StoryGame game={game} />)}
   </section>
 </SiteLayout>
 
