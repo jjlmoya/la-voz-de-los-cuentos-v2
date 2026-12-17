@@ -253,7 +253,7 @@ const positions = [
   }
   const requestedWorld = new URLSearchParams(window.location.search).get('mundo');
   if (!selectWorld(requestedWorld ?? '', Boolean(requestedWorld))) {
-    const defaultWorld = available[0]?.world.slug;
+    const defaultWorld = document.querySelector<HTMLButtonElement>('.planet-world')?.dataset.worldSlug;
     if (defaultWorld) {
       selectWorld(defaultWorld);
       writeWorldQuery(defaultWorld);
