@@ -25,6 +25,7 @@ function mount(root: HTMLElement) {
   const title = root.querySelector<HTMLElement>('[data-atlas-title]')!;
   const destinations = root.querySelector<HTMLElement>('[data-atlas-destinations]')!;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const mobileLayout = matchMedia('(max-width: 600px)');
   const map = L.map(canvas, { crs: L.CRS.Simple, minZoom: -8, maxZoom: 1, zoomControl: false, zoomSnap: 0, attributionControl: true, preferCanvas: true, zoomAnimation: !reduced, fadeAnimation: !reduced, maxBoundsViscosity: 1 });
   map.attributionControl.setPrefix('<a href="https://leafletjs.com/" lang="en">Leaflet</a>');
   const layers = L.layerGroup().addTo(map);
@@ -78,7 +79,7 @@ function mount(root: HTMLElement) {
     map.panInsideBounds(bounds, { animate: false });
   }
   function fit() {
-    const center = matchMedia('(max-width: 600px)').matches ? point(current.spots[0]?.position ?? [.5,.5]) : bounds.getCenter();
+    const center = mobileLayout.matches ? point(current.spots[0]?.position ?? [.5,.5]) : bounds.getCenter();
     map.setView(center, minimumZoom(), { animate: false });
     constrainCamera();
   }
@@ -166,7 +167,13 @@ function mount(root: HTMLElement) {
   root.querySelector('[data-atlas-home]')!.addEventListener('click', fit);
   root.querySelector('[data-atlas-retry]')!.addEventListener('click', () => show(current.id));
   back.addEventListener('click', () => { const parent = stack.pop(); if (parent) show(parent.id, parent); });
-  const resize = new ResizeObserver(() => { map.invalidateSize({ animate: false }); if (bounds) constrainCamera(); });
+  let wasMobile = mobileLayout.matches;
+  const resize = new ResizeObserver(() => {
+    map.invalidateSize({ animate: false });
+    const isMobile = mobileLayout.matches;
+    if (isMobile !== wasMobile) { wasMobile = isMobile; if (bounds) fit(); }
+    else if (bounds) constrainCamera();
+  });
   resize.observe(canvas);
   root.atlasController = {
     current: () => structuredClone(current),
