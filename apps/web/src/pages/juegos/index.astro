@@ -1,65 +1,22 @@
 ---
-import { Image } from 'astro:assets';
 import SiteLayout from '../../layouts/SiteLayout.astro';
-import DiscoveryHeading from '../../components/DiscoveryHeading.astro';
-import Icon from '../../components/Icon.astro';
-import { catalog, illustration } from '../../lib/catalog';
+import StoryGame from '../../components/StoryGame.astro';
+import WorldGameCard from '../../components/WorldGameCard.astro';
+import { catalog } from '../../lib/catalog';
 
 const games = catalog.entities.filter(entity => entity.kind === 'juego');
 ---
 
-<SiteLayout title="Juegos de los cuentos" description="Descubre los juegos de La Voz de los Cuentos y entra en cada aventura desde su historia.">
-  <DiscoveryHeading eyebrow="AHORA TE TOCA A TI" title="Juegos para entrar en la historia" description="Cada aventura tiene su propio mundo. Elige una y continúa desde el cuento o la investigación que le da vida." />
-  <section class="game-catalog" aria-label="Catálogo de juegos">
-    <p class="game-catalog-count"><Icon name="star" size={17} /> {games.length} aventuras por descubrir <Icon name="star" size={17} /></p>
-    <div class="game-catalog-grid">
-      {games.map(game => {
-        const poster = illustration(game.poster);
-        const story = game.story ? catalog.get(game.story) : undefined;
-        const world = game.world ? catalog.get(game.world) : undefined;
-        const href = story ? `/cuentos/${story.slug}/#juego-${game.slug}` : world ? `/cosmoteca/?mundo=${world.slug}#research` : '/cuentos/';
-        const context = story ? `CUENTO · ${story.title}` : world ? `INVESTIGACIÓN · ${world.title}` : 'UNA AVENTURA';
-        const action = story ? 'Jugar dentro del cuento' : 'Abrir la investigación';
-        return <article class="game-catalog-card">
-          <a class="game-catalog-link" href={href}>
-            <div class="game-catalog-art">
-              <Image src={poster.image} alt={poster.entity.alt} widths={[480, 800, 1200]} sizes="(max-width:680px) 90vw, (max-width:1050px) 45vw, 360px" format="webp" />
-              <span class="game-catalog-stamp"><Icon name="star" size={18} /></span>
-            </div>
-            <div class="game-catalog-copy">
-              <p class="game-catalog-context">{context}</p>
-              <h2>{game.title}</h2>
-              <p class="game-catalog-description">{game.description}</p>
-              <span class="game-catalog-action">{action}<Icon name="arrow-right" size={16} /></span>
-            </div>
-          </a>
-        </article>;
-      })}
-    </div>
+<SiteLayout title="Juegos" description="Todos los juegos de La Voz de los Cuentos.">
+  <section class="game-catalog" aria-labelledby="games-title">
+    <header class="game-catalog-heading"><h1 id="games-title">Juegos</h1></header>
+    {games.map(game => game.world ? <WorldGameCard game={game} /> : <StoryGame game={game} />)}
   </section>
 </SiteLayout>
 
 <style>
-  .game-catalog { width:min(1180px,calc(100% - 64px)); margin:35px auto 80px; }
-  .game-catalog-count { display:flex; align-items:center; justify-content:center; gap:13px; margin:0 0 27px; color:var(--muted); font:700 .72rem var(--font-ui); letter-spacing:.12em; text-transform:uppercase; }
-  .game-catalog-count > svg { color:var(--highlight); }
-  .game-catalog-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; }
-  .game-catalog-card { min-width:0; overflow:hidden; border:1px solid color-mix(in srgb,var(--highlight) 35%,var(--line)); border-radius:24px 12px 24px 12px; background:var(--surface); box-shadow:0 8px 26px color-mix(in srgb,var(--book-shadow) 70%,transparent); transition:transform .22s ease,box-shadow .22s ease; }
-  .game-catalog-card:hover { transform:translateY(-4px); box-shadow:0 14px 34px color-mix(in srgb,var(--book-shadow) 88%,transparent); }
-  .game-catalog-link { display:flex; height:100%; flex-direction:column; color:var(--site-ink); text-decoration:none; }
-  .game-catalog-link:focus-visible { outline:3px solid var(--highlight); outline-offset:-4px; }
-  .game-catalog-art { position:relative; overflow:hidden; aspect-ratio:16/10; background:var(--accent-soft); }
-  .game-catalog-art::after { position:absolute; inset:48% 0 0; content:""; background:linear-gradient(180deg,transparent,#102a4344); pointer-events:none; }
-  .game-catalog-art img { display:block; width:100%; height:100%; object-fit:cover; transition:transform .5s ease; }
-  .game-catalog-card:hover .game-catalog-art img { transform:scale(1.035); }
-  .game-catalog-stamp { position:absolute; z-index:1; right:14px; bottom:10px; display:grid; width:34px; height:34px; place-items:center; color:#614622; background:#fff0c8; border:2px solid #fff9e9; border-radius:50%; box-shadow:0 2px 6px #152b2d55; }
-  .game-catalog-copy { display:flex; flex:1; flex-direction:column; align-items:flex-start; padding:22px 24px 24px; }
-  .game-catalog-context { margin:0; color:var(--accent); font:800 .63rem var(--font-ui); letter-spacing:.12em; text-transform:uppercase; }
-  .game-catalog-copy h2 { margin:8px 0 10px; font:clamp(1.55rem,2.2vw,2rem)/1.12 var(--font-display); }
-  .game-catalog-description { flex:1; margin:0 0 20px; color:var(--muted); font:1rem/1.65 var(--font-story); }
-  .game-catalog-action { display:inline-flex; min-height:44px; align-items:center; gap:10px; padding:0 16px; border:1px solid color-mix(in srgb,var(--highlight) 65%,var(--line)); border-radius:24px 24px 24px 8px; color:var(--site-ink); background:var(--accent-soft); font:800 .83rem var(--font-ui); }
-  .game-catalog-action > svg { flex:none; color:var(--accent); }
-  @media(max-width:950px) { .game-catalog-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-  @media(max-width:680px) { .game-catalog { width:calc(100% - 36px); margin:28px auto 55px; }.game-catalog-grid { grid-template-columns:1fr; gap:18px; }.game-catalog-copy { padding:20px; }.game-catalog-copy h2 { font-size:1.75rem; } }
-  @media(prefers-reduced-motion:reduce) { .game-catalog-card,.game-catalog-art img { transition:none; }.game-catalog-card:hover { transform:none; } }
+  .game-catalog { width:min(1180px,calc(100% - 64px)); margin:0 auto 80px; }
+  .game-catalog-heading { padding:34px 20px 10px; text-align:center; }
+  .game-catalog-heading h1 { margin:0; font-size:clamp(2.4rem,4vw,3.8rem); }
+  @media(max-width:600px) { .game-catalog { width:calc(100% - 26px); margin-bottom:55px; }.game-catalog-heading { padding:24px 12px 8px; }.game-catalog-heading h1 { font-size:2.4rem; } }
 </style>
