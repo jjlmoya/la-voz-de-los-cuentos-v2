@@ -4,13 +4,12 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
 import { catalog, illustration } from '../../lib/catalog';
 import { worlds } from '../../lib/discovery';
 import luna from '../../theme/imagenes/cosmoteca-luna-v2.webp';
-import { atlases, cosmotecaWorlds } from '../../data/cosmoteca';
+import { cosmotecaWorlds } from '../../data/cosmoteca';
 import asiEs from '../../theme/imagenes/cosmoteca-asi-es-v2.webp';
 import leyes from '../../theme/imagenes/cosmoteca-leyes-v2.webp';
 import investigar from '../../theme/imagenes/cosmoteca-investigar-v2.webp';
 import ColorInvestigation from '../../components/ColorInvestigation.astro';
 import notas from '../../theme/imagenes/cosmoteca-notas-v2.webp';
-import CosmotecaAtlas from '../../components/CosmotecaAtlas.astro';
 
 
 
@@ -37,7 +36,7 @@ const positions = [
   <section class="cosmoteca-solar" aria-label="Sistema solar de la Cosmoteca">
     <div class="solar-orbits" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="solar-star" aria-hidden="true"></div>
-    <div class="cosmoteca-intro"><h1>Cosmoteca</h1><a href="#research">Investigar</a>{atlases.map(world => <a href={`#${world.slug}`}>{world.title} · borrador</a>)}</div>
+    <div class="cosmoteca-intro"><h1>Cosmoteca</h1><a href="#research">Investigar</a></div>
     {positions.map(([x, y, scale, mobileX, mobileY], index) => {
       const plate = available[index];
       return (
@@ -104,7 +103,6 @@ const positions = [
       </div>
     ))}
   </section>
-  {atlases.map(world => <CosmotecaAtlas world={world} />)}
 </SiteLayout>
 <script>
   import '../../scripts/color-investigation';

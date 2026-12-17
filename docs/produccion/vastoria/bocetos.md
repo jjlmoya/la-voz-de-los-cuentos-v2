@@ -25,6 +25,4 @@ La pintura no lleva texto generado. Los rótulos legibles se incorporan como tex
 - **Por revisar:** si la cinta expresa suficientemente la identidad de Vastoria, su aspecto y colores, y qué parte del diseño de ropa debe conservarse exactamente.
 - **Archivo fuente para el sitio:** `apps/web/src/theme/imagenes/vastoria/luna-boceto-v1.webp`.
 
-## Presentación web
-
-Los dos assets se incorporan a la sección existente de Cosmoteca como una exploración marcada **Borrador para revisar**. El mapa se muestra plano y a todo el ancho de la página; no se usa como textura para la órbita/globo. La sección incluye observaciones, evidencia disponible, hipótesis, límites y preguntas de Luna. Esta integración no convierte el lore ni los bocetos en canon aprobado.
+La integración en Cosmoteca queda pendiente. Los bocetos se revisan desde este documento.
