@@ -11,3 +11,4 @@ coverage/
 output/
 vendor/*.tgz
 .wrangler/
+.ai-qa-inbox/
