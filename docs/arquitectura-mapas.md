@@ -68,7 +68,7 @@ No se necesitan cuentas infantiles ni un servidor de edición. La configuración
 
 ## Cámara sin márgenes exteriores
 
-La vista inmersiva usa un zoom mínimo de cobertura, no un encaje que deje bandas alrededor de la pintura. Los límites de desplazamiento son los de la ilustración, sin padding exterior. Se recalculan al cambiar el tamaño de pantalla. En móvil se abre sobre el primer lugar conocido y el usuario recorre el resto desplazándose; el control de regreso a la vista inicial respeta esa cobertura. No se promete mostrar simultáneamente toda una imagen panorámica dentro de una pantalla vertical sin recortarla.
+La vista inmersiva usa un zoom mínimo de cobertura, no un encaje que deje bandas alrededor de la pintura. Los límites de desplazamiento son los de la ilustración, sin padding exterior. Se recalculan al cambiar el tamaño de pantalla. En móvil y en orientación vertical se abre sobre el primer lugar conocido y el usuario recorre el resto desplazándose; el control de regreso a la vista inicial respeta esa cobertura. No se promete mostrar simultáneamente toda una imagen panorámica dentro de una pantalla vertical sin recortarla.
 
 Durante la carga se mantiene la misma pintura como fondo de cobertura. No existe un lienzo azul plano alrededor. Las capas de interfaz tienen su propio contexto por encima del mapa, para que ventanas o áreas técnicas no oculten los controles.
 

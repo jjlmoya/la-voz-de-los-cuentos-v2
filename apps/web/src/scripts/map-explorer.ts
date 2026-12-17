@@ -25,7 +25,7 @@ function mount(root: HTMLElement) {
   const title = root.querySelector<HTMLElement>('[data-atlas-title]')!;
   const destinations = root.querySelector<HTMLElement>('[data-atlas-destinations]')!;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const mobileLayout = matchMedia('(max-width: 600px)');
+  const mobileLayout = matchMedia('(max-width: 600px), (orientation: portrait)');
   const map = L.map(canvas, { crs: L.CRS.Simple, minZoom: -8, maxZoom: 1, zoomControl: false, zoomSnap: 0, attributionControl: true, preferCanvas: true, zoomAnimation: !reduced, fadeAnimation: !reduced, maxBoundsViscosity: 1 });
   map.attributionControl.setPrefix('<a href="https://leafletjs.com/" lang="en">Leaflet</a>');
   const layers = L.layerGroup().addTo(map);
