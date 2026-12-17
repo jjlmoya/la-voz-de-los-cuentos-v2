@@ -28,7 +28,7 @@ const missionDefinitions = missions;
       {speciesIds.length > 0 && <span class="story-discovery-stars" role="img" aria-label={`${speciesIds.length} descubrimientos por encontrar`}>
         <Icon name="star" size={21}/><span data-discovery-count>0</span><span class="story-discovery-total">/{speciesIds.length}</span>
       </span>}
-      <a class="story-open" href={storyHref(story)}>Leer</a>
+      <a class="story-open" href={storyHref(story)} aria-label={`Leer ${story.title}`}>Leer</a>
     </div>
   </div>
   <div class="card-copy">
