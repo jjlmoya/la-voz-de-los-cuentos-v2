@@ -47,6 +47,7 @@ const positions = [
   <section class="cosmoteca-solar" aria-label="Sistema solar de la Cosmoteca">
     <div class="solar-orbits" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="solar-star" aria-hidden="true"></div>
+    <div class="cosmoteca-intro"><h1>Cosmoteca</h1><a href="#research">Investigar</a></div>
     {positions.map(([x, y, scale, mobileX, mobileY], index) => {
       const plate = available[index];
       return (
@@ -69,7 +70,7 @@ const positions = [
     {available.map(({ world, art }) => (
       <div class="research-world" data-research-world={world.slug} hidden>
         <header class="research-header">
-          <div class="research-identity"><Image src={world.slug === 'pendaria' ? lunaPendaria : luna} alt="Luna" width={480} /><div><h1>{world.title}</h1><p>Con Luna</p></div></div>
+            <div class="research-identity"><Image src={world.slug === 'pendaria' ? lunaPendaria : luna} alt="Luna" width={480} /><div><h2>{world.title}</h2><p>Con Luna</p></div></div>
           <nav class="research-nav" aria-label={`Explorar ${world.title}`}>
             {[['explore','Investigar',investigar],['about','Así es',asiEs],['laws','Leyes físicas',leyes],['notes','Notas de Luna',notas]].map(([id,label,image], index) => (
               <button type="button" data-research-tab={id} aria-pressed={index === 0 ? 'true' : 'false'} disabled={index !== 0 && id !== 'notes'}>
@@ -310,6 +311,11 @@ const positions = [
     transform: translate(-50%, -50%);
     background: url('../../theme/imagenes/cosmoteca-sol.webp') center / contain no-repeat;
   }
+  .cosmoteca-intro { position:absolute;z-index:2;top:clamp(14px,2.4vw,30px);left:clamp(14px,2.4vw,30px);display:flex;align-items:center;gap:14px; }
+  .cosmoteca-intro h1 { margin:0;color:#fff4dc;font:clamp(1.5rem,3vw,2.1rem)/1.1 var(--font-display);text-shadow:0 2px 8px #111635,0 3px 20px #111635; }
+  .cosmoteca-intro a { display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 17px;border:1px solid #fff4dc88;border-radius:24px;background:#fff2ddef;color:#304e54;font:700 .95rem var(--font-ui);text-decoration:none;box-shadow:0 3px 12px #080f2780; }
+  .cosmoteca-intro a:hover { background:#fff9eb; }
+  .cosmoteca-intro a:focus-visible { outline:3px solid #ffe4a0;outline-offset:3px; }
   .planet-position {
     position: absolute;
     left: var(--x);
@@ -379,7 +385,7 @@ const positions = [
   .research-header { display: flex; align-items: end; gap: clamp(10px,2vw,28px); min-height: 205px; position: relative; }
   .research-identity { flex: 1 1 410px; display: flex; align-items: center; min-width: 300px; align-self: stretch; position: relative; padding-left: clamp(190px,19vw,275px); }
   .research-identity img { position: absolute; z-index: 1; bottom: -55px; left: -52px; width: clamp(265px,28vw,405px); height: 325px; object-fit: contain; object-position: center bottom; }
-  .research-identity h1 { font: clamp(1.7rem,2.7vw,2.6rem)/1.1 var(--font-display); margin: 0; }
+  .research-identity h2 { font: clamp(1.7rem,2.7vw,2.6rem)/1.1 var(--font-display); margin: 0; }
   .research-identity p { margin: 3px 0 0; color: var(--highlight); font: italic 1.1rem var(--font-story); }
   .research-nav { display: grid; grid-template-columns: repeat(4,minmax(85px,1fr)); gap: 8px; flex: 1 1 720px; padding-bottom: 16px; }
   .research-nav button { display: grid; justify-items: center; align-content: end; min-width: 0; min-height: 155px; padding: 7px; color: var(--site-ink); font: 1rem var(--font-display); border: 1px solid transparent; border-radius: 15px; cursor: pointer; }
@@ -438,7 +444,7 @@ const positions = [
   @media(max-width:350px) {
     .research-identity { min-height: 150px; padding-left: 134px; }
     .research-identity img { height: 205px; width: 205px; left: -32px; bottom: -18px; }
-    .research-identity h1 { font-size: 1.45rem; }
+    .research-identity h2 { font-size: 1.45rem; }
     .research-nav { gap: 6px; }
     .research-nav button { min-height: 100px; padding: 4px; font-size: .95rem; }
     .research-nav button img { height: 60px; }
