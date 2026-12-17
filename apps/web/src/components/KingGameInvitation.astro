@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import { illustration } from '../lib/catalog';
 import Icon from './Icon.astro';
 
-const { game } = Astro.props;
+const { game, standalone = false } = Astro.props;
 const scene = illustration(game.poster);
 const king = illustration('finalizador:ilustracion:rey-corcho-juego-personaje');
 ---
@@ -20,7 +20,7 @@ const king = illustration('finalizador:ilustracion:rey-corcho-juego-personaje');
   </div>
   <div class="king-game-copy">
     <span class="king-game-copy__label"><Icon name="star" size={17} /> Un juego escondido en el cuento</span>
-    <h2>{game.title}</h2>
+    {standalone ? <h1>{game.title}</h1> : <h2>{game.title}</h2>}
     <p class="king-game-copy__description">{game.description}</p>
     <div class="king-game-locked" data-game-locked>
       <span class="king-game-lock" aria-hidden="true">
@@ -80,7 +80,7 @@ const king = illustration('finalizador:ilustracion:rey-corcho-juego-personaje');
   .king-game-copy { display: flex; min-width: 0; flex-direction: column; justify-content: center; align-items: flex-start; padding: clamp(24px, 4vw, 50px); color: var(--king-card-ink); }
   .king-game-copy__label { display: inline-flex; align-items: center; gap: 8px; color: #9b6227; font: 900 .8rem/1.3 var(--font-ui); letter-spacing: .1em; text-transform: uppercase; }
   :global(:root[data-theme='dark']) .king-game-copy__label { color: #f0c77c; }
-  .king-game-copy h2 { margin: 15px 0 12px; color: var(--king-card-ink); font: 800 clamp(2.15rem, 4.3vw, 3.55rem)/.98 var(--font-display); letter-spacing: -.035em; }
+  .king-game-copy :is(h1, h2) { margin: 15px 0 12px; color: var(--king-card-ink); font: 800 clamp(2.15rem, 4.3vw, 3.55rem)/.98 var(--font-display); letter-spacing: -.035em; }
   .king-game-copy__description { max-width: 34rem; margin: 0; color: var(--king-card-muted); font: clamp(1.02rem, 1.4vw, 1.18rem)/1.56 var(--font-story); }
   .king-game-locked { display: grid; width: min(100%, 470px); grid-template-columns: 76px minmax(0, 1fr); align-items: center; gap: 17px; margin-top: 21px; padding: 18px 20px; border: 2px solid #c79956; border-radius: 26px 26px 26px 9px; background: #fff4d8; box-shadow: inset 0 0 0 4px #fff9e8, 0 5px 0 #9c704433; color: #35584c; }
   :global(:root[data-theme='dark']) .king-game-locked { border-color: #c4a66e; background: #193748; box-shadow: inset 0 0 0 4px #244657, 0 5px 0 #081b2c; color: #fff0cf; }
@@ -116,7 +116,7 @@ const king = illustration('finalizador:ilustracion:rey-corcho-juego-personaje');
     .king-game-art__king { width: min(75%, 320px); }
     .king-game-art__plaque { right: 50%; width: max-content; transform: translateX(50%); font-size: .56rem; }
     .king-game-copy { align-items: center; padding: 6px 23px 27px; text-align: center; }
-    .king-game-copy h2 { margin-top: 12px; }
+    .king-game-copy :is(h1, h2) { margin-top: 12px; }
     .king-game-locked { grid-template-columns: 1fr; justify-items: center; gap: 12px; padding: 18px 16px; text-align: center; }
     .king-game-locked__copy { display: grid; justify-items: center; }
   }

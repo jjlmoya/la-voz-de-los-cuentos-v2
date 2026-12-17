@@ -145,7 +145,7 @@
   text-transform: uppercase;
 }
 
-.nora-game-copy h2 {
+.nora-game-copy :is(h1, h2) {
   margin: 15px 0 12px;
   color: var(--game-card-title);
   font: 800 clamp(2.2rem, 4.5vw, 3.7rem)/0.98 var(--font-display);
