@@ -544,6 +544,9 @@ body.focus-mode .book-toolbar { visibility: hidden; }
   .world-section .individual-portrait { width: 64px; height: 64px; flex-basis: 64px; }
   .world-section .character-card-copy { flex: 1; min-width: 0; }
   .world-section .character-card h3 { font-size: 1.2rem; }
+  .quest-heading { align-items: flex-start; flex-direction: column; gap: 4px; }
+  .quest-heading h3 { font-size: 1.2rem; }
+  .quest-heading output { font-size: .8rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition-duration: .01ms !important; }
