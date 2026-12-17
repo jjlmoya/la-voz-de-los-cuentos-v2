@@ -35,6 +35,8 @@ test('real world requirements include its independent game, missions and species
   const { manifest, locations } = compileWorldProgress(catalog, world.id, maps);
   const village = locations.find(location => location.id === 'finalizador:lugar:villa-a-medias');
   assert.ok(village.requirements.games.includes('finalizador:juego:nora-violin'));
+  assert.ok(village.links.some(link => link.href === '/cuentos/la-cancion-de-nora/#juego-el-violin-de-nora'));
+  assert.ok(!village.links.some(link => link.href.startsWith('/juegos/')));
   assert.ok(village.requirements.missions.length > 0);
   assert.ok(village.requirements.species.length > 0);
   assert.equal(worldProgress(manifest, { ...manifest, locations: completedLocations(locations, manifest) }).percent, 100);
