@@ -400,6 +400,7 @@ const positions = [
   .investigation-library { padding: 0; color: var(--site-ink); }
   .color-game-back:focus-visible { outline: 3px solid var(--highlight); outline-offset: 3px; }
   .entre-colores-mount { width:min(100%,1200px); margin:auto; }
+  :global(body:has(.color-investigation:not([hidden]) .hideout-game) .backpack-toggle) { display:none; }
   .investigation-choice-status, .color-game-status { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font: 700 .88rem var(--font-ui); white-space: nowrap; }
   .investigation-choice-status i, .color-game-status i { color: var(--highlight); font-style: normal; }
   .investigation-choice-status[data-state="complete"], .color-game-status[data-state="complete"] { color: var(--accent); }
