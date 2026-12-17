@@ -376,6 +376,10 @@ all('[data-font]').forEach(button => button.addEventListener('click', () => {
 }));
 function setFocus(enabled: boolean) {
   if (document.body.classList.contains('focus-mode') === enabled) return;
+  if (enabled) {
+    const backpack = document.querySelector<HTMLElement>('#reader-backpack');
+    if (backpack?.matches(':popover-open')) backpack.hidePopover();
+  }
   document.body.classList.toggle('focus-mode', enabled);
   query('[data-focus]').setAttribute('aria-pressed', String(enabled));
   query('[data-exit-focus]').hidden = !enabled;

@@ -428,6 +428,7 @@ button:disabled { cursor: default; }
 .related-story p { color: var(--muted); font-size: .9rem; line-height: 1.8; }
 
 body.focus-mode .site-header, body.focus-mode .story-opening, body.focus-mode .world-section, body.focus-mode .universe-section, body.focus-mode .site-footer { display: none; }
+body.focus-mode .backpack-toggle { display: none; }
 body.focus-mode .reading-area { max-width: 1100px; grid-template-columns: 1fr; padding-top: 40px; }
 body.focus-mode .book-toolbar { visibility: hidden; }
 
