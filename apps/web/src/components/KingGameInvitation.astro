@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import { illustration } from '../lib/catalog';
 import Icon from './Icon.astro';
 
-const { game, standalone = false } = Astro.props;
+const { game } = Astro.props;
 const scene = illustration(game.poster);
 const king = illustration('finalizador:ilustracion:rey-corcho-juego-personaje');
 ---
@@ -20,7 +20,7 @@ const king = illustration('finalizador:ilustracion:rey-corcho-juego-personaje');
   </div>
   <div class="king-game-copy">
     <span class="king-game-copy__label"><Icon name="star" size={17} /> Un juego escondido en el cuento</span>
-    {standalone ? <h1>{game.title}</h1> : <h2>{game.title}</h2>}
+    <h2>{game.title}</h2>
     <p class="king-game-copy__description">{game.description}</p>
     <div class="king-game-locked" data-game-locked>
       <span class="king-game-lock" aria-hidden="true">

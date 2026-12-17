@@ -22,6 +22,6 @@ El guardado se aísla por cuento, juego y versión, mediante servicios del anfit
 
 ## Nora
 
-Primer repositorio: `D:/code/nora-violin`. Menú ilustrado, ensayo rítmico y juego libre; gesto de frotado arriba/abajo, guía izquierda, zona de instrumento iluminada, primeros gestos asistidos y personaje por capas con brazo y arco articulados. Utiliza grabaciones de violín solo VSCO 2 CE bajo CC0, con origen, preparación y licencias en el repo y en el paquete. El progreso se guarda por cuento y juego. Hay integración en la página del cuento y en `/juegos/el-violin-de-nora/`.
+Primer repositorio: `D:/code/nora-violin`. Menú ilustrado, ensayo rítmico y juego libre; gesto de frotado arriba/abajo, guía izquierda, zona de instrumento iluminada, primeros gestos asistidos y personaje por capas con brazo y arco articulados. Utiliza grabaciones de violín solo VSCO 2 CE bajo CC0, con origen, preparación y licencias en el repo y en el paquete. El progreso se guarda por cuento y juego. El juego se integra en la página de su cuento; no tiene página independiente.
 
 La canción editorial está en `metadata/finalizador/musica/cancion-de-nora.json`. La secuencia de ejercicio no es su partitura. Para el modo de canción necesitamos grabación aprobada, acceso al archivo, autorización de uso correspondiente y mapa de notas sincronizado. Las tomas pendientes de escucha no se asumen aprobadas.

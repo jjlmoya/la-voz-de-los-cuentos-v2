@@ -40,7 +40,7 @@ export function compileWorldProgress(catalog, worldId, maps) {
     const localGames = games.filter(game => localStoryIds.has(game.story));
     return { id, title: catalog.get(id).title, links: [
       ...localStories.map(story => ({title:story.title,href:`/cuentos/${story.slug}/`})),
-      ...localGames.map(game => ({title:game.title,href:`/juegos/${game.slug}/`})),
+      ...localGames.map(game => ({title:game.title,href:`/cuentos/${catalog.get(game.story).slug}/#juego-${game.slug}`})),
     ], requirements: {
       stories: [...localStoryIds],
       missions: stories.filter(story => localStoryIds.has(story.id)).flatMap(missionIds),

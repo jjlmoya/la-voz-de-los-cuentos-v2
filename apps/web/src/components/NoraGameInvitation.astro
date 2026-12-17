@@ -3,7 +3,7 @@ import { catalogAsset } from '../lib/catalog';
 import Icon from './Icon.astro';
 import '../styles/nora-game-invitation.css';
 
-const { game, standalone = false } = Astro.props;
+const { game } = Astro.props;
 const violin = catalogAsset(game.cardArt.instrument);
 const bow = catalogAsset(game.cardArt.bow);
 const noraPlaying = catalogAsset(game.cardArt.character);
@@ -60,7 +60,7 @@ const paint = (part: string) => `url(#${ids(part)})`;
   </div>
   <div class="nora-game-copy">
     <span class="nora-game-copy__label"><Icon name="music" size={17} /> Un juego del cuento</span>
-    {standalone ? <h1>{game.title}</h1> : <h2>{game.title}</h2>}
+    <h2>{game.title}</h2>
     <p>{game.description}</p>
     <div class="nora-game-locked" data-game-locked>
       <span class="nora-game-locked__seal" aria-hidden="true">

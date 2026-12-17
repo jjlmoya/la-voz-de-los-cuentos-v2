@@ -4,13 +4,13 @@ import { catalog, illustration } from '../lib/catalog';
 import Icon from './Icon.astro';
 import NoraGameInvitation from './NoraGameInvitation.astro';
 import KingGameInvitation from './KingGameInvitation.astro';
-const { game, standalone = false } = Astro.props;
+const { game } = Astro.props;
 const poster = illustration(game.poster);
 ---
-<section class:list={['story-game-portal', { 'story-game-portal--standalone': standalone }]} data-story-game data-runtime={game.runtime} data-game-id={game.id} data-story={game.story} data-requires-item={game.runtime === 'nora-violin' ? 'finalizador:objeto:arco-de-nora' : undefined} data-requires-story={game.runtime === 'the-kings-trousers' ? game.story : undefined} data-requires-story-version={game.runtime === 'the-kings-trousers' ? catalog.get(game.story).version : undefined} aria-label={game.title}>
-  {game.runtime === 'nora-violin' ? <NoraGameInvitation game={game} standalone={standalone} /> : game.runtime === 'the-kings-trousers' ? <KingGameInvitation game={game} standalone={standalone} /> : <div class="game-invitation" data-game-invitation>
+<section id={`juego-${game.slug}`} class="story-game-portal" data-story-game data-runtime={game.runtime} data-game-id={game.id} data-story={game.story} data-requires-item={game.runtime === 'nora-violin' ? 'finalizador:objeto:arco-de-nora' : undefined} data-requires-story={game.runtime === 'the-kings-trousers' ? game.story : undefined} data-requires-story-version={game.runtime === 'the-kings-trousers' ? catalog.get(game.story).version : undefined} aria-label={game.title}>
+  {game.runtime === 'nora-violin' ? <NoraGameInvitation game={game} /> : game.runtime === 'the-kings-trousers' ? <KingGameInvitation game={game} /> : <div class="game-invitation" data-game-invitation>
     <Image src={poster.image} alt={poster.entity.alt} widths={[480, 900]} sizes="(max-width:600px) 100vw, 50vw" format="webp" />
-    <div class="game-invitation-copy"><span class="eyebrow">AHORA TE TOCA A TI</span>{standalone ? <h1 class="game-invitation-title">{game.title}</h1> : <h2 class="game-invitation-title">{game.title}</h2>}<p>{game.description}</p><button class="game-launch" data-game-launch><Icon name="play" size={25} /><span>Jugar</span></button><span class="game-launch-status" role="status" data-game-status></span></div>
+    <div class="game-invitation-copy"><span class="eyebrow">AHORA TE TOCA A TI</span><h2 class="game-invitation-title">{game.title}</h2><p>{game.description}</p><button class="game-launch" data-game-launch><Icon name="play" size={25} /><span>Jugar</span></button><span class="game-launch-status" role="status" data-game-status></span></div>
   </div>}
   <div data-game-content hidden><div class="game-host-actions"><button data-game-close aria-label="Cerrar el ensayo"><Icon name="close" size={23} /><span>Volver al cuento</span></button></div><div data-game-mount></div></div>
 </section>
@@ -26,7 +26,6 @@ const poster = illustration(game.poster);
  .game-launch-status { display:block; margin-top:10px; color:var(--site-ink); }
  .game-host-actions { display:flex; justify-content:flex-end; padding:10px 18px; }
  .game-host-actions button { display:flex; min-height:44px; align-items:center; gap:9px; color:var(--accent); font-weight:700; }
- .story-game-portal--standalone { margin:25px auto; }
  [data-game-content] { width:100%; padding:0 12px 30px; }
  [data-game-content][hidden] { display:none!important; }
  [data-game-mount] { width:100%; height:clamp(560px,82svh,900px); --nv-height:clamp(560px,82svh,900px); }

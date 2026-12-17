@@ -8,7 +8,6 @@
 .backpack-toggle { position:fixed;z-index:35;right:max(22px,env(safe-area-inset-right));bottom:max(22px,env(safe-area-inset-bottom));display:grid;place-items:center;width:68px;height:68px;border:1px solid var(--line);border-radius:21px;background:var(--surface);box-shadow:0 4px 0 color-mix(in srgb,var(--highlight) 30%,var(--line)),0 8px 26px var(--book-shadow);transition:transform .18s; }
 .backpack-toggle:hover { transform:translateY(-3px); }
 .backpack-toggle[aria-expanded='true'] { border-color:var(--accent); }
-body:has(.story-game-portal--standalone [data-game-content]:not([hidden])) .backpack-toggle { display:none; }
 .backpack-count { position:absolute;top:-7px;right:-5px;display:grid;place-items:center;min-width:26px;height:26px;padding:0 6px;border:2px solid var(--surface);border-radius:999px;background:#286d70;color:#fff;font:700 .78rem var(--font-ui);font-variant-numeric:tabular-nums; }
 .backpack-tooltip { position:absolute;bottom:calc(100% + 13px);right:0;padding:7px 11px;background:var(--site-ink);color:var(--site-bg);border-radius:7px;font-size:.75rem;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s; }
 .backpack-toggle:hover .backpack-tooltip,.backpack-toggle:focus-visible .backpack-tooltip { opacity:1; }
