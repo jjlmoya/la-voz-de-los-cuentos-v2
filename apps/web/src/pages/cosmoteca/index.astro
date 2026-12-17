@@ -39,13 +39,15 @@ const positions = [
     <div class="cosmoteca-intro"><h1>Cosmoteca</h1><a href="#research">Investigar</a></div>
     {positions.map(([x, y, scale, mobileX, mobileY], index) => {
       const plate = available[index];
+      const orbit = plate && cosmotecaWorlds[plate.world.slug]?.orbit;
       return (
-        <div class="planet-position" style={`--x:${x}%;--y:${y}%;--size:${scale};--mobile-x:${mobileX}%;--mobile-y:${mobileY}%`}>
+        <div class="planet-position" style={`--x:${orbit?.x ?? x}%;--y:${orbit?.y ?? y}%;--size:${orbit?.scale ?? scale};--mobile-x:${orbit?.mobileX ?? mobileX}%;--mobile-y:${orbit?.mobileY ?? mobileY}%`}>
           {plate ? (
             <>
               <span class="planet-name" hidden>{plate.world.title}</span>
               <button type="button" class="planet planet-world" aria-label={plate.world.title} aria-pressed="false" aria-controls="research" data-world-title={plate.world.title} data-world-slug={plate.world.slug}>
-                {cosmotecaWorlds[plate.world.slug]?.flatAtlas ? <span class="atlas-choice">{plate.world.title}</span> : <><Image src={plate.art.image} alt="" width={800} format="webp" /><canvas width="300" height="300" aria-hidden="true"></canvas></>}
+                <Image src={plate.art.image} alt="" width={800} format="webp" />
+                <canvas width="300" height="300" aria-hidden="true"></canvas>
               </button>
             </>
           ) : <div class="planet planet-shadow" aria-hidden="true"></div>}
@@ -55,21 +57,23 @@ const positions = [
   </section>
   <section class="research" id="research" aria-label="Investigación de los mundos">
     <div class="research-empty" data-research-empty>Elige un planeta para explorar</div>
-    {available.map(({ world, art, research }) => (
+    {available.map(({ world, research }) => (
       <div class="research-world" data-research-world={world.slug} hidden>
         <header class="research-header">
             <div class="research-identity"><Image src={research?.portrait ?? luna} alt="Luna" width={480} /><div><h2>{world.title}</h2><p>Con Luna</p></div></div>
           <nav class="research-nav" aria-label={`Explorar ${world.title}`}>
             {[['explore','Investigar',investigar],['about','Así es',asiEs],['laws','Leyes físicas',leyes],['notes','Notas de Luna',notas]].map(([id,label,image], index) => (
-              <button type="button" data-research-tab={id} aria-pressed={index === 0 ? 'true' : 'false'} disabled={index !== 0 && id !== 'notes' && !research?.flatAtlas}>
+              <button type="button" data-research-tab={id} aria-pressed={index === 0 ? 'true' : 'false'} disabled={(id === 'about' && !research?.about) || (id === 'laws' && !research?.laws)}>
                 <Image src={image} alt="" width={170} /><span>{label}</span>
               </button>
             ))}
           </nav>
         </header>
         <div class="research-stage" data-research-stage>
-          <div class="research-copy" data-research-panel="about" hidden><p>{world.cosmotecaDescription ?? world.readerDescription}</p>{research?.flatAtlas && <><Image class="flat-atlas" src={art.image} alt={art.entity.alt} /><a href={`/mundos/${world.slug}/`}>Explorar el mapa</a></>}</div>
-          <div class="research-copy" data-research-panel="laws" hidden><p>{research?.flatAtlas ? world.rules.join(" ") : "Las leyes de este mundo esperan ser descubiertas."}</p></div>
+          <div class="research-copy" data-research-panel="about" hidden><p>{research?.about ?? world.readerDescription}</p></div>
+          <div class="research-copy research-laws" data-research-panel="laws" hidden>
+            {research?.laws?.map(law => <article><h3>{law.title}</h3><p>{law.text}</p></article>)}
+          </div>
           {research?.investigationPrompt && <div class="research-copy" data-research-panel="explore"><p>{research.investigationPrompt}</p></div>}
           {research?.investigation === 'color' && <section class="investigation-library" data-research-panel="explore" aria-label={`Investigaciones de ${world.title}`}>
             <ColorInvestigation />
@@ -158,18 +162,18 @@ const positions = [
     const textureRows = new Uint32Array(canvas.width * canvas.height);
     const longitudes = new Uint16Array(canvas.width * canvas.height);
     for (let y = 0; y < canvas.height; y++) {
-      const latitude = (y + .5 - radius) / radius;
+      const vertical = (y + .5 - radius) / radius;
       for (let x = 0; x < canvas.width; x++) {
         const horizontal = (x + .5 - radius) / radius;
-        const distance = Math.hypot(horizontal, latitude);
+        const distance = Math.hypot(horizontal, vertical);
         if (distance > 1) continue;
 
         const depth = Math.sqrt(1 - distance ** 2);
-        const tiltedLatitude = latitude * cosTilt + horizontal * sinTilt;
-        const tiltedHorizontal = horizontal * cosTilt - latitude * sinTilt;
+        const tiltedLatitude = vertical * cosTilt + horizontal * sinTilt;
+        const tiltedHorizontal = horizontal * cosTilt - vertical * sinTilt;
         const longitude = Math.atan2(tiltedHorizontal, depth);
         const pixel = y * canvas.width + x;
-        textureRows[pixel] = Math.floor((.5 + Math.asin(tiltedLatitude) / Math.PI) * height) * width * 4;
+        textureRows[pixel] = Math.min(height - 1, Math.floor((.5 + Math.asin(tiltedLatitude) / Math.PI) * height)) * width * 4;
         longitudes[pixel] = Math.floor((.37 + longitude / (2 * Math.PI)) * width);
         frame.data[pixel * 4 + 3] = 255 * Math.min(1, (1 - distance) * radius);
       }
@@ -242,7 +246,7 @@ const positions = [
     else image.addEventListener('load', () => mountGlobe(planet, image, canvas), { once: true });
   }
   const requestedWorld = new URLSearchParams(window.location.search).get('mundo');
-  if (!selectWorld(requestedWorld ?? '', Boolean(requestedWorld))) {
+  if (!selectWorld(requestedWorld ?? '')) {
     const defaultWorld = document.querySelector<HTMLButtonElement>('.planet-world')?.dataset.worldSlug;
     if (defaultWorld) {
       selectWorld(defaultWorld);
@@ -270,9 +274,6 @@ const positions = [
   });
 </script>
 <style>
-  .atlas-choice { display: grid; place-items: center; min-height: 44px; color: #fff4dc; }
-  .flat-atlas { display: block; width: 100%; height: auto; }
-  .research-copy:has(.flat-atlas) { padding-inline: 0; }
   .cosmoteca-solar {
     position: relative;
     isolation: isolate;
@@ -388,6 +389,8 @@ const positions = [
   .research-stage { position: relative; z-index: 2; min-height: 365px; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); }
   .research-stage [hidden] { display: none !important; }
   .research-copy { display: grid; min-height: 300px; place-items: center; padding: 30px; color: var(--site-ink); text-align: center; }
+  .research-laws { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1.5rem; align-items: start; text-align: left; }
+  .research-laws h3 { font-family: var(--font-display); }
   .research-copy p { max-width: 50ch; font: clamp(1.35rem,2vw,2rem)/1.4 var(--font-story); }
   .investigation-library { padding: 0; color: var(--site-ink); }
   .color-game-back:focus-visible { outline: 3px solid var(--highlight); outline-offset: 3px; }

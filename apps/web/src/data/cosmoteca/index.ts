@@ -1,7 +1,9 @@
 import type { ImageMetadata } from 'astro';
 
 type Research = {
-  flatAtlas?: boolean;
+  orbit?: { x: number; y: number; mobileX: number; mobileY: number; scale: number };
+  about?: string;
+  laws?: { title: string; text: string }[];
   investigationPrompt?: string;
   portrait: ImageMetadata;
   investigation: string | null;

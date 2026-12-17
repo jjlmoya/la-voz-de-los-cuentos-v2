@@ -26,3 +26,11 @@ La pintura no lleva texto generado. Los rótulos legibles se incorporan como tex
 - **Archivo fuente para el sitio:** `apps/web/src/theme/imagenes/vastoria/luna-boceto-v1.webp`.
 
 Vastoria se puede visitar en Mundos y Cosmoteca. El mapa y la variante de Luna siguen siendo propuestas editoriales.
+
+## Cosmoteca
+
+El globo gira con el mapa catalogado como textura. En la órbita, Vastoria tiene el doble de diámetro visual que Pendaria. Las descripciones, leyes y notas se mantienen en el fichero de Cosmoteca de cada planeta.
+
+![Retrato transparente de Luna con una cinta graduada y una plomada.](../../../apps/web/src/theme/imagenes/vastoria/luna-recorte.webp)
+
+El retrato superpuesto conserva el pelo azul del diseño base. La plomada es el rasgo propuesto para esta variante y permite ver hacia dónde tira la gravedad.
