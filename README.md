@@ -44,6 +44,24 @@ npm run preview
 
 La web se genera en `apps/web/dist/`. Las imágenes son WebP, las fuentes se sirven localmente y el lector funciona con ratón, teclado y gestos táctiles. La narración la realiza el autor; no hay voz automática.
 
+## Revisión local con AI QA Inbox
+
+Usa la cola local para dejar cambios pendientes de revisar y abrir directamente la pantalla afectada. Añade notas para explicar qué comprobar y guarda la cola solo en este equipo:
+
+```sh
+npm run qa:add -- --summary "Mejora de ejemplo" --url http://127.0.0.1:4321/ --details "Abre la portada y comprueba la mejora en móvil y escritorio."
+npm run qa:serve
+```
+
+En la bandeja puedes cambiar el orden y la actualización automática, desplegar las notas y marcar cada revisión. Para borrar solo las revisadas:
+
+```sh
+npm run qa:clear -- --dry-run
+npm run qa:clear
+```
+
+La herramienta se instala como dependencia de desarrollo. La base de datos queda en `.ai-qa-inbox/` y se excluye localmente del control de versiones.
+
 Consulta [el catálogo compartido](metadata/README.md), [el tema de la web](docs/tema-web.md) y [la dirección editorial](docs/vision.md).
 
 ## Cuentos y expansión del universo
