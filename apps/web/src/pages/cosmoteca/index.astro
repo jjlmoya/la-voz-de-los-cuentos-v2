@@ -9,6 +9,7 @@ import asiEs from '../../theme/imagenes/cosmoteca-asi-es-v2.webp';
 import leyes from '../../theme/imagenes/cosmoteca-leyes-v2.webp';
 import investigar from '../../theme/imagenes/cosmoteca-investigar-v2.webp';
 import ColorInvestigation from '../../components/ColorInvestigation.astro';
+import CosmotecaLawCard from '../../components/CosmotecaLawCard.astro';
 import notas from '../../theme/imagenes/cosmoteca-notas-v2.webp';
 
 
@@ -74,7 +75,7 @@ const positions = [
             {research?.about?.map(scene => <article><div><h3>{scene.title}</h3><p>{scene.text}</p></div></article>)}
           </div>
           <div class="research-copy research-laws" data-research-panel="laws" hidden>
-            {research?.laws?.map(law => <article><h3>{law.title}</h3><p>{law.text}</p><p class="law-cue">{law.cue}</p></article>)}
+            {research?.laws?.map(law => <CosmotecaLawCard law={law} />)}
           </div>
           {!research?.investigation && <div class="research-copy research-empty-state" data-research-panel="explore"><p>Todavía no hay juegos de investigación.</p></div>}
           {research?.investigation === 'color' && <section class="investigation-library" data-research-panel="explore" aria-label={`Investigaciones de ${world.title}`}>
@@ -392,10 +393,7 @@ const positions = [
   .research-stage { position: relative; z-index: 2; min-height: 365px; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); }
   .research-stage [hidden] { display: none !important; }
   .research-copy { display: grid; min-height: 300px; place-items: center; padding: 30px; color: var(--site-ink); text-align: center; }
-  .research-laws { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1.5rem; align-items: start; text-align: left; }
-  .research-laws article { width: 100%; height: 100%; padding: 1.4rem; border: 1px solid var(--line); border-top: 4px solid var(--highlight); border-radius: 16px; background: var(--surface-alt); }
-  .research-laws h3 { margin: 0 0 .65rem; font: 1.45rem var(--font-display); }
-  .research-laws article p { margin: 0; font-size: 1.2rem; }
+  .research-laws { grid-template-columns: 1fr; gap:0; align-items:start; padding:clamp(.65rem,2.4vw,1.8rem); }
   .research-about { display: grid; gap: 1rem; padding: clamp(14px, 3vw, 36px); }
   .research-about article { padding: clamp(.9rem, 3vw, 2rem); border-radius: 22px 10px 22px 10px; background: var(--surface-alt); border: 1px solid var(--line); }
   .research-about article:nth-child(1) { border-inline-start: 5px solid #5b9669; }
@@ -403,7 +401,6 @@ const positions = [
   .research-about article:nth-child(3) { border-inline-start: 5px solid #c08952; }
   .research-about h3 { margin: 0 0 .4rem; font: clamp(1.3rem, 2.2vw, 1.9rem) var(--font-display); color: var(--site-ink); }
   .research-about p { max-width: 62ch; margin: 0; font: clamp(1.1rem, 1.6vw, 1.35rem)/1.45 var(--font-story); }
-  .research-laws article .law-cue { margin-top: 1rem; padding-top: .75rem; border-top: 1px solid var(--line); font-style: italic; }
   .research-empty-state p { color: var(--muted); }
   .research-copy p { max-width: 50ch; font: clamp(1.35rem,2vw,2rem)/1.4 var(--font-story); }
   .investigation-library { padding: 0; color: var(--site-ink); }

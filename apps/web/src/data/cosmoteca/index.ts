@@ -1,9 +1,50 @@
 import type { ImageMetadata } from 'astro';
 
+type Law = {
+  title: string;
+  byline: string;
+  fieldTitle: string;
+  illustration: ImageMetadata;
+  alt: string;
+  observation: string;
+  scienceTitle: string;
+  forceIllustration: ImageMetadata;
+  forceAlt: string;
+  forceCaption: string;
+  explanation: string;
+  formulaLabel: string;
+  formulaAria: string;
+  formula: string;
+  terms: { symbol: string; unit: string; meaning: string }[];
+  variableStory: string;
+  experimentTitle: string;
+  failureIllustration: ImageMetadata;
+  failureAlt: string;
+  failureCaption: string;
+  failureTitle: string;
+  failureText: string;
+  experimentIllustration: ImageMetadata;
+  experimentAlt: string;
+  experimentCaption: string;
+  experimentIntro: string;
+  experimentSteps: string[];
+  experimentResult: string;
+  balanceTitle: string;
+  balanceIllustration: ImageMetadata;
+  balanceAlt: string;
+  balanceCaption: string;
+  balanceIntro: string;
+  balanceSteps: string[];
+  calculationTitle: string;
+  calculationStory: string;
+  calculationFormula: string;
+  calculationResult: string;
+};
+
 type Research = {
   orbitScale?: number;
   about?: { title: string; text: string }[];
-  laws?: { title: string; text: string; cue: string }[];
+  laws?: Law[];
   portrait: ImageMetadata;
   investigation: string | null;
   notes: { state: string; title: string; text: string }[];

@@ -1,0 +1,157 @@
+---
+import { Image } from 'astro:assets';
+const { law } = Astro.props;
+---
+<article class="law-article">
+  <header class="article-heading">
+    <p>{law.byline}</p>
+    <h3>{law.title}</h3>
+    <span class="heading-mark" aria-hidden="true"></span>
+  </header>
+
+  <section class="field-note" aria-labelledby="field-title">
+    <div class="section-copy">
+      <p class="section-kicker">01 · Mi primer intento</p>
+      <h4 id="field-title">{law.fieldTitle}</h4>
+      <p>{law.observation}</p>
+    </div>
+    <figure class="hero-sketch">
+      <Image src={law.illustration} alt={law.alt} width={1312} height={1199} format="webp" />
+    </figure>
+  </section>
+
+  <section class="science-note" aria-labelledby="science-title">
+    <figure class="force-sketch">
+      <Image src={law.forceIllustration} alt={law.forceAlt} width={1536} height={1024} format="webp" />
+      <figcaption>{law.forceCaption}</figcaption>
+    </figure>
+    <div class="section-copy">
+      <p class="section-kicker">02 · Lo que pasa</p>
+      <h4 id="science-title">{law.scienceTitle}</h4>
+      <p>{law.explanation}</p>
+    </div>
+  </section>
+
+  <section class="formula-note" aria-labelledby="formula-title">
+    <div class="formula-heading">
+      <p class="section-kicker">03 · La cuenta del peso</p>
+      <h4 id="formula-title">{law.formulaLabel}</h4>
+    </div>
+    <div class="formula" aria-label={law.formulaAria}><strong>{law.formula}</strong></div>
+    <dl>{law.terms.map(term => <div><dt>{term.symbol}<small>({term.unit})</small></dt><dd>{term.meaning}</dd></div>)}</dl>
+    <p class="variable-story">{law.variableStory}</p>
+  </section>
+
+  <section class="experiment-note" aria-labelledby="experiment-title">
+    <div class="experiment-heading">
+      <p class="section-kicker">04 · Prueba de campo</p>
+      <h4 id="experiment-title">{law.experimentTitle}</h4>
+    </div>
+    <div class="attempt-note">
+      <figure class="failure-sketch">
+        <Image src={law.failureIllustration} alt={law.failureAlt} width={1536} height={1024} format="webp" />
+        <figcaption>{law.failureCaption}</figcaption>
+      </figure>
+      <div class="attempt-copy">
+        <p class="attempt-kicker">{law.failureTitle}</p>
+        <p>{law.failureText}</p>
+      </div>
+    </div>
+    <div class="successful-attempt">
+      <figure class="experiment-sketch">
+        <Image src={law.experimentIllustration} alt={law.experimentAlt} width={1024} height={1536} format="webp" />
+        <figcaption>{law.experimentCaption}</figcaption>
+      </figure>
+      <div class="experiment-copy">
+        <p class="attempt-kicker">La segunda vez</p>
+        <p class="experiment-intro">{law.experimentIntro}</p>
+        <ol>{law.experimentSteps.map(step => <li>{step}</li>)}</ol>
+        <p class="experiment-result">{law.experimentResult}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="balance-note" aria-labelledby="balance-title">
+    <header class="balance-heading">
+      <p class="section-kicker">05 · La pista que faltaba</p>
+      <h4 id="balance-title">{law.balanceTitle}</h4>
+    </header>
+    <div class="balance-body">
+      <figure class="balance-sketch">
+        <Image src={law.balanceIllustration} alt={law.balanceAlt} width={1536} height={1024} format="webp" />
+        <figcaption>{law.balanceCaption}</figcaption>
+      </figure>
+      <div class="balance-copy">
+        <p>{law.balanceIntro}</p>
+        <ol>{law.balanceSteps.map(step => <li>{step}</li>)}</ol>
+      </div>
+    </div>
+    <div class="calculation">
+      <p class="section-kicker">{law.calculationTitle}</p>
+      <p class="calculation-story">{law.calculationStory}</p>
+      <strong>{law.calculationFormula}</strong>
+      <p class="calculation-result">{law.calculationResult}</p>
+    </div>
+  </section>
+</article>
+<style>
+  .law-article { width:100%; margin:0; color:var(--page-ink); text-align:left; }
+  .article-heading { position:relative; padding:clamp(1.2rem, 3.2vw, 2.2rem) clamp(1.25rem, 4vw, 3.2rem) 1.15rem; }
+  .article-heading > p { margin:0 0 .45rem; color:var(--accent); font:700 .78rem var(--font-ui); letter-spacing:.08em; text-transform:uppercase; }
+  h3 { max-width:none; margin:0; color:var(--page-ink); font:clamp(2rem, 5vw, 3.3rem)/1.02 var(--font-display); }
+  .heading-mark { position:absolute; right:clamp(1.25rem, 4vw, 3.2rem); bottom:1.55rem; width:clamp(3rem, 10vw, 7rem); height:.42rem; border-radius:1rem; background:var(--highlight); transform:rotate(-4deg); }
+  .field-note, .science-note { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, .9fr); align-items:center; gap:clamp(1rem, 3vw, 2.5rem); padding:clamp(1.2rem, 3vw, 2rem) clamp(1.25rem, 4vw, 3.2rem); }
+  .field-note { border-top:1px solid var(--line); }
+  .science-note { grid-template-columns:minmax(0, .85fr) minmax(0, 1fr); border-block:1px solid var(--line); }
+  .section-copy { max-width:42ch; }
+  .section-kicker { margin:0 0 .4rem; color:var(--accent); font:700 .78rem var(--font-ui); letter-spacing:.06em; text-transform:uppercase; }
+  h4 { margin:0 0 .6rem; color:var(--page-ink); font:clamp(1.35rem, 2.5vw, 1.8rem)/1.15 var(--font-display); }
+  .section-copy > p:last-child { margin:0; font:clamp(1.08rem, 1.8vw, 1.2rem)/1.6 var(--font-story); }
+  figure { margin:0; }
+  .hero-sketch { width:min(100%, 360px); justify-self:center; }
+  .force-sketch { width:min(100%, 420px); justify-self:center; }
+  figure img { display:block; width:100%; height:auto; }
+  figcaption { margin-top:.4rem; text-align:center; color:var(--muted); font: .9rem/1.4 var(--font-ui); }
+  .formula-note { padding:clamp(1.2rem, 3vw, 2rem) clamp(1.25rem, 4vw, 3.2rem); }
+  .formula-heading h4 { margin-bottom:.8rem; }
+  .formula { display:flex; justify-content:center; padding:.4rem 1rem .75rem; border-bottom:2px solid var(--highlight); }
+  .formula strong { color:var(--accent); font:700 clamp(2.4rem, 6vw, 4rem)/1.1 var(--font-ui); letter-spacing:.06em; }
+  .variable-story { margin:1rem 0 0; color:var(--muted); font:1rem/1.5 var(--font-story); }
+  dl { display:grid; grid-template-columns:repeat(3, 1fr); gap:.7rem; margin:.9rem 0 0; }
+  dl div { padding:.65rem .8rem; border-inline-start:2px solid var(--accent); background:transparent; }
+  dt { margin-bottom:.15rem; color:var(--highlight); font:700 1.2rem var(--font-ui); }
+  dt small { margin-inline-start:.35rem; color:var(--muted); font-size:.72rem; font-weight:600; }
+  dd { margin:0; color:var(--page-ink); font:1rem/1.4 var(--font-story); }
+  .experiment-note { margin:0 clamp(1.25rem, 4vw, 3.2rem) clamp(1.3rem, 3vw, 2.2rem); padding-top:1.2rem; border-top:2px solid var(--highlight); }
+  .experiment-heading { margin-bottom:.8rem; }
+  .experiment-heading h4 { margin:0; color:var(--page-ink); font:clamp(1.35rem, 2.5vw, 1.8rem)/1.15 var(--font-display); }
+  .attempt-note, .successful-attempt { display:grid; grid-template-columns:minmax(0, .7fr) minmax(0, 1.3fr); align-items:center; gap:clamp(1rem, 3vw, 2.5rem); }
+  .attempt-note { padding:.6rem 0 1rem; border-bottom:1px solid var(--line); }
+  .successful-attempt { padding-top:1rem; }
+  .failure-sketch { width:min(100%, 320px); justify-self:center; }
+  .experiment-sketch { width:min(100%, 260px); justify-self:center; }
+  .experiment-copy { min-width:0; }
+  .attempt-copy { max-width:58ch; }
+  .attempt-kicker { margin:0 0 .4rem; color:var(--accent); font:700 1.15rem/1.3 var(--font-display); }
+  .attempt-copy > p:last-child { margin:0; font:1.05rem/1.55 var(--font-story); }
+  .experiment-note h4 { margin:0 0 .45rem; color:var(--page-ink); font:clamp(1.35rem, 2.5vw, 1.8rem)/1.15 var(--font-display); }
+  .experiment-intro, .experiment-result { max-width:68ch; margin:.4rem 0 .75rem; font:1.05rem/1.55 var(--font-story); }
+  .experiment-note ol { display:grid; grid-template-columns:repeat(3, 1fr); gap:1rem; margin:.8rem 0; padding:0; list-style:none; counter-reset:experiment; }
+  .experiment-note li { counter-increment:experiment; padding:.5rem .75rem .5rem 2.6rem; border-inline-start:1px solid var(--line); font:1rem/1.45 var(--font-story); position:relative; }
+  .experiment-note li::before { content:counter(experiment); position:absolute; inset:.45rem auto auto .6rem; color:var(--accent); font:700 1.15rem var(--font-ui); }
+  .experiment-result { color:var(--accent); font-weight:600; }
+  .balance-note { margin:0 clamp(1.25rem, 4vw, 3.2rem) clamp(1.5rem, 3vw, 2.5rem); padding-top:1.2rem; border-top:1px solid var(--line); }
+  .balance-heading h4 { margin:0 0 .8rem; color:var(--page-ink); font:clamp(1.35rem, 2.5vw, 1.8rem)/1.15 var(--font-display); }
+  .balance-body { display:grid; grid-template-columns:minmax(0, .8fr) minmax(0, 1.2fr); align-items:center; gap:clamp(1rem, 3vw, 2.5rem); }
+  .balance-sketch { width:min(100%, 400px); justify-self:center; }
+  .balance-copy { max-width:60ch; font:1.05rem/1.55 var(--font-story); }
+  .balance-copy > p { margin:.3rem 0 .8rem; }
+  .balance-copy ol { margin:0; padding:0; list-style:none; counter-reset:balance; }
+  .balance-copy li { counter-increment:balance; position:relative; margin:.4rem 0; padding-inline-start:2rem; }
+  .balance-copy li::before { content:counter(balance); position:absolute; inset:.03rem auto auto 0; color:var(--accent); font:700 1.1rem var(--font-ui); }
+  .calculation { margin-top:1rem; padding-top:.9rem; border-top:1px solid var(--line); text-align:center; }
+  .calculation-story { max-width:60ch; margin:.4rem auto .6rem; font:1.02rem/1.5 var(--font-story); }
+  .calculation > strong { display:block; color:var(--accent); font:700 clamp(1.25rem, 3.2vw, 2rem)/1.3 var(--font-ui); letter-spacing:.015em; }
+  .calculation-result { max-width:64ch; margin:.55rem auto 0; font:1rem/1.5 var(--font-story); }
+  @media (max-width:680px) { .heading-mark { bottom:1.1rem; } .field-note, .science-note, .attempt-note, .successful-attempt, .balance-body { grid-template-columns:1fr; } .science-note .force-sketch { order:2; } .hero-sketch, .force-sketch { width:min(78%, 340px); } .failure-sketch { width:min(76%, 320px); } .experiment-sketch { width:min(60%, 240px); } .balance-sketch { width:min(82%, 350px); } dl, .experiment-note ol { grid-template-columns:1fr; } }
+</style>
