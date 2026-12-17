@@ -5,7 +5,7 @@ import { hasDiscoveredSpecies } from './species-progress';
 const root = document.querySelector<HTMLElement>('[data-home-adventure]');
 const hero = document.querySelector<HTMLElement>('[data-home-hero]');
 
-type HomeStory = { id: string; title: string; version: number; href: string; image: string; alt: string };
+type HomeStory = { id: string; title: string; version: number; href: string; image: string; srcset: string; alt: string };
 
 function updateHeroStory() {
   if (!hero) return;
@@ -36,7 +36,8 @@ function updateHeroStory() {
   if (image) {
     const currentStory = hero.dataset.homeCurrentStory ?? hero.dataset.homeInitialStory;
     if (currentStory !== selected.id) {
-      image.removeAttribute('srcset');
+      image.srcset = selected.srcset;
+      image.sizes = '100vw';
       image.src = selected.image;
       image.alt = selected.alt;
       hero.dataset.homeCurrentStory = selected.id;
