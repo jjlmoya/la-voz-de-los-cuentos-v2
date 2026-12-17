@@ -78,8 +78,9 @@ function mount(root: HTMLElement) {
       const place = document.createElement('p');place.className='atlas-card-place';place.textContent=spot.label;card.append(place);
       const heading = document.createElement('h2');heading.textContent=spot.target.title ?? 'Aquí hay una historia';card.append(heading);
       const link = document.createElement('a');link.href=spot.target.href;link.textContent='Abrir el cuento';card.append(link);
-      L.popup({className:'atlas-story-popup',maxWidth:290,minWidth:230,closeButton:true,autoPanPadding:L.point(30,80)}).setLatLng(point(spot.position)).setContent(card).openOn(map);
-      const close = root.querySelector<HTMLAnchorElement>('.leaflet-popup-close-button');
+      const popup = L.popup({className:'atlas-story-popup',maxWidth:290,minWidth:230,closeButton:true,autoPanPadding:L.point(30,80)}).setLatLng(point(spot.position)).setContent(card);
+      popup.openOn(map);
+      const close = popup.getElement()?.querySelector<HTMLAnchorElement>('.leaflet-popup-close-button');
       close?.setAttribute('aria-label','Cerrar cuento');
       close?.setAttribute('title','Cerrar cuento');
       link.focus();
