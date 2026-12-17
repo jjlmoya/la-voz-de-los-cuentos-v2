@@ -21,7 +21,7 @@ const storyIds = new Set(stories.map(story => story.id));
 const storiesWithSongs = stories.filter(story => story.references.some(ref => ref.relation === 'cancion'));
 ---
 <SiteLayout title={saga.title} description={saga.presentation.description}>
-  <main class="saga-showcase" style={`--saga-art:url('${art.image.src}')`}>
+  <div class="saga-showcase" style={`--saga-art:url('${art.image.src}')`}>
     <header class="saga-showcase-hero">
       <Image class="saga-showcase-painting" src={art.image} alt={art.entity.alt} widths={[800, 1200, 1800]} sizes="100vw" format="webp" loading="eager" />
       <div class="saga-showcase-glimmer" aria-hidden="true"></div>
@@ -43,5 +43,5 @@ const storiesWithSongs = stories.filter(story => story.references.some(ref => re
     {games.length > 0 && <section class="saga-showcase-section saga-games" aria-labelledby="saga-games-title"><div class="saga-section-heading"><span>JUEGA DENTRO DEL CUENTO</span><h2 id="saga-games-title">Ahora te toca a ti</h2></div><div class="saga-game-grid">{games.map(game => <StoryGame game={game} />)}</div></section>}
 
     {characters.length > 0 && <section class="saga-showcase-section saga-characters" id="personajes" aria-labelledby="saga-characters-title"><div class="saga-section-heading"><span>QUIÉN VIVE EN ESTOS CAMINOS</span><h2 id="saga-characters-title">Compañeros de aventura</h2></div><div class="character-grid individual-characters">{characters.map(character => <CharacterCard character={character} />)}</div></section>}
-  </main>
+  </div>
 </SiteLayout>
