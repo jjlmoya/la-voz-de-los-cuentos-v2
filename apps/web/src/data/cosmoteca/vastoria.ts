@@ -4,10 +4,10 @@ import weightForcesSketch from '../../theme/imagenes/vastoria/peso-fuerzas-bocet
 import weightMeterSketch from '../../theme/imagenes/vastoria/peso-muelle-medidor.webp';
 import brokenWeightSpringSketch from '../../theme/imagenes/vastoria/peso-muelle-roto.webp';
 import massBalanceSketch from '../../theme/imagenes/vastoria/peso-balanza-masa.webp';
-import diaryLeafPath from '../../theme/imagenes/vastoria/diario-hoja-y-camino.png';
-import diaryRiver from '../../theme/imagenes/vastoria/diario-rio-en-brazos.png';
-import diarySaltArches from '../../theme/imagenes/vastoria/diario-salinas-arcos.png';
-import diaryFlight from '../../theme/imagenes/vastoria/diario-vuelo-unico.png';
+import diaryLeafPath from '../../theme/imagenes/vastoria/diario-hoja-y-camino.webp';
+import diaryRiver from '../../theme/imagenes/vastoria/diario-rio-en-brazos.webp';
+import diarySaltArches from '../../theme/imagenes/vastoria/diario-salinas-arcos.webp';
+import diaryFlight from '../../theme/imagenes/vastoria/diario-vuelo-unico.webp';
 
 export default {
   portrait,

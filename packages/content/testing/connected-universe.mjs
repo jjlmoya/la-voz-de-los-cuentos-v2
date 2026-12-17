@@ -12,7 +12,9 @@ export function connectedUniverse(source) {
     sources: [{ story: story.id, scene: story.scenes[0].id }],
     references: [{ relation: 'saga', id: saga.id }, { relation: 'mundo', id: story.world }, { relation: 'ilustracion', id: artwork }, { relation: 'cuento', id: story.id }],
   });
-  const ids = new Map(original.map(entity => [entity.id, `ensayo:${entity.id.split(':').slice(1).join(':')}`]));
+  // Keep the source namespace in the test ID: different worlds can legitimately
+  // use the same local ID (for example, `mapa:mundo`).
+  const ids = new Map(original.map(entity => [entity.id, `ensayo:${entity.id.replaceAll(':', '-')}`]));
   const twins = JSON.parse(JSON.stringify(original), (_key, value) => typeof value === 'string' ? ids.get(value) ?? value : value);
   for (const entity of twins) if (entity.slug) entity.slug = `ensayo-${entity.slug}`;
   const twinStory = twins.find(entity => entity.id === ids.get(story.id));

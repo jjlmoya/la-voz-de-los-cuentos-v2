@@ -67,7 +67,7 @@ test('the real catalog rejects invalid connection metadata and does not invent d
 
 test('a complete two-world catalog accepts all connection types with real schemas and references', async () => {
   const catalog = connectedUniverse(await readCatalog());
-  const worlds = catalog.entities.filter(entity => entity.kind === 'mundo');
+  const worlds = catalog.entities.filter(entity => entity.kind === 'mundo' && entity.title.startsWith('Mundo de ensayo'));
   assert.equal(worlds.length, 2);
   for (const world of worlds) {
     const connections = connectionsForWorld(catalog, world.id);
