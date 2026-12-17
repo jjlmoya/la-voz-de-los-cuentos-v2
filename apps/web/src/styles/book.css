@@ -522,6 +522,7 @@ body.focus-mode .book-toolbar { visibility: hidden; }
   .mobile-page-controls button { display: grid; flex-shrink: 0; width: 44px; min-height: 44px; place-items: center; padding: 0; color: var(--header-ink); background: var(--control-bg); border: 1px solid var(--header-border); border-radius: 50%; }
   .mobile-page-controls button:not(:disabled):hover { background: var(--accent-soft); }
   .mobile-page-controls button:disabled { opacity: .35; cursor: default; }
+  body:has(.book-toolbar:not(.outside-reading)) .backpack-toggle { bottom: calc(82px + env(safe-area-inset-bottom)); }
   .reading-progress { color: var(--header-ink); font-size: .75rem; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .book-toolbar .tools-right { flex-shrink: 0; gap: 0; padding-left: 6px; border-left: 1px solid var(--header-border); }
   .book-toolbar .quiet-button { min-width: 44px; min-height: 44px; padding: 6px; color: var(--header-ink); }
