@@ -534,6 +534,13 @@ body.focus-mode .book-toolbar { visibility: hidden; }
   .story-opening h1 { font-size: clamp(2rem, 10vw, 2.8rem); }
   .reading-area { padding-inline: 10px; }
 }
+@media (max-width: 300px) {
+  .book-toolbar { gap: 4px; padding-inline: 6px; }
+  .mobile-page-controls { gap: 2px; }
+  .mobile-page-controls button { width: 40px; min-height: 40px; }
+  .book-toolbar .tools-right { padding-left: 4px; }
+  .book-toolbar .quiet-button { min-width: 40px; min-height: 40px; padding: 4px; }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition-duration: .01ms !important; }
 }
