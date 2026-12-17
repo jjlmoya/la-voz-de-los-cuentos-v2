@@ -112,6 +112,7 @@ body:has(.story-game-portal--standalone [data-game-content]:not([hidden])) .back
   .profile-stories { grid-template-columns:1fr; }
 }
 @media (max-width:600px) {
+  body:not(:has(.book-toolbar)) .backpack-toggle { display:none; }
   .site-header { gap:10px; }
   .site-header .color-picker { margin-left:auto; }
   .profile-link { width:38px;min-height:38px;justify-content:center;padding:0;border:0; }

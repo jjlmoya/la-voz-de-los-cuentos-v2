@@ -24,6 +24,8 @@ html.mobile-navigation-open { overflow:hidden; }
   .mobile-menu-heading > button { display:grid;place-items:center;flex-shrink:0;width:44px;height:44px;border:1px solid var(--line);border-radius:50%; }
   .mobile-menu-links { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px; }
   .mobile-menu-links a { display:flex;align-items:center;min-height:48px;padding:12px 14px;border:1px solid var(--line);border-radius:9px;font:1rem var(--font-display); }
+  .mobile-menu-inventory { justify-content:space-between;gap:12px; }
+  .mobile-inventory-count { display:grid;place-items:center;min-width:25px;height:25px;padding:0 6px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font:700 .75rem var(--font-ui);font-variant-numeric:tabular-nums; }
   .mobile-menu-links a:last-child:nth-child(odd) { grid-column:1 / -1;justify-self:center;width:calc(50% - 4px); }
   .mobile-menu-links a:hover,.mobile-menu-links a[aria-current] { color:var(--accent);border-color:var(--accent);background:var(--accent-soft); }
   .mobile-menu-themes { margin-top:20px;padding-top:18px;border-top:1px solid var(--line); }
