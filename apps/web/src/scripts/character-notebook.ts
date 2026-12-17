@@ -18,7 +18,9 @@ document.querySelectorAll<HTMLElement>('[data-character-quest]').forEach(quest =
     card.setAttribute('aria-pressed',String(flipped));
     card.querySelector('[data-card-front]')!.setAttribute('aria-hidden',String(flipped));
     card.querySelector('[data-card-back]')!.setAttribute('aria-hidden',String(!flipped));
-    card.setAttribute('aria-label',flipped ? `${card.querySelector('[data-card-answer]')!.textContent}. Toca para volver` : `${card.dataset.cardTitle}${found.has(card.dataset.discoveryId!) ? '. Descubierto' : '. Dar la vuelta'}`);
+    const title = card.dataset.cardTitle ?? '';
+    const separator = /[.!?…]$/u.test(title) ? ' ' : '. ';
+    card.setAttribute('aria-label',flipped ? `${card.querySelector('[data-card-answer]')!.textContent}. Toca para volver` : `${title}${separator}${found.has(card.dataset.discoveryId!) ? 'Descubierto' : 'Dar la vuelta'}`);
   }
   function render() {
     cards.forEach(card=>{
