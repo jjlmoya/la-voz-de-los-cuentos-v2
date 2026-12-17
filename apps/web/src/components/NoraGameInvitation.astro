@@ -3,7 +3,7 @@ import { catalogAsset } from '../lib/catalog';
 import Icon from './Icon.astro';
 import '../styles/nora-game-invitation.css';
 
-const { game } = Astro.props;
+const { game, compact = false } = Astro.props;
 const violin = catalogAsset(game.cardArt.instrument);
 const bow = catalogAsset(game.cardArt.bow);
 const noraPlaying = catalogAsset(game.cardArt.character);
@@ -12,7 +12,7 @@ const ids = (part: string) => `nora-story-game-${part}`;
 const paint = (part: string) => `url(#${ids(part)})`;
 ---
 
-<div class="nora-game-invitation" data-game-invitation>
+<div class:list={["nora-game-invitation", { "nora-game-invitation--compact": compact }]} data-game-invitation>
   <div class="nora-game-art" aria-hidden="true">
     <svg viewBox="120 0 890 1070" role="presentation" focusable="false">
       <defs>
@@ -59,9 +59,9 @@ const paint = (part: string) => `url(#${ids(part)})`;
     <span class="nora-game-art__spark nora-game-art__spark--two"></span>
   </div>
   <div class="nora-game-copy">
-    <span class="nora-game-copy__label"><Icon name="music" size={17} /> Un juego del cuento</span>
+    {!compact && <span class="nora-game-copy__label"><Icon name="music" size={17} /> Un juego del cuento</span>}
     <h2>{game.title}</h2>
-    <p>{game.description}</p>
+    {!compact && <p>{game.description}</p>}
     <div class="nora-game-locked" data-game-locked>
       <span class="nora-game-locked__seal" aria-hidden="true">
         <svg viewBox="0 0 80 80" focusable="false">
@@ -73,12 +73,11 @@ const paint = (part: string) => `url(#${ids(part)})`;
         </svg>
       </span>
       <div class="nora-game-locked__message">
-        <strong>¡Hay un juego escondido!</strong>
-        <p role="status">¿No has encontrado el arco? Encuéntralo para desbloquear este juego.</p>
+        {compact ? <strong>Encuentra el arco en el cuento</strong> : <><strong>¡Hay un juego escondido!</strong><p role="status">¿No has encontrado el arco? Encuéntralo para desbloquear este juego.</p></>}
       </div>
     </div>
     <div data-game-unlocked hidden>
-      <div class="nora-game-copy__hint"><span class="nora-game-copy__gesture" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20V4m-6 6 6-6 6 6" /></svg></span><span class="nora-game-copy__gesture" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v16m6-6-6 6-6-6" /></svg></span><span>Sigue el arco con el dedo</span></div>
+      {!compact && <div class="nora-game-copy__hint"><span class="nora-game-copy__gesture" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20V4m-6 6 6-6 6 6" /></svg></span><span class="nora-game-copy__gesture" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v16m6-6-6 6-6-6" /></svg></span><span>Sigue el arco con el dedo</span></div>}
       <button class="nora-game-copy__launch" type="button" data-game-launch>
         <Icon name="play" size={22} />
         <span>Ensayar con Nora</span>
