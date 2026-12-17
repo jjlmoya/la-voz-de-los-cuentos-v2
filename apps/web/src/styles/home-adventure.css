@@ -42,7 +42,7 @@ body:has(.portal-hero) .footer-nav,body:has(.portal-hero) .footer-bottom { paddi
 .home-world-note::after { position: absolute; inset: 20% 0 0; background: linear-gradient(0deg,#102d37f2 4%,#102d3755 62%,transparent); content: ''; }
 .home-world-note > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .home-world-note-copy { position: relative; z-index: 1; }
-.home-world-note .home-section-label { color: #f5d28e; }
+.home-world-note .home-section-label { display: inline-block; max-width: 100%; padding: 5px 8px; color: #f5d28e; background: #163d48dd; border: 1px solid #fff4dc66; border-radius: 999px; }
 .home-world-note h3 { margin: 7px 0; color: #fff3dc; font: clamp(1.8rem,2.6vw,2.45rem)/1.08 var(--font-display); }
 .home-world-note-copy > p:not(.home-section-label) { margin: 0 0 7px; color: #f6e8ca; font: .9rem/1.5 var(--font-story); }
 .home-world-note .home-text-link { color: #f5d28e; }
