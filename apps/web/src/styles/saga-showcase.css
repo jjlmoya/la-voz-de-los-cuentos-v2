@@ -15,6 +15,7 @@
 .saga-showcase-glimmer {position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 73% 25%,#fff3b7 0 2px,transparent 3px),radial-gradient(circle at 83% 42%,#fff8d5 0 1px,transparent 2px),radial-gradient(circle at 64% 57%,#fff3b7 0 2px,transparent 3px);animation:saga-glimmer 4s ease-in-out infinite alternate;}
 .saga-showcase-title {width:min(650px,70%);padding:clamp(34px,7vw,100px);color:#fff4d5;}
 .saga-showcase-title>span,.saga-section-heading>span {font:700 .72rem var(--font-ui);letter-spacing:.2em;color:#f6d284;}
+.saga-showcase-title>span {text-shadow:0 1px 8px #102a3fcc;}
 .saga-showcase-title h1 {margin:.3em 0;font:clamp(3.2rem,8vw,7.8rem)/.92 var(--font-display);text-shadow:0 4px 20px #192a28a0;}
 .saga-showcase-title p {max-width:39ch;font:clamp(1rem,1.5vw,1.25rem)/1.55 var(--font-story);color:#fff3d4;}
 .saga-enter {position:absolute;right:6%;bottom:12%;display:grid;place-items:center;width:clamp(128px,16vw,194px);aspect-ratio:1;border:2px solid #fff0c8b3;border-radius:48% 52% 43% 57% / 57% 42% 58% 43%;background:var(--saga-paper);color:var(--saga-ink);text-align:center;font:clamp(1.3rem,2vw,1.9rem)/1.2 var(--font-display);box-shadow:0 0 0 8px #fff0c822,0 12px 24px #172a2c40;transform:rotate(5deg);transition:transform .3s,box-shadow .3s;}
