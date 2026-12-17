@@ -55,13 +55,16 @@ const dayBackdrop = await getImage({ src: dayLibrary, width: 1920, format: 'webp
             </a>;
           })}</div>
           <h3 class="profile-reading-heading" data-profile-reading-heading hidden>Vuelve a tus cuentos</h3>
-          <label class="reading-filter">Mostrar
-            <select data-reading-filter>
-              <option value="all">Todos mis cuentos</option>
-              <option value="started">En progreso</option>
-              <option value="finished">Leídos</option>
-              <option value="saved">Favoritos</option>
-            </select>
+          <label class="reading-filter"><span>Mostrar</span>
+            <span class="reading-filter-control">
+              <select data-reading-filter>
+                <option value="all">Todos mis cuentos</option>
+                <option value="started">En progreso</option>
+                <option value="finished">Leídos</option>
+                <option value="saved">Favoritos</option>
+              </select>
+              <span class="reading-filter-chevron" aria-hidden="true"></span>
+            </span>
           </label>
           <p data-filter-empty hidden role="status">Todavía no hay cuentos en esta sección.</p>
           <div class="profile-stories">{catalog.stories.map(story => <div data-profile-story hidden><StoryCard story={story}/></div>)}</div>

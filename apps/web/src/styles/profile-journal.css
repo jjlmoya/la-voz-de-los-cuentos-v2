@@ -97,7 +97,7 @@
 .profile-sanctuary .profile-stories .story-card .card-copy h3 { margin-bottom:0;font-size:1.16rem; }
 .journal-page-signature { position:absolute;right:36px;bottom:25px;left:36px;display:flex;justify-content:space-between;align-items:center;gap:15px;padding-top:14px;border-top:1px solid var(--journal-rule);color:var(--journal-soft);font:italic .65rem var(--font-story); }
 .journal-page-signature > span:last-child { font:1rem var(--font-display); }
-.profile-sanctuary .profile-local-note { margin:32px 0 0;color:var(--journal-local-ink);font:italic .72rem/1.5 var(--font-story);text-shadow:0 1px 5px #0008; }
+.profile-sanctuary .profile-local-note { margin:32px 0 0;color:var(--journal-ink);font:600 .8rem/1.55 var(--font-story);text-align:center; }
 .profile-sanctuary .inventory-empty { margin:20px 0;padding:35px 20px 45px;border:1px dashed var(--journal-rule);border-radius:7px;background:radial-gradient(ellipse at 50% 35%,var(--journal-soft-glow),transparent 65%); }
 .profile-sanctuary .inventory-empty-mark { width:125px;height:125px;background:radial-gradient(circle,var(--journal-soft-glow),transparent 70%); }
 .profile-sanctuary .inventory-empty-mark svg { width:88px;height:88px;filter:drop-shadow(0 8px 7px #76502322);transform:rotate(-8deg); }
@@ -159,7 +159,7 @@
   .journal-specimen { width:49px;height:54px; }
   .profile-sanctuary .profile-stories { grid-template-columns:1fr; }
   .journal-page-signature { left:20px;right:20px;font-size:.58rem; }
-  .profile-sanctuary .profile-local-note { margin-top:26px;padding-inline:20px;font-size:.64rem; }
+  .profile-sanctuary .profile-local-note { margin-top:26px;padding-inline:20px;font-size:.74rem; }
   .profile-sanctuary .inventory-empty h3 { font-size:1.4rem; }
 }
 @media (prefers-reduced-motion:reduce) { .journal-motes > i,.profile-sanctuary .profile-panels > section:not([hidden]) { animation:none; }.profile-sanctuary .profile-collection,.journal-collection-art > img,.profile-sanctuary .profile-tabs button { transition:none; } }
@@ -322,8 +322,11 @@
 .mission-empty a { color:var(--journal-teal);font:700 .8rem var(--font-ui); }
 
 
-.reading-filter { display:flex; flex-wrap:wrap; align-items:center; gap:.75rem; margin-block:1rem; }
-.reading-filter select { padding:.5rem 1rem; border:1px solid var(--journal-rule); color:var(--journal-ink); background:var(--journal-card); border-radius:1.5rem; min-height:44px; font:700 .88rem var(--font-ui); }
+.reading-filter { display:flex; flex-wrap:wrap; align-items:center; gap:.65rem; margin-block:1rem; color:var(--journal-soft); font:700 .69rem var(--font-ui); letter-spacing:.08em; text-transform:uppercase; }
+.reading-filter-control { position:relative;display:inline-flex;align-items:center;min-width:0;width:min(230px,100%);border:1px solid var(--journal-card-edge);border-radius:8px;background:linear-gradient(180deg,var(--journal-card),var(--journal-paper));box-shadow:0 2px 0 var(--journal-card-under),inset 0 1px #fff8;transition:border-color .18s,box-shadow .18s; }
+.reading-filter-control:focus-within { border-color:var(--journal-teal);box-shadow:0 0 0 3px color-mix(in srgb,var(--journal-teal) 18%,transparent),0 2px 0 var(--journal-card-under),inset 0 1px #fff8; }
+.reading-filter-control select { appearance:none;width:100%;min-width:0;min-height:44px;padding:.65rem 2.7rem .65rem .9rem;border:0;border-radius:inherit;outline:0;color:var(--journal-ink);background:transparent;font:700 .86rem var(--font-ui);letter-spacing:normal;text-transform:none;cursor:pointer; }
+.reading-filter-chevron { position:absolute;right:15px;width:8px;height:8px;border-right:1.5px solid var(--journal-teal);border-bottom:1.5px solid var(--journal-teal);transform:translateY(-2px) rotate(45deg);pointer-events:none; }
 .profile-sanctuary .profile-emblem { --portrait:62px; }
 .profile-intro > div { min-width:0; position:relative; isolation:isolate; }
 .profile-intro > div::before { content:''; position:absolute; inset:-25% -12%; z-index:-1; background:var(--journal-hero-button); filter:blur(22px); border-radius:50%; pointer-events:none; }
