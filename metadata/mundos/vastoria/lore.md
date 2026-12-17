@@ -31,7 +31,7 @@ version: 1
 - Una atmósfera algo más densa que la terrestre, con presión superficial y composición aún por definir, podría ayudar al vuelo; debe evaluarse junto con respiración, clima y resistencia del aire.
 - Vastoria tendría grandes mesetas, cuencas interiores y cordilleras largas que ordenan las lluvias. El mapa y los nombres regionales son exploratorios.
 - Algunas ruinas podrían sobrevivir por estar hechas de piedra volcánica soldada o cerámica mineral, con muros bajos, arcos cortos y protección frente a agua y raíces. La causa real y el origen de las estructuras no están fijados.
-- Luna podría llevar una cinta de medir plegable y un gran aro graduado de campo como motivo recurrente. Es un gimmick visual ligado a comparar escalas, no un rasgo biográfico aprobado.
+- En el boceto de Luna v1 se explora una cinta de medir plegable en tonos mineral-teal y ocre, que compara su escala con las estructuras enormes. El motivo es provisional, no un rasgo biográfico aprobado.
 
 ### Preguntas abiertas
 
@@ -172,4 +172,4 @@ Carlota Cucaracha es el anclaje narrativo conocido. No hay localidades, mapas ni
 - Esta biblia es un borrador de trabajo y no autoriza publicación web ni canonización de propuestas.
 - Los bocetos derivados deben mostrar las regiones y rasgos como exploratorios.
 - La referencia aprobada de Carlota está en `docs/referencias/carlota-cucaracha/carlota-referencia.webp`.
-- La referencia existente de Luna para Pendaria está en `apps/web/src/theme/imagenes/cosmoteca-luna-pendaria.webp`. Su rostro, cabello, pecas y ropa naranja son continuidad; cualquier gimmick específico de Vastoria requiere revisión.
+- La referencia base de Luna es `apps/web/src/theme/imagenes/cosmoteca-luna-v2.webp`; muestra el cabello enteramente azul, ojos violetas, pecas, chaqueta naranja y mochila. La imagen `cosmoteca-luna-pendaria.webp` es una variante de ese mundo y no se usó para este boceto. El gimmick de la cinta de medir para Vastoria sigue pendiente de revisión.
