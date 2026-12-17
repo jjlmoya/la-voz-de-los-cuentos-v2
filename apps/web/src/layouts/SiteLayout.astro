@@ -56,7 +56,7 @@ const links = [{ href: '/', label: 'Inicio' }, { href: '/cuentos/', label: 'Cuen
           <button data-theme-choice="dark" aria-label="Oscuro: noche" aria-pressed="false" title="Noche"><span class="color-sample color-sample-night"><Icon name="moon" size={25}/></span><span>Noche</span></button>
         </div>
       </details>
-      <a class="profile-link" href="/perfil/" aria-current={path.startsWith('/perfil/') ? 'page' : undefined}><span class="profile-link-avatar" aria-hidden="true"><Cork/></span><span data-reader-name>Mi perfil</span></a>
+      <a class="profile-link" href="/perfil/" aria-label="Mi perfil" data-reader-profile-trigger aria-current={path.startsWith('/perfil/') ? 'page' : undefined}><span class="profile-link-avatar" aria-hidden="true"><Cork/></span><span data-reader-name>Mi perfil</span></a>
       {story && <button class="save-button" data-save aria-pressed="false"><Icon name="bookmark" size={18} /><span data-save-label>Guardar</span></button>}
       <MobileNavigation links={links} path={path} story={story}/>
     </header>}

@@ -9,6 +9,7 @@ export function readerName() {
 function refreshIdentity() {
   const name = readerName();
   document.querySelectorAll('[data-reader-name]').forEach(label => { label.textContent = name || 'Mi perfil'; });
+  document.querySelectorAll('[data-reader-profile-trigger]').forEach(link => { link.setAttribute('aria-label', name ? `Perfil de ${name}` : 'Mi perfil'); });
   document.querySelectorAll('[data-reader-profile-link]').forEach(label => { label.textContent = name ? `Ver el perfil de ${name}` : 'Ver mi perfil'; });
   const editLabel = document.querySelector('[data-profile-edit-label]');
   if (editLabel) editLabel.textContent = name ? 'Cambiar mi nombre' : 'Elegir mi nombre';
