@@ -18,7 +18,7 @@ const { title, description, story, backHref = '/', immersive = false } = Astro.p
 const backdrop = await getImage({ src: readingRoom, width: 1920, format: 'webp', quality: 85 });
 const brandFavicon = await getImage({ src: brandEmblem, width: 128, format: 'png' });
 const path = Astro.url.pathname;
-const links = [{ href: '/', label: 'Inicio' }, { href: '/cuentos/', label: 'Cuentos' }, { href: '/sagas/', label: 'Sagas' }, { href: '/mundos/', label: 'Mundos' }, { href: '/bestiario/', label: 'Bestiario' }, { href: '/cosmoteca/', label: 'Cosmoteca' }, { href: '/personajes/', label: 'Personajes' }, { href: '/juegos/', label: 'Juegos' }, { href: '/canciones/', label: 'Canciones' }];
+const links = [{ href: '/', label: 'Inicio' }, { href: '/cuentos/', label: 'Cuentos' }, { href: '/sagas/', label: 'Sagas' }, { href: '/mundos/', label: 'Mundos' }, { href: '/bestiario/', label: 'Bestiario' }, { href: '/cosmoteca/', label: 'Cosmoteca' }, { href: '/personajes/', label: 'Personajes' }, { href: '/canciones/', label: 'Canciones' }];
 ---
 <!doctype html>
 <html lang="es" data-theme="light">
@@ -69,7 +69,7 @@ const links = [{ href: '/', label: 'Inicio' }, { href: '/cuentos/', label: 'Cuen
       <div class="footer-afterglow">
         <div class="footer-navigation">
           <a href="/" class="footer-brand" aria-label="La Voz de los Cuentos, inicio"><span class="footer-emblem"><Image src={brandEmblem} alt="" width={180} height={180} /></span><span class="footer-wordmark"><span>La Voz de</span><strong>los Cuentos</strong></span></a>
-          <nav class="footer-nav" aria-label="Explora La Voz de los Cuentos"><a href="/cuentos/">Cuentos</a><a href="/sagas/">Sagas</a><a href="/mundos/">Mundos</a><a href="/cosmoteca/">Cosmoteca</a><a href="/personajes/">Personajes</a><a href="/juegos/">Juegos</a><a href="/canciones/">Canciones</a><a href="/bestiario/">Bestiario</a></nav>
+          <nav class="footer-nav" aria-label="Explora La Voz de los Cuentos"><a href="/cuentos/">Cuentos</a><a href="/sagas/">Sagas</a><a href="/mundos/">Mundos</a><a href="/cosmoteca/">Cosmoteca</a><a href="/personajes/">Personajes</a><a href="/canciones/">Canciones</a><a href="/bestiario/">Bestiario</a></nav>
         </div>
         <div class="footer-bottom"><span>© {new Date().getFullYear()} La Voz de los Cuentos. Todos los derechos reservados.</span><a href="#contenido"><span>Volver al principio</span><svg viewBox="0 0 16 12" aria-hidden="true"><path d="m2 10 6-7 6 7" /></svg></a></div>
       </div>
