@@ -4,14 +4,14 @@ Estado: exploración visual. El mapa, sus nombres y la variante de Luna esperan 
 
 ## Mapa del mundo
 
-![Boceto plano, de ancho completo, de Vastoria con océano en los bordes, mares polares, varias regiones, una cordillera y ruinas monumentales.](../../../apps/web/src/theme/imagenes/vastoria/mapa-boceto-v1.webp)
+![Boceto plano, de ancho completo, de Vastoria con océano en los bordes, mares polares, varias regiones, una cordillera y ruinas monumentales.](../../../metadata/mundos/vastoria/mapa.webp)
 
 - **Proyección propuesta:** mapa plano de la esfera completa. El océano llena ambos bordes laterales para que la longitud envuelva sin cortar tierras. Los bordes superior e inferior son bandas polares deliberadas.
 - **Escala:** vista planetaria completa; las distancias numéricas no están fijadas. La diferencia de escala se muestra con refugios pequeños junto a arcos colosales.
 - **Regiones exploratorias:** Bosques húmedos, Cordillera central, Meseta ventosa, Cuenca de los ríos, Salinas de los arcos, Mar polar norte y Mar polar sur.
 - **Lectura ambiental propuesta:** polos fríos; tierras húmedas con ríos y bosques; meseta seca; salinas y ruinas de origen desconocido.
 - **Por revisar:** distribución de continentes, ubicación de las regiones, costa y cuencas, nombres, paleta y nivel de detalle. Ningún nombre o lugar es canon.
-- **Archivo fuente para el sitio:** `apps/web/src/theme/imagenes/vastoria/mapa-boceto-v1.webp`.
+- **Archivo fuente para el sitio:** `metadata/mundos/vastoria/mapa.webp`.
 
 La pintura no lleva texto generado. Los rótulos legibles se incorporan como texto web controlado, para que se puedan corregir sin alterar la ilustración.
 
@@ -25,4 +25,4 @@ La pintura no lleva texto generado. Los rótulos legibles se incorporan como tex
 - **Por revisar:** si la cinta expresa suficientemente la identidad de Vastoria, su aspecto y colores, y qué parte del diseño de ropa debe conservarse exactamente.
 - **Archivo fuente para el sitio:** `apps/web/src/theme/imagenes/vastoria/luna-boceto-v1.webp`.
 
-La integración en Cosmoteca queda pendiente. Los bocetos se revisan desde este documento.
+Vastoria se puede visitar en Mundos y Cosmoteca. El mapa y la variante de Luna siguen siendo propuestas editoriales.

@@ -45,8 +45,7 @@ const positions = [
             <>
               <span class="planet-name" hidden>{plate.world.title}</span>
               <button type="button" class="planet planet-world" aria-label={plate.world.title} aria-pressed="false" aria-controls="research" data-world-title={plate.world.title} data-world-slug={plate.world.slug}>
-                <Image src={plate.art.image} alt="" width={800} format="webp" />
-                <canvas width="300" height="300" aria-hidden="true"></canvas>
+                {cosmotecaWorlds[plate.world.slug]?.flatAtlas ? <span class="atlas-choice">{plate.world.title}</span> : <><Image src={plate.art.image} alt="" width={800} format="webp" /><canvas width="300" height="300" aria-hidden="true"></canvas></>}
               </button>
             </>
           ) : <div class="planet planet-shadow" aria-hidden="true"></div>}
@@ -56,21 +55,22 @@ const positions = [
   </section>
   <section class="research" id="research" aria-label="Investigación de los mundos">
     <div class="research-empty" data-research-empty>Elige un planeta para explorar</div>
-    {available.map(({ world, research }) => (
+    {available.map(({ world, art, research }) => (
       <div class="research-world" data-research-world={world.slug} hidden>
         <header class="research-header">
             <div class="research-identity"><Image src={research?.portrait ?? luna} alt="Luna" width={480} /><div><h2>{world.title}</h2><p>Con Luna</p></div></div>
           <nav class="research-nav" aria-label={`Explorar ${world.title}`}>
             {[['explore','Investigar',investigar],['about','Así es',asiEs],['laws','Leyes físicas',leyes],['notes','Notas de Luna',notas]].map(([id,label,image], index) => (
-              <button type="button" data-research-tab={id} aria-pressed={index === 0 ? 'true' : 'false'} disabled={index !== 0 && id !== 'notes'}>
+              <button type="button" data-research-tab={id} aria-pressed={index === 0 ? 'true' : 'false'} disabled={index !== 0 && id !== 'notes' && !research?.flatAtlas}>
                 <Image src={image} alt="" width={170} /><span>{label}</span>
               </button>
             ))}
           </nav>
         </header>
         <div class="research-stage" data-research-stage>
-          <div class="research-copy" data-research-panel="about" hidden><p>{world.cosmotecaDescription ?? world.readerDescription}</p></div>
-          <div class="research-copy" data-research-panel="laws" hidden><p>Las leyes de este mundo esperan ser descubiertas.</p></div>
+          <div class="research-copy" data-research-panel="about" hidden><p>{world.cosmotecaDescription ?? world.readerDescription}</p>{research?.flatAtlas && <><Image class="flat-atlas" src={art.image} alt={art.entity.alt} /><a href={`/mundos/${world.slug}/`}>Explorar el mapa</a></>}</div>
+          <div class="research-copy" data-research-panel="laws" hidden><p>{research?.flatAtlas ? world.rules.join(" ") : "Las leyes de este mundo esperan ser descubiertas."}</p></div>
+          {research?.investigationPrompt && <div class="research-copy" data-research-panel="explore"><p>{research.investigationPrompt}</p></div>}
           {research?.investigation === 'color' && <section class="investigation-library" data-research-panel="explore" aria-label={`Investigaciones de ${world.title}`}>
             <ColorInvestigation />
             <section class="color-investigation" data-color-investigation aria-label="Entre colores: el experimento del color" hidden>
@@ -270,6 +270,9 @@ const positions = [
   });
 </script>
 <style>
+  .atlas-choice { display: grid; place-items: center; min-height: 44px; color: #fff4dc; }
+  .flat-atlas { display: block; width: 100%; height: auto; }
+  .research-copy:has(.flat-atlas) { padding-inline: 0; }
   .cosmoteca-solar {
     position: relative;
     isolation: isolate;

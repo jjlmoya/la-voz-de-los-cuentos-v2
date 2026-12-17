@@ -1,0 +1,25 @@
+{
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "id": "vastoria:mapa:mundo",
+  "kind": "mapa",
+  "title": "Vastoria",
+  "world": "vastoria:mundo:principal",
+  "scope": "vastoria:mundo:principal",
+  "publication": "publicar",
+  "description": "Mapa plano de Vastoria en revisión.",
+  "points": [],
+  "artwork": "vastoria:ilustracion:mapa",
+  "artworkVersion": 1,
+  "references": [
+    {
+      "relation": "mundo",
+      "id": "vastoria:mundo:principal"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "vastoria:ilustracion:mapa"
+    }
+  ]
+}

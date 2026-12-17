@@ -178,7 +178,8 @@ export function createCatalog(input) {
 
       const sharedWorld = entity.kind === 'mundo';
 
-      if (sharedWorld ? parents.length < 1 : parents.length !== 1) {
+      const standalone = parents.length === 0 && (sharedWorld || entity.kind === 'mapa' || (entity.kind === 'ilustracion' && entity.purpose === 'mapa'));
+      if (!standalone && !sharedWorld && parents.length !== 1) {
         throw new Error(`${entity.id}: ${sharedWorld ? 'debe estar vinculado a una saga' : 'debe pertenecer a una saga'}`);
       }
 
@@ -191,7 +192,7 @@ export function createCatalog(input) {
 
       const belongsToNamespace = parents.some(parent => entity.id.startsWith(`${parent.id.split(':')[0]}:`));
 
-      if (!belongsToNamespace) throw new Error(`${entity.id}: saga incorrecta`);
+      if (!standalone && !belongsToNamespace) throw new Error(`${entity.id}: saga incorrecta`);
 
       if (sharedWorld) {
         for (const parent of parents) {

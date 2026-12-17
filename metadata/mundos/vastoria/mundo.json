@@ -1,0 +1,22 @@
+{
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "id": "vastoria:mundo:principal",
+  "kind": "mundo",
+  "title": "Vastoria",
+  "name": "Vastoria",
+  "slug": "vastoria",
+  "description": "Un planeta enorme con más gravedad que la Tierra.",
+  "readerDescription": "Aquí una piedra puede parecer una colina.",
+  "map": "vastoria:mapa:mundo",
+  "rules": [
+    "La gravedad superficial es mayor que la terrestre."
+  ],
+  "references": [
+    {
+      "relation": "mapa",
+      "id": "vastoria:mapa:mundo"
+    }
+  ]
+}

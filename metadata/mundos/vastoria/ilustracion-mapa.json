@@ -1,0 +1,17 @@
+{
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "id": "vastoria:ilustracion:mapa",
+  "kind": "ilustracion",
+  "title": "Mapa de Vastoria",
+  "file": "metadata/mundos/vastoria/mapa.webp",
+  "purpose": "mapa",
+  "alt": "Mapa plano con cordilleras, cuencas, salinas y mares polares.",
+  "references": [
+    {
+      "relation": "mapa",
+      "id": "vastoria:mapa:mundo"
+    }
+  ]
+}
