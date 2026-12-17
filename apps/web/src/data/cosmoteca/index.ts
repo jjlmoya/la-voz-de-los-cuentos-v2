@@ -2,8 +2,8 @@ import type { ImageMetadata } from 'astro';
 
 type Research = {
   orbitScale?: number;
-  about?: string[];
-  laws?: { title: string; text: string }[];
+  about?: { title: string; text: string }[];
+  laws?: { title: string; text: string; cue: string }[];
   portrait: ImageMetadata;
   investigation: string | null;
   notes: { state: string; title: string; text: string }[];

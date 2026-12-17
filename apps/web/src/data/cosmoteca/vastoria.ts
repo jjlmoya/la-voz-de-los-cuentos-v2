@@ -2,16 +2,16 @@ import portrait from '../../theme/imagenes/vastoria/luna-recorte.webp';
 
 export default {
   portrait,
-  orbitScale: 2,
+  orbitScale: 1.12,
   about: [
-    'Imagina un paseo a ras del suelo. Una piedrita parece una colina y una grieta puede ser tan ancha como un barranco. Los habitantes que conocemos de Vastoria son diminutos. Para muchos de ellos, llegar a lo alto de un tallo ya es una excursión.',
-    'En el boceto del planeta, los ríos bajan de una larga cordillera y se abren en varios brazos antes de llegar al mar. Al otro lado de las montañas se extiende una meseta ventosa. Más allá, en una llanura de sal, se alzan unos arcos que parecen enormes vistos desde el suelo.',
-    'Para subir una cuesta con una carga, puedes buscar una pendiente suave y hacer descansos en las repisas. Si vas sin carga y tienes alas, una brisa que suba por la ladera puede ayudarte a ganar altura.',
+    { title: 'Un bosque a ras del suelo', text: 'Agáchate hasta que tus ojos queden a la altura de una semilla. Una grieta se convierte en un barranco y, encima de ti, una hoja hace las veces de tejado. Así de grande se ve Vastoria para muchos de sus habitantes.' },
+    { title: 'El río que se abre en abanico', text: 'En el mapa en revisión, el agua baja de las montañas, pasa entre bosques húmedos y se divide en muchos brazos antes de llegar al mar. Desde arriba parecen los dedos de una mano.' },
+    { title: 'Una sombra del tamaño de una plaza', text: 'En la llanura de sal del boceto quedan unos arcos de piedra. Desde abajo cuesta ver dónde termina cada arco. Cuando el sol cambia de sitio, su sombra atraviesa el suelo blanco.' },
   ],
   laws: [
-    { title: 'La misma piedra pesa más', text: 'Si trajeras una piedra de la Tierra, en Vastoria te costaría más levantarla. El planeta tira de ella con más fuerza.' },
-    { title: 'Los saltos llegan menos alto', text: 'Si saltaras con el mismo impulso que en la Tierra, aquí subirías menos y volverías antes al suelo.' },
-    { title: 'Las alas empujan el aire', text: 'Al batir las alas, muchos animales empujan el aire hacia abajo. Cuanto más pesa un cuerpo, más fuerza necesita para mantenerse arriba.' },
+    { title: 'La misma piedra pesa más', text: 'Lleva la misma piedrita de la Tierra a Vastoria. Seguirá siendo igual de grande, pero tu mano tendrá que hacer más fuerza para levantarla.', cue: 'Imagina el tirón de la piedra sobre tu palma.' },
+    { title: 'Un salto más cerca del suelo', text: 'Da el mismo impulso en los dos mundos. En Vastoria subirás menos y tus pies tocarán antes el suelo.', cue: 'En un dibujo, marca con dos rayas hasta dónde llegarías.' },
+    { title: 'Las alas se apoyan en el aire', text: 'Al batir las alas, muchos animales empujan aire hacia abajo. Cuanto más pesa su cuerpo, más fuerza necesitan para mantenerse arriba.', cue: 'Baja la mano abierta deprisa y siente el aire contra la palma.' },
   ],
   investigation: null,
   notes: [

@@ -35,3 +35,4 @@ El globo gira con el mapa catalogado como textura. En la órbita, Vastoria tiene
 
 El retrato superpuesto conserva el pelo azul del diseño base. La plomada es el rasgo propuesto para esta variante y permite ver hacia dónde tira la gravedad.
 `Así es` describe el paisaje a la altura de sus habitantes. Las leyes se leen en tarjetas y las siete notas distinguen certezas, hipótesis y preguntas. Investigar muestra un estado vacío hasta que haya juegos. La órbita usa las posiciones compartidas de Cosmoteca.
+La escala de la órbita es visual. El globo de Vastoria se ajusta al espacio del sistema y su diámetro científico queda abierto. Así es presenta tres escenas y cada tarjeta de Leyes físicas incluye una acción para imaginar el efecto.
