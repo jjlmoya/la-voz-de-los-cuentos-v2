@@ -4,6 +4,7 @@ import { illustration } from '../lib/catalog';
 const { character } = Astro.props;
 const album = character.lifeAlbum;
 const months = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const yearsLabel = (age: number) => `${age} ${age === 1 ? 'año' : 'años'}`;
 ---
 {album && <section class="life-album" data-life-album data-character={character.id} data-version={character.version} aria-label={`El álbum de ${character.title}`}>
   <div class="life-stages">{album.stages.map((stage, index) => {
@@ -11,9 +12,9 @@ const months = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto
     return <figure class:list={['life-stage',{'life-stage-current':index === album.stages.length - 1}]}>
       <div class:list={['life-stage-picture',{'scratch-portrait':index!==album.stages.length-1}]} data-scratch-stage={index!==album.stages.length-1 ? stage.id : undefined}>
         <Image src={art.image} alt={art.entity.alt} widths={[240,480,720]} sizes="(max-width:600px) 28vw, 240px" format="webp" loading={index === album.stages.length - 1 ? 'eager' : 'lazy'}/>
-        {index!==album.stages.length-1 && <><canvas class="scratch-coating" aria-hidden="true"></canvas><button class="scratch-keyboard" type="button" data-reveal-stage>Descubrir a {character.title} con {stage.age} años</button><span class="sr-only" data-scratch-announcement role="status"></span></>}
+        {index!==album.stages.length-1 && <><canvas class="scratch-coating" aria-hidden="true"></canvas><button class="scratch-keyboard" type="button" data-reveal-stage>Descubrir a {character.title} con {yearsLabel(stage.age)}</button><span class="sr-only" data-scratch-announcement role="status"></span></>}
       </div>
-      <figcaption><span>{stage.age} años</span><p>{stage.label}</p></figcaption>
+      <figcaption><span>{yearsLabel(stage.age)}</span><p>{stage.label}</p></figcaption>
     </figure>;
   })}</div>
   <div class="personal-keepsakes">

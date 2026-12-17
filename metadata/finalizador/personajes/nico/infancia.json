@@ -6,8 +6,8 @@
   "version": 1,
   "language": "es-ES",
   "file": "metadata/finalizador/personajes/nico/imagenes/infancia.webp",
-  "alt": "Nico a los 1 años.",
-  "promptBrief": "Etapa individual de Nico a los 1 años. Conservar su identidad y ajustar edad, proporciones, pelo y accesorios de forma verosímil según la referencia actual. Fondo transparente.",
+  "alt": "Nico a 1 año.",
+  "promptBrief": "Etapa individual de Nico a 1 año. Conservar su identidad y ajustar edad, proporciones, pelo y accesorios de forma verosímil según la referencia actual. Fondo transparente.",
   "references": [
     {
       "relation": "saga",
