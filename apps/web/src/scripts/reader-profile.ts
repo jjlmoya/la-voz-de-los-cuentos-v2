@@ -6,11 +6,28 @@ import { wardrobe } from '../lib/wardrobe';
 
 const tabs = [...document.querySelectorAll<HTMLButtonElement>('[data-profile-tab]')];
 const compactJournal = matchMedia('(max-width: 700px)');
+const notebookPage = document.querySelector<HTMLElement>('.profile-panels');
+let notebookPageHeight = 0;
+function preserveNotebookPageSize() {
+  if (!notebookPage) return;
+  notebookPageHeight = Math.max(notebookPageHeight, Math.ceil(notebookPage.getBoundingClientRect().height));
+  notebookPage.style.setProperty('--profile-page-min-height', `${notebookPageHeight}px`);
+}
 function orientTabs() {
   document.querySelector('[role="tablist"]')?.setAttribute('aria-orientation', compactJournal.matches ? 'horizontal' : 'vertical');
 }
 orientTabs();
 compactJournal.addEventListener('change', orientTabs);
+let notebookResizeTimer = 0;
+window.addEventListener('resize', () => {
+  window.clearTimeout(notebookResizeTimer);
+  notebookResizeTimer = window.setTimeout(() => {
+    notebookPage?.style.removeProperty('--profile-page-min-height');
+    notebookPageHeight = 0;
+    requestAnimationFrame(preserveNotebookPageSize);
+  }, 120);
+});
+document.fonts?.ready.then(preserveNotebookPageSize);
 function showTab(id: string) {
   if (id === 'descubrimientos') id = 'bestiarios';
   const selected = tabs.find(tab => tab.dataset.profileTab === id) ?? tabs[0];
@@ -22,6 +39,7 @@ function showTab(id: string) {
   document.querySelectorAll<HTMLElement>('[data-profile-panel]').forEach(panel => { panel.hidden = panel.dataset.profilePanel !== selected.dataset.profileTab; });
   const pageNumber = document.querySelector('[data-journal-page-number]');
   if (pageNumber) pageNumber.textContent = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'][tabs.indexOf(selected)];
+  preserveNotebookPageSize();
 }
 tabs.forEach((tab, index) => {
   tab.addEventListener('click', () => {
@@ -209,6 +227,7 @@ function refresh() {
   const input = document.querySelector<HTMLInputElement>('#reader-name')!;
   if (document.activeElement !== input) input.value = name;
   renderMissions();
+  preserveNotebookPageSize();
 }
 document.querySelector<HTMLFormElement>('[data-profile-form]')!.addEventListener('submit', event => {
   event.preventDefault();
@@ -228,6 +247,7 @@ document.querySelector<HTMLFormElement>('[data-profile-form]')!.addEventListener
 refresh();
 window.addEventListener('pageshow', refresh);
 window.addEventListener('storage', refresh);
+window.addEventListener('cuentos:inventory-changed', preserveNotebookPageSize);
 window.addEventListener('cuentos:species-discovered', refresh);
 window.addEventListener('cuentos:reading-progress', refresh);
 window.addEventListener('cuentos:missions-changed', refresh);
