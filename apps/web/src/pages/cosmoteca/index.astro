@@ -72,7 +72,28 @@ const positions = [
         </header>
         <div class="research-stage" data-research-stage>
           <div class="research-about" data-research-panel="about" hidden>
-            {research?.about?.map(scene => <article><div><h3>{scene.title}</h3><p>{scene.text}</p></div></article>)}
+            {(research?.aboutTitle || research?.aboutByline || research?.aboutIntro) && (
+              <header class="about-journal-heading">
+                {research.aboutByline && <p class="about-byline">{research.aboutByline}</p>}
+                {research.aboutTitle && <h3>{research.aboutTitle}</h3>}
+                {research.aboutIntro && <p class="about-intro">{research.aboutIntro}</p>}
+              </header>
+            )}
+            {research?.about?.map((scene, index) => (
+              <article class={`journal-entry ${scene.illustration ? 'with-photo' : ''} ${index % 2 ? 'journal-entry-reverse' : ''}`}>
+                <div class="journal-copy">
+                  <p class="journal-page">Entrada {String(index + 1).padStart(2, '0')}</p>
+                  <h4>{scene.title}</h4>
+                  <p>{scene.text}</p>
+                </div>
+                {scene.illustration && (
+                  <figure class="journal-polaroid">
+                    <Image src={scene.illustration} alt={scene.alt ?? ''} width={1536} height={1024} format="webp" />
+                    <figcaption>{scene.photoNote ?? scene.title}</figcaption>
+                  </figure>
+                )}
+              </article>
+            ))}
           </div>
           <div class="research-copy research-laws" data-research-panel="laws" hidden>
             {research?.laws?.map(law => <CosmotecaLawCard law={law} />)}
@@ -394,13 +415,22 @@ const positions = [
   .research-stage [hidden] { display: none !important; }
   .research-copy { display: grid; min-height: 300px; place-items: center; padding: 30px; color: var(--site-ink); text-align: center; }
   .research-laws { grid-template-columns: 1fr; gap:0; align-items:start; padding:clamp(.65rem,2.4vw,1.8rem); }
-  .research-about { display: grid; gap: 1rem; padding: clamp(14px, 3vw, 36px); }
-  .research-about article { padding: clamp(.9rem, 3vw, 2rem); border-radius: 22px 10px 22px 10px; background: var(--surface-alt); border: 1px solid var(--line); }
-  .research-about article:nth-child(1) { border-inline-start: 5px solid #5b9669; }
-  .research-about article:nth-child(2) { border-inline-start: 5px solid #418eaa; }
-  .research-about article:nth-child(3) { border-inline-start: 5px solid #c08952; }
-  .research-about h3 { margin: 0 0 .4rem; font: clamp(1.3rem, 2.2vw, 1.9rem) var(--font-display); color: var(--site-ink); }
-  .research-about p { max-width: 62ch; margin: 0; font: clamp(1.1rem, 1.6vw, 1.35rem)/1.45 var(--font-story); }
+  .research-about { display: grid; gap: 0; padding: clamp(18px, 4vw, 48px); color: var(--site-ink); }
+  .about-journal-heading { max-width: 76ch; margin: 0 auto clamp(1.3rem, 3vw, 2.4rem); padding: 0 0 clamp(1.2rem, 3vw, 2rem); text-align: center; }
+  .about-byline, .journal-page { margin: 0 0 .55rem; color: var(--accent); font: 700 .78rem var(--font-ui); letter-spacing: .08em; text-transform: uppercase; }
+  .about-journal-heading h3 { margin: 0 0 .75rem; color: var(--site-ink); font: clamp(2rem, 4vw, 3.2rem)/1.06 var(--font-display); }
+  .about-intro { max-width: 66ch; margin: 0 auto; font: clamp(1.08rem, 1.7vw, 1.3rem)/1.55 var(--font-story); }
+  .journal-entry { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); align-items: center; gap: clamp(1.2rem, 4vw, 3.5rem); padding: clamp(1.3rem, 3.6vw, 2.6rem) 0; border-top: 1px solid var(--line); }
+  .journal-entry-reverse .journal-copy { order: 2; }
+  .journal-entry-reverse .journal-polaroid { order: 1; }
+  .journal-entry:not(.with-photo) { display: block; }
+  .journal-copy { max-width: 56ch; }
+  .journal-copy h4 { margin: 0 0 .6rem; color: var(--site-ink); font: clamp(1.45rem, 2.6vw, 2.05rem)/1.15 var(--font-display); }
+  .journal-copy > p:last-child { margin: 0; font: clamp(1.08rem, 1.7vw, 1.3rem)/1.58 var(--font-story); }
+  .journal-polaroid { width: min(100%, 570px); justify-self: center; margin: 0; padding: clamp(.65rem, 1.5vw, 1rem); padding-bottom: 1.15rem; background: #fffaf0; box-shadow: 0 12px 24px rgb(0 0 0 / .2); transform: rotate(-1.2deg); }
+  .journal-entry-reverse .journal-polaroid { transform: rotate(1.2deg); }
+  .journal-polaroid img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: #e7e1d5; }
+  .journal-polaroid figcaption { min-height: 2.2em; margin: .7rem .25rem 0; color: #4a4034; text-align: center; font: italic clamp(1rem, 1.8vw, 1.25rem)/1.2 var(--font-story); }
   .research-empty-state p { color: var(--muted); }
   .research-copy p { max-width: 50ch; font: clamp(1.35rem,2vw,2rem)/1.4 var(--font-story); }
   .investigation-library { padding: 0; color: var(--site-ink); }
@@ -410,6 +440,12 @@ const positions = [
   @media(max-width:380px) {
     :global(body:has(.color-investigation:not([hidden]) .hideout-game) .hud-color b) { font-size:0; }
     :global(body:has(.color-investigation:not([hidden]) .hideout-game) .hud-color b::before) { width:7px; height:7px; margin-right:4px; }
+  }
+  @media(max-width:700px) {
+    .research-about { padding: 16px; }
+    .journal-entry { grid-template-columns: 1fr; gap: 1.2rem; }
+    .journal-entry-reverse .journal-copy, .journal-entry-reverse .journal-polaroid { order: initial; }
+    .journal-polaroid { width: min(92%, 520px); }
   }
   .investigation-choice-status, .color-game-status { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font: 700 .88rem var(--font-ui); white-space: nowrap; }
   .investigation-choice-status i, .color-game-status i { color: var(--highlight); font-style: normal; }

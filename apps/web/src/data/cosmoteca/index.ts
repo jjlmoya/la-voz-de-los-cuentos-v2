@@ -43,7 +43,10 @@ type Law = {
 
 type Research = {
   orbitScale?: number;
-  about?: { title: string; text: string }[];
+  aboutTitle?: string;
+  aboutByline?: string;
+  aboutIntro?: string;
+  about?: { title: string; text: string; photoNote?: string; illustration?: ImageMetadata; alt?: string }[];
   laws?: Law[];
   portrait: ImageMetadata;
   investigation: string | null;

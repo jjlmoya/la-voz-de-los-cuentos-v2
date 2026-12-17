@@ -4,14 +4,46 @@ import weightForcesSketch from '../../theme/imagenes/vastoria/peso-fuerzas-bocet
 import weightMeterSketch from '../../theme/imagenes/vastoria/peso-muelle-medidor.webp';
 import brokenWeightSpringSketch from '../../theme/imagenes/vastoria/peso-muelle-roto.webp';
 import massBalanceSketch from '../../theme/imagenes/vastoria/peso-balanza-masa.webp';
+import diaryLeafPath from '../../theme/imagenes/vastoria/diario-hoja-y-camino.png';
+import diaryRiver from '../../theme/imagenes/vastoria/diario-rio-en-brazos.png';
+import diarySaltArches from '../../theme/imagenes/vastoria/diario-salinas-arcos.png';
+import diaryFlight from '../../theme/imagenes/vastoria/diario-vuelo-unico.png';
 
 export default {
   portrait,
   orbitScale: 1.12,
+  aboutTitle: 'Acabo de llegar a Vastoria',
+  aboutByline: 'Diario de exploradora · primeras páginas',
+  aboutIntro: 'Abrí mi cuaderno nada más llegar. Vastoria es inmensa y todavía no conozco sus caminos; voy despacio, con los ojos bien abiertos y las botas atentas. En estas primeras páginas guardé cuatro momentos que no quiero olvidar.',
   about: [
-    { title: 'Un bosque a ras del suelo', text: 'Agáchate hasta que tus ojos queden a la altura de una semilla. Una grieta se convierte en un barranco y, encima de ti, una hoja hace las veces de tejado. Así de grande se ve Vastoria para muchos de sus habitantes.' },
-    { title: 'El río que se abre en abanico', text: 'En el mapa en revisión, el agua baja de las montañas, pasa entre bosques húmedos y se divide en muchos brazos antes de llegar al mar. Desde arriba parecen los dedos de una mano.' },
-    { title: 'Una sombra del tamaño de una plaza', text: 'En la llanura de sal del boceto quedan unos arcos de piedra. Desde abajo cuesta ver dónde termina cada arco. Cuando el sol cambia de sitio, su sombra atraviesa el suelo blanco.' },
+    {
+      title: 'La hoja me hizo techo',
+      text: 'Me agaché para dejar la mochila y una hoja enorme me cubrió del sol. Debajo olía a suelo mojado; una gota temblaba en la punta. ¡Ploc! Cayó justo en mi nariz. Me reí, me sequé con la manga y anoté que aquí hasta una hoja sabe dar sorpresas. Cerca de una raíz vi huellas pequeñísimas. No descubrí quién pasó por ahí; lo apunté para seguir buscando.',
+      photoNote: 'La gota que me encontró primero',
+      illustration: diaryLeafPath,
+      alt: 'Paisaje de Vastoria visto desde el suelo: una hoja enorme cubre un camino agrietado y una semilla descansa en primer plano.',
+    },
+    {
+      title: 'El río se abre los brazos',
+      text: 'Oí el agua antes de verla. Seguí su murmullo hasta una orilla y descubrí que el río se separaba en muchos brazos antes de llegar al mar. Conté tres, luego cinco, y después ya no sabía cuál estaba siguiendo. Me incliné para tocar uno; la mano se me resbaló y la manga quedó empapada. ¡Qué fría estaba el agua!',
+      photoNote: 'Conté las ramas del río y empecé otra vez',
+      illustration: diaryRiver,
+      alt: 'Un río azul se divide en muchos brazos entre raíces, juncos y pequeñas islas antes de llegar al mar.',
+    },
+    {
+      title: 'La sombra cruzó la sal',
+      text: 'La llanura brillaba tanto que tuve que entrecerrar los ojos. Entre la sal se alzaban varios arcos de piedra. Me senté a su sombra y traté de dibujar su borde en mi libreta. Cuando levanté la cabeza, la sombra ya había avanzado. ¡Mi dibujo se quedó atrás!',
+      photoNote: 'La sombra no esperó a que terminara',
+      illustration: diarySaltArches,
+      alt: 'Una llanura de sal reluce bajo la luz cálida; unos arcos de piedra proyectan una sombra larga sobre el suelo.',
+    },
+    {
+      title: 'El viento llevaba alas',
+      text: 'Oí un aleteo y levanté la vista. Una criatura pequeña se impulsó desde un tallo y planeó unos instantes con la brisa. No sé su nombre. Intenté contar sus aleteos, pero uno me sorprendió justo cuando iba por cuatro. Se me escapó un «¡oh!» y acabé riéndome sola. Me quedé quieta un rato más, esperando otro vuelo.',
+      photoNote: 'Perdí la cuenta justo cuando empezó lo mejor',
+      illustration: diaryFlight,
+      alt: 'Una criatura alada pequeña planea sobre hierbas altas mientras una brisa mueve las hojas.',
+    },
   ],
   laws: [
     {
