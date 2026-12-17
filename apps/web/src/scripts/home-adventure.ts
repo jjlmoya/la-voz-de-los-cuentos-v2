@@ -33,10 +33,14 @@ function updateHeroStory() {
     link.querySelector<HTMLElement>('[data-home-read-action]')!.textContent = action;
     link.querySelector<HTMLElement>('[data-home-read-title]')!.textContent = selected.title;
   }
-  if (image && image.getAttribute('src') !== selected.image) {
-    image.removeAttribute('srcset');
-    image.src = selected.image;
-    image.alt = selected.alt;
+  if (image) {
+    const currentStory = hero.dataset.homeCurrentStory ?? hero.dataset.homeInitialStory;
+    if (currentStory !== selected.id) {
+      image.removeAttribute('srcset');
+      image.src = selected.image;
+      image.alt = selected.alt;
+      hero.dataset.homeCurrentStory = selected.id;
+    }
   }
 }
 
