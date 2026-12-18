@@ -149,3 +149,9 @@ La Cosmoteca se considera lista para una revisión cuando el ciclo no deja regre
 - En el navegador interno, tras recargar `/cosmoteca/?mundo=pendaria` a 390 × 844 px, los cuatro botones computan 44 × 44 px y el documento mide 390 px de ancho sin desbordamiento; la barra queda a 12 px del borde derecho. La pestaña abierta antes de la recarga conservaba la hoja de estilos antigua de 42 px.
 - `npm run build` pasó (incluye lint, tests y validación); `git diff --check` pasó. La ruta local responde HTTP 200.
 - La captura `cosmoteca-hud-after.jpg` de la primera entrada QA está vacía y no sirve como evidencia visual. En el navegador interno, la activación del manejador de «Acercar» llevó el zoom a 1,25; «Siguiente planeta» seleccionó Vastoria y escribió `?mundo=vastoria`. Restauré Pendaria y zoom 1 al terminar. La emulación de puntero del navegador interno cayó fuera del botón aunque su centro estaba bien medido, así que la entrada de QA documenta el flujo y deja pendiente la prueba de toque en un teléfono físico; no afirmo que esa captura defectuosa muestre el HUD.
+
+## Verificación posterior en el navegador interno — 2026-12-18
+
+- Al recargar el preview y calibrar la emulación de viewport, los clics del navegador funcionaron. En el panel estrecho, el ancho CSS efectivo era 341 px; los cuatro botones computaron 43,99 × 43,99 px y no hubo desbordamiento horizontal. «Acercar» cambió el zoom a 1,25; «Siguiente planeta» seleccionó Vastoria y actualizó `?mundo=vastoria`. «Centrar» y otro avance devolvieron la vista a Pendaria y zoom 1.
+- En escritorio, viewport CSS 724 px, los botones midieron 45,99 × 45,99 px. «Acercar» y «Siguiente planeta» también funcionaron; el ancho de documento siguió en 724 px. Dejé el preview en `/cosmoteca/?mundo=pendaria`, Pendaria seleccionada y zoom 1.
+- La emulación del navegador no sustituye entrada táctil en un teléfono físico. La primera imagen `cosmoteca-hud-after.jpg` sigue vacía y no se usa como prueba.
