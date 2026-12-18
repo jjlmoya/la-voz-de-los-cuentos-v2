@@ -142,3 +142,10 @@ La Cosmoteca se considera lista para una revisión cuando el ciclo no deja regre
 - No adjunto captura anterior: no existía una imagen fiable del mismo estado con el foco de teclado antes del ajuste. La captura final de la escena está en AI QA Inbox y los pasos piden repetir Tab con zoom 2.
 - `npm run lint`, `npm test` (65 pruebas), validación de contenido y `npm run build` pasaron. El build mantiene el aviso conocido del chunk superior a 500 KB, fuera de la Cosmoteca.
 - Siguiente paso concreto: comprobar selección, foco y paneo por teclado en un móvil físico con teclado externo.
+
+## Iteración: ampliar los controles táctiles del HUD — 2026-12-18
+
+- En la vista móvil de 390 × 844 px, los cuatro botones del HUD medían 42 × 42 px, mientras que los blancos de los planetas ya eran de 44 px. Ajusté solo el tamaño interactivo de los controles a 44 × 44 px; los iconos y el tamaño de escritorio se conservan.
+- Capturas comparables del mismo recorte y viewport: `C:/Users/34677/AppData/Local/Temp/cosmoteca-hud-before.jpg` (42 px) y `C:/Users/34677/AppData/Local/Temp/cosmoteca-hud-after.jpg` (44 px). La barra posterior mide 205 × 58 px y mantiene 12 px de margen derecho; la ruta es `/cosmoteca/?mundo=pendaria`, con Pendaria activa y sin desbordamiento horizontal.
+- `npm run build` pasó (incluye lint, tests y validación); `git diff --check` pasó. La ruta local responde HTTP 200.
+- La herramienta de navegador interno no expone una pestaña controlable en esta sesión; las capturas comparables disponibles son de la comprobación previa del mismo cambio. Siguiente paso: verificar la zona táctil con el navegador interno o un teléfono físico y confirmar que los cuatro controles responden sin tapar la tarjeta orbital.
