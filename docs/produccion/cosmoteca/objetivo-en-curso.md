@@ -249,3 +249,8 @@ La Cosmoteca se considera lista para una revisión cuando el ciclo no deja regre
 - Para un único mundo activo, el patrón de botón con estado presionado coincide con el control implementado. La verificación que falta es oír el nombre, el rol de botón y su estado al recorrer Pendaria y Vastoria con un lector de pantalla.
 - También intenté iniciar una copia aislada del AVD mediano en D, con partición reducida a 1,5 GB y renderizado por software. El emulador llegó a la fase de arranque, pero no registró un dispositivo ADB ni produjo una sesión táctil verificable.
 - Próxima comprobación: verificar el anuncio de los botones con NVDA o un lector de pantalla equivalente y repetir la interacción táctil cuando haya un dispositivo Android disponible.
+
+## Auditoría: disponibilidad de lector de pantalla — 2026-12-18
+
+- La ruta de Windows Narrator existe, pero el lector no estaba ejecutándose. No encontré un ejecutable de NVDA u Orca ni un proceso activo de lector de pantalla. No medí el anuncio hablado, por lo que la entrada de QA permanece pendiente y el árbol del navegador interno sigue siendo una señal indirecta.
+- Próxima comprobación: recorrer los botones de los planetas con Narrator o NVDA activo y confirmar el nombre, el rol y el estado presionado de Pendaria y Vastoria.
