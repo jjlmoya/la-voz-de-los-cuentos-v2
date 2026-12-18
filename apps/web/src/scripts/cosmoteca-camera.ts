@@ -14,6 +14,7 @@ let drag: {
   maxPanX: number;
   minPanY: number;
   maxPanY: number;
+  active: boolean;
 } | undefined;
 
 function safePanBounds(targets: HTMLElement[], viewport: DOMRect) {
@@ -124,7 +125,7 @@ solarStage?.addEventListener('wheel', event => {
 }, { passive: false });
 
 solarStage?.addEventListener('pointerdown', event => {
-  if (!(event instanceof PointerEvent) || zoom <= 1.02 || event.target instanceof Element && event.target.closest('.planet-world')) return;
+  if (!(event instanceof PointerEvent) || !event.isPrimary || event.button !== 0 || zoom <= 1.02 || event.target instanceof Element && event.target.closest('.solar-controls')) return;
   const limits = getDragPanLimits();
   drag = {
     pointerId: event.pointerId,
@@ -136,14 +137,21 @@ solarStage?.addEventListener('pointerdown', event => {
     maxPanX: limits?.maxPanX ?? Infinity,
     minPanY: limits?.minPanY ?? -Infinity,
     maxPanY: limits?.maxPanY ?? Infinity,
+    active: false,
   };
-  solarStage.classList.add('is-panning');
-  solarStage.setPointerCapture(event.pointerId);
 });
-solarStage?.addEventListener('pointermove', event => {
+document.addEventListener('pointermove', event => {
   if (!drag || drag.pointerId !== event.pointerId) return;
-  panX = Math.max(drag.minPanX, Math.min(drag.maxPanX, drag.panX + event.clientX - drag.x));
-  panY = Math.max(drag.minPanY, Math.min(drag.maxPanY, drag.panY + event.clientY - drag.y));
+  const deltaX = event.clientX - drag.x;
+  const deltaY = event.clientY - drag.y;
+  if (!drag.active) {
+    if (Math.hypot(deltaX, deltaY) < 6) return;
+    drag.active = true;
+    solarStage?.classList.add('is-panning');
+    solarStage?.setPointerCapture(event.pointerId);
+  }
+  panX = Math.max(drag.minPanX, Math.min(drag.maxPanX, drag.panX + deltaX));
+  panY = Math.max(drag.minPanY, Math.min(drag.maxPanY, drag.panY + deltaY));
   renderSolarView();
 });
 
@@ -152,8 +160,8 @@ function endSolarPan(event: PointerEvent) {
   drag = undefined;
   solarStage?.classList.remove('is-panning');
 }
-solarStage?.addEventListener('pointerup', endSolarPan);
-solarStage?.addEventListener('pointercancel', endSolarPan);
+document.addEventListener('pointerup', endSolarPan);
+document.addEventListener('pointercancel', endSolarPan);
 
 updateFitScale();
 renderSolarView();
