@@ -63,7 +63,7 @@ type FieldLaw = {
   openQuestion: string;
 };
 
-type Research = {
+export type CosmotecaResearch = {
   orbitScale?: number;
   aboutTitle?: string;
   aboutByline?: string;
@@ -75,7 +75,7 @@ type Research = {
   notes: { state: string; title: string; text: string }[];
 };
 
-const files = import.meta.glob<Research>(['./*.ts', '!./index.ts'], { eager: true, import: 'default' });
-export const cosmotecaWorlds: Record<string, Research> = Object.fromEntries(
+const files = import.meta.glob<CosmotecaResearch>(['./*.ts', '!./index.ts'], { eager: true, import: 'default' });
+export const cosmotecaWorlds: Record<string, CosmotecaResearch> = Object.fromEntries(
   Object.entries(files).map(([path, world]) => [path.slice(2, -3), world]),
 );

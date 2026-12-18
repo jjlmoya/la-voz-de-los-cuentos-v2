@@ -20,6 +20,8 @@ El prompt operativo para iniciar cada ciclo está en [prompt-mejora-iterativa.md
 
 - `apps/web/src/pages/cosmoteca/index.astro` compone la página y conecta los datos.
 - `apps/web/src/components/cosmoteca/SolarSystem.astro` presenta la escena y sus controles.
+- `apps/web/src/components/cosmoteca/ResearchWorld.astro` presenta las secciones de investigación a partir de los datos del mundo.
+- `apps/web/src/lib/cosmoteca-system-view.ts` prepara cuerpos orbitales y parámetros de previsualización para que la página solo componga módulos.
 - Los módulos de `apps/web/src/scripts/cosmoteca-*.ts` separan cámara, selección, globos y pestañas de investigación.
 - `apps/web/src/styles/cosmoteca-solar.css` y `cosmoteca-research.css` contienen estilos por área.
 - Las dimensiones y órbitas viven en `apps/web/src/data/cosmoteca-system.ts`; los contenidos de cada mundo viven en archivos de datos propios. Los componentes no deben contener datos específicos de un planeta.
@@ -184,3 +186,12 @@ La Cosmoteca se considera lista para una revisión cuando el ciclo no deja regre
 - Con `prefers-reduced-motion`, la prueba no registró solicitudes ni dibujos durante un segundo y el CSS orbital quedó en `animation-name: none`; al restaurar la preferencia normal se reanudó el movimiento. «Siguiente planeta» seleccionó Vastoria y actualizó la URL; el siguiente avance restauró Pendaria.
 - Captura final de la escena con Pendaria activa adjunta a la entrada de AI QA Inbox para `/cosmoteca/?mundo=pendaria`. No adjunto un antes: es un ajuste del scheduler y la posición animada no permite una comparación de fotograma fiable.
 - La verificación en un móvil físico sigue pendiente; la captura y los resultados actuales proceden del navegador interno con emulación.
+
+## Iteración: extraer la investigación por mundo y ajustar la etiqueta móvil — 2026-12-18
+
+- `index.astro` reunía 121 líneas de composición con el render del diario, las leyes, las notas y el juego. La página ahora se limita a 27 líneas: `ResearchWorld.astro` renderiza las secciones a partir de datos tipados, y `cosmoteca-system-view.ts` prepara cuerpos orbitales y tamaños de previsualización. El catálogo del mundo sigue siendo el origen de la narración y la ciencia.
+- En la inspección visual móvil de Vastoria, el rótulo negro se partía en dos líneas: el espacio visible después del planeta no alcanzaba para «Vastoria». El diámetro móvil ahora se limita al espacio disponible y el desplazamiento del rótulo se calcula desde ese diámetro, conservando el texto despejado de la esfera.
+- En el navegador interno, las etiquetas de Vastoria quedaron en una línea, fuera del borde de la esfera y sin desbordamiento horizontal en las emulaciones solicitadas de 320, 360 y 390 px. El navegador reportó anchos CSS efectivos de 291, 327 y 355 px, respectivamente. En escritorio, el rótulo y el encuadre aprobado se conservaron; «Siguiente planeta» recorrió Vastoria y Pendaria con las URL correctas.
+- Las pestañas de Pendaria mantuvieron el diario con ocho polaroids, las dos leyes y las notas. La selección inicial siguió en Pendaria. La prueba de puntero/zoom se ejecutó en escritorio; los controles de 44 px y ausencia de desbordamiento se midieron en la emulación responsive. No hubo teléfono conectado para entrada táctil física.
+- `npm run build` pasó: lint, 65 tests, validación de contenido (135 entidades y 654 referencias cruzadas) y build Astro. Persiste el aviso conocido del chunk `game.*`, que no se solicita al abrir la Cosmoteca.
+- Siguiente paso: probar toque y arrastre en un teléfono físico cuando haya uno conectado, especialmente con Vastoria seleccionada y su etiqueta móvil visible.

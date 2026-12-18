@@ -1,123 +1,26 @@
 ---
-import { Image } from 'astro:assets';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import SolarSystem from '../../components/cosmoteca/SolarSystem.astro';
+import ResearchWorld from '../../components/cosmoteca/ResearchWorld.astro';
 import '../../styles/cosmoteca-solar.css';
 import '../../styles/cosmoteca-research.css';
 import { catalog, illustration } from '../../lib/catalog';
 import { worlds } from '../../lib/discovery';
-import luna from '../../theme/imagenes/cosmoteca-luna-v2.webp';
 import { cosmotecaWorlds } from '../../data/cosmoteca';
-import asiEs from '../../theme/imagenes/cosmoteca-asi-es-v2.webp';
-import leyes from '../../theme/imagenes/cosmoteca-leyes-v2.webp';
-import investigar from '../../theme/imagenes/cosmoteca-investigar-v2.webp';
-import ColorInvestigation from '../../components/ColorInvestigation.astro';
-import CosmotecaLawCard from '../../components/CosmotecaLawCard.astro';
-import CosmotecaFieldLaw from '../../components/CosmotecaFieldLaw.astro';
-import notas from '../../theme/imagenes/cosmoteca-notas-v2.webp';
 import { solarSystem } from '../../data/cosmoteca-system';
-
-
+import { createCosmotecaSystemView } from '../../lib/cosmoteca-system-view';
 
 const available = worlds.flatMap(world => {
   const map = catalog.get(world.map);
   return map.artwork ? [{ world, art: illustration(map.artwork), research: cosmotecaWorlds[world.slug] }] : [];
 });
-
-const worldsBySlug = new Map(available.map(entry => [entry.world.slug, entry]));
-const planetBodies = solarSystem.planets.map(planet => ({
-  planet,
-  world: planet.worldSlug ? worldsBySlug.get(planet.worldSlug) : undefined,
-}));
-const previewWorlds = available.flatMap(entry => {
-  const planet = solarSystem.planets.find(body => body.worldSlug === entry.world.slug);
-  if (!planet) return [];
-  const previewDiameter = planet.diameter * (planet.previewScale ?? solarSystem.previewScale);
-  const mobileDiameter = planet.diameter * (planet.previewMobileScale ?? solarSystem.previewMobileScale);
-  const previewResolution = planet.previewResolution ?? Math.max(solarSystem.previewResolutionMin, Math.min(solarSystem.previewResolutionMax, Math.round(planet.diameter * solarSystem.previewResolutionScale)));
-  return [{
-    ...entry,
-    previewResolution,
-    previewStyle: `--preview-diameter:${previewDiameter}px;--preview-left:${-previewDiameter / 2}px;--preview-offset:${previewDiameter / 4}px;--preview-label-padding:${previewDiameter / 4 + 32}px;--preview-mobile-diameter:${mobileDiameter}px;--preview-mobile-left:${-mobileDiameter / 2}px;--preview-mobile-offset:${mobileDiameter / 4}px;--preview-mobile-label-padding:${mobileDiameter / 4 + 24}px`,
-  }];
-});
+const { planetBodies, previewWorlds } = createCosmotecaSystemView(solarSystem, available);
 ---
 <SiteLayout title="Cosmoteca" description="Los mundos de la Cosmoteca de Luna.">
   <SolarSystem solarSystem={solarSystem} planetBodies={planetBodies} previewWorlds={previewWorlds} />
   <section class="research" id="research" aria-label="Investigación de los mundos">
     <div class="research-empty" data-research-empty>Elige un planeta para explorar</div>
-    {available.map(({ world, research }) => (
-      <div class="research-world" data-research-world={world.slug} hidden>
-        <header class="research-header">
-            <div class="research-identity"><Image src={research?.portrait ?? luna} alt="Luna" width={480} /><div class="research-identity-title"><h2>{world.title}</h2><p>Con Luna</p></div></div>
-          <nav class="research-nav" aria-label={`Explorar ${world.title}`}>
-            {[['explore','Investigar',investigar],['about','Así es',asiEs],['laws','Leyes físicas',leyes],['notes','Notas de Luna',notas]].map(([id,label,image], index) => (
-              <button type="button" data-research-tab={id} aria-pressed={index === 0 ? 'true' : 'false'} disabled={(id === 'about' && !research?.about) || (id === 'laws' && !research?.laws)}>
-                <Image src={image} alt="" width={170} /><span>{label}</span>
-              </button>
-            ))}
-          </nav>
-        </header>
-        <div class="research-stage" data-research-stage>
-          <div class="research-about" data-research-panel="about" hidden>
-            {(research?.aboutTitle || research?.aboutByline || research?.aboutIntro) && (
-              <header class="about-journal-heading">
-                {research.aboutByline && <p class="about-byline">{research.aboutByline}</p>}
-                {research.aboutTitle && <h3>{research.aboutTitle}</h3>}
-                {research.aboutIntro && <p class="about-intro">{research.aboutIntro}</p>}
-              </header>
-            )}
-            {research?.about?.map((scene, index) => (
-              <article class={`journal-entry ${scene.illustration ? 'with-photo' : ''} ${index % 2 ? 'journal-entry-reverse' : ''}`}>
-                <div class="journal-copy">
-                  <p class="journal-page">Entrada {String(index + 1).padStart(2, '0')}</p>
-                  <h4>{scene.title}</h4>
-                  <p>{scene.text}</p>
-                </div>
-                {scene.illustration && (
-                  <figure class="journal-polaroid journal-scrap">
-                    <Image src={scene.illustration} alt={scene.alt ?? ''} width={1536} height={1024} format="webp" />
-                    <figcaption>{scene.photoNote ?? scene.title}</figcaption>
-                  </figure>
-                )}
-              </article>
-            ))}
-          </div>
-          <div class="research-copy research-laws" data-research-panel="laws" hidden>
-            {research?.laws?.map(law => law.format === 'field' ? <CosmotecaFieldLaw law={law} /> : <CosmotecaLawCard law={law} />)}
-          </div>
-          {!research?.investigation && <div class="research-copy research-empty-state" data-research-panel="explore"><p>Todavía no hay juegos de investigación.</p></div>}
-          {research?.investigation === 'color' && <section class="investigation-library" data-research-panel="explore" aria-label={`Investigaciones de ${world.title}`}>
-            <ColorInvestigation />
-            <section class="color-investigation" data-color-investigation aria-label="Entre colores: el experimento del color" hidden>
-              <header class="color-investigation-header">
-                <button class="color-game-back" data-close-color type="button">Investigaciones</button>
-                <h2>Entre colores</h2>
-                <span class="color-game-status" data-color-status data-state="incomplete"><i aria-hidden="true">●</i><span>Sin completar</span></span>
-              </header>
-              <div class="entre-colores-mount" data-entre-colores-mount></div>
-              <p data-entre-colores-status role="status"></p>
-            </section>
-          </section>}
-          <section class="luna-notes-panel" data-research-panel="notes" aria-label={`Notas de Luna sobre ${world.title}`} hidden>
-            <header class="luna-notes-key" aria-label="Clave de color de Luna">
-              <span><i class="key-certain" aria-hidden="true">✓</i>Certeza</span>
-              <span><i class="key-doubt" aria-hidden="true">~</i>Duda</span>
-              <span><i class="key-question" aria-hidden="true">?</i>Pregunta</span>
-            </header>
-            <div class="luna-notes-grid">
-              {research?.notes.map((note, index) => (
-                <article class="luna-note" data-note-state={note.state}>
-                  <header><span class="luna-note-mark" aria-hidden="true">{note.state === 'certain' ? '✓' : note.state === 'doubt' ? '~' : '?'}</span><span class="luna-note-number">{String(index + 1).padStart(2, '0')}</span></header>
-                  <h2>{note.title}</h2>
-                  <p>{note.text}</p>
-                </article>
-              ))}
-            </div>
-          </section>
-        </div>
-      </div>
-    ))}
+    {available.map(({ world, research }) => <ResearchWorld world={world} research={research} />)}
   </section>
 </SiteLayout>
 <script>
