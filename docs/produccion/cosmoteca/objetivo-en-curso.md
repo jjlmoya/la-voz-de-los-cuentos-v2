@@ -9,7 +9,7 @@ El prompt operativo para iniciar cada ciclo está en [prompt-mejora-iterativa.md
 ## Diseño y comportamiento aprobados
 
 - La escena contiene nueve planetas que recorren órbitas elípticas inmóviles, con el Sol en un foco. Pendaria está en una órbita interior. Vastoria ocupa la órbita exterior y tiene el doble de diámetro orbital que Pendaria. Los otros siete cuerpos permanecen oscuros, sin etiquetas ni detalles visibles.
-- Los planetas conocidos mantienen su movimiento orbital y rotación mientras están seleccionados. Al entrar sin un mundo válido en la URL se selecciona el primer mundo disponible; los enlaces con `?mundo=` válido conservan su selección.
+- Los planetas conocidos mantienen su movimiento orbital y rotación mientras están seleccionados. Siempre hay un mundo activo: al entrar sin un mundo válido en la URL se elige el primero disponible; clicar el mundo ya activo o pulsar Escape no borra la selección. Los enlaces con `?mundo=` válido conservan su selección.
 - La selección se hace con clic. El primer plano muestra un cuarto continuo de la esfera en la esquina inferior izquierda: el borde del cielo oculta la mitad izquierda y la tarjeta inferior cubre la mitad de abajo. La etiqueta negra va detrás del globo, con espacio suficiente para leer el nombre. No se convierte la textura en una cuña.
 - El primer plano de Vastoria puede tener escala y resolución propias sin alterar su diámetro en la escena orbital. Pendaria conserva su tamaño aprobado.
 - Los cuatro controles son iconos para alejar, acercar, centrar y cambiar al siguiente mundo conocido. El zoom mantiene el Sol como ancla. El arrastre se limita para conservar la referencia visual; sin zoom, el gesto vertical de móvil desplaza la página.

@@ -39,12 +39,12 @@ function selectWorld(slug: string, focus = false) {
 
 for (const planet of document.querySelectorAll<HTMLButtonElement>('.planet-world')) {
   planet.addEventListener('click', () => {
-    const alreadySelected = selected === planet;
+    if (selected === planet) return;
     if (selected) showResearch(selected, false);
-    selected = alreadySelected ? undefined : planet;
-    if (selected) showResearch(selected, true);
-    showPlanetPreview(selected?.dataset.worldSlug);
-    writeWorldQuery(selected?.dataset.worldSlug);
+    selected = planet;
+    showResearch(planet, true);
+    showPlanetPreview(planet.dataset.worldSlug);
+    writeWorldQuery(planet.dataset.worldSlug);
   });
 }
 
@@ -68,9 +68,5 @@ if (!requestedWorld || !selectWorld(requestedWorld)) {
 
 document.querySelector('.cosmoteca-solar')?.addEventListener('keydown', event => {
   if (!(event instanceof KeyboardEvent) || event.key !== 'Escape' || !selected) return;
-  showResearch(selected, false);
-  showPlanetPreview();
   selected.focus();
-  selected = undefined;
-  writeWorldQuery();
 });
