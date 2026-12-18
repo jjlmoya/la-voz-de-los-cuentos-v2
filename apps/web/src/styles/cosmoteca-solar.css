@@ -17,9 +17,9 @@
   transform: scale(calc(var(--fit-scale, 1) * var(--zoom, 1)));
   transform-origin: top left;
     touch-action: pan-y;
-    cursor: grab;
+    cursor: default;
   }
-  .solar-system.is-zoomed { touch-action: none; }
+  .solar-system.is-zoomed { touch-action: none;cursor:grab; }
   .solar-system.is-panning { cursor: grabbing; }
   .solar-orbital-plane { position:absolute;inset:0;transform:scaleY(var(--vertical-projection));transform-origin:center;pointer-events:none; }
   .planet-orbit {

@@ -118,3 +118,10 @@ La Cosmoteca se considera lista para una revisión cuando el ciclo no deja regre
 - En escritorio, viewport CSS 1440 × 1000, el arrastre de cielo desplazó la escena 32 px y el estado se limpió al soltar. El documento no desbordó horizontalmente; «Siguiente planeta» recorrió Pendaria, Vastoria y de vuelta a Pendaria; «Centrar» restauró zoom 1.
 - El cambio no altera la composición estática aprobada. La captura final de Pendaria, zoom 1, se adjunta en AI QA Inbox; no hay captura anterior porque no cambió la apariencia.
 - Siguiente paso concreto: confirmar arrastre y gesto vertical con entrada táctil real en un teléfono físico.
+
+## Iteración: alinear el cursor con el zoom — 2026-12-18
+
+- En el preview interno, el cursor calculado sobre la escena era `grab` tanto a zoom 1 como a zoom 2, aunque la cámara solo acepta paneo cuando el zoom supera 1,02. El gesto normal vertical sigue reservado al desplazamiento de página.
+- El escenario ahora presenta cursor normal en el estado inicial y cambia a `grab` al activar el zoom; durante el paneo conserva `grabbing`. La vista previa del planeta, los controles y la composición no cambian.
+- Antes del ajuste confirmé el comportamiento en la página real: zoom 1 mostraba `grab` y `is-zoomed=false`; a zoom 2 el cursor de viewport y escenario era `grab`; «Centrar» restauró zoom 1. La verificación posterior confirma cursor normal en zoom 1 y `grab` en zoom 2. La captura del navegador interno no incluye el puntero del sistema, así que la entrada de QA valida este detalle mediante hover en el cielo.
+- Siguiente paso concreto: confirmar gestos táctiles y cursor/arrastre con interacción física en un dispositivo móvil; no había dispositivos conectados durante esta pasada.
