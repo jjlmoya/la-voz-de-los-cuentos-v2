@@ -1,23 +1,43 @@
-# Objetivo en curso: dar órbitas al sistema de la Cosmoteca
+# Objetivo en curso: dejar la Cosmoteca finísima
 
-## Objetivo
+## Propósito
 
-Rediseñar el cielo de la página existente de la Cosmoteca para que nueve planetas recorran elipses fijas con el Sol desplazado a uno de sus focos. Retirar el botón «Investigar» junto al título: la exploración se inicia al elegir un planeta y las pestañas de investigación ya aparecen en su ficha.
+Mejorar la página existente de la Cosmoteca en ciclos pequeños y verificables hasta que su diseño, comportamiento, rendimiento, accesibilidad y código estén a la altura del resto del proyecto. Cada ciclo debe entregar una mejora concreta, visible y mantenible; las decisiones aprobadas en ciclos anteriores se conservan.
 
-## Criterios de diseño
+El prompt operativo para iniciar cada ciclo está en [prompt-mejora-iterativa.md](./prompt-mejora-iterativa.md).
 
-- El Sol queda desplazado a un lado, como foco de nueve pistas elípticas fijas con separación suficiente para futuras órbitas.
-- Pendaria y Vastoria conservan sus ilustraciones e interacción. Pendaria ocupa una órbita interior; Vastoria ocupa la órbita exterior y se representa con el doble de diámetro que Pendaria, con suficiente presencia para distinguirlo en la vista general. Los otros siete planetas son siluetas oscuras lisas, de tamaños variados, sin nombres ni rasgos añadidos.
-- Los planetas recorren sus elipses sin colisionar con el Sol ni entre sí. Las órbitas quedan quietas. Al elegir Pendaria o Vastoria, aparece en la esquina inferior izquierda un globo grande giratorio: el borde del cielo oculta su mitad izquierda y la tarjeta inferior oculta la parte de abajo, dejando asomar el cuarto superior derecho de la esfera. El rótulo negro queda detrás y separado para que el nombre se lea. La órbita y el giro del cuerpo pequeño siguen activos.
-- Cuatro botones gráficos permiten acercar, alejar, centrar y pasar al siguiente mundo conocido; el sistema también se puede desplazar. No hay porcentajes ni rótulos visibles en los controles. Las órbitas mantienen su geometría al cambiar el tamaño de pantalla.
-- El giro de la textura se calcula en un shader de GPU, con lienzos compactos y actualización limitada a 20 fotogramas por segundo; los globos fuera de pantalla o en tarjetas ocultas se pausan.
-- La animación respeta `prefers-reduced-motion` y se adapta a pantallas estrechas sin recortar el Sol ni los mundos.
-- Se conserva la identidad nocturna e ilustrada de la Cosmoteca y su navegación actual.
+## Diseño y comportamiento aprobados
 
-## Alcance
+- La escena contiene nueve planetas que recorren órbitas elípticas inmóviles, con el Sol en un foco. Pendaria está en una órbita interior. Vastoria ocupa la órbita exterior y tiene el doble de diámetro orbital que Pendaria. Los otros siete cuerpos permanecen oscuros, sin etiquetas ni detalles visibles.
+- Los planetas conocidos mantienen su movimiento orbital y rotación mientras están seleccionados. Al entrar sin un mundo válido en la URL se selecciona el primer mundo disponible; los enlaces con `?mundo=` válido conservan su selección.
+- La selección se hace con clic. El primer plano muestra un cuarto continuo de la esfera en la esquina inferior izquierda: el borde del cielo oculta la mitad izquierda y la tarjeta inferior cubre la mitad de abajo. La etiqueta negra va detrás del globo, con espacio suficiente para leer el nombre. No se convierte la textura en una cuña.
+- El primer plano de Vastoria puede tener escala y resolución propias sin alterar su diámetro en la escena orbital. Pendaria conserva su tamaño aprobado.
+- Los cuatro controles son iconos para alejar, acercar, centrar y cambiar al siguiente mundo conocido. El zoom mantiene el Sol como ancla. El arrastre se limita para conservar la referencia visual; sin zoom, el gesto vertical de móvil desplaza la página.
+- La rotación de las texturas se procesa en GPU, se limita a 20 fps y se pausa cuando el globo está oculto o fuera de pantalla. Se respeta `prefers-reduced-motion`.
+- La página conserva el lenguaje gráfico nocturno e ilustrado de la Cosmoteca y su jerarquía actual de investigación. «Así es», las leyes físicas y las notas siguen siendo secciones independientes.
 
-La composición y la interacción se integran en `apps/web/src/pages/cosmoteca/index.astro`; las medidas, órbitas y escala de los cuerpos viven en `apps/web/src/data/cosmoteca-system.ts`. No cambia las leyes, el lore ni el diseño propio de los mundos. Se integra en la página real `/cosmoteca/`; no se crea una página de previsualización independiente.
+## Estructura mantenible
 
-## Verificación
+- `apps/web/src/pages/cosmoteca/index.astro` compone la página y conecta los datos.
+- `apps/web/src/components/cosmoteca/SolarSystem.astro` presenta la escena y sus controles.
+- Los módulos de `apps/web/src/scripts/cosmoteca-*.ts` separan cámara, selección, globos y pestañas de investigación.
+- `apps/web/src/styles/cosmoteca-solar.css` y `cosmoteca-research.css` contienen estilos por área.
+- Las dimensiones y órbitas viven en `apps/web/src/data/cosmoteca-system.ts`; los contenidos de cada mundo viven en archivos de datos propios. Los componentes no deben contener datos específicos de un planeta.
 
-Revisar el encuadre y las órbitas en escritorio y móvil con la página real de Cosmoteca. Confirmar que «Investigar» ya no aparece junto al título, que pasar el puntero no cambia el globo pero elegir Pendaria y Vastoria sí, que «Siguiente planeta» cambia al otro mundo conocido, que seleccionar un planeta sigue mostrando su ficha, que los cuatro controles no muestran texto y que la animación se detiene cuando el sistema solicita movimiento reducido.
+## Forma de trabajar
+
+1. Revisa el estado actual del código y la página real antes de proponer una mejora. Comprueba los cambios locales, el objetivo y las capturas de QA recientes.
+2. Elige un problema concreto por ciclo. Prioriza lo que afecte al encuadre, la comprensión, el uso táctil, el rendimiento o la facilidad de mantenimiento.
+3. Implementa el cambio en el módulo adecuado, reutilizando datos y componentes. Conserva el canon y el diseño que ya están aprobados.
+4. Comprueba la página existente `/cosmoteca/` en escritorio y móvil. Captura el mismo encuadre antes y después cuando exista una referencia fiable; nunca inventes una captura anterior.
+5. Registra el resultado en AI QA Inbox con URL local exacta, una captura final, pasos claros y la captura anterior cuando corresponda.
+6. Ejecuta lint, tests y build. Corrige los fallos causados por el cambio antes de cerrar el ciclo.
+7. Haz un commit pequeño, completo y con mensaje convencional en inglés; pushea cada mejora terminada. Deja el árbol limpio antes de empezar otra.
+
+## Fuera de alcance de cada ciclo
+
+No crear páginas de preview. No cambiar el canon, las leyes, el aspecto aprobado de Pendaria o Vastoria, ni el contenido de los mundos para resolver un problema visual del sistema. No concentrar lógica, estilos o datos en un `index.astro` monolítico. No encadenar varias mejoras sin QA y commit entre ellas.
+
+## Criterio de avance
+
+La Cosmoteca se considera lista para una revisión cuando el ciclo no deja regresiones visuales o de interacción, la navegación mantiene el contexto del sistema, el rendimiento sigue siendo fluido en escritorio y móvil, la verificación pasa, la captura queda en QA Inbox y el cambio está pusheado. El objetivo puede continuar con una nueva mejora concreta tras esa revisión.
