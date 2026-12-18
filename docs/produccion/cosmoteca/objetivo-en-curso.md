@@ -41,3 +41,10 @@ No crear páginas de preview. No cambiar el canon, las leyes, el aspecto aprobad
 ## Criterio de avance
 
 La Cosmoteca se considera lista para una revisión cuando el ciclo no deja regresiones visuales o de interacción, la navegación mantiene el contexto del sistema, el rendimiento sigue siendo fluido en escritorio y móvil, la verificación pasa, la captura queda en QA Inbox y el cambio está pusheado. El objetivo puede continuar con una nueva mejora concreta tras esa revisión.
+
+## Última inspección: 2026-12-18
+
+- En el preview de Pendaria, el planeta permaneció seleccionado mientras orbitaba. El diario «Así es» conserva sus imágenes enmarcadas y el artículo de la ley del color muestra pruebas distintas en forma de recortes de campo. No encontré una regresión visual clara que justificara cambiar el diseño aprobado.
+- En un viewport CSS de 390 px, el documento no presentó desbordamiento horizontal. La emulación del navegador no produjo una captura móvil fiable en esta pasada; la entrada de QA enlaza la última captura móvil real del mismo diseño y deja los pasos para comprobarlo de nuevo.
+- `npm run build` pasó. El aviso de chunk superior a 500 KB corresponde a `game.*` (698 KB); el módulo de la escena solar ronda 7,6 KB, así que ese aviso no señala un problema de rendimiento de Cosmoteca.
+- Siguiente foco concreto: repetir en un dispositivo móvil real o una emulación validada la prueba de arrastre y zoom; comprobar que el foco del sistema se conserva al arrastrar, que los planetas no se pierden y que el gesto vertical sigue desplazando la página cuando el zoom está a escala normal. Guardar esa captura como línea base antes de tocar la cámara.
