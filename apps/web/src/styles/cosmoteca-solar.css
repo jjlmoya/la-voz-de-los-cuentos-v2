@@ -114,6 +114,7 @@
   .planet-world:hover::after, .planet-world:focus-visible::after { box-shadow: inset 2px 2px 12px #fff3d884,0 0 25px #84d9ffae,0 0 50px #6699f0a3; }
   .planet-world:focus-visible { outline:calc(2px / var(--ui-scale,1)) solid #ffe4a0;outline-offset:calc(7px / var(--ui-scale,1)); }
   .is-selected .planet-world::after { box-shadow:inset 2px 2px 12px #fff3d884,0 0 0 4px #b7eeff9c,0 0 28px 8px #80d5ffb3,0 0 58px 12px #6699f0af; }
+  .cosmoteca-solar.is-orbit-paused .planet-rotor,.cosmoteca-solar.is-orbit-paused .planet-counterrotor { animation-play-state:paused; }
   @keyframes planet-revolution { from { transform: rotate(var(--orbit-angle)); } to { transform: rotate(calc(var(--orbit-angle) + 360deg)); } }
   @keyframes planet-counterrotation { from { transform: translate(-50%, -50%) rotate(calc(-1 * var(--orbit-angle))) scaleY(calc(var(--vertical-counter) / var(--orbit-ratio))); } to { transform: translate(-50%, -50%) rotate(calc(-1 * var(--orbit-angle) - 360deg)) scaleY(calc(var(--vertical-counter) / var(--orbit-ratio))); } }
   .solar-controls { position:absolute;z-index:5;right:clamp(14px,2.4vw,30px);bottom:clamp(14px,2.4vw,30px);display:flex;align-items:center;gap:8px;padding:8px;border:1px solid #fff1d988;border-radius:999px;background:#0c1731d9;box-shadow:0 8px 26px #050a1c99;backdrop-filter:blur(12px);cursor:default; }
