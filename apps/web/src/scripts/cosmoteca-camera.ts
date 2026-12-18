@@ -77,13 +77,19 @@ function bringFocusedPlanetIntoView(planet: HTMLElement) {
   if (!limits) return;
   const viewport = solarViewport.getBoundingClientRect();
   const target = planet.getBoundingClientRect();
-  const margin = 6;
-  const deltaX = target.left < viewport.left + margin
-    ? viewport.left + margin - target.left
-    : target.right > viewport.right - margin ? viewport.right - margin - target.right : 0;
-  const deltaY = target.top < viewport.top + margin
-    ? viewport.top + margin - target.top
-    : target.bottom > viewport.bottom - margin ? viewport.bottom - margin - target.bottom : 0;
+  const focusStyle = getComputedStyle(planet);
+  const ringOutset = (Number.parseFloat(focusStyle.outlineOffset) || 0)
+    + (Number.parseFloat(focusStyle.outlineWidth) || 0);
+  const scaleX = planet.offsetWidth ? target.width / planet.offsetWidth : 1;
+  const scaleY = planet.offsetHeight ? target.height / planet.offsetHeight : 1;
+  const marginX = Math.ceil(Math.max(6, ringOutset * scaleX + 2));
+  const marginY = Math.ceil(Math.max(6, ringOutset * scaleY + 2));
+  const deltaX = target.left < viewport.left + marginX
+    ? viewport.left + marginX - target.left
+    : target.right > viewport.right - marginX ? viewport.right - marginX - target.right : 0;
+  const deltaY = target.top < viewport.top + marginY
+    ? viewport.top + marginY - target.top
+    : target.bottom > viewport.bottom - marginY ? viewport.bottom - marginY - target.bottom : 0;
   panX = Math.max(limits.minPanX, Math.min(limits.maxPanX, panX + deltaX));
   panY = Math.max(limits.minPanY, Math.min(limits.maxPanY, panY + deltaY));
   renderSolarView();

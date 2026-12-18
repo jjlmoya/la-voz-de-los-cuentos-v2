@@ -133,3 +133,12 @@ La Cosmoteca se considera lista para una revisión cuando el ciclo no deja regre
 - En el mismo estado, Tab dejó Vastoria visible (`x = 6,0` a `50,0 px`), con Pendaria aún seleccionada, `scrollY = 0` y `scrollTop` solar en cero. Enter seleccionó Vastoria y actualizó `?mundo=vastoria`; su posición pasó de `x = 225,2` a `240,9 px` en 900 ms, señal de que continuó orbitando. No hubo errores de consola.
 - El cambio no altera la composición estática. La captura estándar de Pendaria, zoom 1, queda en AI QA Inbox; las instrucciones piden verificar el foco con teclado porque la captura no muestra el anillo del puntero/foco.
 - Siguiente paso concreto: comprobar arrastre táctil, selección y foco en un teléfono físico; no había un dispositivo conectado a esta sesión.
+
+## Iteración: conservar el anillo de foco al escalar — 2026-12-18
+
+- En el navegador interno, a viewport CSS 390 × 844 y zoom 2, el botón de Vastoria mide unos 46 px en pantalla frente a 549 px en su caja sin transformar. Un anillo fijo de 2 px se reducía a menos de un cuarto de píxel.
+- `cosmoteca-solar.css` compensa grosor y separación del anillo con `--ui-scale`, así mantiene unos 2 px de borde y 7 px de aire en pantalla. `cosmoteca-camera.ts` incluye ese anillo al calcular el margen para el foco, de modo que quede dentro del encuadre cuando la cámara pueda ajustar su posición.
+- En el preview interno con movimiento reducido y zoom 2, Tab dejó el anillo claramente visible sobre Vastoria; Pendaria siguió seleccionada y la URL conservó `?mundo=pendaria`. La captura de pantalla muestra el anillo con unos 2 px de grosor. La emulación móvil y de movimiento reducido no reemplaza una prueba en teléfono físico.
+- No adjunto captura anterior: no existía una imagen fiable del mismo estado con el foco de teclado antes del ajuste. La captura final de la escena está en AI QA Inbox y los pasos piden repetir Tab con zoom 2.
+- `npm run lint`, `npm test` (65 pruebas), validación de contenido y `npm run build` pasaron. El build mantiene el aviso conocido del chunk superior a 500 KB, fuera de la Cosmoteca.
+- Siguiente paso concreto: comprobar selección, foco y paneo por teclado en un móvil físico con teclado externo.
