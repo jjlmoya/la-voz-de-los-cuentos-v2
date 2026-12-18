@@ -49,7 +49,7 @@ La Cosmoteca se considera lista para una revisión cuando el ciclo no deja regre
 - La captura móvil del ciclo anterior representa la misma interfaz sin cambios visuales; la nueva pasada aporta medidas de interacción, no una comparación de diseño.
 - En tres segundos tras cargar la página, Chrome registró 70 ms de trabajo total de tarea y 2 ms de JavaScript. Esa muestra de emulación no mide el rendimiento de GPU ni representa un móvil de gama baja.
 - El build pasó en la pasada anterior. Su aviso de chunk superior a 500 KB corresponde a `game.*` (698 KB); el módulo de la escena solar ronda 7,6 KB, así que ese aviso no identifica un cuello de botella de Cosmoteca.
-- Siguiente foco concreto: atribuir con una traza de Chrome los intervalos largos de renderizado observados en el viewport móvil. Separar movimiento CSS de órbitas, composición del cielo y presentación del navegador; cambiar código solo si la traza señala una causa de la página.
+- Siguiente foco concreto: medir esta composición transformada bajo CPU 4x y, si es posible, en un móvil físico. La emulación y el preview de escritorio no bastan para asegurar la cadencia en un dispositivo lento.
 
 ## Iteración: diferir las prendas inactivas del avatar global — 2026-12-18
 
@@ -66,3 +66,12 @@ La Cosmoteca se considera lista para una revisión cuando el ciclo no deja regre
 - Las consultas `EXT_disjoint_timer_query` no marcaron resultados inválidos. El tiempo GPU mediano por dibujo fue 0,007 ms y el percentil 95 0,009 ms en los globos orbitales; la vista previa marcó 0,005 ms y 0,007 ms respectivamente. El `PerformanceObserver` no registró tareas largas durante las muestras.
 - Hubo entradas `long-animation-frame`, pero con `blockingDuration` de cero y sin scripts atribuidos; el inicio de render aparecía tarde respecto al comienzo del frame. La evidencia no señala `drawArrays` ni tareas JavaScript como causa del vaivén, y no permite atribuirlo todavía a una regla CSS concreta.
 - No hice cambios visuales ni ajustes especulativos de animación. Captura móvil final adjunta en AI QA Inbox. Próximo paso: registrar una traza de Chrome del mismo estado y viewport para distinguir animación CSS de órbitas, composición del fondo y presentación del navegador.
+
+## Iteración: componer las órbitas con transformaciones — 2026-12-18
+
+- La traza inicial completa del preview, con Pendaria activa a 390 × 844 px y DPR 1, duró 3,2 s: 131 `DrawFrame`, 61 frames descartados y 277 eventos `Paint` que sumaron 45,158 ms; también registró 283 tareas de rasterizado por 13,016 ms. La página animaba la posición de cada cuerpo con CSS `offset-distance`.
+- `SolarSystem.astro` ahora conserva la geometría orbital existente y envía el movimiento al compositor mediante rotación de transformaciones. Una contra-rotación deshace la proyección elíptica en el globo para que su textura conserve forma redonda. Los nueve cuerpos siguen activos y los siete desconocidos mantienen su apariencia oscura.
+- La traza final de 3,24 s con categorías enfocadas en frames registró 192 `DrawFrame`, 2 frames descartados y 18 tareas de rasterizado que sumaron 0,463 ms. Como las categorías capturadas difieren de la traza inicial, estos datos no son una comparación directa de pintura; sí confirman movimiento continuo con pocos frames perdidos en esa muestra.
+- En móvil, los dos mundos conocidos conservan un objetivo táctil de 44 px mientras la esfera dibujada conserva su diámetro orbital. La prueba táctil seleccionó Pendaria y Vastoria; con `prefers-reduced-motion`, las animaciones de órbita y contra-rotación quedan apagadas. La interacción mantiene selección, URL y encuadre del preview.
+- La captura final de 390 × 844 px y la referencia previa muestran la misma ruta, mundo seleccionado y posición de página. La captura de escritorio confirma el estado de Pendaria a 1440 × 1000 px. Ambas se adjuntan en AI QA Inbox.
+- `npm run lint`, `npm test` (65 pruebas), `npm run build` y `git diff --check` pasaron. El build aún imprime el aviso previo de un chunk `game.*` superior a 500 KB, fuera de la escena solar.

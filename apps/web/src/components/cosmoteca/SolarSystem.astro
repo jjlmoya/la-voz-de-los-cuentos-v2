@@ -22,20 +22,26 @@ const { solarSystem, planetBodies, previewWorlds } = Astro.props;
   <div class="solar-system" data-scene-width={solarSystem.sceneWidth} data-scene-height={solarSystem.sceneHeight} data-focus-x={solarSystem.sunFocusX} style={`--scene-width:${solarSystem.sceneWidth}px;--scene-height:${solarSystem.sceneHeight}px;--vertical-projection:${solarSystem.verticalProjection};--vertical-counter:${1 / solarSystem.verticalProjection}`} aria-label="Planetas que orbitan alrededor del Sol">
     <div class="solar-orbital-plane">
       {planetBodies.map(({ planet, world }) => {
-        const phase = planet.phase / 360 * 100;
         const semiMinor = planet.semiMajor * Math.sqrt(1 - planet.eccentricity ** 2);
+        const carrierRadius = planet.semiMajor * 0.99;
+        const orbitRatio = semiMinor / planet.semiMajor;
+        const planetScale = world?.research?.orbitScale ?? 1;
         const orbitCenterX = solarSystem.sunFocusX + planet.semiMajor * planet.eccentricity;
         const orbitLeft = orbitCenterX - planet.semiMajor;
         const orbitTop = solarSystem.sceneHeight / 2 - semiMinor;
         return (
-          <div class="planet-orbit" data-orbit-for={world?.world.slug ?? planet.id} data-known-world={world ? 'true' : undefined} style={`--orbit-phase:${phase}%;--planet-diameter:${planet.diameter}px;--planet-scale:${world?.research?.orbitScale ?? 1};--orbit-duration:${planet.period}s;left:${orbitLeft}px;top:${orbitTop}px;width:${planet.semiMajor * 2}px;height:${semiMinor * 2}px`}>
+          <div class="planet-orbit" data-orbit-for={world?.world.slug ?? planet.id} data-known-world={world ? 'true' : undefined} style={`--orbit-angle:${planet.phase}deg;--carrier-radius:${carrierRadius}px;--orbit-ratio:${orbitRatio};--planet-diameter:${planet.diameter}px;--planet-scale:${planetScale};--orbit-duration:${planet.period}s;left:${orbitLeft}px;top:${orbitTop}px;width:${planet.semiMajor * 2}px;height:${semiMinor * 2}px`}>
             <div class="planet-carrier">
-              {world ? (
-                <button type="button" class="planet planet-world" aria-label={world.world.title} aria-pressed="false" aria-controls="research" data-world-title={world.world.title} data-world-slug={world.world.slug}>
-                  <Image src={world.art.image} alt="" width={800} format="webp" />
-                  <canvas width="120" height="120" aria-hidden="true"></canvas>
-                </button>
-              ) : <div class="planet planet-shadow" data-profile={planet.profile} aria-hidden="true"></div>}
+              <div class="planet-rotor">
+                <div class="planet-counterrotor">
+                  {world ? (
+                    <button type="button" class="planet planet-world" aria-label={world.world.title} aria-pressed="false" aria-controls="research" data-world-title={world.world.title} data-world-slug={world.world.slug}>
+                      <Image src={world.art.image} alt="" width={800} format="webp" />
+                      <canvas width="120" height="120" aria-hidden="true"></canvas>
+                    </button>
+                  ) : <div class="planet planet-shadow" data-profile={planet.profile} aria-hidden="true"></div>}
+                </div>
+              </div>
             </div>
           </div>
         );

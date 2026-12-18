@@ -102,4 +102,4 @@
     .research-nav button { min-height: 100px; padding: 4px; font-size: .95rem; }
     .research-nav button img { height: 60px; }
   }
-  @media (prefers-reduced-motion: reduce) { .planet-world { transition: none; }.planet-carrier { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .planet-world { transition: none; }.planet-rotor,.planet-counterrotor { animation: none; } }

@@ -30,7 +30,10 @@
   .planet-orbit:nth-of-type(even) { border-color: #b7d9ff55; }
   .planet-orbit.is-selected { z-index: 3; }
   .planet-orbit[data-known-world="true"] { z-index: 2; }
-  .planet-carrier { position: absolute; inset: 0; offset-path: ellipse(49.5% 49.5% at 50% 50%); offset-anchor: center; offset-rotate: 0deg; animation: planet-revolution var(--orbit-duration) linear infinite; pointer-events: none; }
+  .planet-carrier { position:absolute;left:50%;top:50%;width:0;height:0;transform:scaleY(var(--orbit-ratio));transform-origin:0 0;pointer-events:none; }
+  .planet-rotor { position:absolute;inset:0;width:0;height:0;transform-origin:0 0;animation:planet-revolution var(--orbit-duration) linear infinite;pointer-events:none; }
+  .planet-counterrotor { position:absolute;left:var(--carrier-radius);top:0;display:grid;place-items:center;width:var(--visual-diameter);height:var(--visual-diameter);--visual-diameter:calc(var(--planet-diameter) * var(--planet-scale));transform-origin:center;animation:planet-counterrotation var(--orbit-duration) linear infinite;pointer-events:none; }
+  .planet-orbit[data-known-world="true"] .planet-counterrotor { width:max(var(--visual-diameter),var(--planet-hit-size,44px));height:max(var(--visual-diameter),var(--planet-hit-size,44px)); }
   .solar-star {
     position: absolute;
     z-index: 2;
@@ -54,12 +57,8 @@
   .planet-preview-sphere.is-projected img { visibility:hidden; }
   .planet-preview-card h2 { position:absolute;z-index:0;top:calc(100% - var(--preview-offset));left:var(--preview-offset);transform:translateY(-50%);width:max-content;max-width:calc(100vw - var(--preview-offset));margin:0;padding:13px 28px 13px var(--preview-label-padding);border:1px solid #252525;border-radius:0 999px 999px 0;background:#050505;color:#f5f0e5;font:clamp(1.55rem,2.6vw,2.2rem)/1.08 var(--font-display);letter-spacing:.015em;overflow-wrap:anywhere; }
   .planet-orbit .planet {
-    position: absolute;
-    top: 50%;
-    left: 50%;
     --visual-diameter: calc(var(--planet-diameter) * var(--planet-scale));
     width: var(--visual-diameter);
-    transform: translate(-50%, -50%) scaleY(var(--vertical-counter));
   }
   .planet {
     position: relative;
@@ -78,6 +77,7 @@
     transition: box-shadow .2s, transform .2s;
     pointer-events: auto;
   }
+  .planet-orbit[data-known-world="true"] .planet-world { width:max(var(--planet-hit-size,44px),var(--visual-diameter)); }
   .planet-shadow {
     border: 1px solid #aeb8ca48;
     background: radial-gradient(circle at 31% 24%, #424653, #181b24 38%, #030407 82%);
@@ -102,17 +102,17 @@
     transform: translate(-50%, -50%);
     background: radial-gradient(circle at 32% 28%, transparent 41%, #14253f25 64%, #091d3d8c 100%);
     box-shadow: inset 2px 2px 12px #fff3d884;
+    transition: box-shadow .2s ease;
     pointer-events: none;
   }
   .planet-world:hover, .planet-world:focus-visible {
-    transform: translate(-50%, -50%) scaleY(var(--vertical-counter)) scale(1.05);
-    box-shadow: 0 0 25px #84d9ffae, 0 0 50px #6699f0a3;
+    transform: scale(1.05);
   }
+  .planet-world:hover::after, .planet-world:focus-visible::after { box-shadow: inset 2px 2px 12px #fff3d884,0 0 25px #84d9ffae,0 0 50px #6699f0a3; }
   .planet-world:focus-visible { outline: 2px solid #ffe4a0; outline-offset: 7px; }
-  .is-selected .planet-world {
-    box-shadow: 0 0 0 4px #b7eeff9c, 0 0 28px 8px #80d5ffb3, 0 0 58px 12px #6699f0af;
-  }
-  @keyframes planet-revolution { from { offset-distance: var(--orbit-phase); } to { offset-distance: calc(var(--orbit-phase) + 100%); } }
+  .is-selected .planet-world::after { box-shadow:inset 2px 2px 12px #fff3d884,0 0 0 4px #b7eeff9c,0 0 28px 8px #80d5ffb3,0 0 58px 12px #6699f0af; }
+  @keyframes planet-revolution { from { transform: rotate(var(--orbit-angle)); } to { transform: rotate(calc(var(--orbit-angle) + 360deg)); } }
+  @keyframes planet-counterrotation { from { transform: translate(-50%, -50%) rotate(calc(-1 * var(--orbit-angle))) scaleY(calc(var(--vertical-counter) / var(--orbit-ratio))); } to { transform: translate(-50%, -50%) rotate(calc(-1 * var(--orbit-angle) - 360deg)) scaleY(calc(var(--vertical-counter) / var(--orbit-ratio))); } }
   .solar-controls { position:absolute;z-index:5;right:clamp(14px,2.4vw,30px);bottom:clamp(14px,2.4vw,30px);display:flex;align-items:center;gap:8px;padding:8px;border:1px solid #fff1d988;border-radius:999px;background:#0c1731d9;box-shadow:0 8px 26px #050a1c99;backdrop-filter:blur(12px); }
   .solar-controls button { display:grid;place-items:center;width:46px;height:46px;padding:0;border:1px solid #f1dfbb55;border-radius:50%;background:#162541;color:#fff1d9;cursor:pointer;transition:background .16s ease,border-color .16s ease,transform .16s ease; }
   .solar-controls button svg { width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round; }
@@ -128,4 +128,4 @@
   .solar-controls { top:12px;right:12px;bottom:auto;gap:5px;padding:6px; }
   .solar-controls button { width:42px;height:42px; }
 }
-@media (prefers-reduced-motion: reduce) { .planet-world { transition: none; }.planet-carrier { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .planet-world { transition: none; }.planet-rotor,.planet-counterrotor { animation: none; } }
