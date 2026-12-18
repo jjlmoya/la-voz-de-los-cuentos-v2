@@ -201,10 +201,9 @@ h1 { font: 400 clamp(2.6rem, 4vw, 3.8rem)/1.15 var(--font-display); letter-spaci
 .book-corner:disabled { visibility: hidden; }
 .next-corner { right: 0; }
 .previous-corner { left: 0; transform: scaleX(-1); }
-.fold { position: absolute; inset: auto 0 0 auto; display: block; width: 34px; height: 34px; background: linear-gradient(135deg, transparent 47%, var(--fold-mid) 48%, var(--fold-light) 51%, var(--page) 78%); border-radius: 0 0 5px; filter: drop-shadow(-2px -2px 3px var(--book-shadow)); transform-origin: bottom right; transition: transform .2s, filter .2s; }
-:root[data-theme='dark'] .book-corner .fold { background: linear-gradient(135deg, transparent 47%, color-mix(in srgb, var(--fold-mid) 20%, var(--page)) 48%, color-mix(in srgb, var(--fold-light) 24%, var(--page)) 51%, var(--page) 78%); filter: drop-shadow(-2px -2px 3px var(--book-shadow)); }
-.book-corner:hover .fold, .book-corner:focus-visible .fold { filter: drop-shadow(-4px -4px 5px var(--book-shadow)); transform: scale(1.13); }
-.corner-star { position: absolute; right: 10px; bottom: 8px; color: var(--highlight); font-size: .95rem; pointer-events: none; }
+.corner-cue { position: absolute; right: 0; bottom: 0; width: 36px; height: 36px; border-right: 1.5px solid color-mix(in srgb, var(--page-ink) 70%, transparent); border-bottom: 1.5px solid color-mix(in srgb, var(--page-ink) 70%, transparent); border-radius: 0 0 2px; box-shadow: inset -1px -1px 0 color-mix(in srgb, var(--page) 25%, transparent); filter: drop-shadow(0 1px 2px color-mix(in srgb, var(--book-shadow) 70%, transparent)); opacity: .84; transition: opacity .2s, filter .2s; pointer-events: none; }
+.corner-cue::before { position: absolute; inset: 0; background: linear-gradient(135deg, transparent 47%, color-mix(in srgb, var(--page-ink) 54%, transparent) 49%, color-mix(in srgb, var(--page) 18%, transparent) 51%, transparent 53%); content: ''; }
+.book-corner:hover .corner-cue, .book-corner:focus-visible .corner-cue { filter: drop-shadow(0 1px 3px color-mix(in srgb, var(--book-shadow) 85%, transparent)); opacity: 1; }
 .book-corner:focus-visible { border-radius: 5px; outline: 3px solid var(--highlight); }
 .storybook::after { position: absolute; z-index: 2; top: 0; bottom: 0; left: 50%; width: 30px; background: linear-gradient(90deg, transparent, var(--book-shadow) 50%, transparent); content: ''; pointer-events: none; transform: translateX(-50%); }
 .turn-leaf { position: absolute; z-index: 12; top: 0; bottom: 0; left: 50%; width: 50%; transform: translateZ(0); transform-origin: left center; transform-style: preserve-3d; pointer-events: none; will-change: transform; }
