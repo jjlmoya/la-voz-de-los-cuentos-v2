@@ -125,7 +125,7 @@
   .cosmoteca-intro { top: 16px; left: 18px; }
   .planet-preview-sphere { left:var(--preview-mobile-left);bottom:calc(var(--preview-mobile-diameter) * -.5);width:var(--preview-mobile-diameter);height:var(--preview-mobile-diameter); }
   .planet-preview-card h2 { top:calc(100% - var(--preview-mobile-offset));left:var(--preview-mobile-offset);max-width:calc(100vw - var(--preview-mobile-offset));padding:11px 18px 11px var(--preview-mobile-label-padding);font-size:clamp(1.2rem,5vw,1.65rem); }
-  .solar-controls { right:12px;bottom:14px;gap:5px;padding:6px; }
+  .solar-controls { top:12px;right:12px;bottom:auto;gap:5px;padding:6px; }
   .solar-controls button { width:42px;height:42px; }
 }
 @media (prefers-reduced-motion: reduce) { .planet-world { transition: none; }.planet-carrier { animation: none; } }
