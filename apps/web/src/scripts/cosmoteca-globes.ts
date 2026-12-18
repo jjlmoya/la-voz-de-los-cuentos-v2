@@ -88,32 +88,52 @@ function mountGlobe(planet: Element, image: HTMLImageElement, canvas: HTMLCanvas
   }
 
   let rotation = 0;
-  let request = 0;
+  let frameRequest: number | undefined;
+  let wakeTimer: number | undefined;
   let lastFrame: number | undefined;
   let inView = false;
   const revolutionMs = 60_000;
   const frameInterval = 1000 / 20;
+  const frameLead = 1000 / 60;
   const rotationLocation = gl.getUniformLocation(program, 'u_rotation');
+  function canRotate() {
+    return inView && !document.hidden && !reducedMotion.matches;
+  }
+  function scheduleFrame(delay: number) {
+    if (!canRotate() || frameRequest !== undefined || wakeTimer !== undefined) return;
+    if (delay > 0) {
+      wakeTimer = window.setTimeout(() => {
+        wakeTimer = undefined;
+        if (canRotate()) frameRequest = window.requestAnimationFrame(tick);
+      }, delay);
+    } else {
+      frameRequest = window.requestAnimationFrame(tick);
+    }
+  }
   function tick(now: number) {
+    frameRequest = undefined;
+    if (!canRotate()) return;
     const elapsed = now - (lastFrame ?? now);
     if (lastFrame !== undefined && elapsed < frameInterval) {
-      request = requestAnimationFrame(tick);
+      scheduleFrame(frameInterval - elapsed - frameLead);
       return;
     }
     rotation = (rotation + elapsed / revolutionMs) % 1;
     lastFrame = now;
     gl!.uniform1f(rotationLocation, rotation);
     gl!.drawArrays(gl!.TRIANGLE_STRIP, 0, 4);
-    request = requestAnimationFrame(tick);
+    scheduleFrame(frameInterval - frameLead);
   }
   function syncMotion() {
-    const shouldRotate = inView && !document.hidden && !reducedMotion.matches;
-    if (shouldRotate && !request) request = requestAnimationFrame(tick);
-    if (!shouldRotate && request) {
-      cancelAnimationFrame(request);
-      request = 0;
-      lastFrame = undefined;
+    if (canRotate()) {
+      scheduleFrame(0);
+      return;
     }
+    if (frameRequest !== undefined) cancelAnimationFrame(frameRequest);
+    if (wakeTimer !== undefined) window.clearTimeout(wakeTimer);
+    frameRequest = undefined;
+    wakeTimer = undefined;
+    lastFrame = undefined;
   }
 
   gl.clearColor(0, 0, 0, 0);

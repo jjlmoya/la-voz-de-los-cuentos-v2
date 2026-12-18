@@ -175,3 +175,12 @@ La Cosmoteca se considera lista para una revisión cuando el ciclo no deja regre
 - Comprobé los estados fuera y dentro de pantalla en viewport móvil y normal, la vuelta a pausa al regresar arriba, `prefers-reduced-motion` (`animation-name: none`), la selección inicial de Pendaria, el control «Siguiente planeta» y la ausencia de desbordamiento horizontal en móvil. Dejé el preview en su estado inicial de Pendaria, zoom 1.
 - Captura final de la tarjeta con destellos activos adjunta a la entrada de AI QA Inbox para `/cosmoteca/?mundo=pendaria`. No adjunto un antes: no se modificó la apariencia del componente y no había una captura visual previa comparable de ese estado.
 - La prueba de movimiento y la emulación de CPU no reemplazan la entrada táctil y la cadencia en un móvil físico, que sigue como siguiente verificación cuando haya un dispositivo disponible.
+
+## Iteración: solicitar los dibujos de los globos a 20 fps — 2026-12-18
+
+- `cosmoteca-globes.ts` limitaba cada dibujo a 20 fps, pero volvía a pedir `requestAnimationFrame` en cada refresco del navegador mientras esperaba el siguiente intervalo de 50 ms. En la escena móvil observé tres globos en pantalla.
+- En el preview interno, viewport 390 × 844 y CPU 4×, medí durante 5,025 s un total de 897 solicitudes de `requestAnimationFrame` (894 callbacks ejecutados) y 279 dibujos WebGL. El nuevo scheduler combina un temporizador corto con un único `requestAnimationFrame` cerca del siguiente intervalo de dibujo: en 5,023 s registró 312 solicitudes, 312 callbacks y los mismos 279 dibujos. Es un 65 % menos de solicitudes en esa muestra sin reducir el número de dibujos.
+- En viewport normal 737 × 1136 y CPU 1×, tres globos visibles registraron 324 solicitudes y 288 dibujos en 5,013 s. La emulación no sustituye un teléfono físico ni mide la presentación de GPU.
+- Con `prefers-reduced-motion`, la prueba no registró solicitudes ni dibujos durante un segundo y el CSS orbital quedó en `animation-name: none`; al restaurar la preferencia normal se reanudó el movimiento. «Siguiente planeta» seleccionó Vastoria y actualizó la URL; el siguiente avance restauró Pendaria.
+- Captura final de la escena con Pendaria activa adjunta a la entrada de AI QA Inbox para `/cosmoteca/?mundo=pendaria`. No adjunto un antes: es un ajuste del scheduler y la posición animada no permite una comparación de fotograma fiable.
+- La verificación en un móvil físico sigue pendiente; la captura y los resultados actuales proceden del navegador interno con emulación.
