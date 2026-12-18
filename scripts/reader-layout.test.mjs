@@ -34,6 +34,7 @@ test('las esquinas inferiores del libro pasan página además de las flechas', (
   assert.match(script, /\[data-book-previous\], \[data-book-corner-previous\]/);
   assert.match(script, /\[data-book-next\], \[data-book-corner-next\]/);
   assert.match(book, /\.book-corner \{ position: absolute; z-index: 5; bottom: 0; width: 58px; height: 58px;/);
+  assert.match(book, /\.fold \{ position: absolute; inset: auto 0 0 auto; display: block; width: 34px; height: 34px;/);
   assert.match(book, /:root\[data-theme='dark'\] \.book-corner \.fold \{ background: linear-gradient/);
 });
 

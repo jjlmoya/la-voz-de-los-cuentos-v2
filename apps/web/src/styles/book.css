@@ -201,7 +201,7 @@ h1 { font: 400 clamp(2.6rem, 4vw, 3.8rem)/1.15 var(--font-display); letter-spaci
 .book-corner:disabled { visibility: hidden; }
 .next-corner { right: 0; }
 .previous-corner { left: 0; transform: scaleX(-1); }
-.fold { position: absolute; inset: 0; display: block; background: linear-gradient(135deg, transparent 47%, var(--fold-mid) 48%, var(--fold-light) 51%, var(--page) 78%); border-radius: 0 0 5px; filter: drop-shadow(-3px -3px 4px var(--book-shadow)); transform-origin: bottom right; transition: transform .2s, filter .2s; }
+.fold { position: absolute; inset: auto 0 0 auto; display: block; width: 34px; height: 34px; background: linear-gradient(135deg, transparent 47%, var(--fold-mid) 48%, var(--fold-light) 51%, var(--page) 78%); border-radius: 0 0 5px; filter: drop-shadow(-2px -2px 3px var(--book-shadow)); transform-origin: bottom right; transition: transform .2s, filter .2s; }
 :root[data-theme='dark'] .book-corner .fold { background: linear-gradient(135deg, transparent 47%, color-mix(in srgb, var(--fold-mid) 20%, var(--page)) 48%, color-mix(in srgb, var(--fold-light) 24%, var(--page)) 51%, var(--page) 78%); filter: drop-shadow(-2px -2px 3px var(--book-shadow)); }
 .book-corner:hover .fold, .book-corner:focus-visible .fold { filter: drop-shadow(-4px -4px 5px var(--book-shadow)); transform: scale(1.13); }
 .corner-star { position: absolute; right: 10px; bottom: 8px; color: var(--highlight); font-size: .95rem; pointer-events: none; }
