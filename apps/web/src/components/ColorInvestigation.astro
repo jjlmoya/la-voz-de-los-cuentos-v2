@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import cover from '../theme/imagenes/entre-colores-portada.webp';
 import magnifier from '../theme/imagenes/cosmoteca-investigar-v2.webp';
 ---
-<div class="fieldwork" data-investigation-picker>
+<div class="fieldwork" data-investigation-picker data-ambient-motion>
   <div class="fieldwork-dust" aria-hidden="true">{Array.from({ length: 16 }, (_, i) => <i style={`--i:${i};--x:${(i * 37 + 9) % 100}%;--y:${(i * 23 + 13) % 100}%`}></i>)}</div>
   <header class="fieldwork-heading">
     <span class="fieldwork-label"><i aria-hidden="true"></i> Cuaderno de campo · 01</span>
@@ -83,7 +83,8 @@ import magnifier from '../theme/imagenes/cosmoteca-investigar-v2.webp';
   .fieldwork-cta img { width:48px; height:40px; object-fit:contain; }
   .fieldwork-cta svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2; }
   .fieldwork-dust { position:absolute; z-index:-1; inset:0; pointer-events:none; }
-  .fieldwork-dust i { position:absolute; left:var(--x); top:var(--y); width:3px; height:3px; border-radius:50%; background:#ffe5a0; box-shadow:0 0 9px 3px #f3d17155; animation:fieldwork-glimmer 4s ease-in-out infinite alternate; animation-delay:calc(var(--i) * -.4s); }
+  .fieldwork-dust i { position:absolute; left:var(--x); top:var(--y); width:3px; height:3px; border-radius:50%; background:#ffe5a0; box-shadow:0 0 9px 3px #f3d17155; animation:fieldwork-glimmer 4s ease-in-out infinite alternate; animation-delay:calc(var(--i) * -.4s); animation-play-state:paused; }
+  .fieldwork.is-ambient-visible .fieldwork-dust i { animation-play-state:running; }
   @keyframes fieldwork-glimmer { from { opacity:.15; translate:0 6px; } to { opacity:.9; translate:3px -6px; } }
   @media(max-width:650px) {
     .fieldwork { padding:25px 20px; }
@@ -103,3 +104,6 @@ import magnifier from '../theme/imagenes/cosmoteca-investigar-v2.webp';
   @media(max-width:370px) { .fieldwork { padding:24px 14px; }.fieldwork-journal { padding:15px 10px; grid-template-columns:103px 1fr; gap:5px; }.fieldwork-meter { width:103px; height:103px; }.fieldwork-sample { width:23px; } }
   @media(prefers-reduced-motion:reduce) { .fieldwork-dust i { animation:none; }.fieldwork-case,.fieldwork-art>img,.meter-fill,.sample-liquid { transition:none; }.fieldwork-case:hover { transform:none; } }
 </style>
+<script>
+  import '../scripts/cosmoteca-ambient-motion';
+</script>
