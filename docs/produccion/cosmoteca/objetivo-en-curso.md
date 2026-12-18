@@ -49,7 +49,7 @@ La Cosmoteca se considera lista para una revisión cuando el ciclo no deja regre
 - La captura móvil del ciclo anterior representa la misma interfaz sin cambios visuales; la nueva pasada aporta medidas de interacción, no una comparación de diseño.
 - En tres segundos tras cargar la página, Chrome registró 70 ms de trabajo total de tarea y 2 ms de JavaScript. Esa muestra de emulación no mide el rendimiento de GPU ni representa un móvil de gama baja.
 - El build pasó en la pasada anterior. Su aviso de chunk superior a 500 KB corresponde a `game.*` (698 KB); el módulo de la escena solar ronda 7,6 KB, así que ese aviso no identifica un cuello de botella de Cosmoteca.
-- Siguiente foco concreto: medir la carga fría y el ritmo de dibujo del globo en un móvil representativo, incluyendo bytes transferidos, cadencia de fotogramas y tareas largas. Optimizar solo el coste que esas mediciones atribuyan a la Cosmoteca, manteniendo el límite de animación acordado.
+- Siguiente foco concreto: atribuir con una traza de Chrome los intervalos largos de renderizado observados en el viewport móvil. Separar movimiento CSS de órbitas, composición del cielo y presentación del navegador; cambiar código solo si la traza señala una causa de la página.
 
 ## Iteración: diferir las prendas inactivas del avatar global — 2026-12-18
 
@@ -57,4 +57,12 @@ La Cosmoteca se considera lista para una revisión cuando el ciclo no deja regre
 - `Cork.astro` conserva la ruta de cada prenda en `data-src`; `dress()` asigna `href` solo al elemento activo y lo retira de las piezas ocultas. El vestidor y los retratos siguen usando la misma función para cargar una prenda al seleccionarla.
 - El avatar incluye 29 rutas de imagen distintas. El conjunto que aparece seleccionado enlaza seis imágenes de ropa y la imagen base. Las otras 22 rutas inactivas suman 1.386.100 bytes en disco; esto estima el recurso que se evita solicitar y no se presenta como una medida de transferencia posterior.
 - El DOM del preview confirmó que las prendas no activas carecen de `href` y que las seleccionadas mantienen su enlace. Capturas del mismo estado inicial en 1440 × 1000 y 412 × 915 px conservaron la composición aprobada de la escena solar y el avatar.
-- Captura final adjunta en AI QA Inbox. Próximo foco: completar la medición móvil de cadencia GPU del globo y tareas largas de la Cosmoteca, separada del coste de imágenes de la cabecera.
+- Captura final adjunta en AI QA Inbox. La medición móvil de cadencia GPU y tareas largas continúa en la iteración siguiente.
+
+## Iteración: medir WebGL y los bloqueos en móvil — 2026-12-18
+
+- Medí la página real en primer plano, en `/cosmoteca/?mundo=pendaria`, a 390 × 844 px y DPR 1, con Pendaria activa y la vista en la parte superior. La prueba de 5 s con CPU 1x produjo 80 llamadas de dibujo por cada uno de los dos globos orbitales y la vista previa; la mediana entre dibujos fue 50,3 ms, el percentil 95 fue 121,9 ms y el mayor intervalo fue 150 ms. Diecisiete intervalos superaron 75 ms y seis superaron 100 ms.
+- En una segunda prueba de 5 s con emulación de CPU 4x, la vista previa registró 83 dibujos, mediana 50,6 ms, percentil 95 94,5 ms y máximo 116,5 ms. Esta emulación de Chrome orienta el diagnóstico; no equivale a medir un teléfono físico.
+- Las consultas `EXT_disjoint_timer_query` no marcaron resultados inválidos. El tiempo GPU mediano por dibujo fue 0,007 ms y el percentil 95 0,009 ms en los globos orbitales; la vista previa marcó 0,005 ms y 0,007 ms respectivamente. El `PerformanceObserver` no registró tareas largas durante las muestras.
+- Hubo entradas `long-animation-frame`, pero con `blockingDuration` de cero y sin scripts atribuidos; el inicio de render aparecía tarde respecto al comienzo del frame. La evidencia no señala `drawArrays` ni tareas JavaScript como causa del vaivén, y no permite atribuirlo todavía a una regla CSS concreta.
+- No hice cambios visuales ni ajustes especulativos de animación. Captura móvil final adjunta en AI QA Inbox. Próximo paso: registrar una traza de Chrome del mismo estado y viewport para distinguir animación CSS de órbitas, composición del fondo y presentación del navegador.
