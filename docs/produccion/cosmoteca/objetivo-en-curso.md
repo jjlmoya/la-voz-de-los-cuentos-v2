@@ -210,3 +210,11 @@ La Cosmoteca se considera lista para una revisión cuando el ciclo no deja regre
 - Las siete imágenes del diario y de las leyes de Pendaria tenían `loading="lazy"`, `naturalWidth` igual a cero y no aparecían en los recursos descargados mientras esos paneles seguían cerrados. No encontré una carga anticipada que justifique cambiar el comportamiento actual.
 - No hice cambios de código: la auditoría no encontró evidencia para optimizar ni alterar el contenido. La captura del estado de Pendaria está adjunta en AI QA Inbox.
 - Próxima prueba concreta: conectar un teléfono y medir en él la cadencia de la escena, el toque sobre ambos mundos, el arrastre iniciado desde el área táctil y el gesto vertical de página.
+
+## Iteración: diferir las imágenes de la mochila cerrada — 2026-12-18
+
+- En una carga fría de `/cosmoteca/?mundo=pendaria`, la mochila estaba cerrada y el navegador la presentaba con `display: none`, pero `inventory.ts` le asignaba `src` a todas las miniaturas durante el render inicial. Se descargaban `arco-de-nora.webp` (5.596 bytes) y `trenza-del-rey.webp` (162.354 bytes) antes de que alguien abriera el panel.
+- El render del panel `#reader-backpack` ahora deja las URL en `data-src` mientras está cerrado y asigna `src` al abrirlo. Las raíces de inventario fuera de la mochila, como la del perfil, mantienen su carga inmediata; la mochila conserva las dos miniaturas y su detalle al estar abierta.
+- En el preview interno de Pendaria, con caché desactivada, ninguna de las dos imágenes apareció en la red durante la carga fría. Al abrir la mochila, ambas se solicitaron, cargaron completas (640 × 110 px y 2.172 × 724 px) y la interfaz siguió mostrando los dos objetos. Cerré el panel y confirmé que su control seguía indicando «2 objetos».
+- Captura comparable del estado inicial Pendaria seleccionado, mochila cerrada, en viewport 737 × 1.136: `cosmoteca-perf-audit.png` antes y `cosmoteca-backpack-lazy-after.png` después. La composición visual no cambia; el cambio reduce 167.950 bytes solicitados al inicio para los dos objetos actuales.
+- Próxima prueba concreta: confirmar selección, gesto vertical y arrastre desde la pantalla táctil de un teléfono físico; la emulación del navegador no sustituye esa comprobación.

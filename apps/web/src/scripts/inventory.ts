@@ -5,6 +5,8 @@ const selections = new WeakMap<HTMLElement, string>();
 const toggle = document.querySelector<HTMLButtonElement>('[data-backpack-toggle]');
 const panel = document.querySelector<HTMLElement>('#reader-backpack');
 function render(root: HTMLElement, items: InventoryItem[]) {
+  const backpack = root.closest<HTMLElement>('#reader-backpack');
+  const loadImages = !backpack || backpack.matches(':popover-open');
   const search = root.querySelector<HTMLInputElement>('[data-inventory-search]')!;
   const world = root.querySelector<HTMLSelectElement>('[data-inventory-world]')!;
   const previous = world.value;
@@ -32,9 +34,11 @@ function render(root: HTMLElement, items: InventoryItem[]) {
     button.setAttribute('aria-pressed', String(item.id === selected?.id));
     if (item.image) {
       const image = document.createElement('img');
-      image.src = item.image;
       image.alt = '';
       image.loading = 'lazy';
+      image.decoding = 'async';
+      if (loadImages) image.src = item.image;
+      else image.dataset.src = item.image;
       button.append(image);
     } else {
       const mark = document.createElement('span');
@@ -73,8 +77,10 @@ function render(root: HTMLElement, items: InventoryItem[]) {
     const mark = root.querySelector<HTMLElement>('.inventory-detail-mark')!;
     if (selected.image) {
       const image = document.createElement('img');
-      image.src = selected.image;
       image.alt = '';
+      image.decoding = 'async';
+      if (loadImages) image.src = selected.image;
+      else image.dataset.src = selected.image;
       mark.replaceChildren(image);
     } else mark.textContent = '✦';
     root.querySelector('[data-inventory-title]')!.textContent = selected.title;
