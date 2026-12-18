@@ -195,3 +195,11 @@ La Cosmoteca se considera lista para una revisión cuando el ciclo no deja regre
 - Las pestañas de Pendaria mantuvieron el diario con ocho polaroids, las dos leyes y las notas. La selección inicial siguió en Pendaria. La prueba de puntero/zoom se ejecutó en escritorio; los controles de 44 px y ausencia de desbordamiento se midieron en la emulación responsive. No hubo teléfono conectado para entrada táctil física.
 - `npm run build` pasó: lint, 65 tests, validación de contenido (135 entidades y 654 referencias cruzadas) y build Astro. Persiste el aviso conocido del chunk `game.*`, que no se solicita al abrir la Cosmoteca.
 - Siguiente paso: probar toque y arrastre en un teléfono físico cuando haya uno conectado, especialmente con Vastoria seleccionada y su etiqueta móvil visible.
+
+## Iteración: separar el título de los controles móviles — 2026-12-18
+
+- La captura anterior de Vastoria a 390 × 844 mostraba que «Cosmoteca» quedaba parcialmente bajo el grupo de controles. En la emulación, el viewport CSS efectivo era 355 px: el título terminaba en x=129 y los controles empezaban en x=124.
+- En `cosmoteca-solar.css`, el título reduce su tamaño en el breakpoint móvil. Hasta 340 px, los controles pasan debajo del título; conservan sus objetivos de 44 × 44 px.
+- En el navegador interno, las emulaciones nominales de 390, 360 y 320 px dieron anchos CSS efectivos de 355, 327 y 291 px. No hubo colisión ni desbordamiento horizontal en ninguno; los controles midieron 44 × 44 px. En la vista normal de escritorio (737 × 1136 CSS px), tampoco hubo desbordamiento y el título permaneció separado de los controles.
+- Comparación del mismo estado de Vastoria, ruta y viewport: `C:/Users/34677/AppData/Local/Temp/cosmoteca-vastoria-mobile.png` y `C:/Users/34677/AppData/Local/Temp/cosmoteca-mobile-heading-after.png`. La captura final conserva el nombre despejado y los cuatro controles visibles.
+- La verificación usa emulación en el navegador interno, no un teléfono físico. El toque y el arrastre reales siguen pendientes cuando haya un dispositivo disponible.
