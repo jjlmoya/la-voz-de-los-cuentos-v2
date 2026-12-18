@@ -203,3 +203,10 @@ La Cosmoteca se considera lista para una revisión cuando el ciclo no deja regre
 - En el navegador interno, las emulaciones nominales de 390, 360 y 320 px dieron anchos CSS efectivos de 355, 327 y 291 px. No hubo colisión ni desbordamiento horizontal en ninguno; los controles midieron 44 × 44 px. En la vista normal de escritorio (737 × 1136 CSS px), tampoco hubo desbordamiento y el título permaneció separado de los controles.
 - Comparación del mismo estado de Vastoria, ruta y viewport: `C:/Users/34677/AppData/Local/Temp/cosmoteca-vastoria-mobile.png` y `C:/Users/34677/AppData/Local/Temp/cosmoteca-mobile-heading-after.png`. La captura final conserva el nombre despejado y los cuatro controles visibles.
 - La verificación usa emulación en el navegador interno, no un teléfono físico. El toque y el arrastre reales siguen pendientes cuando haya un dispositivo disponible.
+
+## Auditoría: comprobar carga diferida y cuadros bajo CPU 4× — 2026-12-18
+
+- En la página de Pendaria, el `PerformanceObserver` durante 3,5 s de emulación CPU 4× registró 210 callbacks de animación: mediana 16,7 ms, percentil 95 y máximo 16,8 ms; no hubo intervalos superiores a 25 ms ni tareas largas. La muestra sirve para detectar bloqueos del hilo principal durante esa pasada; no mide cuadros presentados por la GPU ni sustituye una traza visual en un teléfono.
+- Las siete imágenes del diario y de las leyes de Pendaria tenían `loading="lazy"`, `naturalWidth` igual a cero y no aparecían en los recursos descargados mientras esos paneles seguían cerrados. No encontré una carga anticipada que justifique cambiar el comportamiento actual.
+- No hice cambios de código: la auditoría no encontró evidencia para optimizar ni alterar el contenido. La captura del estado de Pendaria está adjunta en AI QA Inbox.
+- Próxima prueba concreta: conectar un teléfono y medir en él la cadencia de la escena, el toque sobre ambos mundos, el arrastre iniciado desde el área táctil y el gesto vertical de página.
