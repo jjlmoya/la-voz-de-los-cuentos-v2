@@ -109,3 +109,12 @@ La Cosmoteca se considera lista para una revisión cuando el ciclo no deja regre
 - La prueba usa emulación de preferencia del navegador interno, no ajustes de sistema de un teléfono. No encontré una regresión que requiera tocar estilos o animación.
 - Dejé los pasos de verificación en AI QA Inbox y mantuve las casillas pendientes para revisión humana.
 - Siguiente paso concreto: probar en un teléfono físico la preferencia de movimiento reducido, la selección por toque y el arrastre desde el margen de los mundos.
+
+## Iteración: arrastrar desde cualquier zona del cielo — 2026-12-18
+
+- Al ampliar la escena, una parte vacía de `.cosmoteca-solar` quedaba fuera del rectángulo transformado de `.solar-system`. El controlador de cámara escuchaba solo en el escenario; por eso un arrastre que empezaba en ese cielo no llegaba al sistema.
+- `cosmoteca-camera.ts` ahora escucha la rueda y el inicio del arrastre en todo el viewport solar, captura el puntero allí y mantiene el estado de paneo sincronizado en viewport y escenario. El encabezado y los controles quedan excluidos del arrastre. En `cosmoteca-solar.css`, el gesto vertical sigue disponible para desplazar la página con zoom normal; con zoom, el cielo se dedica al paneo.
+- En el navegador interno, a viewport CSS 390 × 844 y zoom 2, arrastrar desde (200, 654), una zona vacía fuera del rectángulo del escenario, cambió `--view-left` de −121,8 px a −101,8 px. Pendaria siguió seleccionada, `scrollY` quedó en cero y el estado de paneo se limpió al soltar. Es una prueba de puntero en viewport móvil emulado, no entrada táctil física.
+- En escritorio, viewport CSS 1440 × 1000, el arrastre de cielo desplazó la escena 32 px y el estado se limpió al soltar. El documento no desbordó horizontalmente; «Siguiente planeta» recorrió Pendaria, Vastoria y de vuelta a Pendaria; «Centrar» restauró zoom 1.
+- El cambio no altera la composición estática aprobada. La captura final de Pendaria, zoom 1, se adjunta en AI QA Inbox; no hay captura anterior porque no cambió la apariencia.
+- Siguiente paso concreto: confirmar arrastre y gesto vertical con entrada táctil real en un teléfono físico.

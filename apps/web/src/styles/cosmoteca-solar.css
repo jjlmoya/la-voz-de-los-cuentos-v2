@@ -4,7 +4,10 @@
     overflow: hidden;
     min-height: clamp(520px, calc(100svh - 72px), 900px);
     background: #101735 url('../theme/imagenes/cosmoteca-cielo.webp') 47% center / cover no-repeat;
+    touch-action: pan-y;
   }
+  .cosmoteca-solar.is-zoomed { touch-action: none;cursor:grab; }
+  .cosmoteca-solar.is-panning { cursor:grabbing; }
   .solar-system {
     position: absolute;
   left: var(--view-left, 0px);
@@ -46,7 +49,7 @@
     filter: drop-shadow(0 0 14px #ffbd5b99) drop-shadow(0 0 40px #ff913a66);
     pointer-events: none;
   }
-  .cosmoteca-intro { position:absolute;z-index:4;top:clamp(14px,2.4vw,30px);left:clamp(14px,2.4vw,30px);display:flex;align-items:center; }
+  .cosmoteca-intro { position:absolute;z-index:4;top:clamp(14px,2.4vw,30px);left:clamp(14px,2.4vw,30px);display:flex;align-items:center;cursor:default; }
   .cosmoteca-intro h1 { margin:0;color:#fff4dc;font:clamp(1.5rem,3vw,2.1rem)/1.1 var(--font-display);text-shadow:0 2px 8px #111635,0 3px 20px #111635; }
   .planet-preview { position:absolute;z-index:4;inset:0;pointer-events:none; }
   .planet-preview-card { position:relative;width:100%;height:100%; }
@@ -113,7 +116,7 @@
   .is-selected .planet-world::after { box-shadow:inset 2px 2px 12px #fff3d884,0 0 0 4px #b7eeff9c,0 0 28px 8px #80d5ffb3,0 0 58px 12px #6699f0af; }
   @keyframes planet-revolution { from { transform: rotate(var(--orbit-angle)); } to { transform: rotate(calc(var(--orbit-angle) + 360deg)); } }
   @keyframes planet-counterrotation { from { transform: translate(-50%, -50%) rotate(calc(-1 * var(--orbit-angle))) scaleY(calc(var(--vertical-counter) / var(--orbit-ratio))); } to { transform: translate(-50%, -50%) rotate(calc(-1 * var(--orbit-angle) - 360deg)) scaleY(calc(var(--vertical-counter) / var(--orbit-ratio))); } }
-  .solar-controls { position:absolute;z-index:5;right:clamp(14px,2.4vw,30px);bottom:clamp(14px,2.4vw,30px);display:flex;align-items:center;gap:8px;padding:8px;border:1px solid #fff1d988;border-radius:999px;background:#0c1731d9;box-shadow:0 8px 26px #050a1c99;backdrop-filter:blur(12px); }
+  .solar-controls { position:absolute;z-index:5;right:clamp(14px,2.4vw,30px);bottom:clamp(14px,2.4vw,30px);display:flex;align-items:center;gap:8px;padding:8px;border:1px solid #fff1d988;border-radius:999px;background:#0c1731d9;box-shadow:0 8px 26px #050a1c99;backdrop-filter:blur(12px);cursor:default; }
   .solar-controls button { display:grid;place-items:center;width:46px;height:46px;padding:0;border:1px solid #f1dfbb55;border-radius:50%;background:#162541;color:#fff1d9;cursor:pointer;transition:background .16s ease,border-color .16s ease,transform .16s ease; }
   .solar-controls button svg { width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round; }
   .solar-controls button:hover { transform:translateY(-1px);border-color:#f6dfa6;background:#243858; }

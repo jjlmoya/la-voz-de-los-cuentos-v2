@@ -89,6 +89,7 @@ function renderSolarView() {
   solarStage?.style.setProperty('--ui-scale', String(uiScale));
   solarStage?.style.setProperty('--planet-hit-size', `${44 / uiScale}px`);
   solarStage?.classList.toggle('is-zoomed', zoom > 1.02);
+  solarViewport?.classList.toggle('is-zoomed', zoom > 1.02);
   const zoomOut = document.querySelector<HTMLButtonElement>('[data-zoom-out]');
   const zoomIn = document.querySelector<HTMLButtonElement>('[data-zoom-in]');
   if (zoomOut) zoomOut.disabled = zoom <= .6;
@@ -117,15 +118,15 @@ document.querySelector('[data-zoom-reset]')?.addEventListener('click', () => {
   renderSolarView();
 });
 
-solarStage?.addEventListener('wheel', event => {
+solarViewport?.addEventListener('wheel', event => {
   if (!(event instanceof WheelEvent) || !event.ctrlKey) return;
   event.preventDefault();
   zoom = Math.min(10, Math.max(.6, +(zoom + (event.deltaY < 0 ? .1 : -.1)).toFixed(2)));
   renderSolarView();
 }, { passive: false });
 
-solarStage?.addEventListener('pointerdown', event => {
-  if (!(event instanceof PointerEvent) || !event.isPrimary || event.button !== 0 || zoom <= 1.02 || event.target instanceof Element && event.target.closest('.solar-controls')) return;
+solarViewport?.addEventListener('pointerdown', event => {
+  if (!(event instanceof PointerEvent) || !event.isPrimary || event.button !== 0 || zoom <= 1.02 || event.target instanceof Element && event.target.closest('.solar-controls, .cosmoteca-intro')) return;
   const limits = getDragPanLimits();
   drag = {
     pointerId: event.pointerId,
@@ -148,7 +149,8 @@ document.addEventListener('pointermove', event => {
     if (Math.hypot(deltaX, deltaY) < 6) return;
     drag.active = true;
     solarStage?.classList.add('is-panning');
-    solarStage?.setPointerCapture(event.pointerId);
+    solarViewport?.classList.add('is-panning');
+    solarViewport?.setPointerCapture(event.pointerId);
   }
   panX = Math.max(drag.minPanX, Math.min(drag.maxPanX, drag.panX + deltaX));
   panY = Math.max(drag.minPanY, Math.min(drag.maxPanY, drag.panY + deltaY));
@@ -159,6 +161,7 @@ function endSolarPan(event: PointerEvent) {
   if (!drag || drag.pointerId !== event.pointerId) return;
   drag = undefined;
   solarStage?.classList.remove('is-panning');
+  solarViewport?.classList.remove('is-panning');
 }
 document.addEventListener('pointerup', endSolarPan);
 document.addEventListener('pointercancel', endSolarPan);
