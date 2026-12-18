@@ -4,7 +4,71 @@ let zoom = 1;
 let fitScale = 1;
 let panX = 0;
 let panY = 0;
-let drag: { pointerId: number; x: number; y: number; panX: number; panY: number } | undefined;
+let drag: {
+  pointerId: number;
+  x: number;
+  y: number;
+  panX: number;
+  panY: number;
+  minPanX: number;
+  maxPanX: number;
+  minPanY: number;
+  maxPanY: number;
+} | undefined;
+
+function safePanBounds(targets: HTMLElement[], viewport: DOMRect) {
+  let minX = Number.NEGATIVE_INFINITY;
+  let maxX = Number.POSITIVE_INFINITY;
+  let minY = Number.NEGATIVE_INFINITY;
+  let maxY = Number.POSITIVE_INFINITY;
+  const margin = 6;
+  // Keep at least half of each visible sphere on-screen; off-screen planets remain reachable by panning toward them.
+  let protectedTargets = 0;
+  for (const target of targets) {
+    const rect = target.getBoundingClientRect();
+    if (rect.right <= viewport.left || rect.left >= viewport.right || rect.bottom <= viewport.top || rect.top >= viewport.bottom) continue;
+    const minVisibleX = Math.min(rect.width, Math.max(margin, rect.width / 2));
+    const minVisibleY = Math.min(rect.height, Math.max(margin, rect.height / 2));
+    minX = Math.max(minX, viewport.left + minVisibleX - rect.right);
+    maxX = Math.min(maxX, viewport.right - minVisibleX - rect.left);
+    minY = Math.max(minY, viewport.top + minVisibleY - rect.bottom);
+    maxY = Math.min(maxY, viewport.bottom - minVisibleY - rect.top);
+    protectedTargets += 1;
+  }
+  return protectedTargets && minX <= maxX && minY <= maxY ? { minX, maxX, minY, maxY } : undefined;
+}
+
+function getDragPanLimits() {
+  if (!solarStage || !solarViewport) return undefined;
+  const viewport = solarViewport.getBoundingClientRect();
+  const planets = [...solarStage.querySelectorAll<HTMLButtonElement>('.planet-world')];
+  const spheres = planets
+    .map(planet => planet.querySelector<HTMLElement>('img, canvas'))
+    .filter((sphere): sphere is HTMLElement => sphere !== null);
+  const sun = solarStage.querySelector<HTMLElement>('.solar-star');
+  const allTargets = [...spheres, ...(sun ? [sun] : [])];
+  let bounds = safePanBounds(allTargets, viewport);
+
+  if (!bounds) {
+    const selected = planets.find(planet => planet.getAttribute('aria-pressed') === 'true');
+    const selectedSphere = selected?.querySelector<HTMLElement>('img, canvas');
+    bounds = selectedSphere && sun ? safePanBounds([selectedSphere, sun], viewport) : undefined;
+    bounds ??= selectedSphere ? safePanBounds([selectedSphere], viewport) : undefined;
+    bounds ??= sun ? safePanBounds([sun], viewport) : undefined;
+  }
+  if (!bounds) return undefined;
+
+  const sceneWidth = Number(solarStage.dataset.sceneWidth);
+  const sceneHeight = Number(solarStage.dataset.sceneHeight);
+  const uiScale = fitScale * zoom;
+  const cameraLimitX = Math.min(Math.max(0, (sceneWidth * uiScale - solarViewport.clientWidth) / 2), solarViewport.clientWidth * .28);
+  const cameraLimitY = Math.min(Math.max(0, (sceneHeight * uiScale - solarViewport.clientHeight) / 2), solarViewport.clientHeight * .3);
+  const minPanX = Math.max(-cameraLimitX, panX + bounds.minX);
+  const maxPanX = Math.min(cameraLimitX, panX + bounds.maxX);
+  const minPanY = Math.max(-cameraLimitY, panY + bounds.minY);
+  const maxPanY = Math.min(cameraLimitY, panY + bounds.maxY);
+  return minPanX <= maxPanX && minPanY <= maxPanY ? { minPanX, maxPanX, minPanY, maxPanY } : undefined;
+}
 
 function renderSolarView() {
   const uiScale = fitScale * zoom;
@@ -61,14 +125,25 @@ solarStage?.addEventListener('wheel', event => {
 
 solarStage?.addEventListener('pointerdown', event => {
   if (!(event instanceof PointerEvent) || zoom <= 1.02 || event.target instanceof Element && event.target.closest('.planet-world')) return;
-  drag = { pointerId: event.pointerId, x: event.clientX, y: event.clientY, panX, panY };
+  const limits = getDragPanLimits();
+  drag = {
+    pointerId: event.pointerId,
+    x: event.clientX,
+    y: event.clientY,
+    panX,
+    panY,
+    minPanX: limits?.minPanX ?? -Infinity,
+    maxPanX: limits?.maxPanX ?? Infinity,
+    minPanY: limits?.minPanY ?? -Infinity,
+    maxPanY: limits?.maxPanY ?? Infinity,
+  };
   solarStage.classList.add('is-panning');
   solarStage.setPointerCapture(event.pointerId);
 });
 solarStage?.addEventListener('pointermove', event => {
   if (!drag || drag.pointerId !== event.pointerId) return;
-  panX = drag.panX + event.clientX - drag.x;
-  panY = drag.panY + event.clientY - drag.y;
+  panX = Math.max(drag.minPanX, Math.min(drag.maxPanX, drag.panX + event.clientX - drag.x));
+  panY = Math.max(drag.minPanY, Math.min(drag.maxPanY, drag.panY + event.clientY - drag.y));
   renderSolarView();
 });
 
