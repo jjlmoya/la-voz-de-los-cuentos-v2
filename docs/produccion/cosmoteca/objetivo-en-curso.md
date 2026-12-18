@@ -50,3 +50,11 @@ La Cosmoteca se considera lista para una revisión cuando el ciclo no deja regre
 - En tres segundos tras cargar la página, Chrome registró 70 ms de trabajo total de tarea y 2 ms de JavaScript. Esa muestra de emulación no mide el rendimiento de GPU ni representa un móvil de gama baja.
 - El build pasó en la pasada anterior. Su aviso de chunk superior a 500 KB corresponde a `game.*` (698 KB); el módulo de la escena solar ronda 7,6 KB, así que ese aviso no identifica un cuello de botella de Cosmoteca.
 - Siguiente foco concreto: medir la carga fría y el ritmo de dibujo del globo en un móvil representativo, incluyendo bytes transferidos, cadencia de fotogramas y tareas largas. Optimizar solo el coste que esas mediciones atribuyan a la Cosmoteca, manteniendo el límite de animación acordado.
+
+## Iteración: diferir las prendas inactivas del avatar global — 2026-12-18
+
+- La carga fría en móvil mostró una causa ajena al sistema solar: el avatar de Cork vive en la cabecera compartida y su SVG enlazaba todas las prendas del armario, aunque permanecieran ocultas. La muestra anterior registró 2.856.276 bytes en total y 2.409.050 bytes de imágenes bajo emulación de red lenta.
+- `Cork.astro` conserva la ruta de cada prenda en `data-src`; `dress()` asigna `href` solo al elemento activo y lo retira de las piezas ocultas. El vestidor y los retratos siguen usando la misma función para cargar una prenda al seleccionarla.
+- El avatar incluye 29 rutas de imagen distintas. El conjunto que aparece seleccionado enlaza seis imágenes de ropa y la imagen base. Las otras 22 rutas inactivas suman 1.386.100 bytes en disco; esto estima el recurso que se evita solicitar y no se presenta como una medida de transferencia posterior.
+- El DOM del preview confirmó que las prendas no activas carecen de `href` y que las seleccionadas mantienen su enlace. Capturas del mismo estado inicial en 1440 × 1000 y 412 × 915 px conservaron la composición aprobada de la escena solar y el avatar.
+- Captura final adjunta en AI QA Inbox. Próximo foco: completar la medición móvil de cadencia GPU del globo y tareas largas de la Cosmoteca, separada del coste de imágenes de la cabecera.

@@ -51,6 +51,12 @@ export function dress(node:SVGElement, design:Outfit) {
   for (const piece of node.querySelectorAll<SVGElement>('[data-slot]')) {
     const active = design[piece.dataset.slot as keyof Outfit] === piece.dataset.value;
     piece.setAttribute('display',active ? 'inline' : 'none');
+    const images = piece.matches('image[data-src]') ? [piece] : [...piece.querySelectorAll<SVGElement>('image[data-src]')];
+    for (const image of images) {
+      const source = image.getAttribute('data-src');
+      if (active && source) image.setAttribute('href',source);
+      else image.removeAttribute('href');
+    }
   }
 }
 export function portraits() {

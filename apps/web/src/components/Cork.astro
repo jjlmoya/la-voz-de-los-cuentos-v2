@@ -35,26 +35,26 @@ const pieces:Piece[] = [
     {pieces.map(([slot,value,file,[x,y,width,height]]) =>
       <image data-slot={slot} data-value={value}
         clip-path={file === 'violin' ? 'url(#'+id('violin-back')+')' : undefined}
-        href={file === 'calzones' ? '/armario/calzones-detras.webp' : file === 'violin' ? '/armario/violin-delante.webp' : file === 'gafas' ? '/armario/patillas.webp' : '/armario/'+file+'-bordado-detras.webp'}
+        data-src={file === 'calzones' ? '/armario/calzones-detras.webp' : file === 'violin' ? '/armario/violin-delante.webp' : file === 'gafas' ? '/armario/patillas.webp' : '/armario/'+file+'-bordado-detras.webp'}
         x={x} y={y} width={width} height={height} preserveAspectRatio="none"
         display="none"/>)}
   </g>
   <use href={'#'+id('body')} data-body style={'--romper:'+refBody}/>
   <g class="buttons">
     <g data-slot="shape" data-value="star" display="none">
-      <image href="/armario/boton-estrella.webp" x="209" y="141" width="76" height="76"/>
-      <image href="/armario/boton-estrella.webp" x="345" y="141" width="76" height="76"/>
+      <image data-src="/armario/boton-estrella.webp" x="209" y="141" width="76" height="76"/>
+      <image data-src="/armario/boton-estrella.webp" x="345" y="141" width="76" height="76"/>
     </g>
     <use class="original-eyes" href={'#'+id('body')} clip-path={refEyes}/>
     {['mate','mate-star','esmalte'].map(shape => <g data-slot="shape" data-value={shape} display="none">
-      {[247,383].map(cx => <image href={'/armario/'+shape+'.webp'} x={cx-40} y="139" width="80" height="80"/>)}
+      {[247,383].map(cx => <image data-src={'/armario/'+shape+'.webp'} x={cx-40} y="139" width="80" height="80"/>)}
     </g>)}
   </g>
   <g clip-path={'url(#'+id('feet')+')'}><use class="shoes" href={'#'+id('body')}/></g>
   <g data-layer="front">
     {pieces.map(([slot,value,file,,[x,y,width,height]]) =>
       <image data-slot={slot} data-value={value}
-        href={file === 'calzones' ? '/armario/calzones-delante.webp' : file === 'violin' ? '/armario/correa-violin.webp' : '/armario/'+(file === 'jardin' ? 'peto' : file)+'-bordado.webp'}
+        data-src={file === 'calzones' ? '/armario/calzones-delante.webp' : file === 'violin' ? '/armario/correa-violin.webp' : '/armario/'+(file === 'jardin' ? 'peto' : file)+'-bordado.webp'}
         clip-path={file === 'jardin' ? 'url(#'+id('bib')+')' : undefined}
         x={x} y={y} width={width} height={height} preserveAspectRatio="none"
         class="contact" display="none"/>)}
