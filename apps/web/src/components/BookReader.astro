@@ -68,8 +68,8 @@ const endings = new Set(adventure ? adventure.routes.map(route => route.ending) 
           </div><span class="printed-page-number printed-page-number--text">{index * 2 + 2}</span></div>
         </article>;
       })}
-      <button class="book-corner previous-corner" type="button" data-book-corner-previous aria-label="Volver a la hoja anterior" disabled><span class="fold" aria-hidden="true"></span></button>
-      <button class="book-corner next-corner" type="button" data-book-corner-next aria-label="Pasar a la hoja siguiente"><span class="fold" aria-hidden="true"></span><span class="corner-star" aria-hidden="true">✦</span></button>
+      <button class="book-corner previous-corner" type="button" data-book-corner-previous aria-label="Volver a la hoja anterior" disabled><span class="corner-cue" aria-hidden="true"></span></button>
+      <button class="book-corner next-corner" type="button" data-book-corner-next aria-label="Pasar a la hoja siguiente"><span class="corner-cue" aria-hidden="true"></span></button>
     </div>
     <nav class="book-markers" data-book-markers aria-label="Atajos del cuento" aria-hidden="true">
       <button class="book-marker book-marker--start" data-marker="start" data-first-page aria-label="Volver a la primera hoja" disabled><span class="book-marker-number" aria-hidden="true">1</span></button>
