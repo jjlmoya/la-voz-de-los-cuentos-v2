@@ -2,17 +2,18 @@
 import { Image } from 'astro:assets';
 import { illustration, catalog } from '../lib/catalog';
 import { sagaHref, worldHref } from '../lib/discovery';
-import { bestiaryHref } from '../lib/bestiary';
 const { saga } = Astro.props;
 const art = illustration(saga.presentation.hero);
 const world = catalog.get(saga.presentation.world);
 ---
-<article class:list={['discovery-card', 'saga-card', `saga-card--${saga.slug}`]}>
-  <Image class="saga-card-art" src={art.image} alt={art.entity.alt} widths={[640, 960, 1440]} sizes="(max-width: 700px) 94vw, 1100px" format="webp" />
+<article class:list={['discovery-card', 'saga-card', art.image.width > art.image.height && 'saga-card--landscape']}>
+  <a class="saga-card-art" href={sagaHref(saga)} aria-label={`Explorar ${saga.title}`}>
+    <Image src={art.image} alt={art.entity.alt} widths={[480, 720, 1080]} sizes="(max-width: 850px) 94vw, 56vw" format="webp" />
+  </a>
   <div class="saga-card-copy">
-    <p class="eyebrow">SAGA · PENDARIA</p>
-    <h3><a href={sagaHref(saga)}>{saga.title}</a></h3>
-    <p>Un mundo a medio hacer. Gregorio sabe cómo ayudarlo a terminar.</p>
+    <p class="eyebrow">SAGA · {world.title.toLocaleUpperCase('es')}</p>
+    <h2><a href={sagaHref(saga)}>{saga.title}</a></h2>
+    <p class="saga-card-description">{saga.logline}</p>
     <nav class="saga-card-visits" aria-label={`Visitar espacios de ${saga.title}`}>
       <span>Visitar</span>
       <a href={worldHref(world)}>Mundo</a>

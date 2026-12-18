@@ -1,0 +1,68 @@
+.saga-grid {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:32px;
+}
+.saga-card {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);
+  align-items:stretch;
+  border:3px solid #e6c58e;
+  border-radius:30px 12px 30px 12px;
+  background:#faeacb;
+  box-shadow:0 12px 30px #49351e35;
+  color:#49301f;
+}
+.saga-card--landscape { grid-template-columns:minmax(0,1.5fr) minmax(0,1.2fr); }
+.saga-card-art { display:block; min-width:0; overflow:hidden; align-self:stretch; }
+.saga-card-art img { width:100%; height:100%; object-fit:cover; }
+.saga-card-copy {
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:flex-start;
+  min-width:0;
+  padding:clamp(28px,4.5vw,68px);
+  background:linear-gradient(145deg,#fff3d9,#f2dcae);
+}
+.saga-card-copy::before {
+  content:'';
+  position:absolute;
+  inset:10px;
+  border:1px dashed #b18b52;
+  border-radius:15px 6px 15px 6px;
+  pointer-events:none;
+}
+.saga-card-copy .eyebrow { color:#765a31; font-size:.72rem; }
+.saga-card-copy h2 { margin:10px 0 14px; font:clamp(2rem,4vw,3.8rem)/1.04 var(--font-display); }
+.saga-card-copy h2 a { color:#49301f; text-decoration:none; }
+.saga-card-copy h2 a:hover { text-decoration:underline; text-underline-offset:5px; }
+.saga-card-description { margin:0; max-width:42ch; color:#684d36; font:clamp(1rem,1.4vw,1.25rem)/1.55 var(--font-story); }
+.saga-card-visits { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:22px; }
+.saga-card-visits span { flex-basis:100%; color:#65503a; font:italic 1rem var(--font-display); }
+.saga-card-visits a {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:40px;
+  padding:7px 12px;
+  color:#493b28;
+  background:#fff8e6;
+  border:1px solid #c9a76c;
+  border-radius:12px;
+  box-shadow:0 2px 0 #bc9254;
+  font:700 .88rem/1.2 var(--font-display);
+}
+.saga-card-visits a:hover { background:#fffdf5; }
+.saga-card :focus-visible { outline:3px solid #704820; outline-offset:3px; }
+@media (max-width:850px) {
+  .saga-card, .saga-card--landscape { grid-template-columns:minmax(0,1fr); }
+  .saga-card-art img { height:auto; }
+  .saga-card-copy { padding:28px 30px; }
+}
+@media (max-width:480px) {
+  .saga-grid { gap:22px; }
+  .saga-card { border-radius:22px 10px 22px 10px; }
+  .saga-card-copy { padding:24px; }
+}

@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto';
 import { resolve } from 'node:path';
 import { readCatalog, repositoryRoot } from '../packages/content/index.mjs';
 import { storyPath, nextStoryRoute } from '../packages/content/adventure.mjs';
+import { compileMapRegistry } from '../packages/maps/catalog.mjs';
 
 const catalog = await readCatalog();
 const story = catalog.get('carlota-cucaracha:cuento:carlota-y-el-tremendo-tac');
@@ -51,4 +52,24 @@ test('cada apertura tiene una ilustración distinta y avistamientos vinculados',
       assert.ok(sighting.target && sighting.target.x >= 0 && sighting.target.x <= 1 && sighting.target.y >= 0 && sighting.target.y <= 1);
     }
   }
+});
+
+test('la portada de la saga tiene una ilustración propia y sitúa a Carlota en Vastoria', () => {
+  const saga = catalog.get('carlota-cucaracha:saga:principal');
+  const cover = catalog.get(saga.presentation.hero);
+  assert.equal(cover.kind, 'ilustracion');
+  assert.match(cover.alt, /Carlota.*Vastoria/);
+  assert.ok(!spreads.some(spread => catalog.get(spread.illustration).file === cover.file));
+});
+
+test('el mapamundi muestra el icono del Rosal y abre su mapa interior', async () => {
+  const maps = await compileMapRegistry(catalog, 'vastoria:mapa:mundo', async id => {
+    const art = catalog.get(id);
+    return { src: '/' + art.file, width: 1774, height: 887, alt: art.alt };
+  });
+  const world = maps.find(map => map.id === 'vastoria:mapa:mundo');
+  const spot = world.spots.find(item => item.place === 'vastoria:lugar:rosal-del-estanque');
+  assert.match(spot.icon.src, /rosal-del-estanque-icono\.webp$/);
+  assert.deepEqual(spot.target, { kind:'map', id:'vastoria:mapa:rosal-del-estanque' });
+  assert.equal(maps.find(map => map.id === spot.target.id).spots.length, 3);
 });

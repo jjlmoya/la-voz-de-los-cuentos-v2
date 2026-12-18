@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { toMapPoint, fromMapPoint, mapViewSchema, parseMapRegistry, discoveryMask } from './model.mjs';
+import { toMapPoint, fromMapPoint, mapViewSchema, parseMapRegistry, discoveryMask, mapMarkerAnchor } from './model.mjs';
 
 const map = (id = 'world') => ({ id, title: 'Un mundo', artworkVersion: 1, image: { src: '/map.webp', width: 2000, height: 1000, alt: 'Mapa pintado' }, spots: [] });
 const spot = { id: 'village', place: 'saga:lugar:villa', label: 'Una villa', position: [.4,.51] };
@@ -43,4 +43,10 @@ test('la niebla descubre todos los lugares con proporciones del mundo',()=>{
 });
 test('un mapa sin lugares permanece bajo la capa de niebla completa',()=>{
   assert.equal(discoveryMask([],2000,1000,.14,.085),'');
+});
+
+test('el anclaje coloca la base del icono sobre el punto del mapa', () => {
+  assert.deepEqual(mapMarkerAnchor({ icon: { src: '/lugar.webp' } }), [80, 85]);
+  assert.deepEqual(mapMarkerAnchor({ icon: { src: '/lugar.webp' }, cutNorth: true }), [80, 0]);
+  assert.deepEqual(mapMarkerAnchor({}), [80, 12]);
 });

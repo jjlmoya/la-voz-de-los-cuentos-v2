@@ -28,6 +28,16 @@
     {
       "relation": "mundo",
       "id": "vastoria:mundo:principal"
+    },
+    {
+      "relation": "mapa",
+      "id": "vastoria:mapa:rosal-del-estanque"
+    },
+    {
+      "relation": "ilustracion-mapa",
+      "id": "carlota-cucaracha:ilustracion:mapa-rosal-del-estanque"
     }
-  ]
+  ],
+  "map": "vastoria:mapa:rosal-del-estanque",
+  "mapIcon": "carlota-cucaracha:ilustracion:mapa-rosal-del-estanque"
 }

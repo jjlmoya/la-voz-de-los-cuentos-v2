@@ -81,8 +81,13 @@ h1 { font: 400 clamp(2.6rem, 4vw, 3.8rem)/1.15 var(--font-display); letter-spaci
 .reading-area { display: grid; grid-template-columns: minmax(0,1fr); max-width: 1210px; margin: 0 auto 65px; padding: 0 28px; scroll-margin-top: 15px; }
 
 .reader-column { min-width: 0; }
-.book-toolbar { display: flex; height: 38px; align-items: center; justify-content: flex-end; margin-bottom: 8px; }
-.mobile-page-controls { display: none; }
+.reader-tools { display:flex; justify-content:flex-end; align-items:center; min-height:40px; margin-bottom:8px; }
+.book-toolbar { display:flex; justify-content:center; align-items:center; margin:14px auto 0; }
+.page-controls { display:flex; align-items:center; justify-content:center; gap:16px; }
+.page-controls button { display:grid; width:46px; height:46px; place-items:center; padding:0; color:var(--site-ink); background:var(--surface); border:1px solid var(--line); border-radius:50%; }
+.page-controls button:not(:disabled):hover { background:var(--accent-soft); }
+.page-controls button:disabled { opacity:.4; cursor:default; }
+.reading-progress { color:var(--site-ink); font:700 .85rem/1 var(--font-ui); white-space:nowrap; font-variant-numeric:tabular-nums; }
 .tools-right { display: flex; gap: 16px; }
 .quiet-button { display: flex; min-width: 40px; min-height: 40px; align-items: center; justify-content: center; gap: 7px; padding: 7px; color: var(--site-ink); font-size: .8rem; }
 .quiet-button:hover { color: var(--highlight); }
@@ -97,10 +102,10 @@ h1 { font: 400 clamp(2.6rem, 4vw, 3.8rem)/1.15 var(--font-display); letter-spaci
 .type-icon { font: 1.25rem Georgia, serif; }
 
 .storybook { position: relative; z-index:1;display: grid; isolation: isolate; overflow: visible; padding: 0; background: var(--book-frame); border-radius: 4px; box-shadow: 0 3px 0 var(--fold-mid), 0 6px 0 var(--fold-light), 0 25px 65px var(--book-shadow); perspective: 1600px; touch-action: pan-y; outline-offset: 10px; }
-.book-spread { position: relative; grid-area: 1 / 1; display: grid; min-height: 565px; grid-template-columns: 1fr 1fr; overflow: hidden; background: var(--page); border-radius: 4px; animation: none; }
-.storybook > .book-spread:not([data-active]), .storybook > .book-spread[hidden] { display: grid !important; visibility: hidden; pointer-events: none; }
-.book-picture { position: relative; min-width: 0; min-height: 565px; overflow: hidden; background: var(--surface-alt); container-type: inline-size; }
-.illustration-artwork { position: absolute; inset: 0; }
+.book-spread { position: relative; grid-area: 1 / 1; display: grid; min-height: 0; grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items:stretch; overflow: hidden; background: var(--page); border-radius: 4px; animation: none; }
+.storybook > .book-spread:not([data-active]), .storybook > .book-spread[hidden] { display:none !important; }
+.book-picture { position: relative; min-width: 0; min-height: 0; overflow: hidden; background: var(--surface-alt); container-type: inline-size; }
+.illustration-artwork { position:absolute; inset:0; container-type:size; }
 .book-picture .illustration-artwork > img { position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .book-picture .sound-burst-art { position: relative; width: 100%; height: auto; object-fit: contain; }
 .picture-corner { position: absolute; top: 19px; left: 20px; color: #fff0bd; filter: drop-shadow(0 1px 3px #684a27); font-size: 1.5rem; }
@@ -441,7 +446,7 @@ button:disabled { cursor: default; }
 body.focus-mode .site-header, body.focus-mode .story-opening, body.focus-mode .world-section, body.focus-mode .universe-section, body.focus-mode .site-footer { display: none; }
 body.focus-mode .backpack-toggle { display: none; }
 body.focus-mode .reading-area { max-width: 1100px; grid-template-columns: 1fr; padding-top: 40px; }
-body.focus-mode .book-toolbar { visibility: hidden; }
+body.focus-mode .reader-tools { visibility:hidden; }
 
 @media (max-width: 1100px) {
   .reading-area { padding: 0 20px; }
@@ -451,7 +456,6 @@ body.focus-mode .book-toolbar { visibility: hidden; }
   .reading-area { max-width: 760px; padding: 0 20px; }
   .main-nav { display: none; }
   .site-header { padding-right: 24px; padding-left: 24px; }
-  .book-spread, .book-picture { min-height: 540px; }
   .book-copy { padding: 30px 24px 74px; }
   .page-text p.story-line { font-size: calc(var(--reading-size) * .95); }
   .story-opening::before { left: 8%; font-size: 2rem; }
@@ -519,11 +523,9 @@ body.focus-mode .book-toolbar { visibility: hidden; }
 }
 @media (max-width: 940px) {
   .reading-area { max-width: 660px; margin-bottom: 40px; padding: 18px 16px 0; }
-  .reader-column { padding-bottom: calc(90px + env(safe-area-inset-bottom)); }
   .storybook { overflow: hidden; border-radius: 14px 14px 5px 5px; scroll-margin-top: 16px; }
   .storybook::after { display: none; }
   .book-spread { display: flex; min-height: 0; flex-direction: column; border-radius: 0; }
-  .storybook > .book-spread:not([data-active]), .storybook > .book-spread[hidden] { display: flex !important; }
   .book-picture { flex: 0 0 auto; width: 100%; height: auto; min-height: 0; aspect-ratio: var(--art-ratio, 1122 / 1402); }
   .book-copy { padding: 30px clamp(22px, 6vw, 42px) 62px; box-shadow: none; }
   .book-copy::before { display: block; margin: -5px auto 20px; color: var(--highlight); content: '✦'; text-align: center; font-size: .9rem; }
@@ -531,21 +533,7 @@ body.focus-mode .book-toolbar { visibility: hidden; }
   .page-text p.drop-cap::first-letter { font-size: 3.2rem; }
   .printed-page-number--text { bottom: 18px; }
   .book-corner { display: none; }
-  .book-toolbar { position: fixed; z-index: 40; right: 12px; bottom: max(10px, env(safe-area-inset-bottom)); left: 12px; width: auto; max-width: 600px; height: auto; min-height: 64px; justify-content: space-between; gap: 8px; margin: 0 auto; padding: 7px 10px 10px; color: var(--header-ink); background: var(--header-bg); border: 1px solid var(--header-border); border-radius: 20px; box-shadow: 0 6px 24px var(--book-shadow); transition: opacity .18s, visibility .18s; }
-  .book-toolbar::after { position: absolute; right: 14px; bottom: 5px; left: 14px; height: 2px; border-radius: 2px; content: ''; background: linear-gradient(to right, var(--highlight) var(--reading-progress, 0%), var(--header-border) var(--reading-progress, 0%)); }
-  .book-toolbar.outside-reading { visibility: hidden; opacity: 0; pointer-events: none; }
-  .mobile-page-controls { display: flex; flex: 1; align-items: center; justify-content: space-between; gap: 4px; max-width: 360px; }
-  .mobile-page-controls button { display: grid; flex-shrink: 0; width: 44px; min-height: 44px; place-items: center; padding: 0; color: var(--header-ink); background: var(--control-bg); border: 1px solid var(--header-border); border-radius: 50%; }
-  .mobile-page-controls button:not(:disabled):hover { background: var(--accent-soft); }
-  .mobile-page-controls button:disabled { opacity: .35; cursor: default; }
-  body:has(.book-toolbar:not(.outside-reading)) .backpack-toggle { bottom: calc(82px + env(safe-area-inset-bottom)); }
-  body:has(.book-toolbar.outside-reading) .backpack-toggle { display:none; }
-  .reading-progress { color: var(--header-ink); font-size: .75rem; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .book-toolbar .tools-right { flex-shrink: 0; gap: 0; padding-left: 6px; border-left: 1px solid var(--header-border); }
-  .book-toolbar .quiet-button { min-width: 44px; min-height: 44px; padding: 6px; color: var(--header-ink); }
   body.focus-mode .reading-area { max-width: 660px; padding-top: 60px; }
-  body.focus-mode .book-toolbar { visibility: visible; }
-  body.focus-mode .book-toolbar.outside-reading { visibility: hidden; }
   .toast { bottom: calc(88px + env(safe-area-inset-bottom)); }
 }
 @media (max-width: 400px) {
@@ -553,11 +541,6 @@ body.focus-mode .book-toolbar { visibility: hidden; }
   .reading-area { padding-inline: 10px; }
 }
 @media (max-width: 300px) {
-  .book-toolbar { gap: 4px; padding-inline: 6px; }
-  .mobile-page-controls { gap: 2px; }
-  .mobile-page-controls button { width: 40px; min-height: 40px; }
-  .book-toolbar .tools-right { padding-left: 4px; }
-  .book-toolbar .quiet-button { min-width: 40px; min-height: 40px; padding: 4px; }
   .world-section .character-card { gap: 10px; }
   .world-section .individual-portrait { width: 64px; height: 64px; flex-basis: 64px; }
   .world-section .character-card-copy { flex: 1; min-width: 0; }
@@ -571,10 +554,10 @@ body.focus-mode .book-toolbar { visibility: hidden; }
 }
 @media print {
   body { color: #111; background: white; }
-  body::before, .site-header, .book-toolbar, .book-corner, .book-markers, .book-completion, .world-section, .universe-section, .site-footer, .exit-focus { display: none !important; }
+  body::before, .site-header, .reader-tools, .book-toolbar, .book-corner, .book-markers, .book-completion, .world-section, .universe-section, .site-footer, .exit-focus { display: none !important; }
   .reading-area { display: block; max-width: none; padding: 0; }
   .storybook { padding: 0; background: white; border: 0; box-shadow: none; }
-  .book-spread:not([data-active]), .book-spread[hidden] { display: grid !important; margin: 0; break-after: page; }
+  .storybook > .book-spread:not([data-active]), .storybook > .book-spread[hidden] { display: grid !important; margin: 0; break-after: page; }
   .book-copy { color: #111; background: white; box-shadow: none; }
 }
 
@@ -670,30 +653,4 @@ body.focus-mode .book-toolbar { visibility: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
   .book-spread[data-active] [data-layer="dialogue"] .illustration-dialogue { animation: none; }
-}
-
-/* Carlota's square illustrations keep their full composition beside the text. */
-.storybook[data-story-id="carlota-cucaracha:cuento:carlota-y-el-tremendo-tac"] .picture-corner { display:none; }
-@media screen and (min-width:701px) and (max-width:940px) {
-  .reading-area:has(.storybook[data-story-id="carlota-cucaracha:cuento:carlota-y-el-tremendo-tac"]) { max-width:1100px; }
-  .reader-column:has(.storybook[data-story-id="carlota-cucaracha:cuento:carlota-y-el-tremendo-tac"]) { padding-bottom:0; }
-  .storybook[data-story-id="carlota-cucaracha:cuento:carlota-y-el-tremendo-tac"] > .book-spread { display:grid !important; grid-template-columns:1fr 1fr; align-items:start; min-height:0; }
-  .storybook[data-story-id="carlota-cucaracha:cuento:carlota-y-el-tremendo-tac"] .book-picture { aspect-ratio:var(--art-ratio); width:100%; min-height:0; }
-  .storybook[data-story-id="carlota-cucaracha:cuento:carlota-y-el-tremendo-tac"] .book-copy { width:100%; padding:24px 24px 45px; }
-  .reader-column:has(.storybook[data-story-id="carlota-cucaracha:cuento:carlota-y-el-tremendo-tac"]) .book-toolbar { position:static; width:100%; max-width:none; min-height:48px; margin:0 0 8px; padding:2px 6px; border-radius:12px; box-shadow:none; }
-}
-
-.storybook[data-story-id="carlota-cucaracha:cuento:carlota-y-el-tremendo-tac"] .book-copy::before { content:none; }
-@media screen and (min-width:701px) {
-  .storybook[data-story-id="carlota-cucaracha:cuento:carlota-y-el-tremendo-tac"] > .book-spread { align-items:start; }
-  .storybook[data-story-id="carlota-cucaracha:cuento:carlota-y-el-tremendo-tac"] .book-picture { aspect-ratio:var(--art-ratio); min-height:0; }
-  .storybook[data-story-id="carlota-cucaracha:cuento:carlota-y-el-tremendo-tac"] .book-picture::before { content:none; }
-}
-@media screen and (min-width:701px) and (max-width:1100px) {
-  .reading-area:has(.storybook[data-story-id="carlota-cucaracha:cuento:carlota-y-el-tremendo-tac"]) { padding-right:90px; }
-}
-@media screen and (max-width:700px) {
-  body:has(.storybook[data-story-id="carlota-cucaracha:cuento:carlota-y-el-tremendo-tac"]) .backpack-toggle { width:42px; height:42px; right:118px; bottom:20px; border-radius:14px; }
-  body:has(.storybook[data-story-id="carlota-cucaracha:cuento:carlota-y-el-tremendo-tac"]) .backpack-toggle > svg { width:29px; height:29px; }
-  .reader-column:has(.storybook[data-story-id="carlota-cucaracha:cuento:carlota-y-el-tremendo-tac"]) .book-toolbar .tools-right { margin-left:46px; }
 }

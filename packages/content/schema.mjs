@@ -123,7 +123,7 @@ export const entitySchema = base.superRefine((entity, context) => {
 
     saga: z.object({ presentation: z.object({ hero: text, world: text, invitation: text, description: text }), slug: text, logline: text, audience: z.object({ ageMin: z.number(), ageMax: z.number(), description: text }) }),
 
-    lugar: z.object({ slug, world: text, parent: text.nullable().optional(), mapIcon: text.optional(), description: text, readerDescription: text, rules: z.array(text).min(1) }),
+    lugar: z.object({ slug, world: text, parent: text.nullable().optional(), map: text.optional(), mapIcon: text.optional(), description: text, readerDescription: text, rules: z.array(text).min(1) }),
 
     estilo: z.object({ medium: text, palette: z.record(z.string(), text), visualRules: z.array(text).min(1) }),
 

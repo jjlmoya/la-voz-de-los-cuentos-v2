@@ -127,10 +127,10 @@ const adventureController = bindStoryAdventure(book, saved, {
     storyMissions.filter(mission => mission.completion.type === 'item-delivered' && mission.completion.itemId === itemId).forEach(mission => setStoryMissionComplete(mission.id, delivered)); },
   message: toast,
 });
-function advance() {
+async function advance() {
   if (turning) return;
   adventureController?.beforeNext();
-  void showSpread(current + 1);
+  await showSpread(current + 1);
 }
 let turning = false;
 let font = Number.isInteger(preferences.font) ? Math.min(3, Math.max(-1, preferences.font!)) : 0;
@@ -228,9 +228,9 @@ async function showSpread(index: number, persist = true, scrollOnMobile = true, 
   syncMusicFocalPoints();
   const first = current === 0;
   const last = current === spreads.length - 1;
-  all<HTMLButtonElement>('[data-previous], [data-mobile-previous]').forEach(button => { button.disabled = first; });
+  all<HTMLButtonElement>('[data-book-previous]').forEach(button => { button.disabled = first; });
   all<HTMLButtonElement>('[data-first-page]').forEach(button => { button.disabled = first; });
-  all<HTMLButtonElement>('[data-next], [data-mobile-next]').forEach(button => { button.disabled = last; });
+  all<HTMLButtonElement>('[data-book-next]').forEach(button => { button.disabled = last; });
   query('[data-book-end]').hidden = !last;
   query('[data-page-announcement]').textContent = last ? 'Última hoja. Fin del cuento.' : 'Hoja ' + (current + 1);
   const readingProgress = query('[data-reading-progress]');
@@ -297,8 +297,16 @@ async function openInitialSpread() {
   persistReading();
 }
 void openInitialSpread();
-all('[data-next], [data-mobile-next]').forEach(button => button.addEventListener('click', advance));
-all('[data-previous], [data-mobile-previous]').forEach(button => button.addEventListener('click', () => showSpread(current - 1)));
+async function turnFromFooter(forward: boolean) {
+  const previous = current;
+  if (forward) await advance();
+  else await showSpread(current - 1);
+  if (current !== previous && book.getBoundingClientRect().top < 0 && !matchMedia('(max-width: 940px)').matches) {
+    book.scrollIntoView({ behavior:'instant', block:'start' });
+  }
+}
+query('[data-book-next]').addEventListener('click', () => { void turnFromFooter(true); });
+query('[data-book-previous]').addEventListener('click', () => { void turnFromFooter(false); });
 all('[data-first-page]').forEach(button => button.addEventListener('click', async () => {
   if (turning || current === 0) return;
   await moveToSpread(0, false);
@@ -309,12 +317,6 @@ forkMarker?.addEventListener('click', async event => {
   const target = spreads.findIndex(spread => spread.dataset.spreadId === adventure.fork?.spread);
   await moveToSpread(target);
 });
-const mobileToolbar = query<HTMLElement>('.book-toolbar');
-if ('IntersectionObserver' in window) {
-  new IntersectionObserver(([entry]) => {
-    mobileToolbar.classList.toggle('outside-reading', !entry.isIntersecting);
-  }, { threshold: 0, rootMargin: '0px 0px -80px 0px' }).observe(book);
-}
 query('[data-restart]').addEventListener('click', async () => {
   if (turning) return;
   adventureController?.restart();

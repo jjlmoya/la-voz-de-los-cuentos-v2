@@ -23,10 +23,15 @@ const storiesWithSongs = stories.filter(story => story.references.some(ref => re
 <SiteLayout title={saga.title} description={saga.presentation.description}>
   <div class="saga-showcase" style={`--saga-art:url('${art.image.src}')`}>
     <header class="saga-showcase-hero">
-      <Image class="saga-showcase-painting" src={art.image} alt={art.entity.alt} widths={[800, 1200, 1800]} sizes="100vw" format="webp" loading="eager" />
-      <div class="saga-showcase-glimmer" aria-hidden="true"></div>
-      <div class="saga-showcase-title"><span>UN MUNDO POR TERMINAR</span><h1>{saga.title}</h1><p>{saga.logline}</p></div>
-      <a class="saga-enter" href={`/cuentos/?saga=${saga.slug}`}>Cuentos</a>
+      <div class="saga-showcase-art" style={`--saga-art-ratio:${art.image.width} / ${art.image.height}`}>
+        <Image class="saga-showcase-painting" src={art.image} alt={art.entity.alt} widths={[800, 1200, 1800]} sizes="(max-width: 900px) 100vw, 61vw" format="webp" loading="eager" />
+      </div>
+      <div class="saga-showcase-title">
+        <span>SAGA · {world.title.toLocaleUpperCase('es')}</span>
+        <h1>{saga.title}</h1>
+        <p>{saga.logline}</p>
+        <a class="saga-enter" href={`/cuentos/?saga=${saga.slug}`}>Cuentos</a>
+      </div>
     </header>
 
     <section class="saga-doors" aria-label="Explora la saga">

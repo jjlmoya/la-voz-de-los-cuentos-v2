@@ -5,7 +5,7 @@ import { readerInventory, markInventoryItem } from '../lib/reader-inventory';
 import { dress, outfit } from './cork';
 import { discoveries, recordDiscovery } from '../lib/world-progress';
 import 'leaflet/dist/leaflet.css';
-import { parseMapRegistry, toMapPoint, discoveryMask } from '@cuentos/maps/model';
+import { parseMapRegistry, toMapPoint, discoveryMask, mapMarkerAnchor } from '@cuentos/maps/model';
 
 type Spot = { id: string; place: string; label: string; position: [number, number]; cutNorth?:boolean; icon?: {src:string;alt:string}; polygon?: [number, number][]; target?: { kind: 'map'; id: string } | { kind: 'story'; href: string; title?:string;image?:{src:string;alt:string} } };
 type MapView = { id: string; title: string; artworkVersion: number; image: { src: string; width: number; height: number; alt: string }; spots: Spot[]; fog?:{src:string;opacity:number;revealRadius:number;feather:number}; equator?: number };
@@ -96,8 +96,24 @@ function mount(root: HTMLElement) {
     map.panInsideBounds(bounds, { animate: false });
   }
   function fit() {
-    const center = mobileLayout.matches ? point(current.spots[0]?.position ?? [.5,.5]) : bounds.getCenter();
-    map.setView(center, minimumZoom(), { animate: false });
+    const zoom = minimumZoom();
+    const center = bounds.getCenter();
+    const spots = current.spots.filter(spot => eligibility(spot).available);
+    const size = map.getSize();
+    const origin = map.project(center, zoom);
+    const half = size.divideBy(2);
+    const paddingX = Math.min(100, size.x / 4);
+    const paddingTop = Math.min(130, size.y / 4);
+    const paddingBottom = Math.min(125, size.y / 4);
+    const allVisible = spots.every(spot => {
+      const pixel = map.project(point(spot.position), zoom).subtract(origin).add(half);
+      return pixel.x >= paddingX && pixel.x <= size.x - paddingX &&
+        pixel.y >= paddingTop && pixel.y <= size.y - paddingBottom;
+    });
+    const focus = spots.length && (mobileLayout.matches || !allVisible)
+      ? L.latLngBounds(spots.map(spot => point(spot.position))).getCenter()
+      : center;
+    map.setView(focus, zoom, { animate: false });
     constrainCamera();
   }
 
@@ -156,11 +172,11 @@ function mount(root: HTMLElement) {
         const avatar = document.querySelector<HTMLTemplateElement>('#traveler')?.content.querySelector('svg')?.cloneNode(true) as SVGElement;
         if (avatar) {
           dress(avatar,outfit());
-          avatar.style.cssText += ';position:absolute;bottom:100%;left:0;--portrait:32px';
+          avatar.classList.add('atlas-traveler');
           label.append(avatar);
         }
       }
-      const marker = L.marker(point(spot.position), { title: spot.label, alt: spot.label, keyboard: true, icon: L.divIcon({ className: 'atlas-marker', html: label, iconSize: [160, 120], iconAnchor: [80, 0] }) });
+      const marker = L.marker(point(spot.position), { title: spot.label, alt: spot.label, keyboard: true, icon: L.divIcon({ className: 'atlas-marker', html: label, iconSize: [160, 120], iconAnchor: mapMarkerAnchor(spot) }) });
       marker.on('click', () => activate(spot));
       marker.on('add', () => marker.getElement()?.setAttribute('aria-label', spot.label));
       layers.addLayer(marker);

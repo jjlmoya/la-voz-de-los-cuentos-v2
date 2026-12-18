@@ -228,6 +228,18 @@ export function createCatalog(input) {
     if (entity.kind === 'lugar') {
       requireKind(entity.world, 'mundo', entity.id);
       if (entity.parent) requireKind(entity.parent, 'lugar', entity.id);
+      if (entity.map) {
+        requireKind(entity.map, 'mapa', entity.id);
+        const map = byId.get(entity.map);
+        if (map.scope !== entity.id || map.world !== entity.world) throw new Error(`${entity.id}: mapa interior de otro lugar`);
+        if (!entity.references.some(ref => ref.id === entity.map)) throw new Error(`${entity.id}: falta referencia al mapa interior`);
+      }
+      if (entity.mapIcon) {
+        requireKind(entity.mapIcon, 'ilustracion', entity.id);
+        const icon = byId.get(entity.mapIcon);
+        if (!icon.references.some(ref => ref.relation === 'lugar' && ref.id === entity.id)) throw new Error(`${entity.id}: icono de otro lugar`);
+        if (!entity.references.some(ref => ref.id === entity.mapIcon)) throw new Error(`${entity.id}: falta referencia al icono del mapa`);
+      }
       const visited = new Set([entity.id]);
       let parent = entity.parent;
       while (parent) {

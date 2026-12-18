@@ -41,3 +41,8 @@ export function discoveryMask(spots, width, height, radius, feather) {
   const clearEdge = Math.max(10,100-feather/radius*100);
   return spots.map(spot => `radial-gradient(ellipse ${percent(radius)}% ${percent(radius*width/height)}% at ${percent(spot.position[0])}% ${percent(spot.position[1]+.025)}%, transparent 0%, transparent ${Number(clearEdge.toFixed(5))}%, #000 100%)`).join(',');
 }
+
+// Leaflet anchors icons at the ground. Icons cut at the equator begin there.
+export function mapMarkerAnchor({ icon, cutNorth }) {
+  return [80, icon ? (cutNorth ? 0 : 85) : 12];
+}

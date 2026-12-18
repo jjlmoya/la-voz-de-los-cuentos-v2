@@ -1,0 +1,29 @@
+{
+  "id": "carlota-cucaracha:ilustracion:mapa-rosal-del-estanque",
+  "kind": "ilustracion",
+  "title": "El Rosal del Estanque · Icono de mapa",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "purpose": "mapa-localidad",
+  "file": "metadata/mundos/vastoria/imagenes/rosal-del-estanque-icono.webp",
+  "alt": "Un rosal de flores grandes cubre las casas entre raíces, con un sendero hasta el estanque.",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "carlota-cucaracha:saga:principal"
+    },
+    {
+      "relation": "mundo",
+      "id": "vastoria:mundo:principal"
+    },
+    {
+      "relation": "lugar",
+      "id": "vastoria:lugar:rosal-del-estanque"
+    },
+    {
+      "relation": "estilo",
+      "id": "carlota-cucaracha:estilo:principal"
+    }
+  ]
+}

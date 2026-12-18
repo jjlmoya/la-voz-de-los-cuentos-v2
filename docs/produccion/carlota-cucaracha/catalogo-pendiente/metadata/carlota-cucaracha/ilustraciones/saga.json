@@ -3,7 +3,7 @@
   "kind": "ilustracion",
   "title": "Carlota Cucaracha en Vastoria",
   "status": "propuesta",
-  "version": 1,
+  "version": 2,
   "language": "es-ES",
   "references": [
     {
@@ -15,6 +15,6 @@
       "id": "carlota-cucaracha:estilo:principal"
     }
   ],
-  "file": "metadata/carlota-cucaracha/imagenes/saga.webp",
-  "alt": "Carlota Cucaracha explora un paisaje de raíces, hojas y piedras a su tamaño."
+  "file": "metadata/carlota-cucaracha/imagenes/saga-vastoria.webp",
+  "alt": "Carlota camina por el Rosal del Estanque en Vastoria, entre rosas enormes, casas bajo raíces y un estanque del bosque occidental."
 }
