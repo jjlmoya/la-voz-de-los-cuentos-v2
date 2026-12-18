@@ -125,3 +125,11 @@ La Cosmoteca se considera lista para una revisión cuando el ciclo no deja regre
 - El escenario ahora presenta cursor normal en el estado inicial y cambia a `grab` al activar el zoom; durante el paneo conserva `grabbing`. La vista previa del planeta, los controles y la composición no cambian.
 - Antes del ajuste confirmé el comportamiento en la página real: zoom 1 mostraba `grab` y `is-zoomed=false`; a zoom 2 el cursor de viewport y escenario era `grab`; «Centrar» restauró zoom 1. La verificación posterior confirma cursor normal en zoom 1 y `grab` en zoom 2. La captura del navegador interno no incluye el puntero del sistema, así que la entrada de QA valida este detalle mediante hover en el cielo.
 - Siguiente paso concreto: confirmar gestos táctiles y cursor/arrastre con interacción física en un dispositivo móvil; no había dispositivos conectados durante esta pasada.
+
+## Iteración: mantener visible el planeta con foco de teclado — 2026-12-18
+
+- En el preview interno a 390 × 844 px y zoom 2, Tab desde Pendaria daba foco a Vastoria mientras su objetivo quedaba totalmente fuera de pantalla (`x = −50,1` a `−6,1 px`). La esfera no recibía el foco visible y la cámara no se movía.
+- `cosmoteca-camera.ts` escucha el foco de los botones de mundo y, si el planeta enfocado queda fuera del viewport, ajusta la cámara dentro de los mismos límites seguros usados para el paneo. El foco no selecciona el mundo ni cambia la URL; el ajuste ocurre una vez al recibir foco y no añade trabajo a cada frame orbital.
+- En el mismo estado, Tab dejó Vastoria visible (`x = 6,0` a `50,0 px`), con Pendaria aún seleccionada, `scrollY = 0` y `scrollTop` solar en cero. Enter seleccionó Vastoria y actualizó `?mundo=vastoria`; su posición pasó de `x = 225,2` a `240,9 px` en 900 ms, señal de que continuó orbitando. No hubo errores de consola.
+- El cambio no altera la composición estática. La captura estándar de Pendaria, zoom 1, queda en AI QA Inbox; las instrucciones piden verificar el foco con teclado porque la captura no muestra el anillo del puntero/foco.
+- Siguiente paso concreto: comprobar arrastre táctil, selección y foco en un teléfono físico; no había un dispositivo conectado a esta sesión.

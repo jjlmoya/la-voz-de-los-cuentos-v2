@@ -71,6 +71,24 @@ function getDragPanLimits() {
   return minPanX <= maxPanX && minPanY <= maxPanY ? { minPanX, maxPanX, minPanY, maxPanY } : undefined;
 }
 
+function bringFocusedPlanetIntoView(planet: HTMLElement) {
+  if (!solarViewport) return;
+  const limits = getDragPanLimits();
+  if (!limits) return;
+  const viewport = solarViewport.getBoundingClientRect();
+  const target = planet.getBoundingClientRect();
+  const margin = 6;
+  const deltaX = target.left < viewport.left + margin
+    ? viewport.left + margin - target.left
+    : target.right > viewport.right - margin ? viewport.right - margin - target.right : 0;
+  const deltaY = target.top < viewport.top + margin
+    ? viewport.top + margin - target.top
+    : target.bottom > viewport.bottom - margin ? viewport.bottom - margin - target.bottom : 0;
+  panX = Math.max(limits.minPanX, Math.min(limits.maxPanX, panX + deltaX));
+  panY = Math.max(limits.minPanY, Math.min(limits.maxPanY, panY + deltaY));
+  renderSolarView();
+}
+
 function renderSolarView() {
   const uiScale = fitScale * zoom;
   if (solarViewport && solarStage) {
@@ -124,6 +142,15 @@ solarViewport?.addEventListener('wheel', event => {
   zoom = Math.min(10, Math.max(.6, +(zoom + (event.deltaY < 0 ? .1 : -.1)).toFixed(2)));
   renderSolarView();
 }, { passive: false });
+
+solarViewport?.addEventListener('focusin', event => {
+  if (zoom <= 1.02 || !(event.target instanceof Element)) return;
+  const planet = event.target.closest<HTMLButtonElement>('.planet-world');
+  if (!planet) return;
+  requestAnimationFrame(() => {
+    if (document.activeElement === planet) bringFocusedPlanetIntoView(planet);
+  });
+});
 
 solarViewport?.addEventListener('pointerdown', event => {
   if (!(event instanceof PointerEvent) || !event.isPrimary || event.button !== 0 || zoom <= 1.02 || event.target instanceof Element && event.target.closest('.solar-controls, .cosmoteca-intro')) return;
