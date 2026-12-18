@@ -101,3 +101,11 @@ La Cosmoteca se considera lista para una revisión cuando el ciclo no deja regre
 - Esta emulación mide llamadas de animación en el navegador interno de escritorio; no mide presentación en pantalla ni GPU de un teléfono. No encontré una regresión de rendimiento que justifique tocar la animación.
 - Dejé el resultado y los pasos de QA en AI QA Inbox, con captura del estado estático actual y sin captura anterior porque no hubo cambio visual.
 - Siguiente paso concreto: repetir en un teléfono físico la selección por toque y el arrastre iniciado sobre los blancos táctiles, midiendo la presentación real de los nueve cuerpos.
+
+## Iteración: comprobar movimiento reducido en móvil — 2026-12-18
+
+- Verifiqué la ruta `/cosmoteca/?mundo=pendaria` a viewport CSS 390 × 844, con Pendaria activa y zoom 1. Al emular `prefers-reduced-motion: reduce`, las animaciones de órbita y contra-rotación quedaron en `none`, no hubo animaciones CSS activas y las posiciones de ambos mundos no cambiaron durante 700 ms. La URL y la selección se conservaron; `scrollY` quedó en cero y no hubo desbordamiento horizontal.
+- Al restaurar `no-preference`, las animaciones `planet-revolution` y `planet-counterrotation` volvieron y las posiciones cambiaron durante los siguientes 700 ms. El código de los globos WebGL también escucha el cambio de la preferencia y cancela o reanuda su ciclo de dibujo.
+- La prueba usa emulación de preferencia del navegador interno, no ajustes de sistema de un teléfono. No encontré una regresión que requiera tocar estilos o animación.
+- Dejé los pasos de verificación en AI QA Inbox y mantuve las casillas pendientes para revisión humana.
+- Siguiente paso concreto: probar en un teléfono físico la preferencia de movimiento reducido, la selección por toque y el arrastre desde el margen de los mundos.
