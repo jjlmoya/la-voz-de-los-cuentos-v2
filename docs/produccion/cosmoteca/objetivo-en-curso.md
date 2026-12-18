@@ -242,3 +242,10 @@ La Cosmoteca se considera lista para una revisión cuando el ciclo no deja regre
 - Probé el mismo AVD con renderizado por software. El emulador informó 2.280,23 MB disponibles y exigió 7.372,80 MB para su partición de datos; terminó sin registrar dispositivo en ADB. No cambié la configuración del AVD ni el espacio del sistema.
 - Por tanto, no hay una nueva medición de toque ni de cadencia en hardware Android. Las verificaciones móviles anteriores siguen siendo emulación de navegador en escritorio.
 - Próxima comprobación: repetir la selección, el arrastre desde el área táctil y el gesto vertical con un teléfono Android conectado por USB; si se usa este preview local, reenviar el puerto 4321 con `adb reverse tcp:4321 tcp:4321`. Después medir la cadencia con movimiento normal y reducido.
+
+## Auditoría: anunciar la selección de los mundos — 2026-12-18
+
+- El árbol de accesibilidad del navegador interno presentó los controles de Pendaria y Vastoria como casillas. Revisé la fuente: `SolarSystem.astro` crea botones nativos con `aria-pressed` y `aria-controls`; `cosmoteca-selection.ts` mantiene el estado `aria-pressed` al cambiar de mundo. El árbol del navegador por sí solo no demuestra que un lector de pantalla los anuncie como casillas, así que no cambié el marcado.
+- Para un único mundo activo, el patrón de botón con estado presionado coincide con el control implementado. La verificación que falta es oír el nombre, el rol de botón y su estado al recorrer Pendaria y Vastoria con un lector de pantalla.
+- También intenté iniciar una copia aislada del AVD mediano en D, con partición reducida a 1,5 GB y renderizado por software. El emulador llegó a la fase de arranque, pero no registró un dispositivo ADB ni produjo una sesión táctil verificable.
+- Próxima comprobación: verificar el anuncio de los botones con NVDA o un lector de pantalla equivalente y repetir la interacción táctil cuando haya un dispositivo Android disponible.
