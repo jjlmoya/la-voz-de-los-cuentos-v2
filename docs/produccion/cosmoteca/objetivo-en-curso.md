@@ -155,3 +155,9 @@ La Cosmoteca se considera lista para una revisión cuando el ciclo no deja regre
 - Al recargar el preview y calibrar la emulación de viewport, los clics del navegador funcionaron. En el panel estrecho, el ancho CSS efectivo era 341 px; los cuatro botones computaron 43,99 × 43,99 px y no hubo desbordamiento horizontal. «Acercar» cambió el zoom a 1,25; «Siguiente planeta» seleccionó Vastoria y actualizó `?mundo=vastoria`. «Centrar» y otro avance devolvieron la vista a Pendaria y zoom 1.
 - En escritorio, viewport CSS 724 px, los botones midieron 45,99 × 45,99 px. «Acercar» y «Siguiente planeta» también funcionaron; el ancho de documento siguió en 724 px. Dejé el preview en `/cosmoteca/?mundo=pendaria`, Pendaria seleccionada y zoom 1.
 - La emulación del navegador no sustituye entrada táctil en un teléfono físico. La primera imagen `cosmoteca-hud-after.jpg` sigue vacía y no se usa como prueba.
+
+## Hallazgo de QA: comparación del HUD inválida — 2026-12-18
+
+- Comparé `cosmoteca-hud-before.jpg`, `cosmoteca-hud-after.jpg` y la imagen servida por la entrada de QA. Los tres archivos tienen el mismo SHA-256; el antes y el después no documentan el cambio de tamaño aunque el código y el navegador muestren 44 px tras recargar.
+- Las nuevas capturas completas del viewport tampoco encuadraron el HUD y no se adjuntan como comparación. No se modificó el código de la interfaz por este hallazgo.
+- Próximo paso concreto: recapturar solo la barra de controles desde el preview interno en el mismo viewport, verificando los límites del recorte en cada archivo; antes debe mostrar 42 px y después 44 px. Mantener la entrada anterior pendiente y no marcarla revisada.
