@@ -12,6 +12,7 @@ import ColorInvestigation from '../../components/ColorInvestigation.astro';
 import CosmotecaLawCard from '../../components/CosmotecaLawCard.astro';
 import CosmotecaFieldLaw from '../../components/CosmotecaFieldLaw.astro';
 import notas from '../../theme/imagenes/cosmoteca-notas-v2.webp';
+import { solarSystem } from '../../data/cosmoteca-system';
 
 
 
@@ -20,42 +21,46 @@ const available = worlds.flatMap(world => {
   return map.artwork ? [{ world, art: illustration(map.artwork), research: cosmotecaWorlds[world.slug] }] : [];
 });
 
-// Put the first world on the near side of its orbit.
-const positions = [
-  [52, 59, 1, 50, 55],
-  [37, 28, .52, 32, 24],
-  [52, 23, .42, 52, 16],
-  [68, 23, .51, 74, 16],
-  [83, 29, .45, 88, 30],
-  [27, 45, .54, 16, 40],
-  [36, 57, .62, 18, 59],
-  [69, 63, .63, 24, 77],
-  [83, 61, .57, 57, 81],
-  [93, 49, .49, 85, 67],
-];
+const worldsBySlug = new Map(available.map(entry => [entry.world.slug, entry]));
+const planetBodies = solarSystem.planets.map(planet => ({
+  planet,
+  world: planet.worldSlug ? worldsBySlug.get(planet.worldSlug) : undefined,
+}));
 ---
 <SiteLayout title="Cosmoteca" description="Los mundos de la Cosmoteca de Luna.">
   <section class="cosmoteca-solar" aria-label="Sistema solar de la Cosmoteca">
-    <div class="solar-orbits" aria-hidden="true"><i></i><i></i><i></i></div>
-    <div class="solar-star" aria-hidden="true"></div>
-    <div class="cosmoteca-intro"><h1>Cosmoteca</h1><a href="#research">Investigar</a></div>
-    {positions.map(([x, y, scale, mobileX, mobileY], index) => {
-      const plate = available[index];
-      const orbitScale = plate && cosmotecaWorlds[plate.world.slug]?.orbitScale;
-      return (
-        <div class="planet-position" style={`--x:${x}%;--y:${y}%;--size:${orbitScale ?? scale};--mobile-x:${mobileX}%;--mobile-y:${mobileY}%`}>
-          {plate ? (
-            <>
-              <span class="planet-name" hidden>{plate.world.title}</span>
-              <button type="button" class="planet planet-world" aria-label={plate.world.title} aria-pressed="false" aria-controls="research" data-world-title={plate.world.title} data-world-slug={plate.world.slug}>
-                <Image src={plate.art.image} alt="" width={800} format="webp" />
-                <canvas width="300" height="300" aria-hidden="true"></canvas>
-              </button>
-            </>
-          ) : <div class="planet planet-shadow" aria-hidden="true"></div>}
-        </div>
-      );
-    })}
+    <div class="solar-system" data-scene-width={solarSystem.sceneWidth} data-scene-height={solarSystem.sceneHeight} style={`--scene-width:${solarSystem.sceneWidth}px;--scene-height:${solarSystem.sceneHeight}px;--vertical-projection:${solarSystem.verticalProjection};--vertical-counter:${1 / solarSystem.verticalProjection}`} aria-label="Planetas que orbitan alrededor del Sol">
+      <div class="solar-orbital-plane">
+      {planetBodies.map(({ planet, world }) => {
+        const phase = planet.phase / 360 * 100;
+        const semiMinor = planet.semiMajor * Math.sqrt(1 - planet.eccentricity ** 2);
+        const orbitCenterX = solarSystem.sunFocusX + planet.semiMajor * planet.eccentricity;
+        const orbitLeft = orbitCenterX - planet.semiMajor;
+        const orbitTop = solarSystem.sceneHeight / 2 - semiMinor;
+        return (
+          <div class="planet-orbit" data-orbit-for={world?.world.slug ?? planet.id} data-known-world={world ? 'true' : undefined} style={`--orbit-phase:${phase}%;--planet-diameter:${planet.diameter}px;--planet-scale:${world?.research?.orbitScale ?? 1};--orbit-duration:${planet.period}s;left:${orbitLeft}px;top:${orbitTop}px;width:${planet.semiMajor * 2}px;height:${semiMinor * 2}px`}>
+            <div class="planet-carrier">
+              {world ? (
+                <button type="button" class="planet planet-world" aria-label={world.world.title} aria-pressed="false" aria-controls="research" data-world-title={world.world.title} data-world-slug={world.world.slug}>
+                  <Image src={world.art.image} alt="" width={800} format="webp" />
+                  <canvas width="300" height="300" aria-hidden="true"></canvas>
+                  <span class="planet-name" hidden>{world.world.title}</span>
+                </button>
+              ) : <div class="planet planet-shadow" data-profile={planet.profile} aria-hidden="true"></div>}
+            </div>
+          </div>
+        );
+      })}
+      </div>
+      <div class="solar-star" style={`--sun-diameter:${solarSystem.sunDiameter}px;left:${solarSystem.sunFocusX}px`} aria-label="Sol" role="img"></div>
+    </div>
+    <div class="cosmoteca-intro"><h1>Cosmoteca</h1></div>
+    <nav class="solar-controls" aria-label="Controles del sistema solar">
+      <button type="button" data-zoom-out aria-label="Alejar" title="Alejar">−</button>
+      <output data-zoom-readout aria-live="polite">100 %</output>
+      <button type="button" data-zoom-in aria-label="Acercar" title="Acercar">+</button>
+      <button type="button" class="solar-reset" data-zoom-reset>Centrar</button>
+    </nav>
   </section>
   <section class="research" id="research" aria-label="Investigación de los mundos">
     <div class="research-empty" data-research-empty>Elige un planeta para explorar</div>
@@ -140,9 +145,9 @@ const positions = [
 
   function showResearch(button: HTMLButtonElement, open: boolean) {
     button.setAttribute('aria-pressed', String(open));
-    const position = button.closest('.planet-position')!;
+    const position = button.closest('.planet-orbit')!;
     position.classList.toggle('is-selected', open);
-    position.querySelector<HTMLElement>('.planet-name')!.hidden = !open;
+    position.querySelector<HTMLElement>('.planet-name')!.hidden = !open && !button.matches(':focus');
     const empty = document.querySelector<HTMLElement>('[data-research-empty]');
     if (empty) empty.hidden = open;
     for (const world of document.querySelectorAll<HTMLElement>('[data-research-world]')) {
@@ -233,7 +238,7 @@ const positions = [
     }
 
     function syncMotion() {
-      const shouldRotate = inView && !document.hidden && !reducedMotion.matches && !planet.matches(':hover, :focus-within');
+      const shouldRotate = inView && !document.hidden && !reducedMotion.matches;
       if (shouldRotate && !request) request = requestAnimationFrame(tick);
       if (!shouldRotate && request) {
         cancelAnimationFrame(request);
@@ -257,6 +262,11 @@ const positions = [
   }
 
   for (const planet of document.querySelectorAll<HTMLButtonElement>('.planet-world')) {
+    const name = planet.querySelector<HTMLElement>('.planet-name');
+    planet.addEventListener('focus', () => { if (name) name.hidden = false; });
+    planet.addEventListener('blur', () => {
+      if (name && planet.getAttribute('aria-pressed') !== 'true') name.hidden = true;
+    });
     planet.addEventListener('click', () => {
       const alreadySelected = selected === planet;
       if (selected) showResearch(selected, false);
@@ -270,6 +280,70 @@ const positions = [
     if (image.complete && image.naturalWidth) mountGlobe(planet, image, canvas);
     else image.addEventListener('load', () => mountGlobe(planet, image, canvas), { once: true });
   }
+  const solarStage = document.querySelector<HTMLElement>('.solar-system');
+  const solarViewport = document.querySelector<HTMLElement>('.cosmoteca-solar');
+  const zoomReadout = document.querySelector<HTMLOutputElement>('[data-zoom-readout]');
+  let zoom = 1;
+  let fitScale = 1;
+  let panX = 0;
+  let panY = 0;
+  let drag: { pointerId: number; x: number; y: number; panX: number; panY: number } | undefined;
+
+  function renderSolarView() {
+    const uiScale = fitScale * zoom;
+    solarStage?.style.setProperty('--fit-scale', String(fitScale));
+    solarStage?.style.setProperty('--zoom', String(zoom));
+    solarStage?.style.setProperty('--pan-x', `${panX}px`);
+    solarStage?.style.setProperty('--pan-y', `${panY}px`);
+    solarStage?.style.setProperty('--ui-scale', String(uiScale));
+    solarStage?.style.setProperty('--ui-inverse', String(1 / uiScale));
+    solarStage?.style.setProperty('--planet-hit-size', `${44 / uiScale}px`);
+    if (zoomReadout) zoomReadout.value = `${Math.round(zoom * 100)} %`;
+    const zoomOut = document.querySelector<HTMLButtonElement>('[data-zoom-out]');
+    const zoomIn = document.querySelector<HTMLButtonElement>('[data-zoom-in]');
+    if (zoomOut) zoomOut.disabled = zoom <= .6;
+    if (zoomIn) zoomIn.disabled = zoom >= 10;
+  }
+
+  function updateFitScale() {
+    const width = Number(solarStage?.dataset.sceneWidth);
+    const height = Number(solarStage?.dataset.sceneHeight);
+    if (!solarViewport || !width || !height) return;
+    fitScale = Math.min(solarViewport.clientWidth / width, solarViewport.clientHeight / height) * .96;
+  }
+
+  document.querySelector('[data-zoom-in]')?.addEventListener('click', () => { zoom = Math.min(10, +(zoom + .25).toFixed(2)); renderSolarView(); });
+  document.querySelector('[data-zoom-out]')?.addEventListener('click', () => { zoom = Math.max(.6, +(zoom - .25).toFixed(2)); renderSolarView(); });
+  document.querySelector('[data-zoom-reset]')?.addEventListener('click', () => { zoom = 1; panX = 0; panY = 0; renderSolarView(); });
+  solarStage?.addEventListener('wheel', event => {
+    if (!(event instanceof WheelEvent) || !event.ctrlKey) return;
+    event.preventDefault();
+    zoom = Math.min(10, Math.max(.6, +(zoom + (event.deltaY < 0 ? .1 : -.1)).toFixed(2)));
+    renderSolarView();
+  }, { passive: false });
+  solarStage?.addEventListener('pointerdown', event => {
+    if (!(event instanceof PointerEvent) || event.pointerType !== 'mouse' || event.target instanceof Element && event.target.closest('.planet-world')) return;
+    drag = { pointerId: event.pointerId, x: event.clientX, y: event.clientY, panX, panY };
+    solarStage.classList.add('is-panning');
+    solarStage.setPointerCapture(event.pointerId);
+  });
+  solarStage?.addEventListener('pointermove', event => {
+    if (!drag || drag.pointerId !== event.pointerId) return;
+    const displayScale = fitScale * zoom;
+    panX = drag.panX + (event.clientX - drag.x) / displayScale;
+    panY = drag.panY + (event.clientY - drag.y) / displayScale;
+    renderSolarView();
+  });
+  function endSolarPan(event: PointerEvent) {
+    if (!drag || drag.pointerId !== event.pointerId) return;
+    drag = undefined;
+    solarStage?.classList.remove('is-panning');
+  }
+  solarStage?.addEventListener('pointerup', endSolarPan);
+  solarStage?.addEventListener('pointercancel', endSolarPan);
+  updateFitScale();
+  renderSolarView();
+  if (solarViewport) new ResizeObserver(() => { updateFitScale(); renderSolarView(); }).observe(solarViewport);
   const requestedWorld = new URLSearchParams(window.location.search).get('mundo');
   if (!selectWorld(requestedWorld ?? '')) {
     const defaultWorld = document.querySelector<HTMLButtonElement>('.planet-world')?.dataset.worldSlug;
@@ -303,43 +377,55 @@ const positions = [
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    min-height: clamp(460px, calc(100svh - 72px), 900px);
+    min-height: clamp(520px, calc(100svh - 72px), 900px);
     background: #101735 url('../../theme/imagenes/cosmoteca-cielo.webp') 47% center / cover no-repeat;
   }
-  .solar-orbits {
+  .solar-system {
     position: absolute;
-    inset: 16% 2% 16% -16%;
-    transform: rotate(-8deg);
+    left: calc(50% + var(--pan-x, 0px));
+    top: calc(50% + var(--pan-y, 0px));
+    width: var(--scene-width);
+    height: var(--scene-height);
+    transform: translate(-50%, -50%) scale(calc(var(--fit-scale, 1) * var(--zoom, 1)));
+    transform-origin: center;
+    touch-action: pan-y;
+    cursor: grab;
+  }
+  .solar-system.is-panning { cursor: grabbing; }
+  .solar-orbital-plane { position:absolute;inset:0;transform:scaleY(var(--vertical-projection));transform-origin:center;pointer-events:none; }
+  .planet-orbit {
+    position: absolute;
+    z-index: 1;
+    border: 1px solid #f5e1b45c;
+    border-radius: 50%;
+    box-shadow: 0 0 14px #b4c8ff12, inset 0 0 12px #b4c8ff0a;
     pointer-events: none;
   }
-  .solar-orbits i {
-    position: absolute;
-    inset: 0;
-    border: 1px solid #d6cbff55;
-    border-radius: 50%;
-  }
-  .solar-orbits i:nth-child(2) { inset: 13% 9% 12%; }
-  .solar-orbits i:nth-child(3) { inset: 26% 20% 22%; }
+  .planet-orbit:nth-of-type(even) { border-color: #b7d9ff55; }
+  .planet-orbit.is-selected { z-index: 3; }
+  .planet-orbit[data-known-world="true"] { z-index: 2; }
+  .planet-carrier { position: absolute; inset: 0; offset-path: ellipse(49.5% 49.5% at 50% 50%); offset-anchor: center; offset-rotate: 0deg; animation: planet-revolution var(--orbit-duration) linear infinite; pointer-events: none; }
   .solar-star {
     position: absolute;
-    top: 46%;
-    left: 7%;
-    width: clamp(165px, 27vw, 460px);
-    aspect-ratio: 3 / 2;
+    z-index: 2;
+    top: 50%;
+    left: 50%;
+    width: var(--sun-diameter);
+    aspect-ratio: 1;
     transform: translate(-50%, -50%);
     background: url('../../theme/imagenes/cosmoteca-sol.webp') center / contain no-repeat;
+    filter: drop-shadow(0 0 14px #ffbd5b99) drop-shadow(0 0 40px #ff913a66);
+    pointer-events: none;
   }
-  .cosmoteca-intro { position:absolute;z-index:2;top:clamp(14px,2.4vw,30px);left:clamp(14px,2.4vw,30px);display:flex;align-items:center;gap:14px; }
+  .cosmoteca-intro { position:absolute;z-index:4;top:clamp(14px,2.4vw,30px);left:clamp(14px,2.4vw,30px);display:flex;align-items:center; }
   .cosmoteca-intro h1 { margin:0;color:#fff4dc;font:clamp(1.5rem,3vw,2.1rem)/1.1 var(--font-display);text-shadow:0 2px 8px #111635,0 3px 20px #111635; }
-  .cosmoteca-intro a { display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 17px;border:1px solid #fff4dc88;border-radius:24px;background:#fff2ddef;color:#304e54;font:700 .95rem var(--font-ui);text-decoration:none;box-shadow:0 3px 12px #080f2780; }
-  .cosmoteca-intro a:hover { background:#fff9eb; }
-  .cosmoteca-intro a:focus-visible { outline:3px solid #ffe4a0;outline-offset:3px; }
-  .planet-position {
+  .planet-orbit .planet {
     position: absolute;
-    left: var(--x);
-    top: var(--y);
-    width: calc(clamp(116px, 17vw, 265px) * var(--size));
-    transform: translate(-50%, -50%);
+    top: 50%;
+    left: 50%;
+    --visual-diameter: calc(var(--planet-diameter) * var(--planet-scale));
+    width: var(--visual-diameter);
+    transform: translate(-50%, -50%) scaleY(var(--vertical-counter));
   }
   .planet {
     position: relative;
@@ -347,55 +433,78 @@ const positions = [
     aspect-ratio: 1;
     border-radius: 50%;
   }
-  .planet-shadow {
-    background: radial-gradient(circle at 17% 23%, #455981, #232c50 32%, #13182f 72%);
-    box-shadow: inset 1px 2px 6px #9cb6eb49, 0 0 11px #8cabf21a;
-  }
   .planet-world {
-    width: 100%;
+    width: max(var(--planet-hit-size, 44px), var(--visual-diameter));
     padding: 0;
     cursor: pointer;
-    overflow: hidden;
-    border: 1px solid #a9d8fc8c;
-    background: #3687b4;
-    box-shadow: 0 0 18px #65bfff66, 0 0 40px #6699f06b;
+    overflow: visible;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
     transition: box-shadow .2s, transform .2s;
+    pointer-events: auto;
   }
-  .planet-world img, .planet-world canvas { display: block; width: 100%; height: 100%; }
+  .planet-shadow {
+    border: 1px solid #aeb8ca48;
+    background: radial-gradient(circle at 31% 24%, #424653, #181b24 38%, #030407 82%);
+    box-shadow: inset 1px 2px 6px #afb7cc22, 0 0 12px #1117258a;
+    pointer-events: none;
+  }
+  .planet-shadow[data-profile="gas-giant"] { background:radial-gradient(circle at 34% 26%,#3b3d45,#111217 48%,#010102 88%);box-shadow:inset 1px 2px 9px #c0c6d020,0 0 13px #080a0f; }
+  .planet-shadow[data-profile="ice-giant"] { background:radial-gradient(circle at 34% 26%,#363a43,#11141a 48%,#010203 88%);box-shadow:inset 1px 2px 8px #d4d8e118,0 0 12px #070a10; }
+  .planet-world img, .planet-world canvas { position:absolute;top:50%;left:50%;display:block;width:var(--visual-diameter);height:var(--visual-diameter);border-radius:50%;transform:translate(-50%,-50%); }
   .planet-world img { object-fit: cover; object-position: 40% 50%; }
-  .planet-world canvas { position: absolute; inset: 0; opacity: 0; }
+  .planet-world canvas { opacity: 0; }
   .planet-world.is-projected canvas { opacity: 1; }
   .planet-world.is-projected img { visibility: hidden; }
   .planet-world::after {
     content: '';
     position: absolute;
-    inset: 0;
+    top: 50%;
+    left: 50%;
+    width: var(--visual-diameter);
+    height: var(--visual-diameter);
     border-radius: 50%;
+    transform: translate(-50%, -50%);
     background: radial-gradient(circle at 32% 28%, transparent 41%, #14253f25 64%, #091d3d8c 100%);
     box-shadow: inset 2px 2px 12px #fff3d884;
     pointer-events: none;
   }
   .planet-world:hover, .planet-world:focus-visible {
-    transform: scale(1.05);
+    transform: translate(-50%, -50%) scaleY(var(--vertical-counter)) scale(1.05);
     box-shadow: 0 0 25px #84d9ffae, 0 0 50px #6699f0a3;
   }
   .planet-world:focus-visible { outline: 2px solid #ffe4a0; outline-offset: 7px; }
-  .planet-position.is-selected { z-index: 1; }
   .is-selected .planet-world {
     box-shadow: 0 0 0 4px #b7eeff9c, 0 0 28px 8px #80d5ffb3, 0 0 58px 12px #6699f0af;
   }
   .planet-name {
     position: absolute;
+    top: -9px;
     left: 50%;
-    transform: translateX(-50%);
+    z-index: 2;
+    transform: translate(-50%, -100%) scaleX(var(--ui-inverse, 1)) scaleY(calc(var(--vertical-projection) * var(--ui-inverse, 1)));
+    transform-origin: bottom center;
+    padding: 5px 11px;
+    border: 1px solid #f8e6bf77;
+    border-radius: 999px;
+    background: #111a38dc;
     color: #fff3da;
+    pointer-events: none;
   }
   .planet-name {
-    bottom: calc(100% + 17px);
     white-space: nowrap;
-    font: clamp(1.35rem, 3vw, 2rem) var(--font-display);
+    font: 1.05rem var(--font-display);
     text-shadow: 0 2px 12px #111635, 0 3px 4px #111635;
   }
+  .planet-name[hidden] { display: none; }
+  @keyframes planet-revolution { from { offset-distance: var(--orbit-phase); } to { offset-distance: calc(var(--orbit-phase) + 100%); } }
+  .solar-controls { position:absolute;z-index:5;right:clamp(14px,2.4vw,30px);bottom:clamp(14px,2.4vw,30px);display:flex;align-items:center;gap:5px;padding:6px;border:1px solid #fff4dc77;border-radius:999px;background:#101a38c9;box-shadow:0 4px 18px #070d2180;backdrop-filter:blur(8px); }
+  .solar-controls button { display:grid;place-items:center;min-width:40px;height:40px;padding:0 12px;border:0;border-radius:999px;background:#fff2dc;color:#24374c;font:800 1.25rem var(--font-ui);cursor:pointer; }
+  .solar-controls button:hover { background:#fff; }
+  .solar-controls button:focus-visible { outline:3px solid #ffe4a0;outline-offset:3px; }
+  .solar-controls output { min-width:54px;color:#fff4dc;text-align:center;font:700 .88rem var(--font-ui); }
+  .solar-controls .solar-reset { min-width:auto;font-size:.85rem; }
   .research { min-height: 620px; display: grid; background: var(--site-bg); color: var(--site-ink); padding: 0 clamp(16px, 3vw, 40px) 50px; }
   .research-empty { align-self: center; text-align: center; font: 1.1rem var(--font-ui); color: var(--muted); }
   .research-world { width: min(100%, 1440px); margin: 0 auto; }
@@ -501,9 +610,8 @@ const positions = [
     .research-nav button img { height: 60px; }
   }
   @media (max-width: 650px) {
-    .planet-position { left: var(--mobile-x); top: var(--mobile-y); width: calc(clamp(124px, 40vw, 186px) * var(--size)); }
-    .solar-star { top: 26%; left: -1%; }
-    .solar-orbits { inset: 10% -55% 9% -28%; transform: rotate(-23deg); }
+    .cosmoteca-solar { min-height: clamp(560px, 78svh, 720px); }
+    .cosmoteca-intro { top: 16px; left: 18px; }
   }
-  @media (prefers-reduced-motion: reduce) { .planet-world { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .planet-world { transition: none; }.planet-carrier { animation: none; } }
 </style>
