@@ -95,3 +95,14 @@ test('catalog IDs with saga and kind survive export, unrelated namespaces stay p
   const restored = profileStore(db,restore(db,text));
   for (const key of keys) assert.equal(restored.getItem('cuentos:' + key),guest.getItem('cuentos:' + key));
 });
+
+test('backup preserves graph choices and deliveries independently of earlier route format', () => {
+  const db = memory();
+  const key = 'cuentos:libro:qa:cuento:grafo:1';
+  const state = {choices:{first:'tool',second:'together'},givenItems:['pala'],pathSpreadIds:['start','tool','second','together'],spreadId:'together'};
+  profileStore(db,'guest').setItem(key,JSON.stringify(state));
+  const backup = exportBackup(db,'guest');
+  const device = memory();
+  const restored = restore(device,backup);
+  assert.deepEqual(JSON.parse(profileStore(device,restored).getItem(key)),state);
+});

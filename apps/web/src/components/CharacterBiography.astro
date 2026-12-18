@@ -1,0 +1,8 @@
+---
+const { character } = Astro.props;
+const paragraphs = Array.isArray(character.about) ? character.about : [];
+---
+{paragraphs.length > 0 && <section class="character-biography" aria-labelledby="character-biography-title">
+  <h2 id="character-biography-title">Su historia</h2>
+  {paragraphs.map(paragraph => <p>{paragraph}</p>)}
+</section>}

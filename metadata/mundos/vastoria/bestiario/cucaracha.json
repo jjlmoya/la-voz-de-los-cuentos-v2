@@ -1,0 +1,227 @@
+{
+  "id": "vastoria:especie:cucaracha",
+  "kind": "especie",
+  "title": "Cucaracha",
+  "status": "aprobado",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "mundo",
+      "id": "vastoria:mundo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac"
+    }
+  ],
+  "slug": "cucaracha",
+  "category": "fauna",
+  "featureLabel": "Las antenas",
+  "description": "Tiene dos antenas largas y un cuerpo protegido por cubiertas castañas. Debajo se distingue el vientre en segmentos dorados.",
+  "observation": "Sus antenas exploran el espacio que hay delante. Las patas articuladas encuentran apoyos entre la tierra y las raíces.",
+  "file": "metadata/mundos/vastoria/bestiario/cucaracha.webp",
+  "alt": "Ilustración de cucaracha con el dibujo y la paleta del cuento, sobre fondo transparente.",
+  "sightings": [
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "c01-01",
+      "target": {
+        "x": 0.29,
+        "y": 0.42,
+        "width": 0.54,
+        "height": 0.78
+      }
+    },
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "c02-01",
+      "target": {
+        "x": 0.48,
+        "y": 0.56,
+        "width": 0.4,
+        "height": 0.58
+      }
+    },
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "c04-01",
+      "target": {
+        "x": 0.32,
+        "y": 0.45,
+        "width": 0.56,
+        "height": 0.82
+      }
+    },
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "c05-01",
+      "target": {
+        "x": 0.42,
+        "y": 0.71,
+        "width": 0.22,
+        "height": 0.38
+      }
+    },
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "c06-01",
+      "target": {
+        "x": 0.32,
+        "y": 0.5,
+        "width": 0.53,
+        "height": 0.74
+      }
+    },
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "c07-01",
+      "target": {
+        "x": 0.4,
+        "y": 0.48,
+        "width": 0.62,
+        "height": 0.85
+      }
+    },
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "c08-01",
+      "target": {
+        "x": 0.39,
+        "y": 0.51,
+        "width": 0.55,
+        "height": 0.66
+      }
+    },
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "r_pala01-01",
+      "target": {
+        "x": 0.45,
+        "y": 0.47,
+        "width": 0.88,
+        "height": 0.92
+      }
+    },
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "r_pala02-01",
+      "target": {
+        "x": 0.54,
+        "y": 0.56,
+        "width": 0.62,
+        "height": 0.77
+      }
+    },
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "c09-01",
+      "target": {
+        "x": 0.37,
+        "y": 0.61,
+        "width": 0.23,
+        "height": 0.48
+      }
+    },
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "c10-01",
+      "target": {
+        "x": 0.21,
+        "y": 0.87,
+        "width": 0.42,
+        "height": 0.25
+      }
+    },
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "c11-01",
+      "target": {
+        "x": 0.3,
+        "y": 0.57,
+        "width": 0.2,
+        "height": 0.34
+      }
+    },
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "f_huellas01-01",
+      "target": {
+        "x": 0.14,
+        "y": 0.66,
+        "width": 0.28,
+        "height": 0.66
+      }
+    },
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "f_huellas02-01",
+      "target": {
+        "x": 0.22,
+        "y": 0.24,
+        "width": 0.34,
+        "height": 0.39
+      }
+    },
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "f_huellas03-01",
+      "target": {
+        "x": 0.22,
+        "y": 0.34,
+        "width": 0.3,
+        "height": 0.48
+      }
+    },
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "f_huellas04-01",
+      "target": {
+        "x": 0.58,
+        "y": 0.48,
+        "width": 0.4,
+        "height": 0.44
+      }
+    },
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "f_semilla01-01",
+      "target": {
+        "x": 0.48,
+        "y": 0.43,
+        "width": 0.63,
+        "height": 0.79
+      }
+    },
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "f_semilla02-01",
+      "target": {
+        "x": 0.33,
+        "y": 0.57,
+        "width": 0.45,
+        "height": 0.73
+      }
+    },
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "f_semilla03-01",
+      "target": {
+        "x": 0.49,
+        "y": 0.42,
+        "width": 0.56,
+        "height": 0.7
+      }
+    },
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "f_semilla04-01",
+      "target": {
+        "x": 0.42,
+        "y": 0.58,
+        "width": 0.53,
+        "height": 0.58
+      }
+    }
+  ]
+}

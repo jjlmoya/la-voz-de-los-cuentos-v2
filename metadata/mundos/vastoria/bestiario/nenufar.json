@@ -1,0 +1,87 @@
+{
+  "id": "vastoria:especie:nenufar",
+  "kind": "especie",
+  "title": "Nenúfar",
+  "status": "aprobado",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "mundo",
+      "id": "vastoria:mundo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac"
+    }
+  ],
+  "slug": "nenufar",
+  "category": "flora",
+  "featureLabel": "Las hojas flotantes",
+  "description": "Sus hojas anchas flotan en el agua. Las flores se abren sobre la superficie con pétalos de colores claros.",
+  "observation": "Una hendidura en la hoja permite reconocer su forma redondeada.",
+  "file": "metadata/mundos/vastoria/bestiario/nenufar.webp",
+  "alt": "Boceto de campo de nenúfar, sobre fondo transparente.",
+  "sightings": [
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "c09-01",
+      "target": {
+        "x": 0.82,
+        "y": 0.75,
+        "width": 0.19,
+        "height": 0.15
+      }
+    },
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "c10-01",
+      "target": {
+        "x": 0.65,
+        "y": 0.74,
+        "width": 0.16,
+        "height": 0.08
+      }
+    },
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "c11-01",
+      "target": {
+        "x": 0.94,
+        "y": 0.49,
+        "width": 0.11,
+        "height": 0.09
+      }
+    },
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "f_huellas03-01",
+      "target": {
+        "x": 0.88,
+        "y": 0.85,
+        "width": 0.18,
+        "height": 0.18
+      }
+    },
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "f_semilla01-01",
+      "target": {
+        "x": 0.76,
+        "y": 0.61,
+        "width": 0.16,
+        "height": 0.11
+      }
+    },
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "f_semilla02-01",
+      "target": {
+        "x": 0.87,
+        "y": 0.62,
+        "width": 0.24,
+        "height": 0.16
+      }
+    }
+  ]
+}

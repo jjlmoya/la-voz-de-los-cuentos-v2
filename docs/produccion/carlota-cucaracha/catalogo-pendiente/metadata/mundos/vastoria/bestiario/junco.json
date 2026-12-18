@@ -1,0 +1,87 @@
+{
+  "id": "vastoria:especie:junco",
+  "kind": "especie",
+  "title": "Junco",
+  "status": "aprobado",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "mundo",
+      "id": "vastoria:mundo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac"
+    }
+  ],
+  "slug": "junco",
+  "category": "flora",
+  "featureLabel": "Los tallos",
+  "description": "Tiene tallos largos que crecen agrupados.",
+  "observation": "Se observa en la orilla húmeda del estanque.",
+  "file": "metadata/mundos/vastoria/bestiario/junco.webp",
+  "alt": "Boceto de campo de junco, sobre fondo transparente.",
+  "sightings": [
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "c09-01",
+      "target": {
+        "x": 0.82,
+        "y": 0.26,
+        "width": 0.34,
+        "height": 0.5
+      }
+    },
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "c10-01",
+      "target": {
+        "x": 0.45,
+        "y": 0.19,
+        "width": 0.19,
+        "height": 0.28
+      }
+    },
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "c11-01",
+      "target": {
+        "x": 0.85,
+        "y": 0.25,
+        "width": 0.3,
+        "height": 0.5
+      }
+    },
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "f_huellas02-01",
+      "target": {
+        "x": 0.48,
+        "y": 0.15,
+        "width": 0.28,
+        "height": 0.3
+      }
+    },
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "f_semilla01-01",
+      "target": {
+        "x": 0.59,
+        "y": 0.24,
+        "width": 0.33,
+        "height": 0.41
+      }
+    },
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "f_semilla03-01",
+      "target": {
+        "x": 0.12,
+        "y": 0.16,
+        "width": 0.24,
+        "height": 0.32
+      }
+    }
+  ]
+}

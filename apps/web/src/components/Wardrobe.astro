@@ -23,6 +23,7 @@ clothes.push(['shape','round','boton','Botones redondos'], ['shape','star','boto
 clothes.push(['shape','mate','mate','Redondos mate'], ['shape','mate-star','mate-star','Estrellas mate'], ['shape','esmalte','esmalte','Estrellas esmaltadas']);
 clothes.push(['scene','teatro','teatro','Teatro'],['scene','bosque','bosque','Bosque'],['scene','observatorio','observatorio','Observatorio']);
 function thumbnail(slot:string,file:string) {
+  if (file.endsWith('-miniatura')) return '/armario/'+file+'.webp';
   if (file === 'paja') return '/armario/canotier.webp';
   if (file === 'violin-delante') return '/armario/violin-delante.webp';
   if (file === 'calzones-delante') return '/armario/calzones-delante.webp';

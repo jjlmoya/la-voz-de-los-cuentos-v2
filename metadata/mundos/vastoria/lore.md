@@ -5,7 +5,7 @@ version: 1
 
 # Lore de Vastoria
 
-<!-- Biblia editorial de trabajo. Ninguna propuesta de esta versión es canon aprobado. -->
+<!-- Biblia editorial de trabajo. Los hechos aprobados se distinguen expresamente de las propuestas. -->
 
 ## Estado de las decisiones
 
@@ -17,6 +17,10 @@ version: 1
 - La fauna puede volar como sus equivalentes terrestres.
 - La fantasía puede ser fuerte, siempre que sus consecuencias sean coherentes y comprensibles.
 - No se descarta que exista alguna criatura de mayor tamaño. La gravedad no es una prohibición universal.
+- Los personajes animales también permiten descubrir su especie en el Bestiario al pulsarlos en las ilustraciones. Carlota descubre «Cucaracha», Don Caracol descubre «Caracol» y Doña Mariposa descubre «Mariposa». Sus perfiles de personaje conservan su identidad individual.
+- Las especies de fauna y flora reconocibles del fondo también son descubribles. Cada aparición reconocible necesita su zona interactiva, aunque la especie ya se haya encontrado en otra página.
+- Los nombres públicos de especies no llevan el añadido «de Vastoria». Pueden usar un nombre común o un nombre con calificativo científico. Una denominación científica inventada debe identificarse como propuesta ficticia, sin presentarla como taxonomía real.
+- La lámina del Bestiario muestra un ejemplar genérico de la especie, con sus rasgos biológicos reconocibles. Es una ilustración distinta del retrato del personaje y omite su ropa y accesorios individuales. La asociación con el mundo se conserva en los datos y el contexto del Bestiario.
 
 ### Hipótesis de trabajo
 
@@ -173,3 +177,13 @@ Carlota Cucaracha es el anclaje narrativo conocido. No hay localidades, mapas ni
 - Los bocetos derivados deben mostrar las regiones y rasgos como exploratorios.
 - La referencia aprobada de Carlota está en `docs/referencias/carlota-cucaracha/carlota-referencia.webp`.
 - La referencia base de Luna es `apps/web/src/theme/imagenes/cosmoteca-luna-v2.webp`; muestra el cabello enteramente azul, ojos violetas, pecas, chaqueta naranja y mochila. La imagen `cosmoteca-luna-pendaria.webp` es una variante de ese mundo y no se usó para este boceto. El gimmick de la cinta de medir para Vastoria sigue pendiente de revisión.
+
+### Referencia visual de Carlota para el debut
+
+La referencia aprobada recuperada está en `docs/referencias/carlota-cucaracha/carlota-referencia.webp`. En la adaptación actual Carlota tiene ojos marrones, caparazón castaño y vientre dorado, sombrero de paja de ala ancha con lazo rosa y flores, hombreras verdes con borde crema y motivos vegetales, y botas rosas con puño crema. Su representación muestra dos brazos y dos piernas. El acabado acordado es óleo ilustrado cálido con pincelada espesa y textura visible.
+
+Las fuentes históricas del sitio anterior describían ojos verdes, sombrero de hoja y botas de pétalos rojos. Se conservan como antecedentes y no sustituyen la referencia visual actual. La representación de Carlota no fija por sí sola la anatomía genérica de todas las especies de Vastoria. Las láminas del Bestiario muestran ejemplares sin sus accesorios.
+
+### Escala de los escenarios del debut
+
+La indicación del autor fija para los escenarios la escala cotidiana de una cucaracha. Una rosa entera es muchísimo mayor que Carlota, las hojas son recorribles y las raíces forman relieves y corredores. La proporción de la flor en el fondo de la referencia del personaje no establece la escala botánica de Vastoria. Esa imagen fija el personaje y la técnica pictórica. Las aperturas tienen escenarios y encuadres propios, con continuidad geográfica. Las primeras escenas transcurren junto a casas entre raíces.

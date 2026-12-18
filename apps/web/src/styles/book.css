@@ -246,8 +246,8 @@ h1 { font: 400 clamp(2.6rem, 4vw, 3.8rem)/1.15 var(--font-display); letter-spaci
 }
 .character-card { display: flex; flex-direction: column; align-items: center; padding: 8px 10px 20px; border-radius: 12px; text-align: center; transition: background-color .2s, transform .2s; }
 .character-card:hover { background: var(--surface-alt); transform: translateY(-3px); }
-.individual-portrait { width: min(100%, 190px); aspect-ratio: 1; flex-shrink: 0; }
-.individual-portrait img { width: 100%; height: 100%; object-fit: contain; }
+.individual-portrait { position: relative; width: min(100%, 190px); aspect-ratio: 1; flex-shrink: 0; }
+.individual-portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .character-card-copy { margin-top: 15px; }
 .character-role { color: var(--accent); font-size: .62rem; font-weight: 700; letter-spacing: .06em; }
 .character-card h3 { margin: 7px 0 12px; font: 1.8rem var(--font-display); }
@@ -342,6 +342,10 @@ button:disabled { cursor: default; }
 .life-stage figcaption > span { display: inline-block; padding: 7px 17px; color: var(--site-ink); background: var(--surface); border-radius: 22px; font: 1rem var(--font-display); }
 .life-stage-current figcaption > span { color: #493824; background: var(--fold-light); }
 .life-stage figcaption p { margin-top: 7px; color: var(--muted); font-size: .8rem; }
+.character-biography { max-width: 760px; margin: 0 auto 34px; padding: 24px clamp(22px, 5vw, 48px); color: var(--site-ink); background: var(--page); border-radius: 24px; }
+.character-biography h2 { margin: 0 0 12px; font: 400 clamp(1.7rem, 3vw, 2.2rem)/1.2 var(--font-display); }
+.character-biography p { margin: 10px 0 0; font: 1.1rem/1.6 var(--font-story); }
+@media (max-width: 600px) { .character-biography { margin: 0 16px 26px; padding: 20px; } }
 .personal-keepsakes { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px; }
 .birthday-keepsake,.color-keepsake { display: flex; align-items: center; justify-content: center; gap: 24px; min-height: 170px; padding: 20px; background: var(--surface); border-radius: 22px 10px 26px 12px; }
 .color-keepsake { background: var(--accent-soft); border-radius: 12px 26px 10px 22px; }
@@ -666,4 +670,30 @@ body.focus-mode .book-toolbar { visibility: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
   .book-spread[data-active] [data-layer="dialogue"] .illustration-dialogue { animation: none; }
+}
+
+/* Carlota's square illustrations keep their full composition beside the text. */
+.storybook[data-story-id="carlota-cucaracha:cuento:carlota-y-el-tremendo-tac"] .picture-corner { display:none; }
+@media screen and (min-width:701px) and (max-width:940px) {
+  .reading-area:has(.storybook[data-story-id="carlota-cucaracha:cuento:carlota-y-el-tremendo-tac"]) { max-width:1100px; }
+  .reader-column:has(.storybook[data-story-id="carlota-cucaracha:cuento:carlota-y-el-tremendo-tac"]) { padding-bottom:0; }
+  .storybook[data-story-id="carlota-cucaracha:cuento:carlota-y-el-tremendo-tac"] > .book-spread { display:grid !important; grid-template-columns:1fr 1fr; align-items:start; min-height:0; }
+  .storybook[data-story-id="carlota-cucaracha:cuento:carlota-y-el-tremendo-tac"] .book-picture { aspect-ratio:var(--art-ratio); width:100%; min-height:0; }
+  .storybook[data-story-id="carlota-cucaracha:cuento:carlota-y-el-tremendo-tac"] .book-copy { width:100%; padding:24px 24px 45px; }
+  .reader-column:has(.storybook[data-story-id="carlota-cucaracha:cuento:carlota-y-el-tremendo-tac"]) .book-toolbar { position:static; width:100%; max-width:none; min-height:48px; margin:0 0 8px; padding:2px 6px; border-radius:12px; box-shadow:none; }
+}
+
+.storybook[data-story-id="carlota-cucaracha:cuento:carlota-y-el-tremendo-tac"] .book-copy::before { content:none; }
+@media screen and (min-width:701px) {
+  .storybook[data-story-id="carlota-cucaracha:cuento:carlota-y-el-tremendo-tac"] > .book-spread { align-items:start; }
+  .storybook[data-story-id="carlota-cucaracha:cuento:carlota-y-el-tremendo-tac"] .book-picture { aspect-ratio:var(--art-ratio); min-height:0; }
+  .storybook[data-story-id="carlota-cucaracha:cuento:carlota-y-el-tremendo-tac"] .book-picture::before { content:none; }
+}
+@media screen and (min-width:701px) and (max-width:1100px) {
+  .reading-area:has(.storybook[data-story-id="carlota-cucaracha:cuento:carlota-y-el-tremendo-tac"]) { padding-right:90px; }
+}
+@media screen and (max-width:700px) {
+  body:has(.storybook[data-story-id="carlota-cucaracha:cuento:carlota-y-el-tremendo-tac"]) .backpack-toggle { width:42px; height:42px; right:118px; bottom:20px; border-radius:14px; }
+  body:has(.storybook[data-story-id="carlota-cucaracha:cuento:carlota-y-el-tremendo-tac"]) .backpack-toggle > svg { width:29px; height:29px; }
+  .reader-column:has(.storybook[data-story-id="carlota-cucaracha:cuento:carlota-y-el-tremendo-tac"]) .book-toolbar .tools-right { margin-left:46px; }
 }

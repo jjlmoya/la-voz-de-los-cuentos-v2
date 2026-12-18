@@ -1,0 +1,26 @@
+{
+  "id": "vastoria:especie:rosal",
+  "kind": "especie",
+  "title": "Rosal",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "mundo",
+      "id": "vastoria:mundo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac"
+    }
+  ],
+  "slug": "rosal",
+  "category": "flora",
+  "featureLabel": "Los pétalos",
+  "description": "Sus flores tienen pétalos y sus ramas llevan hojas.",
+  "observation": "Las ramas y hojas ofrecen rincones de sombra cerca del suelo.",
+  "file": "metadata/mundos/vastoria/bestiario/rosal.webp",
+  "alt": "Boceto de campo de rosal, un ejemplar completo sobre fondo transparente.",
+  "sightings": []
+}

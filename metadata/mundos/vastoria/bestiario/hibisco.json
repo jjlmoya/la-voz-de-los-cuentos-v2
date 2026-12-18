@@ -1,0 +1,47 @@
+{
+  "id": "vastoria:especie:hibisco",
+  "kind": "especie",
+  "title": "Hibisco",
+  "status": "aprobado",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "mundo",
+      "id": "vastoria:mundo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac"
+    }
+  ],
+  "slug": "hibisco",
+  "category": "flora",
+  "featureLabel": "Los estambres",
+  "description": "Sus flores tienen cinco pétalos anchos y una columna de estambres que sobresale del centro.",
+  "observation": "Los bordes de sus hojas suelen ser dentados.",
+  "file": "metadata/mundos/vastoria/bestiario/hibisco.webp",
+  "alt": "Boceto de campo de hibisco, sobre fondo transparente.",
+  "sightings": [
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "c06-01",
+      "target": {
+        "x": 0.09,
+        "y": 0.1,
+        "width": 0.18,
+        "height": 0.2
+      }
+    },
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "f_huellas03-01",
+      "target": {
+        "x": 0.1,
+        "y": 0.12,
+        "width": 0.2,
+        "height": 0.24
+      }
+    }
+  ]
+}

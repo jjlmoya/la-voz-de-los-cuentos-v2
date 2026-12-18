@@ -17,3 +17,9 @@ La Trenza del Rey se incorpora directamente con un uso definido en *Los pantalon
 | Objeto | Procedencia | Uso |
 | --- | --- | --- |
 | `finalizador:objeto:trenza-del-rey` | Tres retales rojos de Lía con una corona bordada, encontrados entre las tablas del muelle de la Vega. | Al entregarla a Lía antes de partir, Gregorio termina las presillas y el teatro puede colgarse del carro. Si permanece en la mochila, la función sigue por los tres ríos. |
+
+## Carlota y el tremendo tac
+
+| Objeto | Procedencia | Uso |
+| --- | --- | --- |
+| `vastoria:objeto:ramita-de-dibujo` | Ramita lisa sobre la raíz en c10. | Al entregarla a Carlota en c11, la función continúa con el baile de huellas. |

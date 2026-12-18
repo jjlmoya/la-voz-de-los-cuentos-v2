@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import { storyPath } from '@cuentos/content/adventure';
 import { paginateStory } from '@cuentos/content';
 import { illustration, catalog } from '../lib/catalog';
 import Icon from './Icon.astro';
@@ -10,14 +11,16 @@ import StoryObjects from './StoryObjects.astro';
 import StoryObjectSpeech from './StoryObjectSpeech.astro';
 import WardrobeDrop from './WardrobeDrop.astro';
 import { speciesTargetsBySpread } from '../lib/bestiary';
-import { storyWardrobeMissions } from '../lib/wardrobe';
+import { storyWardrobeMissions, storyWardrobeDrops } from '../lib/wardrobe';
 import '../styles/story-adventure.css';
 
 const { story } = Astro.props;
 const spreads = paginateStory(story);
 const speciesTargets = speciesTargetsBySpread(story);
 const adventure = story.book.adventure ? { ...story.book.adventure, items: story.book.adventure.items.map(item => ({ ...item, recipientName: catalog.get(item.recipient).title })) } : undefined;
-const forkItem = adventure ? adventure.items.find(item => item.id === adventure.fork.item) : undefined;
+const forkItem = adventure?.fork ? adventure.items.find(item => item.id === adventure.fork.item) : undefined;
+const fallbackPath = storyPath(spreads, adventure);
+const fallbackSpreads = new Set(fallbackPath.map(spread => spread.id));
 const missions = [...(story.book.missions ?? []).map(mission => ({ ...mission, id: `${story.id}:${mission.id}`, storyId: story.id })), ...storyWardrobeMissions(story.id)];
 const endings = new Set(adventure ? adventure.routes.map(route => route.ending) : [spreads.at(-1).id]);
 ---
@@ -26,7 +29,7 @@ const endings = new Set(adventure ? adventure.routes.map(route => route.ending) 
     <div class="book-toolbar">
       <div class="mobile-page-controls" role="group" aria-label="Cambiar de hoja">
         <button data-mobile-previous aria-label="Volver a la hoja anterior" disabled><Icon name="arrow-left" size={28} /></button>
-        <span class="reading-progress" data-reading-progress aria-label={`Hoja 1 de ${spreads.length}`}>1/{spreads.length}</span>
+        <span class="reading-progress" data-reading-progress aria-label={`Hoja 1 de ${fallbackPath.length}`}>1/{fallbackPath.length}</span>
         <button data-mobile-next aria-label="Pasar a la hoja siguiente"><Icon name="arrow-right" size={28} /></button>
       </div>
       <div class="tools-right"><button class="quiet-button" data-focus aria-pressed="false" aria-label="Ver solo el libro"><Icon name="focus" size={18} /></button><button class="quiet-button" data-settings aria-haspopup="dialog" aria-label="Ajustar letra y luz"><span class="type-icon">Aa</span></button></div>
@@ -42,7 +45,7 @@ const endings = new Set(adventure ? adventure.routes.map(route => route.ending) 
         const requests = adventure?.items.filter(item => item.giveOn === spread.id) ?? [];
         const noraDrop = story.id === 'finalizador:cuento:la-cancion-de-nora' && spread.id === '03-una-musica-pequenita';
         const kingDrop = story.id === 'finalizador:cuento:los-pantalones-del-rey' && spread.id === '10-la-corona';
-        return <article class="book-spread" data-spread={index} data-spread-id={spread.id} data-story-route={spread.route} data-active={index === 0 ? '' : undefined} aria-label={`Páginas ${index * 2 + 1} y ${index * 2 + 2}`}>
+        return <article class="book-spread" data-spread={index} data-spread-id={spread.id} data-story-route={spread.route} data-fallback-hidden={!fallbackSpreads.has(spread.id) ? '' : undefined} data-active={index === 0 ? '' : undefined} aria-label={`Páginas ${index * 2 + 1} y ${index * 2 + 2}`}>
           <figure class="book-picture" data-motion={sound?.sceneMotion} data-motion-pattern={sound?.sceneMotionPattern} style={`--art-ratio:${art.image.width} / ${art.image.height};--scene-motion-scale:${sound?.sceneMotionZoom ?? 1.003};--scene-motion-duration:${sound?.sceneMotionDuration ?? 3.6}s;${sound?.sceneFocus || sound?.origin ? `--sound-origin-x:${(sound.sceneFocus ?? sound.origin).left * 100}%;--sound-origin-y:${(sound.sceneFocus ?? sound.origin).top * 100}%;` : ''}`}>
             <div class="illustration-scene" data-laugh={laughter && laughter.delay == null ? '' : undefined} style={laughter ? `--laugh-focus-x:${laughter.position.left * 100}%;--laugh-focus-y:${laughter.position.top * 100}%;` : undefined}>
             <div class="illustration-zoom" data-zoom={music?.camera ? 'pulse' : undefined} data-music-source-x={music?.camera ? music.position.left : undefined} data-music-source-y={music?.camera ? music.position.top : undefined} style={music?.camera ? `--music-zoom:${music.camera.zoom};--music-camera-duration:${music.camera.duration}s;--music-focus-x:${music.position.left * 100}%;--music-focus-y:${music.position.top * 100}%;` : undefined}>
@@ -52,6 +55,9 @@ const endings = new Set(adventure ? adventure.routes.map(route => route.ending) 
               {(objects.length > 0 || requests.length > 0) && <StoryObjects objects={objects} requests={requests} aspectRatio={art.image.width / art.image.height} />}
               {noraDrop && <WardrobeDrop item="nora-violin" label="el violín de Nora" x={78} y={71}/>}
               {kingDrop && <WardrobeDrop item="rey-calzones" label="los calzoncillos del rey" x={28} y={79}/>}
+              {storyWardrobeDrops(story.id, spread.id).length > 0 && <div class="wardrobe-drop-plane" style={`--drop-art-ratio:${art.image.width / art.image.height}`}>
+                {storyWardrobeDrops(story.id, spread.id).map(drop => <WardrobeDrop item={drop.dropId} label={drop.title} x={drop.position.x} y={drop.position.y}/>)}
+              </div>}
             </div>
             <IllustrationEffects layers={art.entity.layers} image={art.image.src} sceneId={`spread-${index}`} />
             </div>
@@ -61,7 +67,7 @@ const endings = new Set(adventure ? adventure.routes.map(route => route.ending) 
             <span class="printed-page-number printed-page-number--art">{index * 2 + 1}</span>
           </figure>
           <div class="book-copy story-prose"><div class="page-text">
-            {spread.blocks.map((block, blockIndex) => <p id={block.id} class:list={['story-line', { dialogue: block.kind === 'dialogue', 'drop-cap': index === 0 && blockIndex === 0, 'sound-word': /^(¡[A-Z]|Clin,)/.test(block.text) }]}>{block.text}</p>)}
+            {spread.blocks.map((block, blockIndex) => <p id={block.id} class:list={['story-line', { dialogue: block.kind === 'dialogue', 'drop-cap': index === 0 && blockIndex === 0, 'sound-word': /^(¡[A-Z]|Clin,)/.test(block.text) }]}>{block.alternateText ? <><span data-block-base>{block.text}</span><span data-block-alternative={block.alternateText.itemGiven} hidden>{block.alternateText.text}</span></> : block.text}</p>)}
             {requests.length > 0 && adventure?.fallbackText && <noscript><p class="story-line">{adventure.fallbackText}</p></noscript>}
             {endings.has(spread.id) && <div class="printed-end"><span aria-hidden="true">✦</span><p>Fin</p></div>}
           </div><span class="printed-page-number printed-page-number--text">{index * 2 + 2}</span></div>
@@ -77,6 +83,10 @@ const endings = new Set(adventure ? adventure.routes.map(route => route.ending) 
     <p class="sr-only" aria-live="polite" data-page-announcement></p>
     <BookCompletion />
     <noscript><style>.book-toolbar,.book-corner{display:none!important}.storybook{display:block}.storybook>.book-spread:not([data-active]){visibility:visible;pointer-events:auto}.book-spread{margin-bottom:24px}</style></noscript>
-    {adventure && <noscript><style set:html={`.storybook > [data-story-route]:not([data-story-route="${adventure.fork.whenGiven}"]){display:none!important}`}/></noscript>}
+    {adventure && <noscript><style>.storybook > [data-fallback-hidden]{display:none!important}</style></noscript>}
   </div>
 </section>
+
+<style>
+.wardrobe-drop-plane{position:absolute;z-index:8;left:50%;top:50%;width:max(100cqw,calc(100cqh * var(--drop-art-ratio)));height:max(100cqh,calc(100cqw / var(--drop-art-ratio)));transform:translate(-50%,-50%);pointer-events:none}
+</style>

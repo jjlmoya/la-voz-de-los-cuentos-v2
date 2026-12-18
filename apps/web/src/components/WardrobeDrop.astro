@@ -1,17 +1,20 @@
 ---
-const { item, label, x, y } = Astro.props;
-const rewardTitle = item === 'nora-violin' ? 'Violín de Nora' : 'Calzoncillos del rey';
-const rewardImage = item === 'nora-violin' ? '/armario/violin-delante.webp' : '/armario/calzones-delante.webp';
+import { wardrobe } from '../lib/wardrobe';
+const { item, x, y } = Astro.props;
+const reward = wardrobe.find(reward => reward.condition === 'mission' && reward.dropId === item);
+const missionReward = reward?.condition === 'mission' ? reward : undefined;
+const rewardTitle = missionReward?.title;
+const rewardImage = missionReward ? `/armario/${missionReward.thumbnail}.webp` : undefined;
 ---
-<div class="wardrobe-drop" data-wardrobe-drop={item} data-label={label} data-mission-id={item === 'nora-violin' ? 'finalizador:cuento:la-cancion-de-nora:hallar-violin' : 'finalizador:cuento:los-pantalones-del-rey:hallar-calzones'} style={`--drop-x:${x}%;--drop-y:${y}%`}>
-  <button type="button" aria-label="Buscar un objeto oculto"><span aria-hidden="true">✦</span></button>
+{missionReward && <div class="wardrobe-drop" data-wardrobe-drop={item} data-label={rewardTitle} data-mission-id={missionReward.missionId} style={`--drop-x:${x}%;--drop-y:${y}%`}>
+  <button type="button" aria-label={`Descubrir ${rewardTitle}`}><span aria-hidden="true">✦</span></button>
   <output hidden role="status" aria-live="polite">
     <span class="reward-art"><img src={rewardImage} alt=""/></span>
     <span class="reward-copy"><strong>¡Misión cumplida!</strong><small>{rewardTitle} nuevo en el armario</small></span>
   </output>
-</div>
+</div>}
 <style>
-  .wardrobe-drop { position:absolute; z-index:8; left:var(--drop-x); top:var(--drop-y); width:36px; height:36px; transform:translate(-50%,-50%); }
+  .wardrobe-drop { position:absolute; z-index:8; left:var(--drop-x); top:var(--drop-y); width:36px; height:36px; transform:translate(-50%,-50%); pointer-events:auto; }
   .wardrobe-drop button { position:relative; width:100%; height:100%; border:1px solid #fff0b8; border-radius:50%; color:#fff0a5; background:radial-gradient(circle at 35% 30%,#fff5bf,#e7a24a 28%,#8353b3 70%,#322460); box-shadow:0 0 0 3px #fff3bd77,0 0 18px 7px #f4c252aa; cursor:pointer; animation:drop-glimmer 1.65s ease-in-out infinite; }
   .wardrobe-drop button span { display:block; font-size:23px; text-shadow:0 0 8px white; }
   .wardrobe-drop button:hover,.wardrobe-drop button:focus-visible { opacity:1; transform:scale(1.13); }
@@ -36,7 +39,7 @@ const rewardImage = item === 'nora-violin' ? '/armario/violin-delante.webp' : '/
     const button = drop.querySelector('button')!;
     const output = drop.querySelector('output')!;
     const found = () => {
-      button.setAttribute('aria-label', 'Objeto recogido');
+      button.setAttribute('aria-label', drop.dataset.label + ', disponible en el armario');
       drop.dataset.found = '';
     };
     if (progress.getItem('cuentos:armario:drop:'+id) === '1') found();

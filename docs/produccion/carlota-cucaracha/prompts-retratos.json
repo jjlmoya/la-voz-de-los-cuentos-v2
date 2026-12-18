@@ -1,0 +1,89 @@
+{
+  "note": "Encargos vigentes. Los prompts históricos de generación se conservan en retratos-generados.jsonl.",
+  "assets": [
+    {
+      "character": "carlota-cucaracha",
+      "asset": "retrato",
+      "reference": "docs/referencias/carlota-cucaracha/carlota-referencia.webp",
+      "promptBrief": "Carlota de cuerpo entero. Dos brazos y dos piernas, caparazón castaño, vientre dorado segmentado, botas rosas con puño crema, hombreras verdes y sombrero de paja con flores y lazo rosa. Ojos marrones, mejillas rosadas y antenas largas. Conservar la silueta y el dibujo de la referencia aprobada. Dibujo pintado según la referencia de la saga.",
+      "output": "metadata/carlota-cucaracha/personajes/carlota-cucaracha/imagenes/retrato.webp"
+    },
+    {
+      "character": "carlota-cucaracha",
+      "asset": "cara-frontal",
+      "reference": "docs/referencias/carlota-cucaracha/carlota-referencia.webp",
+      "promptBrief": "Cabeza frontal de Carlota. Ojos marrones, mejillas rosadas, dos antenas largas y sombrero de paja con lazo rosa y flores. Ilustración de cabeza recortada con fondo transparente y el dibujo de la referencia aprobada. Sin cuerpo, sombra ni escenario.",
+      "output": "metadata/carlota-cucaracha/personajes/carlota-cucaracha/imagenes/cara-frontal.webp"
+    },
+    {
+      "character": "carlota-cucaracha",
+      "asset": "cara-infancia",
+      "reference": "docs/referencias/carlota-cucaracha/carlota-referencia.webp",
+      "promptBrief": "Cabeza frontal de Carlota de bebé. Ojos marrones, mejillas rosadas, borde castaño y dos antenas cortas. Sin sombrero. Ilustración de cabeza recortada con fondo transparente y el dibujo de la referencia aprobada. Sin cuerpo, sombra ni escenario.",
+      "output": "metadata/carlota-cucaracha/personajes/carlota-cucaracha/imagenes/cara-infancia.webp"
+    },
+    {
+      "character": "carlota-cucaracha",
+      "asset": "cara-anterior",
+      "reference": "docs/referencias/carlota-cucaracha/carlota-referencia.webp",
+      "promptBrief": "Cabeza frontal de Carlota a los cuatro años. Antenas curvas algo más cortas que las actuales y sombrero pequeño de paja con lazo rosa, sin flores. Ilustración de cabeza recortada con fondo transparente y el dibujo de la referencia aprobada. Sin cuerpo, sombra ni escenario.",
+      "output": "metadata/carlota-cucaracha/personajes/carlota-cucaracha/imagenes/cara-anterior.webp"
+    },
+    {
+      "character": "don-caracol",
+      "asset": "retrato",
+      "reference": "docs/referencias/carlota-cucaracha/don-caracol-referencia.webp",
+      "promptBrief": "Don Caracol de cuerpo entero. Cuerpo dorado extendido, concha naranja de espiral marcada, dos ojos marrones sobre tentáculos largos y sonrisa tranquila. Sin ropa, brazos ni piernas. Dibujo pintado según la referencia de la saga.",
+      "output": "metadata/carlota-cucaracha/personajes/don-caracol/imagenes/retrato.webp"
+    },
+    {
+      "character": "don-caracol",
+      "asset": "cara-frontal",
+      "reference": "docs/referencias/carlota-cucaracha/don-caracol-referencia.webp",
+      "promptBrief": "Cabeza frontal de Don Caracol adulto. Cara dorada redondeada, mejillas con pecas, sonrisa suave y dos ojos marrones sobre tentáculos largos. Ilustración de cabeza recortada con fondo transparente y el dibujo de la referencia aprobada. Sin cuerpo, sombra ni escenario.",
+      "output": "metadata/carlota-cucaracha/personajes/don-caracol/imagenes/cara-frontal.webp"
+    },
+    {
+      "character": "don-caracol",
+      "asset": "cara-infancia",
+      "reference": "docs/referencias/carlota-cucaracha/don-caracol-referencia.webp",
+      "promptBrief": "Cabeza frontal de Don Caracol a los cinco años. Cara redonda dorada, mejillas rosadas y dos ojos marrones sobre tentáculos muy cortos. Ilustración de cabeza recortada con fondo transparente y el dibujo de la referencia aprobada. Sin cuerpo, sombra ni escenario.",
+      "output": "metadata/carlota-cucaracha/personajes/don-caracol/imagenes/cara-infancia.webp"
+    },
+    {
+      "character": "don-caracol",
+      "asset": "cara-anterior",
+      "reference": "docs/referencias/carlota-cucaracha/don-caracol-referencia.webp",
+      "promptBrief": "Cabeza frontal de Don Caracol a los dieciocho años. Cara dorada redonda, mejillas con pecas y dos ojos marrones sobre tentáculos de longitud intermedia. Ilustración de cabeza recortada con fondo transparente y el dibujo de la referencia aprobada. Sin cuerpo, sombra ni escenario.",
+      "output": "metadata/carlota-cucaracha/personajes/don-caracol/imagenes/cara-anterior.webp"
+    },
+    {
+      "character": "dona-mariposa",
+      "asset": "retrato",
+      "reference": "docs/referencias/carlota-cucaracha/dona-mariposa-referencia.webp",
+      "promptBrief": "Doña Mariposa de cuerpo entero. Cuatro alas coral con gotas crema y borde castaño, dos antenas curvas, rostro dorado, dos brazos y dos piernas. Sin ropa ni accesorios. Dibujo pintado según la referencia de la saga.",
+      "output": "metadata/carlota-cucaracha/personajes/dona-mariposa/imagenes/retrato.webp"
+    },
+    {
+      "character": "dona-mariposa",
+      "asset": "cara-frontal",
+      "reference": "docs/referencias/carlota-cucaracha/dona-mariposa-referencia.webp",
+      "promptBrief": "Cabeza frontal de Doña Mariposa adulta. Rostro dorado, ojos marrones, mejillas rosadas y dos antenas curvas. Ilustración de cabeza recortada con fondo transparente y el dibujo de la referencia aprobada. Sin cuerpo, sombra ni escenario.",
+      "output": "metadata/carlota-cucaracha/personajes/dona-mariposa/imagenes/cara-frontal.webp"
+    },
+    {
+      "character": "dona-mariposa",
+      "asset": "cara-infancia",
+      "reference": "docs/referencias/carlota-cucaracha/dona-mariposa-referencia.webp",
+      "promptBrief": "Cabeza frontal de Doña Mariposa cuando era oruga. Rostro dorado, borde coral, mejillas rosadas y dos antenas cortas con puntas claras. Ilustración de cabeza recortada con fondo transparente y el dibujo de la referencia aprobada. Sin cuerpo, sombra ni escenario.",
+      "output": "metadata/carlota-cucaracha/personajes/dona-mariposa/imagenes/cara-infancia.webp"
+    },
+    {
+      "character": "dona-mariposa",
+      "asset": "cara-anterior",
+      "reference": "docs/referencias/carlota-cucaracha/dona-mariposa-referencia.webp",
+      "promptBrief": "Cabeza frontal de Doña Mariposa recién transformada. Rostro dorado, ojos marrones, mejillas rosadas y dos antenas curvas. Las alas quedan fuera del retrato. Ilustración de cabeza recortada con fondo transparente y el dibujo de la referencia aprobada. Sin cuerpo, sombra ni escenario.",
+      "output": "metadata/carlota-cucaracha/personajes/dona-mariposa/imagenes/cara-anterior.webp"
+    }
+  ]
+}

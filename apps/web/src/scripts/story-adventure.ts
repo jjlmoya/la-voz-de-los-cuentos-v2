@@ -2,10 +2,11 @@ import { collectInventoryItem, markInventoryItem, readerInventory } from '../lib
 import { nextStoryRoute } from '@cuentos/content/adventure';
 import { canTransferItem } from '../lib/item-custody';
 
-export type AdventureState = { route?: string; givenItems?: string[]; pathSpreadIds?: string[]; furthestSpread?: number };
+export type AdventureState = { route?: string; givenItems?: string[]; choices?: Record<string, string>; pathSpreadIds?: string[]; furthestSpread?: number };
 export type StoryAdventure = {
   items: { id: string; title: string; description: string; image: string; foundOn: string; giveOn: string; recipient: string; recipientName: string; request: { message: string; received: string } }[];
-  fork: { spread: string; item: string; whenGiven: string; otherwise: string };
+  graph?: { start: string; nodes: { spread: string; next?: string; defaultChoice?: string; choices?: { id: string; label: string; next: string; item?: string }[] }[] };
+  fork?: { spread: string; item: string; whenGiven: string; otherwise: string };
   routes: { id: string; ending: string; resolution: string }[];
 };
 
@@ -28,11 +29,11 @@ export function bindStoryAdventure(book: HTMLElement, state: AdventureState, opt
     if (takingBack) {
       if (!markInventoryItem(item.id, 'held')) return;
       state.givenItems = state.givenItems!.filter(id => id !== item.id);
-      state.route = adventure!.fork.otherwise;
+      if (adventure!.fork) state.route = adventure!.fork.otherwise;
     } else {
       if (!markInventoryItem(item.id, 'delivered', storyId)) return;
       state.givenItems = [...new Set([...(Array.isArray(state.givenItems) ? state.givenItems : []), item.id])];
-      state.route = adventure!.fork.whenGiven;
+      if (adventure!.fork) state.route = adventure!.fork.whenGiven;
     }
     options.itemTransferred(item.id, !takingBack);
     state.furthestSpread = undefined;
@@ -42,6 +43,12 @@ export function bindStoryAdventure(book: HTMLElement, state: AdventureState, opt
     options.message(takingBack ? `${item.title} vuelve a tu mochila.` : `Has entregado ${item.title} a ${item.recipientName}.`);
   }
   function refresh() {
+    for (const alternative of book.querySelectorAll<HTMLElement>('[data-block-alternative]')) {
+      const active = wasGiven(alternative.dataset.blockAlternative!);
+      alternative.hidden = !active;
+      const base = alternative.parentElement?.querySelector<HTMLElement>('[data-block-base]');
+      if (base) base.hidden = active;
+    }
     const inventory = readerInventory().list();
     const owned = new Set(inventory.map(item => item.id));
     for (const item of adventure!.items) {
@@ -79,7 +86,7 @@ export function bindStoryAdventure(book: HTMLElement, state: AdventureState, opt
     });
     book.querySelectorAll<HTMLButtonElement>('[data-story-request]').forEach(button => {
       if (button.dataset.storyRequest !== item.id) return;
-      const speech = button.closest('[data-spread]')?.querySelector<HTMLElement>('[data-object-speech]');
+      const speech = [...book.querySelectorAll<HTMLElement>('[data-object-speech]')].find(element => element.dataset.objectSpeech === item.id);
       const message = speech?.querySelector<HTMLElement>('[data-object-message]');
       const close = speech?.querySelector<HTMLButtonElement>('[data-object-close]');
       if (!speech || !message || !close) return;
@@ -91,7 +98,7 @@ export function bindStoryAdventure(book: HTMLElement, state: AdventureState, opt
       book.addEventListener('cuentos:page-changed', dismiss);
       speech.querySelector<HTMLButtonElement>('[data-object-transfer]')?.addEventListener('click', () => {
         transfer(item);
-        speech.querySelector<HTMLButtonElement>('[data-object-transfer]')?.focus({ preventScroll: true });
+        button.focus({ preventScroll: true });
       });
       button.addEventListener('click', () => {
         if (options.current() !== item.giveOn) return;
@@ -110,7 +117,8 @@ export function bindStoryAdventure(book: HTMLElement, state: AdventureState, opt
   return {
     definition: adventure,
     beforeNext() {
-      if (options.current() !== adventure.fork.spread) return;
+      if (adventure.graph) return;
+      if (options.current() !== adventure.fork!.spread) return;
       const route = nextStoryRoute(adventure, state);
       if (state.route !== route) {
         state.route = route;
@@ -125,6 +133,7 @@ export function bindStoryAdventure(book: HTMLElement, state: AdventureState, opt
         if (wasGiven(item.id) && canTransferItem(currentItem, storyId, true)) markInventoryItem(item.id, 'held');
       }
       state.route = undefined;
+      state.choices = undefined;
       state.givenItems = [];
       state.furthestSpread = undefined;
       state.pathSpreadIds = undefined;

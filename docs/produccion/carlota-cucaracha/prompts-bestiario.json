@@ -1,0 +1,67 @@
+[
+  {
+    "slug": "cucaracha",
+    "prompt": "Use case scientific-educational. Create ONE isolated natural-history field sketch for a children's bestiary. Visible graphite pencil contour and a few restrained thin watercolor washes, sparse shading, unpolished field notebook observation, warm and precise. Whole single specimen centered large with generous margin. GENUINE transparent background and no ground, no paper rectangle, no cast shadow, no writing or labels, no border, no collage. This bestiary has its own field-sketch style, independent from the oil-painted story. A generic biological cockroach, chestnut-brown wing covers and warm golden-brown segmented underside, two long brown antennae, small natural brown compound eyes, six jointed insect legs and low crawling posture, three-quarter dorsal view. Real recognizable cockroach anatomy made approachable, no human face or clothes or hat or boots or green shoulder guards. Palette relates to Carlota's chestnut and gold biology; do not draw Carlota herself.",
+    "tool": "image_gen.imagegen",
+    "transparent_background": true,
+    "original": "docs/produccion/carlota-cucaracha/originales-bestiario/cucaracha.webp",
+    "file": "metadata/mundos/vastoria/bestiario/cucaracha.webp",
+    "source": "/Users/juanjose.lopez/.codex/generated_images/01a28825-b2ad-7013-8f9e-86012aaad5fc/exec-1d746763-9efa-46eb-9b77-375a56a85090.png"
+  },
+  {
+    "slug": "caracol",
+    "prompt": "Use case scientific-educational. Create ONE isolated natural-history field sketch for a children's bestiary. Visible graphite pencil contour and a few restrained thin watercolor washes, sparse shading, unpolished field notebook observation, warm and precise. Whole single specimen centered large with generous margin. GENUINE transparent background and no ground, no paper rectangle, no cast shadow, no writing or labels, no border, no collage. This bestiary has its own field-sketch style, independent from the oil-painted story. One generic land snail in side three-quarter view. Golden-orange spiral shell and warm pale golden ochre body, two long upper eyestalks ending in small natural eyes and two short lower tentacles. Whole broad foot and tail. Relate to Don Caracol's orange spiral palette while showing a biological specimen without human smile or human eyes or eyebrows or rosy cheeks. No accessories.",
+    "tool": "image_gen.imagegen",
+    "transparent_background": true,
+    "original": "docs/produccion/carlota-cucaracha/originales-bestiario/caracol.webp",
+    "file": "metadata/mundos/vastoria/bestiario/caracol.webp",
+    "source": "/Users/juanjose.lopez/.codex/generated_images/01a28825-b2ad-7013-8f9e-86012aaad5fc/exec-a4b0e88d-b423-4483-a91d-841952cc8c03.png"
+  },
+  {
+    "slug": "mariposa",
+    "prompt": "Use case scientific-educational. Create ONE isolated natural-history field sketch for a children's bestiary. Visible graphite pencil contour and a few restrained thin watercolor washes, sparse shading, unpolished field notebook observation, warm and precise. Whole single specimen centered large with generous margin. GENUINE transparent background and no ground, no paper rectangle, no cast shadow, no writing or labels, no border, no collage. This bestiary has its own field-sketch style, independent from the oil-painted story. One generic butterfly viewed dorsally, wings open and symmetrical. Distinct warm coral pink wings, cream elongated teardrop patches radiating from body, chestnut borders and chestnut curled markings near tips like the approved butterfly reference. Golden ochre slender segmented body, six delicate jointed legs and two long antennae. Small natural brown eyes, no human face, no eyelashes, no clothing. Preserve four wing lobes and recognizable veins. Not the named character.",
+    "tool": "image_gen.imagegen",
+    "transparent_background": true,
+    "original": "docs/produccion/carlota-cucaracha/originales-bestiario/mariposa.webp",
+    "file": "metadata/mundos/vastoria/bestiario/mariposa.webp",
+    "source": "/Users/juanjose.lopez/.codex/generated_images/01a28825-b2ad-7013-8f9e-86012aaad5fc/exec-99e02ba8-808e-454a-8a81-31e43eb6bd9b.png"
+  },
+  {
+    "slug": "junco",
+    "prompt": "Use case scientific-educational. Create ONE isolated natural-history field sketch for a children's bestiary. Visible graphite pencil contour and a few restrained thin watercolor washes, sparse shading, unpolished field notebook observation, warm and precise. Whole single specimen centered large with generous margin. GENUINE transparent background and no ground, no paper rectangle, no cast shadow, no writing or labels, no border, no collage. This bestiary has its own field-sketch style, independent from the oil-painted story. One complete rush plant botanical specimen, one rooted clump with slender upright cylindrical green stems of varied heights, narrow brownish small clustered inflorescences near upper stems, small basal roots visible. Juncus-like rush, NOT cattail reed and NOT fluffy ornamental grass. Muted green pencil washes, fine graphite structure. Entire plant including roots and highest tip, no water or soil or pot.",
+    "tool": "image_gen.imagegen",
+    "transparent_background": true,
+    "original": "docs/produccion/carlota-cucaracha/originales-bestiario/junco.webp",
+    "file": "metadata/mundos/vastoria/bestiario/junco.webp",
+    "source": "/Users/juanjose.lopez/.codex/generated_images/01a28825-b2ad-7013-8f9e-86012aaad5fc/exec-ce41dd12-22e6-4b9b-b115-e2c614465a4f.png"
+  },
+  {
+    "slug": "rosal",
+    "prompt": "Use case scientific-educational. Create ONE isolated natural-history field sketch for a children's bestiary. Visible graphite pencil contour and a few restrained thin watercolor washes, sparse shading, unpolished field notebook observation, warm and precise. Whole single specimen centered large with generous margin. GENUINE transparent background and no ground, no paper rectangle, no cast shadow, no writing or labels, no border, no collage. This bestiary has its own field-sketch style, independent from the oil-painted story. One entire small rose shrub botanical specimen, complete branching woody thorn-bearing stems from the root collar to uppermost leaves and flowers, some small exposed roots, clear serrated compound green leaves, three soft coral pink roses and two buds. Balanced natural silhouette, pale moss green and coral washes. No detached botanical detail insets. No human or insect or pot. Root collar floating isolated against alpha, no ground mound.",
+    "tool": "image_gen.imagegen",
+    "transparent_background": true,
+    "original": "docs/produccion/carlota-cucaracha/originales-bestiario/rosal.webp",
+    "file": "metadata/mundos/vastoria/bestiario/rosal.webp",
+    "source": "/Users/juanjose.lopez/.codex/generated_images/01a28825-b2ad-7013-8f9e-86012aaad5fc/exec-d57e2094-4bf4-4a50-9027-8406c088cb36.png"
+  },
+  {
+    "slug": "roble",
+    "prompt": "Use case scientific-educational. Create ONE isolated natural-history field sketch for a children's bestiary. Visible graphite pencil contour and a few restrained thin watercolor washes, sparse shading, unpolished field notebook observation, warm and precise. Whole single specimen centered large with generous margin. GENUINE transparent background and no ground, no paper rectangle, no cast shadow, no writing or labels, no border, no collage. This bestiary has its own field-sketch style, independent from the oil-painted story. One entire mature oak tree, whole broad irregular crown, short sturdy branching brown trunk and visible exposed root flare. Recognizable rounded-lobed oak leaves with loose but readable foliage masses. Moss and olive green sparse washes with graphite branches. Root flare shown without ground mound. Whole tree silhouette fits comfortably with blank transparent margins. No detached leaves or detail insets, no scenery or figures.",
+    "tool": "image_gen.imagegen",
+    "transparent_background": true,
+    "original": "docs/produccion/carlota-cucaracha/originales-bestiario/roble.webp",
+    "file": "metadata/mundos/vastoria/bestiario/roble.webp",
+    "source": "/Users/juanjose.lopez/.codex/generated_images/01a28825-b2ad-7013-8f9e-86012aaad5fc/exec-f8f35a02-eed7-4182-98b7-2dab22889f86.png"
+  },
+  {
+    "slug": "cochinilla",
+    "prompt": "Create a very simple unfinished BIOLOGIST'S PENCIL FIELD SKETCH of ONE woodlouse for a children's notebook. Visible loose graphite contour strokes, large plain unpainted interior areas, only two or three flat pale gray-brown watercolor touches. Deliberately hand-drawn, flat and sparse, minimal detail, minimal shading. NOT realistic rendering, not photography, no detailed surface texture, no polished digital painting. Show whole oval low woodlouse with overlapping articulated plates, two segmented antennae, tiny natural eyes, delicate legs at sides, three-quarter dorsal view. Whole single specimen centered with wide transparent margin. Genuine transparent alpha background, absolutely no surrounding wash, halo, glow, white backing, shadow, paper rectangle, border, letters, labels, human face or accessories. Species plate independent from the story's oil style.",
+    "tool": "image_gen.imagegen",
+    "transparent_background": true,
+    "original": "docs/produccion/carlota-cucaracha/originales-bestiario/cochinilla.webp",
+    "file": "metadata/mundos/vastoria/bestiario/cochinilla.webp",
+    "source": "/Users/juanjose.lopez/.codex/generated_images/01a28825-b2ad-7013-8f9e-86012aaad5fc/exec-f7c3113e-421a-428e-8d9d-42771f432ef3.png",
+    "initialPrompt": "Use case scientific-educational. Create ONE isolated natural-history field sketch for a children's bestiary. Visible graphite pencil contour and a few restrained thin watercolor washes, sparse shading, unpolished field notebook observation, warm and precise. Whole single specimen centered large with generous margin. GENUINE transparent background and no ground, no paper rectangle, no cast shadow, no writing or labels, no border, no collage. This bestiary has its own field-sketch style, independent from the oil-painted story. One woodlouse (terrestrial isopod), complete single specimen, low oval body with articulated overlapping gray slate and warm brown dorsal plates, tiny natural eyes, two segmented antennae and small jointed legs visible at sides. Three-quarter dorsal view. Gentle accurate field observation, no human face or clothes. No leaf or stone or scenery.",
+    "discardedSource": "/Users/juanjose.lopez/.codex/generated_images/01a28825-b2ad-7013-8f9e-86012aaad5fc/exec-42fdec89-630f-4cb0-b6ff-31442fc4c94b.png"
+  }
+]

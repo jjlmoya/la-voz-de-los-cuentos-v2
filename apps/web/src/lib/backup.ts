@@ -5,7 +5,7 @@ const strings = z.array(z.string());
 const path = z.string().regex(/^\/(?!\/)[^\s\\]*$/);
 const story = z.object({storyId:z.string(), title:z.string(), href:path, startedAt:z.number()});
 const schemas = new Map<string,z.ZodType>([
-  ['cuentos:corcho:v1',z.strictObject({coat:z.union([z.string().regex(/^#[0-9a-f]{6}$/i),z.enum(['sin','peto','luna','jardin','rey-calzones'])]),hat:z.enum(['sin','boina','copa','lazo','pluma','magia','corona','mago','paja']),accessory:z.enum(['sin','panuelo','estrella','gafas','nora-violin']).optional(),neck:z.enum(['sin','lazo','panuelo']).optional(),shape:z.enum(['round','star','mate','mate-star','esmalte']).optional(),buttons:z.enum(['natural','azul','verde','rojo','star']).optional(),shoes:z.enum(['natural','azul','verde','rojo','boots']).optional(),scene:z.enum(['teatro','bosque','observatorio']).optional(),eyes:z.enum(['sin','gafas']).optional()})],
+  ['cuentos:corcho:v1',z.strictObject({coat:z.union([z.string().regex(/^#[0-9a-f]{6}$/i),z.enum(['sin','peto','luna','jardin','rey-calzones','capa-carlota'])]),hat:z.enum(['sin','boina','copa','lazo','pluma','magia','corona','mago','paja','sombrero-carlota']),accessory:z.enum(['sin','panuelo','estrella','gafas','nora-violin','pala-corteza']).optional(),neck:z.enum(['sin','lazo','panuelo']).optional(),shape:z.enum(['round','star','mate','mate-star','esmalte']).optional(),buttons:z.enum(['natural','azul','verde','rojo','star']).optional(),shoes:z.enum(['natural','azul','verde','rojo','boots']).optional(),scene:z.enum(['teatro','bosque','observatorio']).optional(),eyes:z.enum(['sin','gafas']).optional()})],
   [identity, z.strictObject({name:z.string().max(32)})],
   ['cuentos:historias-iniciadas:v1', story.array()],
   ['cuentos:misiones:v2', story.extend({id:z.string(), status:z.enum(['active','completed']), description:z.string(), completion:z.object({type:z.enum(['story-ending','item-delivered','wardrobe-drop']),itemId:z.string().optional(),dropId:z.string().optional()})}).array()],
@@ -14,7 +14,7 @@ const schemas = new Map<string,z.ZodType>([
   ['cuentos:preferencias', z.object({night:z.boolean(),pendingAwards:strings,theme:z.enum(['light','dark','warm']),font:z.number()}).partial()],
 ]);
 const reading = z.object({
-  memories:z.record(z.string(),z.number().nullable()), routesSeen:strings, givenItems:strings, pathSpreadIds:strings, route:z.string(), spreadId:z.string(),
+  memories:z.record(z.string(),z.number().nullable()), routesSeen:strings, choices:z.record(z.string(),z.string()), givenItems:strings, pathSpreadIds:strings, route:z.string(), spreadId:z.string(),
   finished:z.boolean(), saved:z.boolean(), readThrough:z.boolean(), furthestSpread:z.int().nonnegative(),
 }).partial();
 function schema(key: string) {

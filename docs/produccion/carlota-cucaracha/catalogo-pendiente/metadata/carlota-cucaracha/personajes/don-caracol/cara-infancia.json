@@ -1,0 +1,26 @@
+{
+  "id": "carlota-cucaracha:ilustracion:don-caracol-cara-infancia",
+  "kind": "ilustracion",
+  "title": "Don Caracol — cara-infancia",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "carlota-cucaracha:saga:principal"
+    },
+    {
+      "relation": "personaje",
+      "id": "carlota-cucaracha:personaje:don-caracol"
+    },
+    {
+      "relation": "estilo",
+      "id": "carlota-cucaracha:estilo:principal"
+    }
+  ],
+  "file": "metadata/carlota-cucaracha/personajes/don-caracol/imagenes/cara-infancia.webp",
+  "alt": "Don Caracol de pequeño, con ojos sobre tentáculos muy cortos y cara redonda.",
+  "promptBrief": "Cabeza frontal de Don Caracol a los cinco años. Cara redonda dorada, mejillas rosadas y dos ojos marrones sobre tentáculos muy cortos. Ilustración de cabeza recortada con fondo transparente y el dibujo de la referencia aprobada. Sin cuerpo, sombra ni escenario.",
+  "productionNote": "Retrato de cabeza con transparencia real. Las proporciones y los accesorios corresponden a esta etapa del álbum."
+}

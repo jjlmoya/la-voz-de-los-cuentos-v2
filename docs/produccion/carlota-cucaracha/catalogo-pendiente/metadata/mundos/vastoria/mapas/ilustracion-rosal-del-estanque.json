@@ -1,0 +1,17 @@
+{
+  "id": "vastoria:ilustracion:rosal-del-estanque",
+  "kind": "ilustracion",
+  "title": "Plano del Rosal del Estanque",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "purpose": "mapa",
+  "file": "metadata/mundos/vastoria/mapas/imagenes/rosal-del-estanque.webp",
+  "alt": "Plano de un rosal enorme con tres refugios entre sus raíces al oeste, un sendero alrededor de la raíz, barro junto al camino y una superficie firme junto al estanque del este.",
+  "references": [
+    {
+      "relation": "mapa",
+      "id": "vastoria:mapa:rosal-del-estanque"
+    }
+  ]
+}

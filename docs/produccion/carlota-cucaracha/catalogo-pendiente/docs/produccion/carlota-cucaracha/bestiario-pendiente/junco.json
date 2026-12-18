@@ -1,0 +1,26 @@
+{
+  "id": "vastoria:especie:junco",
+  "kind": "especie",
+  "title": "Junco",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "mundo",
+      "id": "vastoria:mundo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac"
+    }
+  ],
+  "slug": "junco",
+  "category": "flora",
+  "featureLabel": "Los tallos",
+  "description": "Tiene tallos largos que crecen agrupados.",
+  "observation": "Se observa en la orilla húmeda del estanque.",
+  "file": "metadata/mundos/vastoria/bestiario/junco.webp",
+  "alt": "Boceto de campo de junco, un ejemplar completo sobre fondo transparente.",
+  "sightings": []
+}

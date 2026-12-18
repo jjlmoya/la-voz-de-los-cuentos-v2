@@ -1,0 +1,47 @@
+{
+  "id": "vastoria:especie:cochinilla",
+  "kind": "especie",
+  "title": "Cochinilla",
+  "status": "aprobado",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "mundo",
+      "id": "vastoria:mundo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac"
+    }
+  ],
+  "slug": "cochinilla",
+  "category": "fauna",
+  "featureLabel": "Las placas",
+  "description": "Su cuerpo bajo está cubierto por pequeñas placas articuladas.",
+  "observation": "Recorre la hojarasca húmeda y busca rincones protegidos.",
+  "file": "metadata/mundos/vastoria/bestiario/cochinilla.webp",
+  "alt": "Boceto de campo de cochinilla, sobre fondo transparente.",
+  "sightings": [
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "c05-01",
+      "target": {
+        "x": 0.87,
+        "y": 0.8,
+        "width": 0.17,
+        "height": 0.15
+      }
+    },
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "f_huellas03-01",
+      "target": {
+        "x": 0.16,
+        "y": 0.88,
+        "width": 0.1,
+        "height": 0.12
+      }
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "id": "vastoria:especie:abeja",
+  "kind": "especie",
+  "title": "Abeja",
+  "status": "aprobado",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "mundo",
+      "id": "vastoria:mundo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac"
+    }
+  ],
+  "slug": "abeja",
+  "category": "fauna",
+  "featureLabel": "Las bandas",
+  "description": "Su cuerpo tiene bandas doradas y oscuras y dos pares de alas. Sus antenas se alzan sobre la cabeza.",
+  "observation": "Visita flores y recoge polen mientras se desplaza entre ellas.",
+  "file": "metadata/mundos/vastoria/bestiario/abeja.webp",
+  "alt": "Boceto de campo de abeja, sobre fondo transparente.",
+  "sightings": [
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "c11-01",
+      "target": {
+        "x": 0.31,
+        "y": 0.89,
+        "width": 0.15,
+        "height": 0.19
+      }
+    },
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "f_semilla01-01",
+      "target": {
+        "x": 0.47,
+        "y": 0.92,
+        "width": 0.19,
+        "height": 0.16
+      }
+    },
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "f_semilla02-01",
+      "target": {
+        "x": 0.2,
+        "y": 0.32,
+        "width": 0.16,
+        "height": 0.2
+      }
+    }
+  ]
+}

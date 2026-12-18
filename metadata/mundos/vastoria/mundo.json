@@ -17,6 +17,10 @@
     {
       "relation": "mapa",
       "id": "vastoria:mapa:mundo"
+    },
+    {
+      "relation": "saga",
+      "id": "carlota-cucaracha:saga:principal"
     }
   ]
 }

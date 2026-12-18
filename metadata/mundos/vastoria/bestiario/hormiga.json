@@ -1,0 +1,67 @@
+{
+  "id": "vastoria:especie:hormiga",
+  "kind": "especie",
+  "title": "Hormiga",
+  "status": "aprobado",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "mundo",
+      "id": "vastoria:mundo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac"
+    }
+  ],
+  "slug": "hormiga",
+  "category": "fauna",
+  "featureLabel": "Las antenas",
+  "description": "Tiene tres partes principales en el cuerpo, seis patas y dos antenas acodadas.",
+  "observation": "Las antenas le permiten explorar el camino y reconocer señales de otras hormigas.",
+  "file": "metadata/mundos/vastoria/bestiario/hormiga.webp",
+  "alt": "Boceto de campo de hormiga, sobre fondo transparente.",
+  "sightings": [
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "c11-01",
+      "target": {
+        "x": 0.38,
+        "y": 0.85,
+        "width": 0.08,
+        "height": 0.15
+      }
+    },
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "c11-01",
+      "target": {
+        "x": 0.45,
+        "y": 0.89,
+        "width": 0.09,
+        "height": 0.15
+      }
+    },
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "f_semilla02-01",
+      "target": {
+        "x": 0.91,
+        "y": 0.33,
+        "width": 0.15,
+        "height": 0.17
+      }
+    },
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "f_semilla03-01",
+      "target": {
+        "x": 0.88,
+        "y": 0.86,
+        "width": 0.22,
+        "height": 0.22
+      }
+    }
+  ]
+}

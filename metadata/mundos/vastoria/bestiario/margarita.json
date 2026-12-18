@@ -1,0 +1,127 @@
+{
+  "id": "vastoria:especie:margarita",
+  "kind": "especie",
+  "title": "Margarita",
+  "status": "aprobado",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "mundo",
+      "id": "vastoria:mundo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac"
+    }
+  ],
+  "slug": "margarita",
+  "category": "flora",
+  "featureLabel": "El centro",
+  "description": "Sus flores tienen un centro amarillo rodeado de pétalos claros. Crecen sobre tallos delgados.",
+  "observation": "Las flores abiertas atraen a pequeños insectos que se posan en ellas.",
+  "file": "metadata/mundos/vastoria/bestiario/margarita.webp",
+  "alt": "Boceto de campo de margarita, sobre fondo transparente.",
+  "sightings": [
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "c05-01",
+      "target": {
+        "x": 0.76,
+        "y": 0.47,
+        "width": 0.19,
+        "height": 0.15
+      }
+    },
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "c08-01",
+      "target": {
+        "x": 0.95,
+        "y": 0.65,
+        "width": 0.1,
+        "height": 0.12
+      }
+    },
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "r_pala02-01",
+      "target": {
+        "x": 0.91,
+        "y": 0.9,
+        "width": 0.15,
+        "height": 0.14
+      }
+    },
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "c09-01",
+      "target": {
+        "x": 0.12,
+        "y": 0.88,
+        "width": 0.18,
+        "height": 0.15
+      }
+    },
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "c11-01",
+      "target": {
+        "x": 0.08,
+        "y": 0.45,
+        "width": 0.13,
+        "height": 0.11
+      }
+    },
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "f_huellas02-01",
+      "target": {
+        "x": 0.14,
+        "y": 0.94,
+        "width": 0.12,
+        "height": 0.1
+      }
+    },
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "f_huellas03-01",
+      "target": {
+        "x": 0.11,
+        "y": 0.36,
+        "width": 0.14,
+        "height": 0.15
+      }
+    },
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "f_semilla01-01",
+      "target": {
+        "x": 0.37,
+        "y": 0.75,
+        "width": 0.1,
+        "height": 0.1
+      }
+    },
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "f_semilla02-01",
+      "target": {
+        "x": 0.54,
+        "y": 0.61,
+        "width": 0.1,
+        "height": 0.09
+      }
+    },
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "f_semilla03-01",
+      "target": {
+        "x": 0.06,
+        "y": 0.81,
+        "width": 0.12,
+        "height": 0.14
+      }
+    }
+  ]
+}

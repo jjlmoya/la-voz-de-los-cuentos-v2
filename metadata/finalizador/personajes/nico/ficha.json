@@ -78,8 +78,8 @@
       },
       {
         "id": "teatro",
-        "label": "Su papel favorito",
-        "value": "El ladrón que se pone un pantalón por sombrero."
+        "label": "Papeles que le divierten",
+        "value": "Le divierten los personajes que se esconden y salen cuando nadie los espera."
       },
       {
         "id": "merienda",
@@ -106,15 +106,15 @@
       },
       {
         "id": "ladron",
-        "question": "¿Te gusta hacer de ladrón?",
-        "answer": "Sí, porque puedo esconderme detrás de una cortina y salir cuando todo el mundo está mirando a otra parte.",
-        "shortAnswer": "Sí, porque puedo esconderme detrás de una cortina y salir cuando todo el mundo está mirando a otra parte."
+        "question": "¿Cómo consigues sorprender a alguien?",
+        "answer": "Me quedo quietecito hasta que mira a otro lado. Entonces aparezco y digo mi frase.",
+        "shortAnswer": "Me quedo quietecito hasta que mira a otro lado. Entonces aparezco y digo mi frase."
       },
       {
         "id": "sombrero",
-        "question": "¿Un pantalón sirve de sombrero?",
-        "answer": "Sirve si dejas un agujero para la nariz. Si no, el sombrero está muy oscuro por dentro.",
-        "shortAnswer": "Sirve si dejas un agujero para la nariz. Si no, el sombrero está muy oscuro por dentro."
+        "question": "¿Qué haces cuando alguien se ríe antes de que acabes?",
+        "answer": "Me río un poquito también. Luego tomo aire y digo lo que me faltaba.",
+        "shortAnswer": "Me río un poquito también. Luego tomo aire y digo lo que me faltaba."
       },
       {
         "id": "hoja",

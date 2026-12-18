@@ -1,0 +1,37 @@
+{
+  "id": "vastoria:especie:escarabajo",
+  "kind": "especie",
+  "title": "Escarabajo",
+  "status": "aprobado",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "mundo",
+      "id": "vastoria:mundo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac"
+    }
+  ],
+  "slug": "escarabajo",
+  "category": "fauna",
+  "featureLabel": "Las cubiertas",
+  "description": "Sus alas anteriores forman cubiertas duras sobre el cuerpo ovalado. Tiene seis patas y dos antenas.",
+  "observation": "Las cubiertas protegen las alas que quedan debajo.",
+  "file": "metadata/mundos/vastoria/bestiario/escarabajo.webp",
+  "alt": "Boceto de campo de escarabajo, sobre fondo transparente.",
+  "sightings": [
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "f_semilla02-01",
+      "target": {
+        "x": 0.95,
+        "y": 0.46,
+        "width": 0.1,
+        "height": 0.2
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "carlota-cucaracha:ilustracion:dona-mariposa-cara-infancia",
+  "kind": "ilustracion",
+  "title": "Doña Mariposa — cara-infancia",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "carlota-cucaracha:saga:principal"
+    },
+    {
+      "relation": "personaje",
+      "id": "carlota-cucaracha:personaje:dona-mariposa"
+    },
+    {
+      "relation": "estilo",
+      "id": "carlota-cucaracha:estilo:principal"
+    }
+  ],
+  "file": "metadata/carlota-cucaracha/personajes/dona-mariposa/imagenes/cara-infancia.webp",
+  "alt": "Doña Mariposa cuando era oruga, con cara redonda y dos antenas cortas de punta clara.",
+  "promptBrief": "Cabeza frontal de Doña Mariposa cuando era oruga. Rostro dorado, borde coral, mejillas rosadas y dos antenas cortas con puntas claras. Ilustración de cabeza recortada con fondo transparente y el dibujo de la referencia aprobada. Sin cuerpo, sombra ni escenario.",
+  "productionNote": "Retrato de cabeza con transparencia real. Las proporciones y los accesorios corresponden a esta etapa del álbum."
+}

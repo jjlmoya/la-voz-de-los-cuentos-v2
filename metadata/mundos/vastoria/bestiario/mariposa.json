@@ -1,0 +1,137 @@
+{
+  "id": "vastoria:especie:mariposa",
+  "kind": "especie",
+  "title": "Mariposa",
+  "status": "aprobado",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "mundo",
+      "id": "vastoria:mundo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac"
+    }
+  ],
+  "slug": "mariposa",
+  "category": "fauna",
+  "featureLabel": "Las alas",
+  "description": "Sus alas se abren a ambos lados de un cuerpo fino. Las de este ejemplar combinan tonos coral, crema y castaño.",
+  "observation": "Las mariposas se posan en hojas y pueden volar entre los tallos.",
+  "file": "metadata/mundos/vastoria/bestiario/mariposa.webp",
+  "alt": "Ilustración de mariposa con el dibujo y la paleta del cuento, sobre fondo transparente.",
+  "sightings": [
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "c03-01",
+      "target": {
+        "x": 0.72,
+        "y": 0.68,
+        "width": 0.28,
+        "height": 0.29
+      }
+    },
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "c05-01",
+      "target": {
+        "x": 0.56,
+        "y": 0.15,
+        "width": 0.13,
+        "height": 0.2
+      }
+    },
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "r_pala02-01",
+      "target": {
+        "x": 0.12,
+        "y": 0.25,
+        "width": 0.16,
+        "height": 0.21
+      }
+    },
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "c09-01",
+      "target": {
+        "x": 0.13,
+        "y": 0.43,
+        "width": 0.2,
+        "height": 0.27
+      }
+    },
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "c10-01",
+      "target": {
+        "x": 0.59,
+        "y": 0.39,
+        "width": 0.55,
+        "height": 0.69
+      }
+    },
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "c11-01",
+      "target": {
+        "x": 0.11,
+        "y": 0.43,
+        "width": 0.21,
+        "height": 0.25
+      }
+    },
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "f_huellas01-01",
+      "target": {
+        "x": 0.53,
+        "y": 0.37,
+        "width": 0.36,
+        "height": 0.36
+      }
+    },
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "f_huellas03-01",
+      "target": {
+        "x": 0.76,
+        "y": 0.17,
+        "width": 0.3,
+        "height": 0.25
+      }
+    },
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "f_semilla01-01",
+      "target": {
+        "x": 0.095,
+        "y": 0.785,
+        "width": 0.19,
+        "height": 0.43
+      }
+    },
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "f_semilla02-01",
+      "target": {
+        "x": 0.64,
+        "y": 0.38,
+        "width": 0.33,
+        "height": 0.38
+      }
+    },
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "f_semilla03-01",
+      "target": {
+        "x": 0.82,
+        "y": 0.16,
+        "width": 0.36,
+        "height": 0.3
+      }
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "id": "carlota-cucaracha:ilustracion:tac-c05",
+  "kind": "ilustracion",
+  "title": "El camino de la raíz",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/carlota-cucaracha/cuentos/carlota-y-el-tremendo-tac/imagenes/c05.webp",
+  "alt": "Carlota, Don Caracol y Doña Mariposa llegan a una gran raíz por el sendero de tierra.",
+  "usedByBlocks": [
+    "c05-01",
+    "c05-02",
+    "c05-03",
+    "c05-04",
+    "c05-05",
+    "c05-06"
+  ],
+  "promptBrief": "Carlota, Don Caracol y Doña Mariposa llegan a una gran raíz por el sendero de tierra. Conservar el lugar y la escala de docs/produccion/carlota-cucaracha/geografia.md y la referencia aprobada de Carlota. Consultar el encargo de esta apertura en direccion-arte-aperturas.md.",
+  "layers": [],
+  "references": [
+    {
+      "relation": "saga",
+      "id": "carlota-cucaracha:saga:principal"
+    },
+    {
+      "relation": "estilo",
+      "id": "carlota-cucaracha:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac"
+    },
+    {
+      "relation": "lugar",
+      "id": "vastoria:lugar:camino-de-la-raiz"
+    }
+  ]
+}

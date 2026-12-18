@@ -88,6 +88,8 @@ La mochila guarda disponibilidad y custodia. Cuando el objeto ya está entregado
 
 ## Rutas y finales
 
+Las capacidades descritas en esta sección corresponden a la implementación actual. El diseño editorial puede proponer más decisiones, rutas, finales y usos de objetos. Cuando lo haga, documenta y amplía el modelo y el lector al integrar el cuento. La implementación actual no fija la estructura narrativa de las nuevas historias.
+
 Para un cuento lineal, omite `book.adventure` y `route` en sus aperturas. El libro termina en la última apertura. Para una aventura, el esquema actual admite **un punto de decisión, un objeto decisivo y exactamente dos rutas**. Las aperturas anteriores y la de decisión pertenecen al tramo común. Todas las posteriores llevan el ID de una de las dos rutas.
 
 - `book.adventure.fork.spread` señala la apertura de decisión. `fork.item` identifica el objeto. `whenGiven` y `otherwise` son los IDs de las rutas.

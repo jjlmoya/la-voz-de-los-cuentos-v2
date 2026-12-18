@@ -1,0 +1,26 @@
+{
+  "id": "vastoria:especie:cochinilla",
+  "kind": "especie",
+  "title": "Cochinilla",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "mundo",
+      "id": "vastoria:mundo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac"
+    }
+  ],
+  "slug": "cochinilla",
+  "category": "fauna",
+  "featureLabel": "Las placas",
+  "description": "Su cuerpo bajo está cubierto por pequeñas placas articuladas. A los lados asoman sus patas.",
+  "observation": "Sus antenas tantean el entorno mientras recorre la hojarasca. Busca rincones húmedos y protegidos.",
+  "file": "metadata/mundos/vastoria/bestiario/cochinilla.webp",
+  "alt": "Cochinilla genérica de cuerpo oval cubierto por placas, antenas y patas pequeñas, en boceto sencillo de lápiz y aguadas.",
+  "sightings": []
+}

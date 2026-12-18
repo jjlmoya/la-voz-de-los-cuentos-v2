@@ -3,6 +3,7 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
 import { catalog } from '../../lib/catalog';
 import CharacterNotebook from '../../components/CharacterNotebook.astro';
 import CharacterLifeAlbum from '../../components/CharacterLifeAlbum.astro';
+import CharacterBiography from '../../components/CharacterBiography.astro';
 import CharacterAppearances from '../../components/CharacterAppearances.astro';
 import CharacterFamilyTree from '../../components/CharacterFamilyTree.astro';
 
@@ -16,6 +17,7 @@ const stories = catalog.stories.filter(story => story.cast.includes(character.id
 <SiteLayout title={character.title} description={character.readerDescription}>
   <header class="character-album-heading" id="ficha"><a class="sheet-saga" href={`/sagas/${saga.slug}/`}>{saga.title}</a><p class="eyebrow">{character.tagline}</p><h1 id="character-name">{character.title}</h1><p>{character.readerDescription}</p></header>
   <CharacterLifeAlbum character={character}/>
+  {character.id.startsWith('carlota-cucaracha:personaje:') && <CharacterBiography character={character}/>}
   <CharacterFamilyTree character={character}/>
   <CharacterNotebook character={character}/>
   <CharacterAppearances stories={stories}/>

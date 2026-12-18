@@ -1,0 +1,40 @@
+{
+  "id": "carlota-cucaracha:ilustracion:tac-f-tac03",
+  "kind": "ilustracion",
+  "title": "El último tac",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/carlota-cucaracha/cuentos/carlota-y-el-tremendo-tac/imagenes/f_tac03.webp",
+  "alt": "Carlota se quita el sombrero al terminar y los vecinos aplauden desde el suelo firme.",
+  "usedByBlocks": [
+    "f_tac03-01",
+    "f_tac03-02",
+    "f_tac03-03",
+    "f_tac03-04",
+    "f_tac03-05",
+    "f_tac03-06",
+    "f_tac03-07",
+    "f_tac03-08"
+  ],
+  "promptBrief": "Carlota se quita el sombrero al terminar y los vecinos aplauden desde el suelo firme. Conservar el lugar y la escala de docs/produccion/carlota-cucaracha/geografia.md y la referencia aprobada de Carlota. Consultar el encargo de esta apertura en direccion-arte-27-aperturas.md.",
+  "layers": [],
+  "references": [
+    {
+      "relation": "saga",
+      "id": "carlota-cucaracha:saga:principal"
+    },
+    {
+      "relation": "estilo",
+      "id": "carlota-cucaracha:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac"
+    },
+    {
+      "relation": "lugar",
+      "id": "vastoria:lugar:rincon-del-estanque"
+    }
+  ]
+}

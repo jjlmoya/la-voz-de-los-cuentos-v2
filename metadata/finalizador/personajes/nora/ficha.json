@@ -46,13 +46,13 @@
       "id": "finalizador:ilustracion:nora-infancia"
     }
   ],
-  "readerDescription": "Inventa canciones, hace preguntas y se ríe de los embudos. Hoy tiene una nota difícil esperándola.",
+  "readerDescription": "Inventa canciones, hace preguntas y se ríe de los sonidos raros. Le gusta probar melodías nuevas, aunque a veces le da vergüenza que la escuchen.",
   "tagline": "UNA PEQUEÑA GRAN VIOLINISTA",
   "slug": "nora",
   "portrait": "finalizador:ilustracion:personaje-nora",
   "about": [
     "Nora tiene ocho años y un violín de madera. En su habitación inventa melodías que suben, bajan y dan pequeñas vueltas.",
-    "A veces le preocupa que una nota salga mal cuando alguien la escucha. Su canción le enseña que puede equivocarse y seguir tocando."
+    "A veces le preocupa que una nota salga mal cuando alguien la escucha. Le gusta repetir los pasajes difíciles hasta encontrar su manera de tocarlos."
   ],
   "facePortrait": "finalizador:ilustracion:cara-nora",
   "notebook": {

@@ -7,6 +7,8 @@ description: Crea, desarrolla o revisa un cuento ilustrado de La Voz de los Cuen
 
 Tú coordinas el cuento. Lee la [guía de creación](../../../docs/editorial/creacion-de-cuentos.md) y prepara un encargo común con premisa, público, saga, mundo, momento narrativo, ubicación y alcance. Usa el [contrato del cuento ilustrado](../../../docs/editorial/contrato-del-cuento-ilustrado.md) al preparar el libro o sus interacciones. Para incorporarlo al catálogo, consulta la [guía de integración](../../../docs/editorial/integracion-del-universo.md).
 
+Para ilustrar la saga Carlota Cucaracha aplica también [illustrate-carlota](../illustrate-carlota/SKILL.md). La escala diminuta de sus habitantes respecto a plantas y terreno es una condición narrativa y visual esencial. Fija el lugar, su ubicación y las proporciones antes de generar escenas.
+
 ## Delega en los especialistas
 
 Para crear o desarrollar un cuento completo, llama por nombre al especialista de su mundo, al de su saga y a los siete perfiles compartidos de [`.codex/agents/`](../../../.codex/agents/). Resuelve los especialistas a partir del slug del catálogo, con `mundo_<slug>` y `saga_<slug>` y los guiones convertidos en guiones bajos. Para Pendaria y El Finalizador son `mundo_pendaria` y `saga_finalizador`. Si el encargo crea un mundo o una saga, sigue [expand-world](../expand-world/SKILL.md) para crear también su agente.
@@ -25,6 +27,12 @@ Usa el nombre del agente personalizado cuando la herramienta admita seleccionarl
 
 ## Integra el resultado
 
+### Libertad de recorridos
+
+Diseña las decisiones, los objetos, las rutas y los desenlaces según las necesidades del cuento. No impongas un número fijo de finales, un único punto de decisión ni la misma estructura a todas las historias. Puede haber decisiones que vuelvan a encontrarse, consecuencias posteriores y usos de objetos que no abran una rama. Cada elección debe tener una consecuencia comprensible y cada recorrido debe sostener una historia completa.
+
+El contrato del lector describe sus capacidades actuales. Si el diseño narrativo necesita ampliarlas, conserva la propuesta y documenta los cambios técnicos necesarios antes de integrarla. No reduzcas el cuento para ajustarlo automáticamente al esquema implementado.
+
 Espera las aportaciones necesarias para la entrega. Contrasta cada discrepancia con su fuente y resuelve las que puedas con los datos del proyecto. Si una decisión de autor cambia el canon, un lugar fijado o el alcance del encargo, explica la disyuntiva y avanza con lo independiente. Usa [expand-world](../expand-world/SKILL.md) cuando haga falta cambiar o ampliar el canon del mundo.
 
 Entrega un solo cuento o material de trabajo coherente con el alcance pedido. Registra el cierre, los cambios que otro cuento heredará y dónde encajan las novedades del mundo. Si preparas el plan de un libro ilustrado, reúne en su ficha el reparto, la fauna y flora que aparecen, los avistamientos y las aperturas con sus efectos o interacciones. Indica qué cambia entre rutas y qué diseños o especies siguen pendientes. Revisa texto, aperturas e imágenes como un conjunto. Si incluye hallazgos u objetos, verifica las apariciones, sus estados y todos los finales. El [equipo editorial](../../../docs/editorial/equipo-editorial.md) explica qué aporta cada agente.
@@ -34,13 +42,15 @@ Entrega un solo cuento o material de trabajo coherente con el alcance pedido. Re
 También se aplica a secundarios, familiares y altas independientes. Antes de cerrar el alta, comprueba el perfil público completo en /personajes/<slug>/ y su enlace desde el directorio y los cuentos en los que aparece.
 
 1. Encarga a raccord_personajes revisar identidad, edad, lugar, relaciones, aspecto, vestuario, voz, risa y continuidad con las fichas anteriores. Registra los vínculos conocidos en apps/web/src/lib/character-families.ts y muestra CharacterFamilyTree en cada perfil emparentado con retratos enlazados. Amplía el modelo cuando aparezca otro parentesco. Comprueba los vínculos desde ambos extremos y omite familiares desconocidos.
-2. Encarga a narrativa_infantil la presentación breve, biografía, lema y cuaderno en la voz del personaje. Completa todos los datos de ficha.json, con cumpleaños, color favorito y su código, seis curiosidades y ocho preguntas con respuesta completa y breve. Usa detalles concretos, comprensibles para niños y sin destripar los finales. Identifica las propuestas editoriales pendientes de confirmar.
+2. Encarga a narrativa_infantil la presentación breve, biografía, lema y cuaderno en la voz del personaje. Completa todos los datos de ficha.json, con cumpleaños, color favorito y su código, seis curiosidades y ocho preguntas con respuesta completa y breve. Usa detalles concretos y comprensibles para niños que sigan siendo válidos en otros cuentos. Identifica las propuestas editoriales pendientes de confirmar.
 3. Encarga a direccion_arte generar y revisar el retrato de cuerpo entero, la cara frontal y dos caras de edades anteriores con sus fichas, textos alternativos y archivos WebP. Usa referencias propias y comprueba los rasgos distintivos. El álbum lleva tres etapas en orden de edad con la cara frontal actual al final.
 4. Valida catálogo y compilación. Abre el perfil en móvil y escritorio, descubre ambos retratos, gira tarjetas, comprueba todas las respuestas, los enlaces familiares y las apariciones. Si falta contenido o se repiten imágenes como relleno, el alta sigue pendiente.
 
 Compara las tres edades juntas. Cambia proporciones, expresión y peinado según la etapa. Reserva los accesorios para las edades en que ya los usaba. Comprueba con el álbum sin descubrir que el rasca cubre cada retrato por completo en móvil y escritorio.
 
 En el árbol familiar, separa generaciones y ramas. Si se conoce el vínculo pero falta la identidad, usa un nodo con interrogante y el parentesco conocido, sin enlace ni ficha ficticia. Sustitúyelo por la referencia al perfil cuando se conozca la identidad.
+
+Las fichas describen al personaje a lo largo de la saga. La presentación, la biografía, las curiosidades y, especialmente, las preguntas y respuestas deben funcionar aunque el lector no conozca ningún cuento. Explora gustos, motivaciones, límites, hábitos y formas de relacionarse. Evita resumir escenas, mencionar decisiones u objetos propios de un argumento y explicar cómo se resolvió un conflicto. Comprueba cada respuesta y sustituye las que dependan de un suceso concreto. El apartado de apariciones enlaza automáticamente con los cuentos.
 
 ## Del encargo a la página
 

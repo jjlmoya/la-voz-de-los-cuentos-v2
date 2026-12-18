@@ -1,0 +1,38 @@
+{
+  "id": "carlota-cucaracha:ilustracion:tac-r-pala01",
+  "kind": "ilustracion",
+  "title": "Un poco de corteza",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/carlota-cucaracha/cuentos/carlota-y-el-tremendo-tac/imagenes/r_pala01.webp",
+  "alt": "Carlota se sujeta a una raíz y usa la corteza para apartar el barro de la botita vacía. Lleva la otra bota puesta.",
+  "usedByBlocks": [
+    "r_pala01-01",
+    "r_pala01-02",
+    "r_pala01-03",
+    "r_pala01-04",
+    "r_pala01-05",
+    "r_pala01-06"
+  ],
+  "promptBrief": "Carlota se sujeta a una raíz y usa la corteza para apartar el barro de la botita vacía. Lleva la otra bota puesta. Conservar la escala y el lugar de docs/produccion/carlota-cucaracha/geografia.md y la referencia aprobada de Carlota.",
+  "layers": [],
+  "references": [
+    {
+      "relation": "saga",
+      "id": "carlota-cucaracha:saga:principal"
+    },
+    {
+      "relation": "estilo",
+      "id": "carlota-cucaracha:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac"
+    },
+    {
+      "relation": "lugar",
+      "id": "vastoria:lugar:camino-de-la-raiz"
+    }
+  ]
+}

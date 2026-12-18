@@ -1,0 +1,26 @@
+{
+  "id": "vastoria:especie:mariposa",
+  "kind": "especie",
+  "title": "Mariposa",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "mundo",
+      "id": "vastoria:mundo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac"
+    }
+  ],
+  "slug": "mariposa",
+  "category": "fauna",
+  "featureLabel": "Las alas",
+  "description": "Sus alas mezclan coral, crema y bordes castaños. Las líneas que las recorren se llaman venas.",
+  "observation": "Tiene antenas y patas articuladas. Cuando abre las alas se reconocen sus cuatro partes, dos a cada lado.",
+  "file": "metadata/mundos/vastoria/bestiario/mariposa.webp",
+  "alt": "Mariposa genérica con alas coral y crema de bordes castaños, cuerpo dorado y antenas, sin rostro humano ni accesorios.",
+  "sightings": []
+}

@@ -3,7 +3,7 @@ import { createCatalog } from '../index.mjs';
 // Test-only twins reuse existing artwork; they never enter metadata or publication.
 export function connectedUniverse(source) {
   const original = structuredClone(source.entities);
-  const story = original.find(entity => entity.kind === 'cuento');
+  const story = original.find(entity => entity.id === 'finalizador:cuento:la-cancion-de-nora');
   const saga = story.references.find(reference => reference.relation === 'saga');
   const artwork = story.book.spreads[0].illustration;
   original.push({

@@ -33,9 +33,9 @@ export function outfit(source:Pick<Storage, "getItem"> = progress):Outfit {
     buttons:value.buttons === 'star' ? 'azul' : color(value.buttons),
     shoes:value.shoes === 'boots' ? 'boots' : color(value.shoes),
     scene:value.scene === 'bosque' || value.scene === 'observatorio' ? value.scene : 'teatro',
-    coat:value.coat === 'sin' || value.coat === 'luna' || value.coat === 'jardin' || value.coat === 'rey-calzones' ? value.coat : '#33847e',
-    hat:value.hat === 'sin' || value.hat === 'mago' || value.hat === 'paja' ? value.hat : 'corona',
-    accessory:value.accessory === 'sin' || value.accessory === 'estrella' || value.accessory === 'gafas' || value.accessory === 'nora-violin' ? value.accessory : 'panuelo',
+    coat:value.coat === 'sin' || value.coat === 'luna' || value.coat === 'jardin' || value.coat === 'rey-calzones' || value.coat === 'capa-carlota' ? value.coat : '#33847e',
+    hat:value.hat === 'sin' || value.hat === 'mago' || value.hat === 'paja' || value.hat === 'sombrero-carlota' ? value.hat : 'corona',
+    accessory:value.accessory === 'sin' || value.accessory === 'estrella' || value.accessory === 'gafas' || value.accessory === 'nora-violin' || value.accessory === 'pala-corteza' ? value.accessory : 'panuelo',
   };
 }
 export function dress(node:SVGElement, design:Outfit) {

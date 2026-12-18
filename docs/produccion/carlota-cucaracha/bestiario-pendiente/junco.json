@@ -1,0 +1,26 @@
+{
+  "id": "vastoria:especie:junco",
+  "kind": "especie",
+  "title": "Junco",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "mundo",
+      "id": "vastoria:mundo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac"
+    }
+  ],
+  "slug": "junco",
+  "category": "flora",
+  "featureLabel": "Los tallos",
+  "description": "Sus tallos verdes crecen juntos, largos y finos. Cerca de la parte alta aparecen pequeños grupos de flores pardas.",
+  "observation": "La mata se sostiene desde una base común. Se observa junto a la orilla húmeda del estanque.",
+  "file": "metadata/mundos/vastoria/bestiario/junco.webp",
+  "alt": "Mata completa de junco con tallos verdes, pequeños grupos de flores pardas y raíces, dibujada a lápiz y aguadas.",
+  "sightings": []
+}

@@ -1,0 +1,42 @@
+{
+  "id": "carlota-cucaracha:ilustracion:tac-f-huellas04",
+  "kind": "ilustracion",
+  "title": "Recordar el baile",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/carlota-cucaracha/cuentos/carlota-y-el-tremendo-tac/imagenes/f_huellas04.webp",
+  "alt": "Carlota termina de limpiar sus botas en casa antes de acostarse.",
+  "usedByBlocks": [
+    "f_huellas04-01",
+    "f_huellas04-02",
+    "f_huellas04-03",
+    "f_huellas04-04",
+    "f_huellas04-05",
+    "f_huellas04-06"
+  ],
+  "promptBrief": "Carlota termina de limpiar sus botas en casa antes de acostarse. Conservar el lugar y la escala de docs/produccion/carlota-cucaracha/geografia.md y la referencia aprobada de Carlota. Consultar el encargo de esta apertura en direccion-arte-aperturas.md.",
+  "layers": [],
+  "references": [
+    {
+      "relation": "saga",
+      "id": "carlota-cucaracha:saga:principal"
+    },
+    {
+      "relation": "estilo",
+      "id": "carlota-cucaracha:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac"
+    },
+    {
+      "relation": "lugar",
+      "id": "vastoria:lugar:camino-de-la-raiz"
+    },
+    {
+      "relation": "lugar",
+      "id": "vastoria:lugar:casas-del-rosal"
+    }
+  ]
+}

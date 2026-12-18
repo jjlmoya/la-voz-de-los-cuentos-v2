@@ -1,0 +1,26 @@
+{
+  "id": "vastoria:especie:cucaracha",
+  "kind": "especie",
+  "title": "Cucaracha",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "mundo",
+      "id": "vastoria:mundo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac"
+    }
+  ],
+  "slug": "cucaracha",
+  "category": "fauna",
+  "featureLabel": "Las antenas",
+  "description": "Tiene antenas largas y un cuerpo protegido por un caparazón.",
+  "observation": "Se mueve entre raíces y busca apoyos en el suelo.",
+  "file": "metadata/mundos/vastoria/bestiario/cucaracha.webp",
+  "alt": "Boceto de campo de cucaracha, un ejemplar completo sobre fondo transparente.",
+  "sightings": []
+}

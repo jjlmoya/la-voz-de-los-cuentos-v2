@@ -1,0 +1,20 @@
+{
+  "id": "carlota-cucaracha:ilustracion:saga",
+  "kind": "ilustracion",
+  "title": "Carlota Cucaracha en Vastoria",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "carlota-cucaracha:saga:principal"
+    },
+    {
+      "relation": "estilo",
+      "id": "carlota-cucaracha:estilo:principal"
+    }
+  ],
+  "file": "metadata/carlota-cucaracha/imagenes/saga.webp",
+  "alt": "Carlota Cucaracha explora un paisaje de raíces, hojas y piedras a su tamaño."
+}

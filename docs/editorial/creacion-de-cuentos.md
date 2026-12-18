@@ -51,6 +51,8 @@ Villa a Medias llega al ecuador desde el sur, con la mitad norte sin construir. 
 
 ## Saga, personajes y continuidad
 
+Las fichas públicas describen la identidad del personaje a lo largo de la saga. Sus biografías, curiosidades y preguntas se centran en gustos, motivaciones, hábitos y relaciones estables. Evita relatar acciones, decisiones, objetos o desenlaces propios de un cuento. Comprueba que cada respuesta se entienda sin conocer la historia. Las apariciones enlazan por separado con los cuentos.
+
 La saga establece la promesa que hace a quien vuelve, su público, tono, tipos de conflicto e identidades. El mundo marca lo que resulta posible. Un cuento puede cambiar de foco, dar protagonismo a alguien nuevo y enseñar un modo distinto de vivir allí. Conviene verificar:
 
 - **Personas conocidas.** Lee sus deseos, voz, edad y etapa, relaciones, capacidades y límites. Antes de situar un reencuentro, comprueba qué ocurrió, si se conocían y qué sabe cada cual. Un cambio de opinión o una habilidad adquirida ganan sentido si el cuento enseña de dónde salen.

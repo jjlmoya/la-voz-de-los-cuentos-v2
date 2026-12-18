@@ -1,0 +1,44 @@
+{
+  "id": "carlota-cucaracha:saga:principal",
+  "kind": "saga",
+  "title": "Carlota Cucaracha",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "estilo",
+      "id": "carlota-cucaracha:estilo:principal"
+    },
+    {
+      "relation": "protagonista",
+      "id": "carlota-cucaracha:personaje:carlota-cucaracha"
+    },
+    {
+      "relation": "mundo",
+      "id": "vastoria:mundo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac"
+    },
+    {
+      "relation": "portada",
+      "id": "carlota-cucaracha:ilustracion:saga"
+    }
+  ],
+  "slug": "carlota-cucaracha",
+  "logline": "Carlota explora un mundo inmenso entre raíces, piedras y hojas. Su curiosidad y su claqué suelen poner en marcha la aventura.",
+  "readerTagline": "Una exploradora con ritmo en las patitas.",
+  "audience": {
+    "ageMin": 4,
+    "ageMax": 8,
+    "description": "Para leer y explorar en familia."
+  },
+  "presentation": {
+    "hero": "carlota-cucaracha:ilustracion:saga",
+    "world": "vastoria:mundo:principal",
+    "invitation": "¿Oyes ese tac? Carlota ya ha encontrado algo.",
+    "description": "Acompaña a Carlota por Vastoria, donde una raíz puede esconder un camino y una piedra parece una colina."
+  }
+}

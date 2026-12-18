@@ -1,0 +1,39 @@
+{
+  "id": "vastoria:lugar:rincon-del-estanque",
+  "kind": "lugar",
+  "title": "El rincón del estanque",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "slug": "rincon-del-estanque",
+  "world": "vastoria:mundo:principal",
+  "parent": "vastoria:lugar:rosal-del-estanque",
+  "locationType": "escenario",
+  "description": "Zona de reunión en la orilla noroccidental de un estanque poco profundo junto al borde. Una piedra baja y firme queda al norte del agua. Un acceso lateral desciende a la lengua de barro al oeste del estanque.",
+  "readerDescription": "Aquí se puede bailar sobre piedra, dibujar pasos en el barro o acompañar a Carlota.",
+  "rules": [
+    "Piedra de baile en x=0.690,y=0.430, barro en x=0.550,y=0.570 y centro del estanque en x=0.760,y=0.650.",
+    "La superficie de la piedra se alcanza por su borde occidental casi enrasado con el camino. No hay un escenario elevado que obligue a saltar.",
+    "El público se sitúa al noroeste de la piedra y deja libre el acceso y la ruta de Don Caracol.",
+    "El barro donde se hunde la bota es somero y queda fuera del agua abierta. La bota sigue visible y se recupera en ambos recorridos.",
+    "El agua entra por el noreste y sale por el sureste, hacia cotas inferiores a las casas. Las raíces del barrio no quedan inundadas.",
+    "La convivencia depende del horario acordado y de comprobar qué se oye desde las casas. Ni barro ni juncos garantizan silencio absoluto."
+  ],
+  "geography": {
+    "referenceMap": "vastoria:mapa:rosal-del-estanque",
+    "x": 0.69,
+    "y": 0.43,
+    "precision": "plano local de producción v1, norte arriba",
+    "editorialSource": "docs/produccion/carlota-cucaracha/geografia.md"
+  },
+  "references": [
+    {
+      "relation": "mundo",
+      "id": "vastoria:mundo:principal"
+    },
+    {
+      "relation": "lugar-padre",
+      "id": "vastoria:lugar:rosal-del-estanque"
+    }
+  ]
+}

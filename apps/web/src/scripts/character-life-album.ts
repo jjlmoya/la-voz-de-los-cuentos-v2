@@ -9,7 +9,6 @@ document.querySelectorAll<HTMLElement>('[data-life-album]').forEach(album => {
       if (typeof id==='string' && stages.some(stage=>stage.dataset.scratchStage===id)) discovered.add(id);
     });
   } catch {}
-  function updateReplay() {resetButton.hidden=!discovered.size;}
   stages.forEach(stage => {
     const canvas=stage.querySelector<HTMLCanvasElement>('canvas')!;
     const context=canvas.getContext('2d',{willReadFrequently:true});

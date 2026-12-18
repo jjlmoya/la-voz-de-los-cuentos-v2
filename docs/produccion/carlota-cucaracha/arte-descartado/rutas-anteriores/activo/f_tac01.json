@@ -1,0 +1,40 @@
+{
+  "id": "carlota-cucaracha:ilustracion:tac-f-tac01",
+  "kind": "ilustracion",
+  "title": "Las botas responden",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/carlota-cucaracha/cuentos/carlota-y-el-tremendo-tac/imagenes/f_tac01.webp",
+  "alt": "Carlota mira sus botas rosas sobre la piedra mientras toca el ala de su sombrero.",
+  "usedByBlocks": [
+    "f_tac01-01",
+    "f_tac01-02",
+    "f_tac01-03",
+    "f_tac01-04",
+    "f_tac01-05",
+    "f_tac01-06",
+    "f_tac01-07",
+    "f_tac01-08"
+  ],
+  "promptBrief": "Carlota mira sus botas rosas sobre la piedra mientras toca el ala de su sombrero. Conservar el lugar y la escala de docs/produccion/carlota-cucaracha/geografia.md y la referencia aprobada de Carlota. Consultar el encargo de esta apertura en direccion-arte-27-aperturas.md.",
+  "layers": [],
+  "references": [
+    {
+      "relation": "saga",
+      "id": "carlota-cucaracha:saga:principal"
+    },
+    {
+      "relation": "estilo",
+      "id": "carlota-cucaracha:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac"
+    },
+    {
+      "relation": "lugar",
+      "id": "vastoria:lugar:rincon-del-estanque"
+    }
+  ]
+}

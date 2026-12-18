@@ -1,0 +1,41 @@
+{
+  "id": "carlota-cucaracha:ilustracion:tac-c07",
+  "kind": "ilustracion",
+  "title": "La botita en el barro",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/carlota-cucaracha/cuentos/carlota-y-el-tremendo-tac/imagenes/c07.webp",
+  "alt": "Carlota levanta una pata descalza y descubre la botita retenida en el barro.",
+  "usedByBlocks": [
+    "c07-01",
+    "c07-02",
+    "c07-03",
+    "c07-04",
+    "c07-05",
+    "c07-06",
+    "c07-07",
+    "c07-08",
+    "c07-09"
+  ],
+  "promptBrief": "Carlota levanta una pata descalza y descubre la botita retenida en el barro. Conservar el lugar y la escala de docs/produccion/carlota-cucaracha/geografia.md y la referencia aprobada de Carlota. Consultar el encargo de esta apertura en direccion-arte-aperturas.md.",
+  "layers": [],
+  "references": [
+    {
+      "relation": "saga",
+      "id": "carlota-cucaracha:saga:principal"
+    },
+    {
+      "relation": "estilo",
+      "id": "carlota-cucaracha:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac"
+    },
+    {
+      "relation": "lugar",
+      "id": "vastoria:lugar:camino-de-la-raiz"
+    }
+  ]
+}

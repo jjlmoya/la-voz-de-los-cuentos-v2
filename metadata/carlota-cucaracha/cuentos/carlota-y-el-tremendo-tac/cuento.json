@@ -1,0 +1,1427 @@
+{
+  "id": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+  "kind": "cuento",
+  "title": "Carlota y el tremendo tac",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "slug": "carlota-y-el-tremendo-tac",
+  "order": 1,
+  "subtitle": "Unas botitas con mucho que contar y unos vecinos con ganas de dormir.",
+  "description": "Carlota descubre que sus botas hacen música. Busca un lugar para bailar, recupera una botita traviesa y prepara una función junto al estanque.",
+  "cast": [
+    "carlota-cucaracha:personaje:carlota-cucaracha",
+    "carlota-cucaracha:personaje:don-caracol",
+    "carlota-cucaracha:personaje:dona-mariposa"
+  ],
+  "setting": "vastoria:lugar:rosal-del-estanque",
+  "world": "vastoria:mundo:principal",
+  "locations": [
+    "vastoria:lugar:casas-del-rosal",
+    "vastoria:lugar:camino-de-la-raiz",
+    "vastoria:lugar:rincon-del-estanque"
+  ],
+  "hero": "carlota-cucaracha:ilustracion:tac-c01",
+  "scenes": [
+    {
+      "id": "c01",
+      "title": "El primer tac",
+      "places": [
+        "vastoria:lugar:casas-del-rosal"
+      ],
+      "blocks": [
+        {
+          "id": "c01-01",
+          "kind": "narration",
+          "text": "Carlota Cucaracha encontró la música por casualidad."
+        },
+        {
+          "id": "c01-02",
+          "kind": "narration",
+          "text": "Se ajustaba el sombrero de flores cuando una de sus botitas de pétalo golpeó una piedra."
+        },
+        {
+          "id": "c01-03",
+          "kind": "narration",
+          "text": "Tac."
+        },
+        {
+          "id": "c01-04",
+          "kind": "narration",
+          "text": "Carlota miró atrás. Se miró las patas. ¡Hasta miró debajo del sombrero!"
+        },
+        {
+          "id": "c01-05",
+          "kind": "narration",
+          "text": "Después levantó una pata y volvió a bajarla."
+        },
+        {
+          "id": "c01-06",
+          "kind": "narration",
+          "text": "Tac."
+        },
+        {
+          "id": "c01-07",
+          "kind": "dialogue",
+          "text": "—¡Ah! Eras tú.",
+          "speaker": "carlota-cucaracha:personaje:carlota-cucaracha"
+        }
+      ]
+    },
+    {
+      "id": "c02",
+      "title": "Un paso más",
+      "places": [
+        "vastoria:lugar:casas-del-rosal"
+      ],
+      "blocks": [
+        {
+          "id": "c02-01",
+          "kind": "narration",
+          "text": "Primero bailó con una bota. Después con la otra. Sus brazos inventaron una reverencia tan complicada que acabó saludándose a sí misma."
+        },
+        {
+          "id": "c02-02",
+          "kind": "narration",
+          "text": "Tac, tac, tacatac."
+        },
+        {
+          "id": "c02-03",
+          "kind": "narration",
+          "text": "La noche fue apagando las hojas. Carlota seguía probando pasos."
+        },
+        {
+          "id": "c02-04",
+          "kind": "dialogue",
+          "text": "—Este es el último.",
+          "speaker": "carlota-cucaracha:personaje:carlota-cucaracha"
+        },
+        {
+          "id": "c02-05",
+          "kind": "narration",
+          "text": "Tacatacatac."
+        },
+        {
+          "id": "c02-06",
+          "kind": "dialogue",
+          "text": "—Bueno. El último de los que ya me sé.",
+          "speaker": "carlota-cucaracha:personaje:carlota-cucaracha"
+        },
+        {
+          "id": "c02-07",
+          "kind": "narration",
+          "text": "Y empezó a inventar otro."
+        }
+      ]
+    },
+    {
+      "id": "c03",
+      "title": "Los vecinos despiertos",
+      "places": [
+        "vastoria:lugar:casas-del-rosal"
+      ],
+      "blocks": [
+        {
+          "id": "c03-01",
+          "kind": "narration",
+          "text": "Don Caracol se asomó. Un ojo miraba hacia el ruido. El otro seguía medio dormido."
+        },
+        {
+          "id": "c03-02",
+          "kind": "narration",
+          "text": "Tacatac."
+        },
+        {
+          "id": "c03-03",
+          "kind": "narration",
+          "text": "Doña Mariposa levantó un borde de la hoja que la tapaba."
+        },
+        {
+          "id": "c03-04",
+          "kind": "dialogue",
+          "text": "—Carlota, ¿puedes parar un momento?",
+          "speaker": "carlota-cucaracha:personaje:dona-mariposa"
+        },
+        {
+          "id": "c03-05",
+          "kind": "dialogue",
+          "text": "—¡Claro! ¿Queréis ver la vuelta?",
+          "speaker": "carlota-cucaracha:personaje:carlota-cucaracha"
+        },
+        {
+          "id": "c03-06",
+          "kind": "narration",
+          "text": "Don Caracol bostezó tan despacio que a Carlota le dio tiempo a entenderlo antes de que terminara."
+        }
+      ]
+    },
+    {
+      "id": "c04",
+      "title": "Mañana buscamos",
+      "places": [
+        "vastoria:lugar:casas-del-rosal"
+      ],
+      "blocks": [
+        {
+          "id": "c04-01",
+          "kind": "narration",
+          "text": "Carlota se quedó con una bota levantada."
+        },
+        {
+          "id": "c04-02",
+          "kind": "narration",
+          "text": "Miró las casas oscuras, la hoja que arropaba a Doña Mariposa y los ojos adormilados de Don Caracol."
+        },
+        {
+          "id": "c04-03",
+          "kind": "dialogue",
+          "text": "—Os he despertado.",
+          "speaker": "carlota-cucaracha:personaje:carlota-cucaracha"
+        },
+        {
+          "id": "c04-04",
+          "kind": "narration",
+          "text": "Bajó la bota con cuidado."
+        },
+        {
+          "id": "c04-05",
+          "kind": "dialogue",
+          "text": "—Mañana buscaré otro sitio.",
+          "speaker": "carlota-cucaracha:personaje:carlota-cucaracha"
+        },
+        {
+          "id": "c04-06",
+          "kind": "dialogue",
+          "text": "—Podemos ayudarte —dijo Doña Mariposa.",
+          "speaker": "carlota-cucaracha:personaje:dona-mariposa"
+        },
+        {
+          "id": "c04-07",
+          "kind": "dialogue",
+          "text": "—Después de desayunar —añadió Don Caracol—. Para entonces espero haber terminado este bostezo.",
+          "speaker": "carlota-cucaracha:personaje:don-caracol"
+        }
+      ]
+    },
+    {
+      "id": "c05",
+      "title": "El camino de la raíz",
+      "places": [
+        "vastoria:lugar:camino-de-la-raiz"
+      ],
+      "blocks": [
+        {
+          "id": "c05-01",
+          "kind": "narration",
+          "text": "Por la mañana salieron hacia el estanque."
+        },
+        {
+          "id": "c05-02",
+          "kind": "narration",
+          "text": "Carlota llevaba las botas puestas y el sombrero bien sujeto. Doña Mariposa iba y venía sobre el camino. Don Caracol avanzaba detrás, examinando cada sombra por si merecía una pequeña parada."
+        },
+        {
+          "id": "c05-03",
+          "kind": "narration",
+          "text": "Encontraron una raíz lisa."
+        },
+        {
+          "id": "c05-04",
+          "kind": "dialogue",
+          "text": "—¡Un escenario! —gritó Carlota.",
+          "speaker": "carlota-cucaracha:personaje:carlota-cucaracha"
+        },
+        {
+          "id": "c05-05",
+          "kind": "narration",
+          "text": "Don Caracol alzó los ojos."
+        },
+        {
+          "id": "c05-06",
+          "kind": "dialogue",
+          "text": "—Primero probamos. Después, a bailar.",
+          "speaker": "carlota-cucaracha:personaje:don-caracol"
+        }
+      ]
+    },
+    {
+      "id": "c06",
+      "title": "La hoja que cruje",
+      "places": [
+        "vastoria:lugar:camino-de-la-raiz"
+      ],
+      "blocks": [
+        {
+          "id": "c06-01",
+          "kind": "narration",
+          "text": "Sobre la raíz, las botas sonaban estupendamente."
+        },
+        {
+          "id": "c06-02",
+          "kind": "narration",
+          "text": "Tacatac."
+        },
+        {
+          "id": "c06-03",
+          "kind": "narration",
+          "text": "Doña Mariposa voló hasta las casas para escuchar. Cuando volvió, negó con la cabeza."
+        },
+        {
+          "id": "c06-04",
+          "kind": "dialogue",
+          "text": "—Desde casa se oye cada tac.",
+          "speaker": "carlota-cucaracha:personaje:dona-mariposa"
+        },
+        {
+          "id": "c06-05",
+          "kind": "narration",
+          "text": "Carlota probó sobre una hoja caída."
+        },
+        {
+          "id": "c06-06",
+          "kind": "narration",
+          "text": "¡Crrrac!"
+        },
+        {
+          "id": "c06-07",
+          "kind": "narration",
+          "text": "Los tres dieron un respingo."
+        },
+        {
+          "id": "c06-08",
+          "kind": "dialogue",
+          "text": "—Esta quiere cantar más alto que yo —dijo Carlota, asomada por el agujero que acababa de abrir bajo una bota.",
+          "speaker": "carlota-cucaracha:personaje:carlota-cucaracha"
+        }
+      ]
+    },
+    {
+      "id": "c07",
+      "title": "La botita en el barro",
+      "places": [
+        "vastoria:lugar:camino-de-la-raiz"
+      ],
+      "blocks": [
+        {
+          "id": "c07-01",
+          "kind": "narration",
+          "text": "Junto al camino había una extensión de barro húmedo y liso."
+        },
+        {
+          "id": "c07-02",
+          "kind": "narration",
+          "text": "Carlota apoyó un pie."
+        },
+        {
+          "id": "c07-03",
+          "kind": "narration",
+          "text": "Chof."
+        },
+        {
+          "id": "c07-04",
+          "kind": "narration",
+          "text": "Luego el otro."
+        },
+        {
+          "id": "c07-05",
+          "kind": "narration",
+          "text": "Chof."
+        },
+        {
+          "id": "c07-06",
+          "kind": "dialogue",
+          "text": "—¡Ahora mis botas hacen otra música!",
+          "speaker": "carlota-cucaracha:personaje:carlota-cucaracha"
+        },
+        {
+          "id": "c07-07",
+          "kind": "narration",
+          "text": "Quiso levantar una pata. La pata subió. La bota se quedó."
+        },
+        {
+          "id": "c07-08",
+          "kind": "narration",
+          "text": "Carlota miró el pie desnudo, luego el barro."
+        },
+        {
+          "id": "c07-09",
+          "kind": "dialogue",
+          "text": "—Pues esta ha decidido bailar por su cuenta.",
+          "speaker": "carlota-cucaracha:personaje:carlota-cucaracha"
+        }
+      ]
+    },
+    {
+      "id": "c08",
+      "title": "La corteza y las huellas",
+      "places": [
+        "vastoria:lugar:camino-de-la-raiz"
+      ],
+      "blocks": [
+        {
+          "id": "c08-01",
+          "kind": "narration",
+          "text": "Don Caracol se acercó hasta donde el suelo seguía firme."
+        },
+        {
+          "id": "c08-02",
+          "kind": "dialogue",
+          "text": "—Ahí hay un trozo de corteza. Podría servir para apartar el barro.",
+          "speaker": "carlota-cucaracha:personaje:don-caracol"
+        },
+        {
+          "id": "c08-03",
+          "kind": "narration",
+          "text": "Doña Mariposa señaló las marcas del suelo."
+        },
+        {
+          "id": "c08-04",
+          "kind": "dialogue",
+          "text": "—Y tus pasos han dejado dibujos.",
+          "speaker": "carlota-cucaracha:personaje:dona-mariposa"
+        },
+        {
+          "id": "c08-05",
+          "kind": "narration",
+          "text": "Carlota miró la corteza. Miró las huellas. Bajo el barro asomaba todavía la punta de su bota."
+        },
+        {
+          "id": "c08-06",
+          "kind": "dialogue",
+          "text": "—No te vayas —le dijo—. Ahora seguimos.",
+          "speaker": "carlota-cucaracha:personaje:carlota-cucaracha"
+        }
+      ]
+    },
+    {
+      "id": "r_pala01",
+      "title": "Un poco de corteza",
+      "places": [
+        "vastoria:lugar:camino-de-la-raiz"
+      ],
+      "blocks": [
+        {
+          "id": "r_pala01-01",
+          "kind": "narration",
+          "text": "Carlota cogió la corteza y se sujetó bien a una raíz."
+        },
+        {
+          "id": "r_pala01-02",
+          "kind": "narration",
+          "text": "Apartó el barro alrededor de la botita, poquito a poco. Cuando tiró, esta salió con un ruido gordo."
+        },
+        {
+          "id": "r_pala01-03",
+          "kind": "narration",
+          "text": "¡Plop!"
+        },
+        {
+          "id": "r_pala01-04",
+          "kind": "narration",
+          "text": "Una gota aterrizó en su sombrero."
+        },
+        {
+          "id": "r_pala01-05",
+          "kind": "dialogue",
+          "text": "—Ya está —dijo Carlota—. Me faltaba una pluma de barro.",
+          "speaker": "carlota-cucaracha:personaje:carlota-cucaracha"
+        },
+        {
+          "id": "r_pala01-06",
+          "kind": "narration",
+          "text": "Doña Mariposa tuvo que esconder la risa detrás de un ala."
+        }
+      ]
+    },
+    {
+      "id": "r_pala02",
+      "title": "Las botas de acuerdo",
+      "places": [
+        "vastoria:lugar:camino-de-la-raiz"
+      ],
+      "blocks": [
+        {
+          "id": "r_pala02-01",
+          "kind": "narration",
+          "text": "Limpiaron la bota con hierba húmeda y una hoja."
+        },
+        {
+          "id": "r_pala02-02",
+          "kind": "narration",
+          "text": "Carlota volvió a calzársela. Dio unos pasos sobre suelo firme, comprobó que no resbalaba y regresó al borde del barro."
+        },
+        {
+          "id": "r_pala02-03",
+          "kind": "narration",
+          "text": "Allí seguían sus huellas, una detrás de otra."
+        },
+        {
+          "id": "r_pala02-04",
+          "kind": "dialogue",
+          "text": "—Parece que alguien ha escrito con mis pies.",
+          "speaker": "carlota-cucaracha:personaje:carlota-cucaracha"
+        },
+        {
+          "id": "r_pala02-05",
+          "kind": "narration",
+          "text": "Doña Mariposa señaló una marca torcida."
+        },
+        {
+          "id": "r_pala02-06",
+          "kind": "dialogue",
+          "text": "—Aquí pone que casi te caes.",
+          "speaker": "carlota-cucaracha:personaje:dona-mariposa"
+        },
+        {
+          "id": "r_pala02-07",
+          "kind": "dialogue",
+          "text": "—¡Pero solo casi!",
+          "speaker": "carlota-cucaracha:personaje:carlota-cucaracha"
+        }
+      ]
+    },
+    {
+      "id": "c09",
+      "title": "Probamos junto al estanque",
+      "places": [
+        "vastoria:lugar:rincon-del-estanque"
+      ],
+      "blocks": [
+        {
+          "id": "c09-01",
+          "kind": "narration",
+          "text": "Llegaron a un rincón del estanque apartado de las casas. Había suelo firme, una piedra baja y una pequeña orilla de barro."
+        },
+        {
+          "id": "c09-02",
+          "kind": "narration",
+          "text": "Doña Mariposa voló camino de las casas para escuchar desde lejos."
+        },
+        {
+          "id": "c09-03",
+          "kind": "narration",
+          "text": "Cuando se posó, Carlota subió por un lado de la piedra y dio tres pasos."
+        },
+        {
+          "id": "c09-04",
+          "kind": "narration",
+          "text": "Don Caracol esperó junto al agua."
+        },
+        {
+          "id": "c09-05",
+          "kind": "narration",
+          "text": "Esta vez Carlota paró antes de que nadie tuviera que pedírselo."
+        }
+      ]
+    },
+    {
+      "id": "c10",
+      "title": "Una hora para bailar",
+      "places": [
+        "vastoria:lugar:rincon-del-estanque"
+      ],
+      "blocks": [
+        {
+          "id": "c10-01",
+          "kind": "narration",
+          "text": "Doña Mariposa regresó. Sobre la raíz descansaba una ramita con dos puntas."
+        },
+        {
+          "id": "c10-02",
+          "kind": "dialogue",
+          "text": "—Desde el camino apenas se oye. ¿Y si bailamos aquí esta tarde?",
+          "speaker": "carlota-cucaracha:personaje:dona-mariposa"
+        },
+        {
+          "id": "c10-03",
+          "kind": "dialogue",
+          "text": "—Antes de que oscurezca, nos vamos a casa —dijo Don Caracol—. Que yo tardo un poquito.",
+          "speaker": "carlota-cucaracha:personaje:don-caracol"
+        },
+        {
+          "id": "c10-04",
+          "kind": "dialogue",
+          "text": "—Y cuando me quite el sombrero, habrá acabado —prometió Carlota.",
+          "speaker": "carlota-cucaracha:personaje:carlota-cucaracha"
+        },
+        {
+          "id": "c10-05",
+          "kind": "narration",
+          "text": "Luego volvieron juntos a invitar al vecindario."
+        }
+      ]
+    },
+    {
+      "id": "c11",
+      "title": "La función de la tarde",
+      "places": [
+        "vastoria:lugar:rincon-del-estanque"
+      ],
+      "blocks": [
+        {
+          "id": "c11-01",
+          "kind": "narration",
+          "text": "Por la tarde regresaron con los vecinos. Habían acordado terminar antes de que oscureciera."
+        },
+        {
+          "id": "c11-02",
+          "kind": "narration",
+          "text": "Carlota miró las marcas de la orilla y las caras que esperaban. Una ramita podía dibujar el comienzo del baile en el barro."
+        },
+        {
+          "id": "c11-03",
+          "kind": "narration",
+          "text": "Se ajustó el sombrero. Esta vez sabía cuándo iba a terminar."
+        }
+      ]
+    },
+    {
+      "id": "f_huellas01",
+      "title": "El baile de las huellas",
+      "places": [
+        "vastoria:lugar:rincon-del-estanque"
+      ],
+      "blocks": [
+        {
+          "id": "f_huellas01-01",
+          "kind": "narration",
+          "text": "Carlota eligió la orilla de barro. Con la ramita dibujó una raya curva junto a las huellas."
+        },
+        {
+          "id": "f_huellas01-02",
+          "kind": "narration",
+          "text": "Al borde del barro dejó una huella corta, otra larga y dos muy juntas. Luego se apartó para que todos pudieran mirar."
+        },
+        {
+          "id": "f_huellas01-03",
+          "kind": "dialogue",
+          "text": "—Este baile también se puede seguir con los ojos.",
+          "speaker": "carlota-cucaracha:personaje:carlota-cucaracha"
+        },
+        {
+          "id": "f_huellas01-04",
+          "kind": "narration",
+          "text": "Doña Mariposa señaló dos huellas muy juntas."
+        },
+        {
+          "id": "f_huellas01-05",
+          "kind": "dialogue",
+          "text": "—¿Y aquí qué pasó?",
+          "speaker": "carlota-cucaracha:personaje:dona-mariposa"
+        },
+        {
+          "id": "f_huellas01-06",
+          "kind": "narration",
+          "text": "Carlota se tocó el ala del sombrero."
+        },
+        {
+          "id": "f_huellas01-07",
+          "kind": "dialogue",
+          "text": "—Una reverencia. ¡Pero mis botas no saben escribirla entera!",
+          "speaker": "carlota-cucaracha:personaje:carlota-cucaracha"
+        }
+      ]
+    },
+    {
+      "id": "f_huellas02",
+      "title": "Un baile de caracol",
+      "places": [
+        "vastoria:lugar:rincon-del-estanque"
+      ],
+      "blocks": [
+        {
+          "id": "f_huellas02-01",
+          "kind": "narration",
+          "text": "Carlota bailó por el borde seco. Con la punta de las botas, rozaba el barro."
+        },
+        {
+          "id": "f_huellas02-02",
+          "kind": "narration",
+          "text": "Con cada giro, el camino de huellas se hacía un poquito más largo."
+        },
+        {
+          "id": "f_huellas02-03",
+          "kind": "narration",
+          "text": "Don Caracol se acercó por un lado. Tras él quedó una línea suave que cruzaba entre dos huellas."
+        },
+        {
+          "id": "f_huellas02-04",
+          "kind": "narration",
+          "text": "Carlota se agachó a mirarla."
+        },
+        {
+          "id": "f_huellas02-05",
+          "kind": "dialogue",
+          "text": "—¡Un baile de caracol!",
+          "speaker": "carlota-cucaracha:personaje:carlota-cucaracha"
+        },
+        {
+          "id": "f_huellas02-06",
+          "kind": "dialogue",
+          "text": "—Todavía estoy entrando —explicó él.",
+          "speaker": "carlota-cucaracha:personaje:don-caracol"
+        },
+        {
+          "id": "f_huellas02-07",
+          "kind": "narration",
+          "text": "Las risas viajaron alrededor de la orilla."
+        }
+      ]
+    },
+    {
+      "id": "f_huellas03",
+      "title": "El dibujo terminado",
+      "places": [
+        "vastoria:lugar:rincon-del-estanque"
+      ],
+      "blocks": [
+        {
+          "id": "f_huellas03-01",
+          "kind": "narration",
+          "text": "Carlota hizo una última curva y se quitó el sombrero."
+        },
+        {
+          "id": "f_huellas03-02",
+          "kind": "narration",
+          "text": "Había terminado."
+        },
+        {
+          "id": "f_huellas03-03",
+          "kind": "narration",
+          "text": "Todos se acercaron a mirar el dibujo, dejando espacio a Don Caracol para continuar su camino."
+        },
+        {
+          "id": "f_huellas03-04",
+          "kind": "narration",
+          "text": "Doña Mariposa lo recorrió desde arriba."
+        },
+        {
+          "id": "f_huellas03-05",
+          "kind": "dialogue",
+          "text": "—Aquí está el principio. Y aquí, la vuelta.",
+          "speaker": "carlota-cucaracha:personaje:dona-mariposa"
+        },
+        {
+          "id": "f_huellas03-06",
+          "kind": "narration",
+          "text": "Carlota encontró las dos huellas de su reverencia. Juntó las botas para ver si aún encajaban."
+        },
+        {
+          "id": "f_huellas03-07",
+          "kind": "narration",
+          "text": "Después recogieron las hojas que habían usado como asientos."
+        }
+      ]
+    },
+    {
+      "id": "f_huellas04",
+      "title": "Recordar el baile",
+      "places": [
+        "vastoria:lugar:camino-de-la-raiz",
+        "vastoria:lugar:casas-del-rosal"
+      ],
+      "blocks": [
+        {
+          "id": "f_huellas04-01",
+          "kind": "narration",
+          "text": "De camino a casa, Carlota miró sus botas manchadas."
+        },
+        {
+          "id": "f_huellas04-02",
+          "kind": "narration",
+          "text": "Las limpió antes de acostarse y las dejó secar junto a la cama."
+        },
+        {
+          "id": "f_huellas04-03",
+          "kind": "narration",
+          "text": "Su dibujo seguía en la orilla. Tal vez mañana lo cruzara otro visitante o el agua borrara alguna curva."
+        },
+        {
+          "id": "f_huellas04-04",
+          "kind": "narration",
+          "text": "Carlota se arropó, satisfecha."
+        },
+        {
+          "id": "f_huellas04-05",
+          "kind": "narration",
+          "text": "Ella recordaba el baile entero."
+        },
+        {
+          "id": "f_huellas04-06",
+          "kind": "narration",
+          "text": "Y, justo antes de dormirse, añadió en su imaginación un paso más."
+        }
+      ]
+    },
+    {
+      "id": "f_semilla01",
+      "title": "Todos acompañan",
+      "places": [
+        "vastoria:lugar:rincon-del-estanque"
+      ],
+      "blocks": [
+        {
+          "id": "f_semilla01-01",
+          "kind": "narration",
+          "text": "Carlota miró al público."
+        },
+        {
+          "id": "f_semilla01-02",
+          "kind": "dialogue",
+          "text": "—¡El primer aplauso, cuando levante el sombrero!",
+          "speaker": "carlota-cucaracha:personaje:carlota-cucaracha"
+        },
+        {
+          "id": "f_semilla01-03",
+          "kind": "narration",
+          "text": "Lo alzó. Llegaron palmas, aleteos y un silencio muy concentrado de Don Caracol."
+        },
+        {
+          "id": "f_semilla01-04",
+          "kind": "narration",
+          "text": "Se puso el sombrero otra vez y esperó a que terminaran."
+        },
+        {
+          "id": "f_semilla01-05",
+          "kind": "dialogue",
+          "text": "—¡Tenemos de todo!",
+          "speaker": "carlota-cucaracha:personaje:carlota-cucaracha"
+        },
+        {
+          "id": "f_semilla01-06",
+          "kind": "narration",
+          "text": "Marcó un ritmo despacio con las botas. Los vecinos lo probaron. Poco a poco, los sonidos empezaron a encontrarse."
+        },
+        {
+          "id": "f_semilla01-07",
+          "kind": "narration",
+          "text": "Doña Mariposa se mecía de un lado a otro."
+        }
+      ]
+    },
+    {
+      "id": "f_semilla02",
+      "title": "El sombrero marca el ritmo",
+      "places": [
+        "vastoria:lugar:rincon-del-estanque"
+      ],
+      "blocks": [
+        {
+          "id": "f_semilla02-01",
+          "kind": "narration",
+          "text": "Carlota empezó a bailar."
+        },
+        {
+          "id": "f_semilla02-02",
+          "kind": "narration",
+          "text": "Tac, tac. Tacatac."
+        },
+        {
+          "id": "f_semilla02-03",
+          "kind": "narration",
+          "text": "El público siguió el ritmo con palmas y aleteos."
+        },
+        {
+          "id": "f_semilla02-04",
+          "kind": "narration",
+          "text": "Don Caracol movía los ojos sobre sus tentáculos. A veces seguía la música y a veces saludaba a quien tenía al lado."
+        },
+        {
+          "id": "f_semilla02-05",
+          "kind": "narration",
+          "text": "Carlota lo vio y le devolvió el saludo sin perder el paso."
+        },
+        {
+          "id": "f_semilla02-06",
+          "kind": "narration",
+          "text": "Su sombrero estuvo a punto de escaparse. Lo atrapó justo antes de que saliera volando."
+        }
+      ]
+    },
+    {
+      "id": "f_semilla03",
+      "title": "Sitio para Don Caracol",
+      "places": [
+        "vastoria:lugar:rincon-del-estanque"
+      ],
+      "blocks": [
+        {
+          "id": "f_semilla03-01",
+          "kind": "narration",
+          "text": "Carlota abrió los brazos para preparar el final."
+        },
+        {
+          "id": "f_semilla03-02",
+          "kind": "narration",
+          "text": "Doña Mariposa se quedó quieta."
+        },
+        {
+          "id": "f_semilla03-03",
+          "kind": "narration",
+          "text": "Los vecinos esperaron."
+        },
+        {
+          "id": "f_semilla03-04",
+          "kind": "narration",
+          "text": "Carlota dio sus tres últimos pasos."
+        },
+        {
+          "id": "f_semilla03-05",
+          "kind": "narration",
+          "text": "Tac, tac, ¡tac!"
+        },
+        {
+          "id": "f_semilla03-06",
+          "kind": "narration",
+          "text": "Se quitó el sombrero."
+        },
+        {
+          "id": "f_semilla03-07",
+          "kind": "narration",
+          "text": "Se oyó un aplauso, luego otro, y al fin aplaudieron todos."
+        },
+        {
+          "id": "f_semilla03-08",
+          "kind": "narration",
+          "text": "Don Caracol bajó un poquito los ojos."
+        },
+        {
+          "id": "f_semilla03-09",
+          "kind": "dialogue",
+          "text": "—Una función con sitio para mis tentáculos.",
+          "speaker": "carlota-cucaracha:personaje:don-caracol"
+        },
+        {
+          "id": "f_semilla03-10",
+          "kind": "narration",
+          "text": "Carlota hizo una reverencia solo para él."
+        }
+      ]
+    },
+    {
+      "id": "f_semilla04",
+      "title": "La música del descanso",
+      "places": [
+        "vastoria:lugar:casas-del-rosal"
+      ],
+      "blocks": [
+        {
+          "id": "f_semilla04-01",
+          "kind": "narration",
+          "text": "Recogieron antes de que oscureciera. Dejaron la orilla como la habían encontrado, lista para otra tarde."
+        },
+        {
+          "id": "f_semilla04-02",
+          "kind": "narration",
+          "text": "En casa, Carlota dejó sus botas junto a la cama."
+        },
+        {
+          "id": "f_semilla04-03",
+          "kind": "narration",
+          "text": "Escuchó el silencio del vecindario."
+        },
+        {
+          "id": "f_semilla04-04",
+          "kind": "narration",
+          "text": "Luego oyó un ronquido, una hoja que se acomodaba y el agua lejana del estanque."
+        },
+        {
+          "id": "f_semilla04-05",
+          "kind": "narration",
+          "text": "Carlota cerró los ojos."
+        },
+        {
+          "id": "f_semilla04-06",
+          "kind": "narration",
+          "text": "Aquella música también le gustaba."
+        }
+      ]
+    }
+  ],
+  "book": {
+    "format": "libro-ilustrado",
+    "spreads": [
+      {
+        "id": "c01",
+        "illustration": "carlota-cucaracha:ilustracion:tac-c01",
+        "blocks": [
+          "c01-01",
+          "c01-02",
+          "c01-03",
+          "c01-04",
+          "c01-05",
+          "c01-06",
+          "c01-07"
+        ]
+      },
+      {
+        "id": "c02",
+        "illustration": "carlota-cucaracha:ilustracion:tac-c02",
+        "blocks": [
+          "c02-01",
+          "c02-02",
+          "c02-03",
+          "c02-04",
+          "c02-05",
+          "c02-06",
+          "c02-07"
+        ]
+      },
+      {
+        "id": "c03",
+        "illustration": "carlota-cucaracha:ilustracion:tac-c03",
+        "blocks": [
+          "c03-01",
+          "c03-02",
+          "c03-03",
+          "c03-04",
+          "c03-05",
+          "c03-06"
+        ]
+      },
+      {
+        "id": "c04",
+        "illustration": "carlota-cucaracha:ilustracion:tac-c04",
+        "blocks": [
+          "c04-01",
+          "c04-02",
+          "c04-03",
+          "c04-04",
+          "c04-05",
+          "c04-06",
+          "c04-07"
+        ]
+      },
+      {
+        "id": "c05",
+        "illustration": "carlota-cucaracha:ilustracion:tac-c05",
+        "blocks": [
+          "c05-01",
+          "c05-02",
+          "c05-03",
+          "c05-04",
+          "c05-05",
+          "c05-06"
+        ]
+      },
+      {
+        "id": "c06",
+        "illustration": "carlota-cucaracha:ilustracion:tac-c06",
+        "blocks": [
+          "c06-01",
+          "c06-02",
+          "c06-03",
+          "c06-04",
+          "c06-05",
+          "c06-06",
+          "c06-07",
+          "c06-08"
+        ]
+      },
+      {
+        "id": "c07",
+        "illustration": "carlota-cucaracha:ilustracion:tac-c07",
+        "blocks": [
+          "c07-01",
+          "c07-02",
+          "c07-03",
+          "c07-04",
+          "c07-05",
+          "c07-06",
+          "c07-07",
+          "c07-08",
+          "c07-09"
+        ]
+      },
+      {
+        "id": "c08",
+        "illustration": "carlota-cucaracha:ilustracion:tac-c08",
+        "blocks": [
+          "c08-01",
+          "c08-02",
+          "c08-03",
+          "c08-04",
+          "c08-05",
+          "c08-06"
+        ]
+      },
+      {
+        "id": "r_pala01",
+        "illustration": "carlota-cucaracha:ilustracion:tac-r-pala01",
+        "blocks": [
+          "r_pala01-01",
+          "r_pala01-02",
+          "r_pala01-03",
+          "r_pala01-04",
+          "r_pala01-05",
+          "r_pala01-06"
+        ]
+      },
+      {
+        "id": "r_pala02",
+        "illustration": "carlota-cucaracha:ilustracion:tac-r-pala02",
+        "blocks": [
+          "r_pala02-01",
+          "r_pala02-02",
+          "r_pala02-03",
+          "r_pala02-04",
+          "r_pala02-05",
+          "r_pala02-06",
+          "r_pala02-07"
+        ]
+      },
+      {
+        "id": "c09",
+        "illustration": "carlota-cucaracha:ilustracion:tac-c09",
+        "blocks": [
+          "c09-01",
+          "c09-02",
+          "c09-03",
+          "c09-04",
+          "c09-05"
+        ]
+      },
+      {
+        "id": "c10",
+        "illustration": "carlota-cucaracha:ilustracion:tac-c10",
+        "blocks": [
+          "c10-01",
+          "c10-02",
+          "c10-03",
+          "c10-04",
+          "c10-05"
+        ]
+      },
+      {
+        "id": "c11",
+        "illustration": "carlota-cucaracha:ilustracion:tac-c11",
+        "blocks": [
+          "c11-01",
+          "c11-02",
+          "c11-03"
+        ]
+      },
+      {
+        "id": "f_huellas01",
+        "illustration": "carlota-cucaracha:ilustracion:tac-f-huellas01",
+        "blocks": [
+          "f_huellas01-01",
+          "f_huellas01-02",
+          "f_huellas01-03",
+          "f_huellas01-04",
+          "f_huellas01-05",
+          "f_huellas01-06",
+          "f_huellas01-07"
+        ],
+        "route": "huellas"
+      },
+      {
+        "id": "f_huellas02",
+        "illustration": "carlota-cucaracha:ilustracion:tac-f-huellas02",
+        "blocks": [
+          "f_huellas02-01",
+          "f_huellas02-02",
+          "f_huellas02-03",
+          "f_huellas02-04",
+          "f_huellas02-05",
+          "f_huellas02-06",
+          "f_huellas02-07"
+        ],
+        "route": "huellas"
+      },
+      {
+        "id": "f_huellas03",
+        "illustration": "carlota-cucaracha:ilustracion:tac-f-huellas03",
+        "blocks": [
+          "f_huellas03-01",
+          "f_huellas03-02",
+          "f_huellas03-03",
+          "f_huellas03-04",
+          "f_huellas03-05",
+          "f_huellas03-06",
+          "f_huellas03-07"
+        ],
+        "route": "huellas"
+      },
+      {
+        "id": "f_huellas04",
+        "illustration": "carlota-cucaracha:ilustracion:tac-f-huellas04",
+        "blocks": [
+          "f_huellas04-01",
+          "f_huellas04-02",
+          "f_huellas04-03",
+          "f_huellas04-04",
+          "f_huellas04-05",
+          "f_huellas04-06"
+        ],
+        "route": "huellas"
+      },
+      {
+        "id": "f_semilla01",
+        "illustration": "carlota-cucaracha:ilustracion:tac-f-semilla01",
+        "blocks": [
+          "f_semilla01-01",
+          "f_semilla01-02",
+          "f_semilla01-03",
+          "f_semilla01-04",
+          "f_semilla01-05",
+          "f_semilla01-06",
+          "f_semilla01-07"
+        ],
+        "route": "juntos"
+      },
+      {
+        "id": "f_semilla02",
+        "illustration": "carlota-cucaracha:ilustracion:tac-f-semilla02",
+        "blocks": [
+          "f_semilla02-01",
+          "f_semilla02-02",
+          "f_semilla02-03",
+          "f_semilla02-04",
+          "f_semilla02-05",
+          "f_semilla02-06"
+        ],
+        "route": "juntos"
+      },
+      {
+        "id": "f_semilla03",
+        "illustration": "carlota-cucaracha:ilustracion:tac-f-semilla03",
+        "blocks": [
+          "f_semilla03-01",
+          "f_semilla03-02",
+          "f_semilla03-03",
+          "f_semilla03-04",
+          "f_semilla03-05",
+          "f_semilla03-06",
+          "f_semilla03-07",
+          "f_semilla03-08",
+          "f_semilla03-09",
+          "f_semilla03-10"
+        ],
+        "route": "juntos"
+      },
+      {
+        "id": "f_semilla04",
+        "illustration": "carlota-cucaracha:ilustracion:tac-f-semilla04",
+        "blocks": [
+          "f_semilla04-01",
+          "f_semilla04-02",
+          "f_semilla04-03",
+          "f_semilla04-04",
+          "f_semilla04-05",
+          "f_semilla04-06"
+        ],
+        "route": "juntos"
+      }
+    ],
+    "missions": [
+      {
+        "id": "terminar-funcion",
+        "title": "Una función de Carlota",
+        "description": "Acompaña a Carlota hasta el final de una función.",
+        "completion": {
+          "type": "story-ending"
+        }
+      }
+    ],
+    "adventure": {
+      "items": [
+        {
+          "id": "vastoria:objeto:ramita-de-dibujo",
+          "title": "Ramita de dibujo",
+          "description": "Una ramita con dos puntas para trazar curvas en el barro.",
+          "image": "/objetos/ramita-de-dibujo.webp",
+          "foundOn": "c10",
+          "giveOn": "c11",
+          "recipient": "carlota-cucaracha:personaje:carlota-cucaracha",
+          "position": {
+            "x": 0.24,
+            "y": 0.69,
+            "width": 0.14,
+            "height": 0.1
+          },
+          "request": {
+            "message": "Una ramita serviría para dibujar en el barro.",
+            "received": "¡Gracias! Voy a dibujar una curva.",
+            "position": {
+              "x": 0.46,
+              "y": 0.72,
+              "width": 0.11,
+              "height": 0.1,
+              "rotation": -20
+            }
+          }
+        }
+      ],
+      "fork": {
+        "spread": "c11",
+        "item": "vastoria:objeto:ramita-de-dibujo",
+        "whenGiven": "huellas",
+        "otherwise": "juntos"
+      },
+      "routes": [
+        {
+          "id": "huellas",
+          "ending": "f_huellas04",
+          "resolution": "Carlota comparte un baile de huellas y conserva el recuerdo del dibujo al volver a casa."
+        },
+        {
+          "id": "juntos",
+          "ending": "f_semilla04",
+          "resolution": "Carlota invita al público a acompañarla, termina a la señal acordada y escucha el descanso del vecindario."
+        }
+      ]
+    }
+  },
+  "closure": {
+    "type": "conclusivo",
+    "resolution": "Carlota encuentra un lugar y una hora para compartir su baile respetando el descanso de sus vecinos. En todos los recorridos recupera su botita y vuelve a casa.",
+    "sequelRequired": false
+  },
+  "continuity": {
+    "common": [
+      "Las dos botitas se recuperan antes de la función.",
+      "Los vecinos acuerdan terminar antes de que oscurezca y respetan el paso de Don Caracol.",
+      "El sombrero retirado señala el final de las dos funciones."
+    ],
+    "routes": [
+      {
+        "id": "huellas",
+        "ending": "f_huellas04",
+        "resolution": "Carlota comparte un baile de huellas y conserva el recuerdo del dibujo al volver a casa."
+      },
+      {
+        "id": "juntos",
+        "ending": "f_semilla04",
+        "resolution": "Carlota invita al público a acompañarla, termina a la señal acordada y escucha el descanso del vecindario."
+      }
+    ],
+    "objects": "Los objetos recogidos permanecen en la mochila si no se entregan. Carlota los conserva hasta que se recuperan. La ramita se recoge en c10 y se entrega en c11. Sin entrega, Carlota invita al vecindario a bailar."
+  },
+  "references": [
+    {
+      "relation": "saga",
+      "id": "carlota-cucaracha:saga:principal"
+    },
+    {
+      "relation": "estilo",
+      "id": "carlota-cucaracha:estilo:principal"
+    },
+    {
+      "relation": "mundo",
+      "id": "vastoria:mundo:principal"
+    },
+    {
+      "relation": "lugar",
+      "id": "vastoria:lugar:rosal-del-estanque"
+    },
+    {
+      "relation": "lugar",
+      "id": "vastoria:lugar:casas-del-rosal"
+    },
+    {
+      "relation": "lugar",
+      "id": "vastoria:lugar:camino-de-la-raiz"
+    },
+    {
+      "relation": "lugar",
+      "id": "vastoria:lugar:rincon-del-estanque"
+    },
+    {
+      "relation": "personaje",
+      "id": "carlota-cucaracha:personaje:carlota-cucaracha"
+    },
+    {
+      "relation": "personaje",
+      "id": "carlota-cucaracha:personaje:don-caracol"
+    },
+    {
+      "relation": "personaje",
+      "id": "carlota-cucaracha:personaje:dona-mariposa"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "carlota-cucaracha:ilustracion:tac-c01"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "carlota-cucaracha:ilustracion:tac-c02"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "carlota-cucaracha:ilustracion:tac-c03"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "carlota-cucaracha:ilustracion:tac-c04"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "carlota-cucaracha:ilustracion:tac-c05"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "carlota-cucaracha:ilustracion:tac-c06"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "carlota-cucaracha:ilustracion:tac-c07"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "carlota-cucaracha:ilustracion:tac-c08"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "carlota-cucaracha:ilustracion:tac-r-pala01"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "carlota-cucaracha:ilustracion:tac-r-pala02"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "carlota-cucaracha:ilustracion:tac-c09"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "carlota-cucaracha:ilustracion:tac-c10"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "carlota-cucaracha:ilustracion:tac-c11"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "carlota-cucaracha:ilustracion:tac-f-huellas01"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "carlota-cucaracha:ilustracion:tac-f-huellas02"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "carlota-cucaracha:ilustracion:tac-f-huellas03"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "carlota-cucaracha:ilustracion:tac-f-huellas04"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "carlota-cucaracha:ilustracion:tac-f-semilla01"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "carlota-cucaracha:ilustracion:tac-f-semilla02"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "carlota-cucaracha:ilustracion:tac-f-semilla03"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "carlota-cucaracha:ilustracion:tac-f-semilla04"
+    }
+  ]
+}

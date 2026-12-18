@@ -1,0 +1,85 @@
+{
+  "id": "vastoria:mapa:rosal-del-estanque",
+  "kind": "mapa",
+  "title": "El Rosal del Estanque",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "world": "vastoria:mundo:principal",
+  "scope": "vastoria:lugar:rosal-del-estanque",
+  "publication": "publicar",
+  "artwork": "vastoria:ilustracion:rosal-del-estanque",
+  "artworkVersion": 1,
+  "description": "Las casas están al oeste. El camino rodea la raíz y llega al rincón del estanque.",
+  "points": [
+    {
+      "place": "vastoria:lugar:casas-del-rosal",
+      "x": 0.18,
+      "y": 0.36,
+      "discoveredBy": [
+        {
+          "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+          "scene": "c01"
+        }
+      ]
+    },
+    {
+      "place": "vastoria:lugar:camino-de-la-raiz",
+      "x": 0.4,
+      "y": 0.44,
+      "discoveredBy": [
+        {
+          "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+          "scene": "c05"
+        }
+      ]
+    },
+    {
+      "place": "vastoria:lugar:rincon-del-estanque",
+      "x": 0.7,
+      "y": 0.4,
+      "discoveredBy": [
+        {
+          "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+          "scene": "c09"
+        }
+      ]
+    }
+  ],
+  "productionLandmarks": {
+    "mud": {
+      "x": 0.43,
+      "y": 0.58
+    },
+    "pond": {
+      "x": 0.76,
+      "y": 0.67
+    }
+  },
+  "references": [
+    {
+      "relation": "mundo",
+      "id": "vastoria:mundo:principal"
+    },
+    {
+      "relation": "lugar",
+      "id": "vastoria:lugar:rosal-del-estanque"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "vastoria:ilustracion:rosal-del-estanque"
+    },
+    {
+      "relation": "lugar",
+      "id": "vastoria:lugar:casas-del-rosal"
+    },
+    {
+      "relation": "lugar",
+      "id": "vastoria:lugar:camino-de-la-raiz"
+    },
+    {
+      "relation": "lugar",
+      "id": "vastoria:lugar:rincon-del-estanque"
+    }
+  ]
+}

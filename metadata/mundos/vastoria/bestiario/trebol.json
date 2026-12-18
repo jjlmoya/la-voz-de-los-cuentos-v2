@@ -1,0 +1,47 @@
+{
+  "id": "vastoria:especie:trebol",
+  "kind": "especie",
+  "title": "Trébol",
+  "status": "aprobado",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "mundo",
+      "id": "vastoria:mundo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac"
+    }
+  ],
+  "slug": "trebol",
+  "category": "flora",
+  "featureLabel": "Los folíolos",
+  "description": "Sus hojas suelen dividirse en tres folíolos redondeados que salen de un mismo tallo.",
+  "observation": "Los tallos crecen cerca del suelo y forman pequeños grupos de hojas.",
+  "file": "metadata/mundos/vastoria/bestiario/trebol.webp",
+  "alt": "Boceto de campo de trébol, sobre fondo transparente.",
+  "sightings": [
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "c04-01",
+      "target": {
+        "x": 0.44,
+        "y": 0.96,
+        "width": 0.12,
+        "height": 0.08
+      }
+    },
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "f_semilla01-01",
+      "target": {
+        "x": 0.15,
+        "y": 0.49,
+        "width": 0.09,
+        "height": 0.09
+      }
+    }
+  ]
+}

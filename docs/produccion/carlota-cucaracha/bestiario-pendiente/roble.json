@@ -1,0 +1,26 @@
+{
+  "id": "vastoria:especie:roble",
+  "kind": "especie",
+  "title": "Roble",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "mundo",
+      "id": "vastoria:mundo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac"
+    }
+  ],
+  "slug": "roble",
+  "category": "flora",
+  "featureLabel": "La hoja",
+  "description": "Sus ramas forman una copa ancha. Las hojas tienen bordes redondeados que entran y salen como pequeñas curvas.",
+  "observation": "Las raíces que asoman junto al tronco forman pasos y refugios para los habitantes pequeños.",
+  "file": "metadata/mundos/vastoria/bestiario/roble.webp",
+  "alt": "Roble completo con tronco robusto, raíces, ramas extendidas y hojas lobuladas, en boceto de campo.",
+  "sightings": []
+}

@@ -1,0 +1,39 @@
+{
+  "id": "carlota-cucaracha:ilustracion:tac-c01",
+  "kind": "ilustracion",
+  "title": "El primer tac",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/carlota-cucaracha/cuentos/carlota-y-el-tremendo-tac/imagenes/c01.webp",
+  "alt": "Carlota se inclina sorprendida al tocar un guijarro con su botita rosa.",
+  "usedByBlocks": [
+    "c01-01",
+    "c01-02",
+    "c01-03",
+    "c01-04",
+    "c01-05",
+    "c01-06",
+    "c01-07"
+  ],
+  "promptBrief": "Carlota se inclina sorprendida al tocar un guijarro con su botita rosa. Conservar el lugar y la escala de docs/produccion/carlota-cucaracha/geografia.md y la referencia aprobada de Carlota. Consultar el encargo de esta apertura en direccion-arte-aperturas.md.",
+  "layers": [],
+  "references": [
+    {
+      "relation": "saga",
+      "id": "carlota-cucaracha:saga:principal"
+    },
+    {
+      "relation": "estilo",
+      "id": "carlota-cucaracha:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac"
+    },
+    {
+      "relation": "lugar",
+      "id": "vastoria:lugar:casas-del-rosal"
+    }
+  ]
+}

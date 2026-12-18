@@ -1,0 +1,26 @@
+{
+  "id": "carlota-cucaracha:ilustracion:dona-mariposa-cara-frontal",
+  "kind": "ilustracion",
+  "title": "Doña Mariposa — cara-frontal",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "carlota-cucaracha:saga:principal"
+    },
+    {
+      "relation": "personaje",
+      "id": "carlota-cucaracha:personaje:dona-mariposa"
+    },
+    {
+      "relation": "estilo",
+      "id": "carlota-cucaracha:estilo:principal"
+    }
+  ],
+  "file": "metadata/carlota-cucaracha/personajes/dona-mariposa/imagenes/cara-frontal.webp",
+  "alt": "Cara frontal de Doña Mariposa, con antenas curvas y mejillas rosadas.",
+  "promptBrief": "Cabeza frontal de Doña Mariposa adulta. Rostro dorado, ojos marrones, mejillas rosadas y dos antenas curvas. Ilustración de cabeza recortada con fondo transparente y el dibujo de la referencia aprobada. Sin cuerpo, sombra ni escenario.",
+  "productionNote": "Retrato de cabeza con transparencia real. Las proporciones y los accesorios corresponden a esta etapa del álbum."
+}

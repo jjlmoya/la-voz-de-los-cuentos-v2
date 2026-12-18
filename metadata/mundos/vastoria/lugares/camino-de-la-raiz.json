@@ -1,0 +1,37 @@
+{
+  "id": "vastoria:lugar:camino-de-la-raiz",
+  "kind": "lugar",
+  "title": "El camino de la raíz",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "slug": "camino-de-la-raiz",
+  "world": "vastoria:mundo:principal",
+  "parent": "vastoria:lugar:rosal-del-estanque",
+  "locationType": "escenario",
+  "description": "Sendero de tierra firme que sale de las casas hacia el este y rodea por el sur una raíz saliente. Tras la raíz se divide en un borde seco que alcanza la piedra y un acceso corto al barro de la orilla.",
+  "readerDescription": "El sendero da la vuelta a una raíz tan grande como una cuesta.",
+  "rules": [
+    "La raíz de referencia está en x=0.400, y=0.400 del plano local y se mantiene al norte del paso principal.",
+    "Don Caracol rodea el relieve por terreno continuo de poca pendiente. No salta, trepa ni necesita que lo transporten.",
+    "El camino seco continúa por el norte de la zona de barro y llega a la piedra sin cruzar agua. El barro es un acceso lateral opcional.",
+    "Las hojas completas cercanas tienen 4–8 U. El borde de una hoja caída puede ocupar el primer plano y cubrir a Carlota."
+  ],
+  "geography": {
+    "referenceMap": "vastoria:mapa:rosal-del-estanque",
+    "x": 0.4,
+    "y": 0.4,
+    "precision": "plano local de producción v1, norte arriba",
+    "editorialSource": "docs/produccion/carlota-cucaracha/geografia.md"
+  },
+  "references": [
+    {
+      "relation": "mundo",
+      "id": "vastoria:mundo:principal"
+    },
+    {
+      "relation": "lugar-padre",
+      "id": "vastoria:lugar:rosal-del-estanque"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "id": "carlota-cucaracha:ilustracion:tac-f-semilla02",
+  "kind": "ilustracion",
+  "title": "El sombrero marca el ritmo",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/carlota-cucaracha/cuentos/carlota-y-el-tremendo-tac/imagenes/f_semilla02.webp",
+  "alt": "Carlota baila con el sombrero puesto en la orilla seca. Don Caracol está a su lado y Doña Mariposa vuela sobre el camino.",
+  "usedByBlocks": [
+    "f_semilla02-01",
+    "f_semilla02-02",
+    "f_semilla02-03",
+    "f_semilla02-04",
+    "f_semilla02-05",
+    "f_semilla02-06"
+  ],
+  "promptBrief": "Carlota baila con el sombrero puesto en la orilla seca. Don Caracol está a su lado y Doña Mariposa vuela sobre el camino. Conservar la escala y el lugar de docs/produccion/carlota-cucaracha/geografia.md y la referencia aprobada de Carlota.",
+  "layers": [],
+  "references": [
+    {
+      "relation": "saga",
+      "id": "carlota-cucaracha:saga:principal"
+    },
+    {
+      "relation": "estilo",
+      "id": "carlota-cucaracha:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac"
+    },
+    {
+      "relation": "lugar",
+      "id": "vastoria:lugar:rincon-del-estanque"
+    }
+  ]
+}

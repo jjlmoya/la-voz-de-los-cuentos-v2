@@ -3,6 +3,7 @@ import { progress } from '../lib/progress.ts';
 import { storyPath, initialStorySpread } from '@cuentos/content/adventure';
 import { bindStoryAdventure, type AdventureState, type StoryAdventure } from './story-adventure';
 import { setStoryMissionComplete, startStory, type StoryMissionDefinition } from '../lib/reader-missions';
+import { wardrobe } from '../lib/wardrobe';
 type SavedReading = AdventureState & { routesSeen?:string[]; memories?: Memories; saved?: boolean; finished?: boolean; readThrough?: boolean; spreadId?: string; furthestSpread?: number };
 const query = <T extends HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
 const all = <T extends HTMLElement>(selector: string) => Array.from(document.querySelectorAll<T>(selector));
@@ -92,7 +93,7 @@ function refreshPath() {
 }
 function persistReading() {
   const spreadId = spreads[current].dataset.spreadId!;
-  const wardrobeDropIds = ['nora-violin','rey-calzones'].filter(id=>progress.getItem('cuentos:armario:drop:'+id)==='1');
+  const wardrobeDropIds = wardrobe.flatMap(item => item.condition === 'mission' && progress.getItem('cuentos:armario:drop:'+item.dropId)==='1' ? [item.dropId] : []);
   startStory({ storyId: book.dataset.storyId!, title: book.dataset.storyTitle ?? 'Cuento', href: location.pathname }, storyMissions, { deliveredItemIds: saved.givenItems ?? [], storyFinished: saved.finished === true, wardrobeDropIds });
   remember(memories,'arrival',Date.now());
   const ending = adventure?.routes.find(route => route.ending === spreadId);
@@ -109,7 +110,7 @@ function persistReading() {
 }
 function syncMarkers() {
   const startSeen = (saved.furthestSpread ?? 0) > 0 || (!!saved.spreadId && saved.spreadId !== allSpreads[0]?.dataset.spreadId);
-  const forkIndex = adventure ? spreads.findIndex(spread => spread.dataset.spreadId === adventure.fork.spread) : -1;
+  const forkIndex = adventure ? spreads.findIndex(spread => spread.dataset.spreadId === adventure.fork?.spread) : -1;
   const forkSeen = !!forkMarker && forkIndex >= 0 && (saved.furthestSpread ?? -1) >= forkIndex;
   startMarker.toggleAttribute('data-visible', startSeen);
   if (forkMarker) forkMarker.toggleAttribute('data-visible', forkSeen);
@@ -305,7 +306,7 @@ all('[data-first-page]').forEach(button => button.addEventListener('click', asyn
 forkMarker?.addEventListener('click', async event => {
   event.preventDefault();
   if (turning || !adventure) return;
-  const target = spreads.findIndex(spread => spread.dataset.spreadId === adventure.fork.spread);
+  const target = spreads.findIndex(spread => spread.dataset.spreadId === adventure.fork?.spread);
   await moveToSpread(target);
 });
 const mobileToolbar = query<HTMLElement>('.book-toolbar');

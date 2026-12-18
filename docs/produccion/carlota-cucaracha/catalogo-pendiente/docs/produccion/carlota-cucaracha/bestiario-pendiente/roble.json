@@ -1,0 +1,26 @@
+{
+  "id": "vastoria:especie:roble",
+  "kind": "especie",
+  "title": "Roble",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "mundo",
+      "id": "vastoria:mundo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac"
+    }
+  ],
+  "slug": "roble",
+  "category": "flora",
+  "featureLabel": "La hoja",
+  "description": "Sus hojas tienen bordes lobulados.",
+  "observation": "Sus raíces forman relieves y rincones que recorren los habitantes pequeños.",
+  "file": "metadata/mundos/vastoria/bestiario/roble.webp",
+  "alt": "Boceto de campo de roble, un ejemplar completo sobre fondo transparente.",
+  "sightings": []
+}

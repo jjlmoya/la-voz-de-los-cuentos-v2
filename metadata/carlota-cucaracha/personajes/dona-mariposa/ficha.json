@@ -1,0 +1,173 @@
+{
+  "id": "carlota-cucaracha:personaje:dona-mariposa",
+  "kind": "personaje",
+  "title": "Doña Mariposa",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "carlota-cucaracha:saga:principal"
+    },
+    {
+      "relation": "estilo",
+      "id": "carlota-cucaracha:estilo:principal"
+    },
+    {
+      "relation": "mundo",
+      "id": "vastoria:mundo:principal"
+    },
+    {
+      "relation": "especie",
+      "id": "vastoria:especie:mariposa"
+    },
+    {
+      "relation": "retrato",
+      "id": "carlota-cucaracha:ilustracion:dona-mariposa-retrato"
+    },
+    {
+      "relation": "cara",
+      "id": "carlota-cucaracha:ilustracion:dona-mariposa-cara-frontal"
+    },
+    {
+      "relation": "etapa-vida",
+      "id": "carlota-cucaracha:ilustracion:dona-mariposa-cara-infancia"
+    },
+    {
+      "relation": "etapa-vida",
+      "id": "carlota-cucaracha:ilustracion:dona-mariposa-cara-anterior"
+    }
+  ],
+  "slug": "dona-mariposa",
+  "role": "secundario",
+  "description": "Doña Mariposa habla claro. Si tiene una idea, va a probarla. Le gustan tanto los bailes como las siestas.",
+  "readerDescription": "Doña Mariposa habla claro. Si tiene una idea, va a probarla. Le gustan tanto los bailes como las siestas.",
+  "about": [
+    "Doña Mariposa alterna momentos de vuelo y de descanso. Le gusta conocer la manera de mirar de sus vecinos y descubrir cómo se ve un lugar desde distintas alturas.",
+    "Habla con claridad sobre lo que necesita. Disfruta compartiendo ideas y sabe darse un ratito de calma para ordenar lo que piensa."
+  ],
+  "appearance": {
+    "direction": "Cuatro alas coral con grandes gotas crema y borde castaño liso. Rostro dorado, antenas curvas, dos brazos y dos piernas. Cabeza y cuello descubiertos.",
+    "reference": "metadata/carlota-cucaracha/personajes/dona-mariposa/imagenes/retrato.webp"
+  },
+  "voice": {
+    "direction": "Clara, cálida y firme. Expresa una molestia sin humillar a quien la causa."
+  },
+  "portrait": "carlota-cucaracha:ilustracion:dona-mariposa-retrato",
+  "facePortrait": "carlota-cucaracha:ilustracion:dona-mariposa-cara-frontal",
+  "tagline": "Hay ratos para bailar y ratos para descansar.",
+  "laughter": {
+    "start": "¡Ji",
+    "repeat": "ji",
+    "defaultRepeats": 2
+  },
+  "notebook": {
+    "editorialStatus": "propuesta",
+    "facts": [
+      {
+        "id": "saludo",
+        "label": "Su saludo de lejos",
+        "value": "Inclina primero un ala y después la otra para saludar a ambos lados."
+      },
+      {
+        "id": "hoja",
+        "label": "Su hoja para la siesta",
+        "value": "La elige con el borde doblado, donde llega menos luz."
+      },
+      {
+        "id": "escucha",
+        "label": "Su juego de escuchar",
+        "value": "Se posa, cierra los ojos y adivina quién viene por el camino."
+      },
+      {
+        "id": "despedida",
+        "label": "Su señal de despedida",
+        "value": "Da dos aleteos cortitos antes de marcharse."
+      },
+      {
+        "id": "baile",
+        "label": "Su lugar para observar",
+        "value": "Busca un sitio alto desde el que pueda mirar sin tapar a nadie con un ala."
+      },
+      {
+        "id": "viajes",
+        "label": "Cómo cuenta sus viajes",
+        "value": "Dibuja los giros del camino sobre la tierra con la punta de un ala."
+      }
+    ],
+    "questions": [
+      {
+        "id": "sola",
+        "question": "¿Cómo notas que necesitas estar sola?",
+        "answer": "Hasta un saludo me parece demasiado largo. Entonces busco un rincón tranquilo y me doy un ratito."
+      },
+      {
+        "id": "acuerdo",
+        "question": "¿Qué haces cuando no estás de acuerdo?",
+        "answer": "Lo digo con calma y explico por qué. También quiero escuchar la otra idea."
+      },
+      {
+        "id": "probar",
+        "question": "¿Cómo prefieres que te cuenten una idea?",
+        "answer": "Un poquito cada vez. Si hay un detalle que no entiendo, puedo preguntar antes de que me cuenten el resto."
+      },
+      {
+        "id": "sorpresa",
+        "question": "¿Te gusta que te sorprendan?",
+        "answer": "Sí, si puedo mirar a mi ritmo. Cuando me cuentan todo de golpe, necesito un momento para ordenar las ideas."
+      },
+      {
+        "id": "altura",
+        "question": "¿Qué te da curiosidad de tus vecinos?",
+        "answer": "Cómo ven las cosas desde su altura. Lo que para mí parece fácil puede ser muy distinto desde abajo."
+      },
+      {
+        "id": "error",
+        "question": "¿Qué haces si te equivocas?",
+        "answer": "Lo reconozco. Después me pregunto qué me faltó mirar y lo intento de otra manera."
+      },
+      {
+        "id": "despedida",
+        "question": "¿Qué dices cuando quieres irte a descansar?",
+        "answer": "Digo que necesito una pausa. Después me despido y busco un lugar tranquilo."
+      },
+      {
+        "id": "baile",
+        "question": "¿Qué te gusta de volar acompañada?",
+        "answer": "A veces vemos el mismo sitio desde alturas distintas. Me encanta preguntarles a los demás qué han visto ellos."
+      }
+    ]
+  },
+  "lifeAlbum": {
+    "editorialStatus": "propuesta",
+    "birthday": {
+      "day": 21,
+      "month": 4
+    },
+    "favoriteColor": {
+      "name": "Amarillo suave",
+      "hex": "#e2bc55"
+    },
+    "stages": [
+      {
+        "id": "infancia",
+        "label": "Cuando era oruga",
+        "age": 5,
+        "illustration": "carlota-cucaracha:ilustracion:dona-mariposa-cara-infancia"
+      },
+      {
+        "id": "anterior",
+        "label": "Con sus primeras alas",
+        "age": 18,
+        "illustration": "carlota-cucaracha:ilustracion:dona-mariposa-cara-anterior"
+      },
+      {
+        "id": "actual",
+        "label": "Ahora",
+        "age": 35,
+        "illustration": "carlota-cucaracha:ilustracion:dona-mariposa-cara-frontal"
+      }
+    ]
+  }
+}

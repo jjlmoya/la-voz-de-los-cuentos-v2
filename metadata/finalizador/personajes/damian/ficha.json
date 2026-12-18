@@ -7,8 +7,8 @@
   "language": "es-ES",
   "slug": "damian",
   "role": "personaje-del-cuento",
-  "description": "Le gusta llevar encargos por los caminos de la ribera. Siempre cree que le queda una sola maleta por atar.",
-  "readerDescription": "Le gusta llevar encargos por los caminos de la ribera. Siempre cree que le queda una sola maleta por atar.",
+  "description": "Le gusta llevar encargos por los caminos de la ribera y escuchar cómo ruedan las ruedas.",
+  "readerDescription": "Le gusta llevar encargos por los caminos de la ribera y escuchar cómo ruedan las ruedas.",
   "tagline": "El carretero de la Vega",
   "appearance": {
     "build": "Adulto alto y muy delgado, piel morena, nariz larga y bigote negro fino.",
@@ -30,8 +30,8 @@
     "defaultRepeats": 2
   },
   "about": [
-    "Recorre la ribera con un carro manual turquesa y una gorra que conoce muchos caminos. Escucha las ruedas para saber si la carga va bien.",
-    "Le gusta repartir los bultos por tamaños. Siempre deja para después la correa que parece más fácil de cerrar."
+    "Recorre la ribera con su carro manual turquesa y una gorra que conoce muchos caminos. Escucha las ruedas para saber si la carga va bien.",
+    "Suele ordenar la carga por tamaños. Cuando se detiene, busca sombra y sitio para apoyar las varas."
   ],
   "references": [
     {
@@ -112,9 +112,9 @@
       },
       {
         "id": "maleta",
-        "question": "¿Cuál es la maleta más difícil de colocar?",
-        "answer": "La que parece pequeña. Siempre lleva algo que pesa como una piedra grande y ocupa como una nube.",
-        "shortAnswer": "La que parece pequeña. Siempre lleva algo que pesa como una piedra grande y ocupa como una nube."
+        "question": "¿Cómo notas que una rueda necesita parar?",
+        "answer": "Si empieza a chirriar, paro y miro si hay algo atascado. A veces basta con quitar una piedrecita.",
+        "shortAnswer": "Si empieza a chirriar, paro y miro si hay algo atascado. A veces basta con quitar una piedrecita."
       },
       {
         "id": "camino",
@@ -142,9 +142,9 @@
       },
       {
         "id": "correa",
-        "question": "¿Siempre queda una correa?",
-        "answer": "Siempre parece que queda una. La miro, la vuelvo a mirar y ya estoy pensando dónde colocar la siguiente bolsa.",
-        "shortAnswer": "Siempre parece que queda una. La miro, la vuelvo a mirar y ya estoy pensando dónde colocar la siguiente bolsa."
+        "question": "¿Cómo decides dónde poner cada bulto?",
+        "answer": "Los grandes abajo y los pequeños encima. Así los tengo a mano cuando paro.",
+        "shortAnswer": "Los grandes abajo y los pequeños encima. Así los tengo a mano cuando paro."
       }
     ]
   },

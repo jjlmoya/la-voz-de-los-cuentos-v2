@@ -1,0 +1,37 @@
+{
+  "id": "carlota-cucaracha:ilustracion:tac-c09",
+  "kind": "ilustracion",
+  "title": "Probamos junto al estanque",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/carlota-cucaracha/cuentos/carlota-y-el-tremendo-tac/imagenes/c09.webp",
+  "alt": "Carlota prueba sus pasos sobre la piedra baja del estanque mientras Don Caracol espera en la orilla firme.",
+  "usedByBlocks": [
+    "c09-01",
+    "c09-02",
+    "c09-03",
+    "c09-04",
+    "c09-05"
+  ],
+  "promptBrief": "Carlota prueba sus pasos sobre la piedra baja del estanque mientras Don Caracol espera en la orilla firme. Conservar el lugar y la escala de docs/produccion/carlota-cucaracha/geografia.md y la referencia aprobada de Carlota. Consultar el encargo de esta apertura en direccion-arte-aperturas.md.",
+  "layers": [],
+  "references": [
+    {
+      "relation": "saga",
+      "id": "carlota-cucaracha:saga:principal"
+    },
+    {
+      "relation": "estilo",
+      "id": "carlota-cucaracha:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac"
+    },
+    {
+      "relation": "lugar",
+      "id": "vastoria:lugar:rincon-del-estanque"
+    }
+  ]
+}

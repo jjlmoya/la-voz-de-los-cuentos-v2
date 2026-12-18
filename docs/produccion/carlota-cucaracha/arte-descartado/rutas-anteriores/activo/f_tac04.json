@@ -1,0 +1,38 @@
+{
+  "id": "carlota-cucaracha:ilustracion:tac-f-tac04",
+  "kind": "ilustracion",
+  "title": "Un paso para mañana",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/carlota-cucaracha/cuentos/carlota-y-el-tremendo-tac/imagenes/f_tac04.webp",
+  "alt": "Carlota descansa en su cama con las botitas juntas en el suelo.",
+  "usedByBlocks": [
+    "f_tac04-01",
+    "f_tac04-02",
+    "f_tac04-03",
+    "f_tac04-04",
+    "f_tac04-05",
+    "f_tac04-06"
+  ],
+  "promptBrief": "Carlota descansa en su cama con las botitas juntas en el suelo. Conservar el lugar y la escala de docs/produccion/carlota-cucaracha/geografia.md y la referencia aprobada de Carlota. Consultar el encargo de esta apertura en direccion-arte-27-aperturas.md.",
+  "layers": [],
+  "references": [
+    {
+      "relation": "saga",
+      "id": "carlota-cucaracha:saga:principal"
+    },
+    {
+      "relation": "estilo",
+      "id": "carlota-cucaracha:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac"
+    },
+    {
+      "relation": "lugar",
+      "id": "vastoria:lugar:casas-del-rosal"
+    }
+  ]
+}

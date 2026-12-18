@@ -1,0 +1,77 @@
+{
+  "id": "vastoria:especie:mariquita",
+  "kind": "especie",
+  "title": "Mariquita",
+  "status": "aprobado",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "mundo",
+      "id": "vastoria:mundo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac"
+    }
+  ],
+  "slug": "mariquita",
+  "category": "fauna",
+  "featureLabel": "Los puntos",
+  "description": "Tiene un cuerpo redondeado y cubiertas rojas con puntos oscuros. Sus seis patas se mueven bajo el cuerpo.",
+  "observation": "Las cubiertas protegen las alas que utiliza para volar.",
+  "file": "metadata/mundos/vastoria/bestiario/mariquita.webp",
+  "alt": "Boceto de campo de mariquita, sobre fondo transparente.",
+  "sightings": [
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "c11-01",
+      "target": {
+        "x": 0.07,
+        "y": 0.87,
+        "width": 0.14,
+        "height": 0.19
+      }
+    },
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "f_huellas03-01",
+      "target": {
+        "x": 0.1,
+        "y": 0.87,
+        "width": 0.1,
+        "height": 0.12
+      }
+    },
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "f_semilla01-01",
+      "target": {
+        "x": 0.29,
+        "y": 0.91,
+        "width": 0.17,
+        "height": 0.18
+      }
+    },
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "f_semilla02-01",
+      "target": {
+        "x": 0.08,
+        "y": 0.42,
+        "width": 0.16,
+        "height": 0.19
+      }
+    },
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "f_semilla03-01",
+      "target": {
+        "x": 0.1,
+        "y": 0.85,
+        "width": 0.2,
+        "height": 0.26
+      }
+    }
+  ]
+}

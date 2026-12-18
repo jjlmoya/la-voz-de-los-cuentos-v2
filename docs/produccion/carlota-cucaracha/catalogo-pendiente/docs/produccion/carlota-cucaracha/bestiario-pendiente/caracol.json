@@ -1,0 +1,26 @@
+{
+  "id": "vastoria:especie:caracol",
+  "kind": "especie",
+  "title": "Caracol",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "mundo",
+      "id": "vastoria:mundo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac"
+    }
+  ],
+  "slug": "caracol",
+  "category": "fauna",
+  "featureLabel": "La concha",
+  "description": "La concha en espiral forma parte de su cuerpo.",
+  "observation": "Avanza con el cuerpo próximo al suelo y encuentra refugio en lugares húmedos.",
+  "file": "metadata/mundos/vastoria/bestiario/caracol.webp",
+  "alt": "Boceto de campo de caracol, un ejemplar completo sobre fondo transparente.",
+  "sightings": []
+}

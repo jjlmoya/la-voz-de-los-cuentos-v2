@@ -1,29 +1,37 @@
 ---
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
-import { bestiaryHref, speciesWorld } from '../lib/bestiary';
 import { catalogAsset } from '../lib/catalog';
 import '../styles/species-discovery.css';
 
 const { targets, aspectRatio } = Astro.props;
+const occupied: { x: number; y: number }[] = [];
+const clamp = (value: number) => Math.min(.97, Math.max(.03, value));
+const markers = targets.map(({ species, position }) => {
+  const anchor = { x: clamp(position.x + position.width * .42), y: clamp(position.y - position.height * .42) };
+  const offsets = [[0,0],[1,0],[-1,0],[0,-1],[0,1],[1,-1],[-1,-1],[1,1],[-1,1],[2,0],[-2,0],[0,-2],[0,2],[2,-1],[-2,-1],[2,1],[-2,1]];
+  const candidates = offsets.map(([x,y]) => ({ x: clamp(anchor.x + x * .095), y: clamp(anchor.y + y * .095) }));
+  const point = candidates.find(candidate => occupied.every(other => Math.hypot(candidate.x - other.x, candidate.y - other.y) >= .085)) ?? candidates[0];
+  occupied.push(point);
+  return { species, position, point };
+});
 ---
 <div class="species-target-plane" style={`--species-art-ratio:${aspectRatio}`} data-species-scene>
-  {targets.map(({ species, position }) => <button
-    type="button" class="species-target" hidden aria-label="Examinar este hallazgo"
-    data-species-target={species.id} data-species-title={species.title}
-    data-species-href={bestiaryHref(speciesWorld(species), species)}
-    data-marker-side={position.x > .72 ? 'left' : 'right'}
-    style={`--target-x:${position.x * 100}%;--target-y:${position.y * 100}%;--target-width:${position.width * 100}%;--target-height:${position.height * 100}%`}>
-    <span class="species-marker" aria-hidden="true"><Icon name="search" size={16}/><Icon name="check" size={17}/></span>
+  {markers.map(({ species, position, point }) => <div data-species-group>
+    <button type="button" class="species-target" hidden tabindex="-1" aria-hidden="true"
+      style={`--target-x:${position.x * 100}%;--target-y:${position.y * 100}%;--target-width:${position.width * 100}%;--target-height:${position.height * 100}%`}></button>
+    <button type="button" class="species-marker" hidden aria-label={`Examinar ${species.title}`}
+      data-species-target={species.id} data-species-title={species.title}
+      style={`--marker-x:${point.x * 100}%;--marker-y:${point.y * 100}%`}>
+      <Icon name="search" size={16}/><Icon name="check" size={17}/>
+    </button>
     <template><Image src={catalogAsset(species.file)} alt="" width={136} height={136} fit="contain" format="webp" /></template>
-  </button>)}
-  <div class="species-reward" hidden data-species-reward>
+  </div>)}
+  <div class="species-reward" hidden data-species-reward role="status">
     <div class="species-reward-portrait" data-species-portrait aria-hidden="true"></div>
     <div class="species-reward-copy">
-      <div role="status"><p class="species-reward-stamp" data-species-message></p><p class="species-reward-title" data-species-name></p></div>
-      <a data-species-open><Icon name="book" size={18} /> Ver ficha</a>
+      <p class="species-reward-stamp" data-species-message></p><p class="species-reward-title" data-species-name></p>
     </div>
-    <button type="button" data-species-close aria-label="Cerrar el hallazgo"><Icon name="close" size={19} /></button>
   </div>
 </div>
 <script src="../scripts/species-discovery.ts"></script>

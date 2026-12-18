@@ -18,7 +18,7 @@ test('story garments unlock only when their matching mission is completed', () =
   const storage = { getItem:key => values.get(key) };
   const missionKey = 'cuentos:misiones:v2';
   const garments = wardrobe.filter(item => item.condition === 'mission');
-  assert.equal(garments.length,2);
+  assert.ok(garments.length >= 5);
   assert.deepEqual(rewards(storage),[]);
   values.set('cuentos:armario:drop:'+garments[0].dropId,'1');
   assert.deepEqual(rewards(storage),[garments[0]]);

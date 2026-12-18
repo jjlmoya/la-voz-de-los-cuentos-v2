@@ -1,0 +1,26 @@
+{
+  "id": "vastoria:especie:cucaracha",
+  "kind": "especie",
+  "title": "Cucaracha",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "mundo",
+      "id": "vastoria:mundo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac"
+    }
+  ],
+  "slug": "cucaracha",
+  "category": "fauna",
+  "featureLabel": "Las antenas",
+  "description": "Tiene dos antenas largas y un cuerpo protegido por cubiertas castañas. Debajo se distingue el vientre en segmentos dorados.",
+  "observation": "Sus antenas exploran el espacio que hay delante. Las patas articuladas encuentran apoyos entre la tierra y las raíces.",
+  "file": "metadata/mundos/vastoria/bestiario/cucaracha.webp",
+  "alt": "Cucaracha genérica de cubiertas castañas, vientre dorado, antenas y patas articuladas, dibujada a lápiz con aguadas suaves, sin ropa.",
+  "sightings": []
+}

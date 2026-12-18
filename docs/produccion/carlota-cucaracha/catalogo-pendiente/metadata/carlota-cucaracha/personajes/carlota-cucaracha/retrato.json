@@ -1,0 +1,26 @@
+{
+  "id": "carlota-cucaracha:ilustracion:carlota-cucaracha-retrato",
+  "kind": "ilustracion",
+  "title": "Carlota Cucaracha — retrato",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "carlota-cucaracha:saga:principal"
+    },
+    {
+      "relation": "personaje",
+      "id": "carlota-cucaracha:personaje:carlota-cucaracha"
+    },
+    {
+      "relation": "estilo",
+      "id": "carlota-cucaracha:estilo:principal"
+    }
+  ],
+  "file": "metadata/carlota-cucaracha/personajes/carlota-cucaracha/imagenes/retrato.webp",
+  "alt": "Retrato de cuerpo entero de Carlota Cucaracha.",
+  "promptBrief": "Carlota de cuerpo entero. Dos brazos y dos piernas, caparazón castaño, vientre dorado segmentado, botas rosas con puño crema, hombreras verdes y sombrero de paja con flores y lazo rosa. Ojos marrones, mejillas rosadas y antenas largas. Conservar la silueta y el dibujo de la referencia aprobada. Dibujo pintado según la referencia de la saga.",
+  "productionNote": "Retrato de cuerpo entero sobre fondo crema para las superficies que lo utilizan. Las caras del álbum son archivos transparentes independientes."
+}

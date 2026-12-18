@@ -4,7 +4,7 @@ import { readCatalog, createCatalog } from './index.mjs';
 import { storyPath, selectedStoryRoute, nextStoryRoute, initialStorySpread } from './adventure.mjs';
 
 const source = await readCatalog();
-const story = source.stories.find(story => story.book.adventure);
+const story = source.stories.find(story => story.id === 'finalizador:cuento:la-cancion-de-nora');
 const { adventure, spreads } = story.book;
 const delivered = { givenItems: [adventure.fork.item] };
 

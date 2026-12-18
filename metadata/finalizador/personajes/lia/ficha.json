@@ -7,8 +7,8 @@
   "language": "es-ES",
   "slug": "lia",
   "role": "personaje-del-cuento",
-  "description": "Tiene ocho años, una voz que llena la ribera y una libreta de funciones a medio empezar. Le encanta inventar personajes y cambiarles el final.",
-  "readerDescription": "Tiene ocho años, una voz que llena la ribera y una libreta de funciones a medio empezar. Le encanta inventar personajes y cambiarles el final.",
+  "description": "Tiene ocho años, una voz que llena la ribera y mucha imaginación para inventar personajes y cambiarles el final.",
+  "readerDescription": "Tiene ocho años, una voz que llena la ribera y mucha imaginación para inventar personajes y cambiarles el final.",
   "tagline": "La directora del teatro",
   "appearance": {
     "build": "Ocho años, proporciones infantiles naturales. Su rasgo distintivo es un diastema central visible entre los dos incisivos superiores cuando enseña los dientes.",
@@ -17,7 +17,7 @@
       "Peto ciruela sobre camisa marfil de mangas remangadas.",
       "Botas de cuero marrón con calcetines claros."
     ],
-    "signatureProp": "Teatrillo de tres tablas con bolsillos rojos.",
+    "signatureProp": "Libreta para anotar voces y escenas.",
     "continuity": "Conservar el diastema central en cada sonrisa con dientes visibles. Su identidad se apoya en ese detalle, el bob negro y la ropa ciruela y marfil."
   },
   "voice": {
@@ -31,8 +31,8 @@
     "defaultRepeats": 3
   },
   "about": [
-    "Tiene ocho años y un teatro de tres tablillas. Le gusta poner voz de rey incluso cuando solo pide la merienda.",
-    "Ensaya junto al agua y apunta en su libreta las frases que hacen reír. A veces empieza por el final de la obra."
+    "Tiene ocho años y le gusta inventar voces para sus personajes. Le encanta poner voz de rey incluso cuando solo pide la merienda.",
+    "Ensaya en voz alta y apunta en su libreta las frases que hacen reír. A veces empieza por el final de una obra."
   ],
   "references": [
     {
@@ -85,7 +85,7 @@
       {
         "id": "bolsillo",
         "label": "En el bolsillo",
-        "value": "Un retal rojo que sirve de telón de emergencia."
+        "value": "Un lápiz cortito para apuntar voces e ideas."
       },
       {
         "id": "sonido",
@@ -107,9 +107,9 @@
       },
       {
         "id": "telon",
-        "question": "¿Qué haces si se cae el telón?",
-        "answer": "Saludo. Siempre puede parecer que he salido a saludar. Luego lo recojo antes de que el público me pida otra reverencia.",
-        "shortAnswer": "Saludo. Siempre puede parecer que he salido a saludar. Luego lo recojo antes de que el público me pida otra reverencia."
+        "question": "¿Qué voz usarías para un personaje tímido?",
+        "answer": "Una voz bajita. Si habla tan flojo que no lo oigo, me acerco un poco.",
+        "shortAnswer": "Una voz bajita. Si habla tan flojo que no lo oigo, me acerco un poco."
       },
       {
         "id": "libreta",
@@ -119,9 +119,9 @@
       },
       {
         "id": "bolsillos",
-        "question": "¿Para qué tienen bolsillos tus tablas?",
-        "answer": "Para que los actores se sujeten. Los de corcho también se distraen y, si miran demasiado el agua, acaban nadando.",
-        "shortAnswer": "Para que los actores se sujeten. Los de corcho también se distraen y, si miran demasiado el agua, acaban nadando."
+        "question": "¿Qué te ayuda a imaginar a un personaje?",
+        "answer": "Pruebo a caminar como él. Si anda de puntillas, hasta mi voz se pone a hablar bajito.",
+        "shortAnswer": "Pruebo a caminar como él. Si anda de puntillas, hasta mi voz se pone a hablar bajito."
       },
       {
         "id": "nervios",
@@ -143,9 +143,9 @@
       },
       {
         "id": "escenario",
-        "question": "¿Tu teatro cabe en cualquier sitio?",
-        "answer": "Tiene tres tablas. Si el sitio es pequeño, lo miro de lado. Si sigue siendo pequeño, hago una función para hormigas.",
-        "shortAnswer": "Tiene tres tablas. Si el sitio es pequeño, lo miro de lado. Si sigue siendo pequeño, hago una función para hormigas."
+        "question": "¿Necesitas un sitio grande para inventar una escena?",
+        "answer": "No. Si tengo poquito sitio, puedo contar con la voz lo que ocurre más lejos.",
+        "shortAnswer": "No. Si tengo poquito sitio, puedo contar con la voz lo que ocurre más lejos."
       }
     ]
   },

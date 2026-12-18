@@ -178,7 +178,8 @@ export function createCatalog(input) {
 
       const sharedWorld = entity.kind === 'mundo';
 
-      const standalone = parents.length === 0 && (sharedWorld || entity.kind === 'mapa' || (entity.kind === 'ilustracion' && entity.purpose === 'mapa'));
+      const worldPlace = entity.kind === 'lugar' && entity.id.startsWith(`${entity.world?.split(':')[0]}:`);
+      const standalone = parents.length === 0 && (sharedWorld || worldPlace || entity.kind === 'mapa' || (entity.kind === 'ilustracion' && entity.purpose === 'mapa'));
       if (!standalone && !sharedWorld && parents.length !== 1) {
         throw new Error(`${entity.id}: ${sharedWorld ? 'debe estar vinculado a una saga' : 'debe pertenecer a una saga'}`);
       }
@@ -192,7 +193,7 @@ export function createCatalog(input) {
 
       const belongsToNamespace = parents.some(parent => entity.id.startsWith(`${parent.id.split(':')[0]}:`));
 
-      if (!standalone && !belongsToNamespace) throw new Error(`${entity.id}: saga incorrecta`);
+      if (!standalone && !sharedWorld && !belongsToNamespace) throw new Error(`${entity.id}: saga incorrecta`);
 
       if (sharedWorld) {
         for (const parent of parents) {
@@ -361,6 +362,10 @@ export function createCatalog(input) {
 
         blocks.add(block.id);
 
+        if (block.alternateText && !entity.book.adventure?.items.some(item => item.id === block.alternateText.itemGiven)) {
+          throw new Error(`${entity.id}: variante de texto con objeto inexistente ${block.alternateText.itemGiven}`);
+        }
+
         if (block.kind === 'dialogue' && !entity.cast.includes(block.speaker)) {
 
           throw new Error(`${entity.id}: voz fuera del reparto ${block.speaker}`);
@@ -490,6 +495,20 @@ export function readingMinutes(story, wordsPerMinute = 160) {
   if (story.book.adventure) {
     const spreads = paginateStory(story);
     const adventure = story.book.adventure;
+    if (adventure.graph) {
+      const nodes = new Map(adventure.graph.nodes.map(node => [node.spread, node]));
+      const counts = new Map(spreads.map(spread => [spread.id, spread.blocks.reduce((total, block) => total + Math.max(block.text.split(/\s+/).length, block.alternateText?.text.split(/\s+/).length ?? 0), 0)]));
+      const memo = new Map();
+      function longest(id) {
+        if (memo.has(id)) return memo.get(id);
+        const node = nodes.get(id);
+        const targets = node.choices?.map(choice => choice.next) ?? (node.next ? [node.next] : []);
+        const count = counts.get(id) + Math.max(0, ...targets.map(longest));
+        memo.set(id, count);
+        return count;
+      }
+      return Math.max(1, Math.ceil(longest(adventure.graph.start) / wordsPerMinute));
+    }
     const words = adventure.routes.map(route => {
       const state = route.id === adventure.fork.whenGiven ? { givenItems: [adventure.fork.item] } : { route: route.id };
       return storyPath(spreads, adventure, state).flatMap(spread => spread.blocks).map(block => block.text).join(' ').split(/\s+/).length;

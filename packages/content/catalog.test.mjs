@@ -39,7 +39,7 @@ test('dos sagas comparten catálogo conservando mundos, reparto y rutas independ
   for (const story of catalog.stories) {
     const prefix = story.id.split(':')[0] + ':';
     assert.ok(story.cast.every(id => id.startsWith(prefix)));
-    assert.ok(story.world.startsWith(prefix));
+    assert.equal(catalog.get(story.world).kind, 'mundo');
     assert.equal(catalog.get(story.setting).world, story.world);
     const ownIdentities = identities.find(ids => ids.has(story.id));
     assert.ok(catalog.related(story.id).every(link => ownIdentities.has(link.entity.id)));
@@ -48,9 +48,9 @@ test('dos sagas comparten catálogo conservando mundos, reparto y rutas independ
 
 test('multiple sagas can share one world and its established locations', () => {
   const entities = copy();
-  const originalStory = source.stories[0];
+  const originalStory = source.stories.find(story => story.id === 'finalizador:cuento:la-cancion-de-nora');
   const world = entities.find(entity => entity.id === originalStory.world);
-  const secondSaga = structuredClone(entities.find(entity => entity.kind === 'saga'));
+  const secondSaga = structuredClone(entities.find(entity => entity.id === originalStory.references.find(ref => ref.relation === 'saga').id));
   const secondStory = structuredClone(originalStory);
 
   secondSaga.id = 'segunda:saga';
@@ -75,6 +75,7 @@ test('multiple sagas can share one world and its established locations', () => {
   ]);
   secondStory.references = [...storyReferences.values()];
 
+  const originalSagas = world.references.filter(reference => reference.relation === 'saga').map(reference => reference.id);
   world.references.push({ relation: 'saga', id: secondSaga.id });
   entities.push(secondSaga, secondStory);
 
@@ -84,7 +85,7 @@ test('multiple sagas can share one world and its established locations', () => {
   assert.equal(catalog.get(secondStory.id).setting, originalStory.setting);
   assert.deepEqual(
     catalog.get(world.id).references.filter(reference => reference.relation === 'saga').map(reference => reference.id).sort(),
-    ['finalizador:saga', secondSaga.id].sort(),
+    [...originalSagas, secondSaga.id].sort(),
   );
 });
 
@@ -105,7 +106,7 @@ test('las posiciones editoriales usan coordenadas normalizadas completas', () =>
 });
 
 test('el catálogo real conecta cuento, personajes, arte y producciones en ambas direcciones', () => {
-  const story = source.stories[0];
+  const story = source.stories.find(story => story.id === 'finalizador:cuento:la-cancion-de-nora');
   const related = source.related(story.id).map(link => link.entity.kind);
   for (const kind of ['saga', 'ilustracion', 'musica', 'audio', 'video']) assert.ok(related.includes(kind), kind);
   for (const id of story.cast) assert.ok(source.related(id).some(link => link.entity.id === story.id));
@@ -124,7 +125,7 @@ test('un personaje no puede cambiar de saga por accidente', () => {
   for (const entity of entities) for (const reference of entity.references) {
     if (reference.id === 'finalizador:personaje:ines') reference.id = character.id;
   }
-  const story = entities.find(entity => entity.kind === 'cuento');
+  const story = entities.find(entity => entity.kind === 'cuento' && entity.cast.includes('finalizador:personaje:ines'));
   story.cast = story.cast.map(id => id === 'finalizador:personaje:ines' ? character.id : id);
   for (const scene of story.scenes) for (const block of scene.blocks) {
     if (block.speaker === 'finalizador:personaje:ines') block.speaker = character.id;

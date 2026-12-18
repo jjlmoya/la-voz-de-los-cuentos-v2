@@ -1,0 +1,39 @@
+{
+  "id": "carlota-cucaracha:ilustracion:tac-f-huellas01",
+  "kind": "ilustracion",
+  "title": "El baile de las huellas",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/carlota-cucaracha/cuentos/carlota-y-el-tremendo-tac/imagenes/f_huellas01.webp",
+  "alt": "Carlota sostiene la ramita bifurcada junto a las huellas hundidas en el barro. Doña Mariposa señala dos marcas.",
+  "usedByBlocks": [
+    "f_huellas01-01",
+    "f_huellas01-02",
+    "f_huellas01-03",
+    "f_huellas01-04",
+    "f_huellas01-05",
+    "f_huellas01-06",
+    "f_huellas01-07"
+  ],
+  "promptBrief": "Carlota sostiene la ramita bifurcada junto a las huellas hundidas en el barro. Doña Mariposa señala dos marcas. Conservar la escala y el lugar de docs/produccion/carlota-cucaracha/geografia.md y la referencia aprobada de Carlota.",
+  "layers": [],
+  "references": [
+    {
+      "relation": "saga",
+      "id": "carlota-cucaracha:saga:principal"
+    },
+    {
+      "relation": "estilo",
+      "id": "carlota-cucaracha:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac"
+    },
+    {
+      "relation": "lugar",
+      "id": "vastoria:lugar:rincon-del-estanque"
+    }
+  ]
+}

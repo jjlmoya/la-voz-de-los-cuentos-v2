@@ -1,0 +1,842 @@
+{
+  "note": "Fuente editorial de las fichas y sus ilustraciones. Mantener sincronizada con el catálogo al revisar el reparto.",
+  "profiles": {
+    "carlota-cucaracha": {
+      "ficha": {
+        "id": "carlota-cucaracha:personaje:carlota-cucaracha",
+        "kind": "personaje",
+        "title": "Carlota Cucaracha",
+        "status": "propuesta",
+        "version": 1,
+        "language": "es-ES",
+        "references": [
+          {
+            "relation": "saga",
+            "id": "carlota-cucaracha:saga:principal"
+          },
+          {
+            "relation": "estilo",
+            "id": "carlota-cucaracha:estilo:principal"
+          },
+          {
+            "relation": "mundo",
+            "id": "vastoria:mundo:principal"
+          },
+          {
+            "relation": "especie",
+            "id": "vastoria:especie:cucaracha"
+          },
+          {
+            "relation": "retrato",
+            "id": "carlota-cucaracha:ilustracion:carlota-cucaracha-retrato"
+          },
+          {
+            "relation": "cara",
+            "id": "carlota-cucaracha:ilustracion:carlota-cucaracha-cara-frontal"
+          },
+          {
+            "relation": "etapa-vida",
+            "id": "carlota-cucaracha:ilustracion:carlota-cucaracha-cara-infancia"
+          },
+          {
+            "relation": "etapa-vida",
+            "id": "carlota-cucaracha:ilustracion:carlota-cucaracha-cara-anterior"
+          }
+        ],
+        "slug": "carlota-cucaracha",
+        "role": "protagonista",
+        "description": "Curiosa e impaciente, Carlota prueba primero con las botas y pregunta después.",
+        "readerDescription": "Curiosa e impaciente, Carlota prueba primero con las botas y pregunta después.",
+        "about": [
+          "Carlota siente curiosidad por los rincones que no conoce. Le gusta probar ideas moviéndose y se entusiasma tanto que a veces empieza antes de terminar una pregunta.",
+          "Le encanta inventar pasos de claqué. Disfruta cuando los demás se animan a bailar a su manera y presta atención a lo que necesitan para pasarlo bien."
+        ],
+        "appearance": {
+          "direction": "Ojos marrones, caparazón castaño y vientre dorado segmentado. Sombrero de paja de ala ancha con lazo rosa y flores. Hombreras verdes con borde crema y motivos vegetales. Botas rosas con puño crema. Dos brazos visibles y dos piernas como en la referencia aprobada. Conservar antenas, mejillas rosadas y silueta de docs/referencias/carlota-cucaracha/carlota-referencia.webp.",
+          "reference": "docs/referencias/carlota-cucaracha/carlota-referencia.webp"
+        },
+        "voice": {
+          "direction": "Viva y curiosa, con preguntas cortas y entusiasmo. Escucha cuando comprende que ha molestado."
+        },
+        "portrait": "carlota-cucaracha:ilustracion:carlota-cucaracha-retrato",
+        "facePortrait": "carlota-cucaracha:ilustracion:carlota-cucaracha-cara-frontal",
+        "tagline": "¡A ver qué hay un poquito más allá!",
+        "laughter": {
+          "start": "¡Ja",
+          "repeat": "ja",
+          "defaultRepeats": 3
+        },
+        "notebook": {
+          "editorialStatus": "propuesta",
+          "facts": [
+            {
+              "id": "piedras",
+              "label": "Su colección",
+              "value": "Guarda piedras que hacen ruidos distintos. La más pequeña hace clic."
+            },
+            {
+              "id": "mapa",
+              "label": "Su mapa secreto",
+              "value": "Dibuja los caminos de vuelta con puntitos, uno por cada piedra que reconoce."
+            },
+            {
+              "id": "cuesta",
+              "label": "Su paso en las cuestas",
+              "value": "Baja de lado, con una bota detrás de otra."
+            },
+            {
+              "id": "sombrero",
+              "label": "Su sombrero favorito",
+              "value": "El de paja con flores y lazo rosa. Le gusta llevarlo un poquito ladeado."
+            },
+            {
+              "id": "ritmo",
+              "label": "Su ritmo favorito",
+              "value": "Le gustan los pasos que alternan dos golpes rápidos y uno lento."
+            },
+            {
+              "id": "ensayo",
+              "label": "Cómo ensaya",
+              "value": "Repite un paso despacito y luego lo prueba a toda velocidad."
+            }
+          ],
+          "questions": [
+            {
+              "id": "empezar",
+              "question": "¿Qué te cuesta más, empezar o terminar algo?",
+              "answer": "Terminar. Cuando estoy llegando al final se me ocurren dos maneras más de seguir."
+            },
+            {
+              "id": "escuchar",
+              "question": "¿Qué haces si una idea tuya no le gusta a alguien?",
+              "answer": "Le pregunto qué le molesta. A veces puedo cambiar el paso y conservar la diversión."
+            },
+            {
+              "id": "verguenza",
+              "question": "¿Qué te da un poco de vergüenza?",
+              "answer": "Que me miren justo cuando me sale un paso al revés. Si me río primero, puedo probar otra vez."
+            },
+            {
+              "id": "caminos",
+              "question": "¿Cómo eliges entre dos caminos?",
+              "answer": "Me llama el que no alcanzo a ver entero. Antes compruebo si podré volver."
+            },
+            {
+              "id": "preguntas",
+              "question": "¿Por qué haces tantas preguntas?",
+              "answer": "Porque quiero saber de verdad. A veces una respuesta me da ganas de preguntar otra cosa."
+            },
+            {
+              "id": "ensenar",
+              "question": "¿Qué te gusta enseñar a otros?",
+              "answer": "Un paso que puedan cambiar a su manera. Me divierte ver qué se les ocurre."
+            },
+            {
+              "id": "probar",
+              "question": "¿Y si se te ocurren dos maneras de hacer algo?",
+              "answer": "Pruebo las dos, si puedo. Me da curiosidad descubrir cuál me gusta más."
+            },
+            {
+              "id": "sorpresa",
+              "question": "¿Te gusta que te sorprendan?",
+              "answer": "Muchísimo. Solo necesito un momento para quedarme con la boca abierta."
+            }
+          ]
+        },
+        "lifeAlbum": {
+          "editorialStatus": "propuesta",
+          "birthday": {
+            "day": 15,
+            "month": 6
+          },
+          "favoriteColor": {
+            "name": "Rojo pétalo",
+            "hex": "#c94b55"
+          },
+          "stages": [
+            {
+              "id": "infancia",
+              "label": "De pequeña",
+              "age": 1,
+              "illustration": "carlota-cucaracha:ilustracion:carlota-cucaracha-cara-infancia"
+            },
+            {
+              "id": "anterior",
+              "label": "Con su sombrero de lazo",
+              "age": 4,
+              "illustration": "carlota-cucaracha:ilustracion:carlota-cucaracha-cara-anterior"
+            },
+            {
+              "id": "actual",
+              "label": "Ahora",
+              "age": 8,
+              "illustration": "carlota-cucaracha:ilustracion:carlota-cucaracha-cara-frontal"
+            }
+          ]
+        }
+      },
+      "retrato": {
+        "id": "carlota-cucaracha:ilustracion:carlota-cucaracha-retrato",
+        "kind": "ilustracion",
+        "title": "Carlota Cucaracha — retrato",
+        "status": "propuesta",
+        "version": 1,
+        "language": "es-ES",
+        "references": [
+          {
+            "relation": "saga",
+            "id": "carlota-cucaracha:saga:principal"
+          },
+          {
+            "relation": "personaje",
+            "id": "carlota-cucaracha:personaje:carlota-cucaracha"
+          },
+          {
+            "relation": "estilo",
+            "id": "carlota-cucaracha:estilo:principal"
+          }
+        ],
+        "file": "metadata/carlota-cucaracha/personajes/carlota-cucaracha/imagenes/retrato.webp",
+        "alt": "Retrato de cuerpo entero de Carlota Cucaracha.",
+        "promptBrief": "Carlota de cuerpo entero. Dos brazos y dos piernas, caparazón castaño, vientre dorado segmentado, botas rosas con puño crema, hombreras verdes y sombrero de paja con flores y lazo rosa. Ojos marrones, mejillas rosadas y antenas largas. Conservar la silueta y el dibujo de la referencia aprobada. Dibujo pintado según la referencia de la saga.",
+        "productionNote": "Retrato de cuerpo entero sobre fondo crema para las superficies que lo utilizan. Las caras del álbum son archivos transparentes independientes."
+      },
+      "cara-frontal": {
+        "id": "carlota-cucaracha:ilustracion:carlota-cucaracha-cara-frontal",
+        "kind": "ilustracion",
+        "title": "Carlota Cucaracha — cara-frontal",
+        "status": "propuesta",
+        "version": 1,
+        "language": "es-ES",
+        "references": [
+          {
+            "relation": "saga",
+            "id": "carlota-cucaracha:saga:principal"
+          },
+          {
+            "relation": "personaje",
+            "id": "carlota-cucaracha:personaje:carlota-cucaracha"
+          },
+          {
+            "relation": "estilo",
+            "id": "carlota-cucaracha:estilo:principal"
+          }
+        ],
+        "file": "metadata/carlota-cucaracha/personajes/carlota-cucaracha/imagenes/cara-frontal.webp",
+        "alt": "Cara de Carlota con su sombrero de flores y dos antenas largas.",
+        "promptBrief": "Cabeza frontal de Carlota. Ojos marrones, mejillas rosadas, dos antenas largas y sombrero de paja con lazo rosa y flores. Ilustración de cabeza recortada con fondo transparente y el dibujo de la referencia aprobada. Sin cuerpo, sombra ni escenario.",
+        "productionNote": "Retrato de cabeza con transparencia real. Las proporciones y los accesorios corresponden a esta etapa del álbum."
+      },
+      "cara-infancia": {
+        "id": "carlota-cucaracha:ilustracion:carlota-cucaracha-cara-infancia",
+        "kind": "ilustracion",
+        "title": "Carlota Cucaracha — cara-infancia",
+        "status": "propuesta",
+        "version": 1,
+        "language": "es-ES",
+        "references": [
+          {
+            "relation": "saga",
+            "id": "carlota-cucaracha:saga:principal"
+          },
+          {
+            "relation": "personaje",
+            "id": "carlota-cucaracha:personaje:carlota-cucaracha"
+          },
+          {
+            "relation": "estilo",
+            "id": "carlota-cucaracha:estilo:principal"
+          }
+        ],
+        "file": "metadata/carlota-cucaracha/personajes/carlota-cucaracha/imagenes/cara-infancia.webp",
+        "alt": "Carlota de pequeña, con cara redonda, mejillas rosadas y antenas cortas.",
+        "promptBrief": "Cabeza frontal de Carlota de bebé. Ojos marrones, mejillas rosadas, borde castaño y dos antenas cortas. Sin sombrero. Ilustración de cabeza recortada con fondo transparente y el dibujo de la referencia aprobada. Sin cuerpo, sombra ni escenario.",
+        "productionNote": "Retrato de cabeza con transparencia real. Las proporciones y los accesorios corresponden a esta etapa del álbum."
+      },
+      "cara-anterior": {
+        "id": "carlota-cucaracha:ilustracion:carlota-cucaracha-cara-anterior",
+        "kind": "ilustracion",
+        "title": "Carlota Cucaracha — cara-anterior",
+        "status": "propuesta",
+        "version": 1,
+        "language": "es-ES",
+        "references": [
+          {
+            "relation": "saga",
+            "id": "carlota-cucaracha:saga:principal"
+          },
+          {
+            "relation": "personaje",
+            "id": "carlota-cucaracha:personaje:carlota-cucaracha"
+          },
+          {
+            "relation": "estilo",
+            "id": "carlota-cucaracha:estilo:principal"
+          }
+        ],
+        "file": "metadata/carlota-cucaracha/personajes/carlota-cucaracha/imagenes/cara-anterior.webp",
+        "alt": "Carlota con su sombrero de lazo rosa y antenas cortas.",
+        "promptBrief": "Cabeza frontal de Carlota a los cuatro años. Antenas curvas algo más cortas que las actuales y sombrero pequeño de paja con lazo rosa, sin flores. Ilustración de cabeza recortada con fondo transparente y el dibujo de la referencia aprobada. Sin cuerpo, sombra ni escenario.",
+        "productionNote": "Retrato de cabeza con transparencia real. Las proporciones y los accesorios corresponden a esta etapa del álbum."
+      }
+    },
+    "don-caracol": {
+      "ficha": {
+        "id": "carlota-cucaracha:personaje:don-caracol",
+        "kind": "personaje",
+        "title": "Don Caracol",
+        "status": "propuesta",
+        "version": 1,
+        "language": "es-ES",
+        "references": [
+          {
+            "relation": "saga",
+            "id": "carlota-cucaracha:saga:principal"
+          },
+          {
+            "relation": "estilo",
+            "id": "carlota-cucaracha:estilo:principal"
+          },
+          {
+            "relation": "mundo",
+            "id": "vastoria:mundo:principal"
+          },
+          {
+            "relation": "especie",
+            "id": "vastoria:especie:caracol"
+          },
+          {
+            "relation": "retrato",
+            "id": "carlota-cucaracha:ilustracion:don-caracol-retrato"
+          },
+          {
+            "relation": "cara",
+            "id": "carlota-cucaracha:ilustracion:don-caracol-cara-frontal"
+          },
+          {
+            "relation": "etapa-vida",
+            "id": "carlota-cucaracha:ilustracion:don-caracol-cara-infancia"
+          },
+          {
+            "relation": "etapa-vida",
+            "id": "carlota-cucaracha:ilustracion:don-caracol-cara-anterior"
+          }
+        ],
+        "slug": "don-caracol",
+        "role": "secundario",
+        "description": "Don Caracol se fija en detalles que otros no ven. Y, cuando menos te lo esperas, suelta un chiste.",
+        "readerDescription": "Don Caracol se fija en detalles que otros no ven. Y, cuando menos te lo esperas, suelta un chiste.",
+        "about": [
+          "Don Caracol disfruta observando cómo cambia un camino. Recuerda los lugares por sus formas y sombras, y al explicarlos se toma tiempo para que nadie se pierda.",
+          "Tiene un humor tranquilo que aparece cuando menos se espera. Le gusta escuchar una idea hasta el final y descubrir un detalle que se le había escapado."
+        ],
+        "appearance": {
+          "direction": "Cuerpo dorado cálido y concha espiral naranja. Dos ojos marrones sobre tentáculos largos, mirada tranquila, sonrisa suave y mejillas rosadas. Sin ropa ni accesorios.",
+          "reference": "metadata/carlota-cucaracha/personajes/don-caracol/imagenes/retrato.webp"
+        },
+        "voice": {
+          "direction": "Pausada y cercana, con humor breve. Habla con seguridad sobre lo que ha observado."
+        },
+        "portrait": "carlota-cucaracha:ilustracion:don-caracol-retrato",
+        "facePortrait": "carlota-cucaracha:ilustracion:don-caracol-cara-frontal",
+        "tagline": "Despacio también se llega.",
+        "laughter": {
+          "start": "¡Jo",
+          "repeat": "jo",
+          "defaultRepeats": 2
+        },
+        "notebook": {
+          "editorialStatus": "propuesta",
+          "facts": [
+            {
+              "id": "sombra",
+              "label": "Su parada favorita",
+              "value": "Una sombra donde caben dos vecinos si se arriman un poco."
+            },
+            {
+              "id": "medida",
+              "label": "Cómo mide una distancia",
+              "value": "Calcula cuántas conchas como la suya cabrían de lado a lado del camino."
+            },
+            {
+              "id": "mirada",
+              "label": "En qué se fija",
+              "value": "En las formas y las sombras que le sirven para recordar un lugar."
+            },
+            {
+              "id": "camino",
+              "label": "Su camino más corto",
+              "value": "Tiene tres paradas. Dice que así se le hace más corto."
+            },
+            {
+              "id": "risa",
+              "label": "Su manera de reír",
+              "value": "Primero le tiembla un tentáculo. Si algo le hace mucha gracia, también le tiembla el otro."
+            },
+            {
+              "id": "duda",
+              "label": "Su señal de duda",
+              "value": "Cuando duda, gira un ojo hacia cada lado del camino."
+            }
+          ],
+          "questions": [
+            {
+              "id": "prisa",
+              "question": "¿Qué te cuesta cuando alguien lleva prisa?",
+              "answer": "Me faltan palabras para explicar lo que veo. Me gusta señalarlo antes de seguir."
+            },
+            {
+              "id": "cambio",
+              "question": "¿Qué haces si cambias de opinión?",
+              "answer": "Lo digo y cuento qué detalle me hizo cambiar. También escucho cómo lo ve el otro."
+            },
+            {
+              "id": "sorpresa",
+              "question": "¿Qué clase de sorpresa te gusta?",
+              "answer": "Una que puedo mirar dos veces. A veces la segunda mirada trae una sonrisa."
+            },
+            {
+              "id": "compania",
+              "question": "¿Cómo sabes si alguien quiere compañía?",
+              "answer": "No siempre lo sé. Me acerco un poquito y dejo que me diga si prefiere estar solo."
+            },
+            {
+              "id": "espera",
+              "question": "¿Te gusta que te hagan esperar?",
+              "answer": "Si puedo mirar alrededor, sí. Siempre hay tiempo para descubrir otro detalle."
+            },
+            {
+              "id": "risa",
+              "question": "¿Qué te hace reír aunque nadie más se ría?",
+              "answer": "Una palabra muy seria que parece tropezar al final."
+            },
+            {
+              "id": "pregunta",
+              "question": "¿Cómo explicas un camino difícil?",
+              "answer": "Voy de curva en curva. Si algo no se entiende, busco una piedra o una sombra que sirva de señal."
+            },
+            {
+              "id": "despacio",
+              "question": "¿Qué te gustaría que entendieran cuando vas despacio?",
+              "answer": "Que voy pensando y mirando. A veces ya tengo la respuesta y todavía disfruto del camino."
+            }
+          ]
+        },
+        "lifeAlbum": {
+          "editorialStatus": "propuesta",
+          "birthday": {
+            "day": 9,
+            "month": 10
+          },
+          "favoriteColor": {
+            "name": "Verde musgo",
+            "hex": "#66834a"
+          },
+          "stages": [
+            {
+              "id": "infancia",
+              "label": "De pequeño",
+              "age": 5,
+              "illustration": "carlota-cucaracha:ilustracion:don-caracol-cara-infancia"
+            },
+            {
+              "id": "anterior",
+              "label": "Cuando dibujaba mapas",
+              "age": 18,
+              "illustration": "carlota-cucaracha:ilustracion:don-caracol-cara-anterior"
+            },
+            {
+              "id": "actual",
+              "label": "Ahora",
+              "age": 40,
+              "illustration": "carlota-cucaracha:ilustracion:don-caracol-cara-frontal"
+            }
+          ]
+        }
+      },
+      "retrato": {
+        "id": "carlota-cucaracha:ilustracion:don-caracol-retrato",
+        "kind": "ilustracion",
+        "title": "Don Caracol — retrato",
+        "status": "propuesta",
+        "version": 1,
+        "language": "es-ES",
+        "references": [
+          {
+            "relation": "saga",
+            "id": "carlota-cucaracha:saga:principal"
+          },
+          {
+            "relation": "personaje",
+            "id": "carlota-cucaracha:personaje:don-caracol"
+          },
+          {
+            "relation": "estilo",
+            "id": "carlota-cucaracha:estilo:principal"
+          }
+        ],
+        "file": "metadata/carlota-cucaracha/personajes/don-caracol/imagenes/retrato.webp",
+        "alt": "Retrato de cuerpo entero de Don Caracol.",
+        "promptBrief": "Don Caracol de cuerpo entero. Cuerpo dorado extendido, concha naranja de espiral marcada, dos ojos marrones sobre tentáculos largos y sonrisa tranquila. Sin ropa, brazos ni piernas. Dibujo pintado según la referencia de la saga.",
+        "productionNote": "Retrato de cuerpo entero sobre fondo crema para las superficies que lo utilizan. Las caras del álbum son archivos transparentes independientes."
+      },
+      "cara-frontal": {
+        "id": "carlota-cucaracha:ilustracion:don-caracol-cara-frontal",
+        "kind": "ilustracion",
+        "title": "Don Caracol — cara-frontal",
+        "status": "propuesta",
+        "version": 1,
+        "language": "es-ES",
+        "references": [
+          {
+            "relation": "saga",
+            "id": "carlota-cucaracha:saga:principal"
+          },
+          {
+            "relation": "personaje",
+            "id": "carlota-cucaracha:personaje:don-caracol"
+          },
+          {
+            "relation": "estilo",
+            "id": "carlota-cucaracha:estilo:principal"
+          }
+        ],
+        "file": "metadata/carlota-cucaracha/personajes/don-caracol/imagenes/cara-frontal.webp",
+        "alt": "Don Caracol adulto, con dos ojos sobre tentáculos largos y una sonrisa tranquila.",
+        "promptBrief": "Cabeza frontal de Don Caracol adulto. Cara dorada redondeada, mejillas con pecas, sonrisa suave y dos ojos marrones sobre tentáculos largos. Ilustración de cabeza recortada con fondo transparente y el dibujo de la referencia aprobada. Sin cuerpo, sombra ni escenario.",
+        "productionNote": "Retrato de cabeza con transparencia real. Las proporciones y los accesorios corresponden a esta etapa del álbum."
+      },
+      "cara-infancia": {
+        "id": "carlota-cucaracha:ilustracion:don-caracol-cara-infancia",
+        "kind": "ilustracion",
+        "title": "Don Caracol — cara-infancia",
+        "status": "propuesta",
+        "version": 1,
+        "language": "es-ES",
+        "references": [
+          {
+            "relation": "saga",
+            "id": "carlota-cucaracha:saga:principal"
+          },
+          {
+            "relation": "personaje",
+            "id": "carlota-cucaracha:personaje:don-caracol"
+          },
+          {
+            "relation": "estilo",
+            "id": "carlota-cucaracha:estilo:principal"
+          }
+        ],
+        "file": "metadata/carlota-cucaracha/personajes/don-caracol/imagenes/cara-infancia.webp",
+        "alt": "Don Caracol de pequeño, con ojos sobre tentáculos muy cortos y cara redonda.",
+        "promptBrief": "Cabeza frontal de Don Caracol a los cinco años. Cara redonda dorada, mejillas rosadas y dos ojos marrones sobre tentáculos muy cortos. Ilustración de cabeza recortada con fondo transparente y el dibujo de la referencia aprobada. Sin cuerpo, sombra ni escenario.",
+        "productionNote": "Retrato de cabeza con transparencia real. Las proporciones y los accesorios corresponden a esta etapa del álbum."
+      },
+      "cara-anterior": {
+        "id": "carlota-cucaracha:ilustracion:don-caracol-cara-anterior",
+        "kind": "ilustracion",
+        "title": "Don Caracol — cara-anterior",
+        "status": "propuesta",
+        "version": 1,
+        "language": "es-ES",
+        "references": [
+          {
+            "relation": "saga",
+            "id": "carlota-cucaracha:saga:principal"
+          },
+          {
+            "relation": "personaje",
+            "id": "carlota-cucaracha:personaje:don-caracol"
+          },
+          {
+            "relation": "estilo",
+            "id": "carlota-cucaracha:estilo:principal"
+          }
+        ],
+        "file": "metadata/carlota-cucaracha/personajes/don-caracol/imagenes/cara-anterior.webp",
+        "alt": "Don Caracol a los dieciocho años, con tentáculos algo más largos y una sonrisa abierta.",
+        "promptBrief": "Cabeza frontal de Don Caracol a los dieciocho años. Cara dorada redonda, mejillas con pecas y dos ojos marrones sobre tentáculos de longitud intermedia. Ilustración de cabeza recortada con fondo transparente y el dibujo de la referencia aprobada. Sin cuerpo, sombra ni escenario.",
+        "productionNote": "Retrato de cabeza con transparencia real. Las proporciones y los accesorios corresponden a esta etapa del álbum."
+      }
+    },
+    "dona-mariposa": {
+      "ficha": {
+        "id": "carlota-cucaracha:personaje:dona-mariposa",
+        "kind": "personaje",
+        "title": "Doña Mariposa",
+        "status": "propuesta",
+        "version": 1,
+        "language": "es-ES",
+        "references": [
+          {
+            "relation": "saga",
+            "id": "carlota-cucaracha:saga:principal"
+          },
+          {
+            "relation": "estilo",
+            "id": "carlota-cucaracha:estilo:principal"
+          },
+          {
+            "relation": "mundo",
+            "id": "vastoria:mundo:principal"
+          },
+          {
+            "relation": "especie",
+            "id": "vastoria:especie:mariposa"
+          },
+          {
+            "relation": "retrato",
+            "id": "carlota-cucaracha:ilustracion:dona-mariposa-retrato"
+          },
+          {
+            "relation": "cara",
+            "id": "carlota-cucaracha:ilustracion:dona-mariposa-cara-frontal"
+          },
+          {
+            "relation": "etapa-vida",
+            "id": "carlota-cucaracha:ilustracion:dona-mariposa-cara-infancia"
+          },
+          {
+            "relation": "etapa-vida",
+            "id": "carlota-cucaracha:ilustracion:dona-mariposa-cara-anterior"
+          }
+        ],
+        "slug": "dona-mariposa",
+        "role": "secundario",
+        "description": "Doña Mariposa habla claro. Si tiene una idea, va a probarla. Le gustan tanto los bailes como las siestas.",
+        "readerDescription": "Doña Mariposa habla claro. Si tiene una idea, va a probarla. Le gustan tanto los bailes como las siestas.",
+        "about": [
+          "Doña Mariposa alterna momentos de vuelo y de descanso. Le gusta conocer la manera de mirar de sus vecinos y descubrir cómo se ve un lugar desde distintas alturas.",
+          "Habla con claridad sobre lo que necesita. Disfruta compartiendo ideas y sabe darse un ratito de calma para ordenar lo que piensa."
+        ],
+        "appearance": {
+          "direction": "Cuatro alas coral con grandes gotas crema y borde castaño liso. Rostro dorado, antenas curvas, dos brazos y dos piernas. Cabeza y cuello descubiertos.",
+          "reference": "metadata/carlota-cucaracha/personajes/dona-mariposa/imagenes/retrato.webp"
+        },
+        "voice": {
+          "direction": "Clara, cálida y firme. Expresa una molestia sin humillar a quien la causa."
+        },
+        "portrait": "carlota-cucaracha:ilustracion:dona-mariposa-retrato",
+        "facePortrait": "carlota-cucaracha:ilustracion:dona-mariposa-cara-frontal",
+        "tagline": "Hay ratos para bailar y ratos para descansar.",
+        "laughter": {
+          "start": "¡Ji",
+          "repeat": "ji",
+          "defaultRepeats": 2
+        },
+        "notebook": {
+          "editorialStatus": "propuesta",
+          "facts": [
+            {
+              "id": "saludo",
+              "label": "Su saludo de lejos",
+              "value": "Inclina primero un ala y después la otra para saludar a ambos lados."
+            },
+            {
+              "id": "hoja",
+              "label": "Su hoja para la siesta",
+              "value": "La elige con el borde doblado, donde llega menos luz."
+            },
+            {
+              "id": "escucha",
+              "label": "Su juego de escuchar",
+              "value": "Se posa, cierra los ojos y adivina quién viene por el camino."
+            },
+            {
+              "id": "despedida",
+              "label": "Su señal de despedida",
+              "value": "Da dos aleteos cortitos antes de marcharse."
+            },
+            {
+              "id": "baile",
+              "label": "Su lugar para observar",
+              "value": "Busca un sitio alto desde el que pueda mirar sin tapar a nadie con un ala."
+            },
+            {
+              "id": "viajes",
+              "label": "Cómo cuenta sus viajes",
+              "value": "Dibuja los giros del camino sobre la tierra con la punta de un ala."
+            }
+          ],
+          "questions": [
+            {
+              "id": "sola",
+              "question": "¿Cómo notas que necesitas estar sola?",
+              "answer": "Hasta un saludo me parece demasiado largo. Entonces busco un rincón tranquilo y me doy un ratito."
+            },
+            {
+              "id": "acuerdo",
+              "question": "¿Qué haces cuando no estás de acuerdo?",
+              "answer": "Lo digo con calma y explico por qué. También quiero escuchar la otra idea."
+            },
+            {
+              "id": "probar",
+              "question": "¿Cómo prefieres que te cuenten una idea?",
+              "answer": "Un poquito cada vez. Si hay un detalle que no entiendo, puedo preguntar antes de que me cuenten el resto."
+            },
+            {
+              "id": "sorpresa",
+              "question": "¿Te gusta que te sorprendan?",
+              "answer": "Sí, si puedo mirar a mi ritmo. Cuando me cuentan todo de golpe, necesito un momento para ordenar las ideas."
+            },
+            {
+              "id": "altura",
+              "question": "¿Qué te da curiosidad de tus vecinos?",
+              "answer": "Cómo ven las cosas desde su altura. Lo que para mí parece fácil puede ser muy distinto desde abajo."
+            },
+            {
+              "id": "error",
+              "question": "¿Qué haces si te equivocas?",
+              "answer": "Lo reconozco. Después me pregunto qué me faltó mirar y lo intento de otra manera."
+            },
+            {
+              "id": "despedida",
+              "question": "¿Qué dices cuando quieres irte a descansar?",
+              "answer": "Digo que necesito una pausa. Después me despido y busco un lugar tranquilo."
+            },
+            {
+              "id": "baile",
+              "question": "¿Qué te gusta de volar acompañada?",
+              "answer": "A veces vemos el mismo sitio desde alturas distintas. Me encanta preguntarles a los demás qué han visto ellos."
+            }
+          ]
+        },
+        "lifeAlbum": {
+          "editorialStatus": "propuesta",
+          "birthday": {
+            "day": 21,
+            "month": 4
+          },
+          "favoriteColor": {
+            "name": "Amarillo suave",
+            "hex": "#e2bc55"
+          },
+          "stages": [
+            {
+              "id": "infancia",
+              "label": "Cuando era oruga",
+              "age": 5,
+              "illustration": "carlota-cucaracha:ilustracion:dona-mariposa-cara-infancia"
+            },
+            {
+              "id": "anterior",
+              "label": "Con sus primeras alas",
+              "age": 18,
+              "illustration": "carlota-cucaracha:ilustracion:dona-mariposa-cara-anterior"
+            },
+            {
+              "id": "actual",
+              "label": "Ahora",
+              "age": 35,
+              "illustration": "carlota-cucaracha:ilustracion:dona-mariposa-cara-frontal"
+            }
+          ]
+        }
+      },
+      "retrato": {
+        "id": "carlota-cucaracha:ilustracion:dona-mariposa-retrato",
+        "kind": "ilustracion",
+        "title": "Doña Mariposa — retrato",
+        "status": "propuesta",
+        "version": 1,
+        "language": "es-ES",
+        "references": [
+          {
+            "relation": "saga",
+            "id": "carlota-cucaracha:saga:principal"
+          },
+          {
+            "relation": "personaje",
+            "id": "carlota-cucaracha:personaje:dona-mariposa"
+          },
+          {
+            "relation": "estilo",
+            "id": "carlota-cucaracha:estilo:principal"
+          }
+        ],
+        "file": "metadata/carlota-cucaracha/personajes/dona-mariposa/imagenes/retrato.webp",
+        "alt": "Retrato de cuerpo entero de Doña Mariposa.",
+        "promptBrief": "Doña Mariposa de cuerpo entero. Cuatro alas coral con gotas crema y borde castaño, dos antenas curvas, rostro dorado, dos brazos y dos piernas. Sin ropa ni accesorios. Dibujo pintado según la referencia de la saga.",
+        "productionNote": "Retrato de cuerpo entero sobre fondo crema para las superficies que lo utilizan. Las caras del álbum son archivos transparentes independientes."
+      },
+      "cara-frontal": {
+        "id": "carlota-cucaracha:ilustracion:dona-mariposa-cara-frontal",
+        "kind": "ilustracion",
+        "title": "Doña Mariposa — cara-frontal",
+        "status": "propuesta",
+        "version": 1,
+        "language": "es-ES",
+        "references": [
+          {
+            "relation": "saga",
+            "id": "carlota-cucaracha:saga:principal"
+          },
+          {
+            "relation": "personaje",
+            "id": "carlota-cucaracha:personaje:dona-mariposa"
+          },
+          {
+            "relation": "estilo",
+            "id": "carlota-cucaracha:estilo:principal"
+          }
+        ],
+        "file": "metadata/carlota-cucaracha/personajes/dona-mariposa/imagenes/cara-frontal.webp",
+        "alt": "Cara frontal de Doña Mariposa, con antenas curvas y mejillas rosadas.",
+        "promptBrief": "Cabeza frontal de Doña Mariposa adulta. Rostro dorado, ojos marrones, mejillas rosadas y dos antenas curvas. Ilustración de cabeza recortada con fondo transparente y el dibujo de la referencia aprobada. Sin cuerpo, sombra ni escenario.",
+        "productionNote": "Retrato de cabeza con transparencia real. Las proporciones y los accesorios corresponden a esta etapa del álbum."
+      },
+      "cara-infancia": {
+        "id": "carlota-cucaracha:ilustracion:dona-mariposa-cara-infancia",
+        "kind": "ilustracion",
+        "title": "Doña Mariposa — cara-infancia",
+        "status": "propuesta",
+        "version": 1,
+        "language": "es-ES",
+        "references": [
+          {
+            "relation": "saga",
+            "id": "carlota-cucaracha:saga:principal"
+          },
+          {
+            "relation": "personaje",
+            "id": "carlota-cucaracha:personaje:dona-mariposa"
+          },
+          {
+            "relation": "estilo",
+            "id": "carlota-cucaracha:estilo:principal"
+          }
+        ],
+        "file": "metadata/carlota-cucaracha/personajes/dona-mariposa/imagenes/cara-infancia.webp",
+        "alt": "Doña Mariposa cuando era oruga, con cara redonda y dos antenas cortas de punta clara.",
+        "promptBrief": "Cabeza frontal de Doña Mariposa cuando era oruga. Rostro dorado, borde coral, mejillas rosadas y dos antenas cortas con puntas claras. Ilustración de cabeza recortada con fondo transparente y el dibujo de la referencia aprobada. Sin cuerpo, sombra ni escenario.",
+        "productionNote": "Retrato de cabeza con transparencia real. Las proporciones y los accesorios corresponden a esta etapa del álbum."
+      },
+      "cara-anterior": {
+        "id": "carlota-cucaracha:ilustracion:dona-mariposa-cara-anterior",
+        "kind": "ilustracion",
+        "title": "Doña Mariposa — cara-anterior",
+        "status": "propuesta",
+        "version": 1,
+        "language": "es-ES",
+        "references": [
+          {
+            "relation": "saga",
+            "id": "carlota-cucaracha:saga:principal"
+          },
+          {
+            "relation": "personaje",
+            "id": "carlota-cucaracha:personaje:dona-mariposa"
+          },
+          {
+            "relation": "estilo",
+            "id": "carlota-cucaracha:estilo:principal"
+          }
+        ],
+        "file": "metadata/carlota-cucaracha/personajes/dona-mariposa/imagenes/cara-anterior.webp",
+        "alt": "Doña Mariposa recién transformada, con antenas curvas, rostro dorado y sonrisa tranquila.",
+        "promptBrief": "Cabeza frontal de Doña Mariposa recién transformada. Rostro dorado, ojos marrones, mejillas rosadas y dos antenas curvas. Las alas quedan fuera del retrato. Ilustración de cabeza recortada con fondo transparente y el dibujo de la referencia aprobada. Sin cuerpo, sombra ni escenario.",
+        "productionNote": "Retrato de cabeza con transparencia real. Las proporciones y los accesorios corresponden a esta etapa del álbum."
+      }
+    }
+  }
+}

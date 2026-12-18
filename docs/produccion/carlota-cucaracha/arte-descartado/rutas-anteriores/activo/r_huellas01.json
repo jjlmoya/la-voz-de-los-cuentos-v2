@@ -1,0 +1,38 @@
+{
+  "id": "carlota-cucaracha:ilustracion:tac-r-huellas01",
+  "kind": "ilustracion",
+  "title": "Un baile dibujado",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/carlota-cucaracha/cuentos/carlota-y-el-tremendo-tac/imagenes/r_huellas01.webp",
+  "alt": "Carlota dibuja una curva con el pie descalzo desde el borde firme del barro.",
+  "usedByBlocks": [
+    "r_huellas01-01",
+    "r_huellas01-02",
+    "r_huellas01-03",
+    "r_huellas01-04",
+    "r_huellas01-05",
+    "r_huellas01-06"
+  ],
+  "promptBrief": "Carlota dibuja una curva con el pie descalzo desde el borde firme del barro. Conservar el lugar y la escala de docs/produccion/carlota-cucaracha/geografia.md y la referencia aprobada de Carlota. Consultar el encargo de esta apertura en direccion-arte-27-aperturas.md.",
+  "layers": [],
+  "references": [
+    {
+      "relation": "saga",
+      "id": "carlota-cucaracha:saga:principal"
+    },
+    {
+      "relation": "estilo",
+      "id": "carlota-cucaracha:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac"
+    },
+    {
+      "relation": "lugar",
+      "id": "vastoria:lugar:camino-de-la-raiz"
+    }
+  ]
+}

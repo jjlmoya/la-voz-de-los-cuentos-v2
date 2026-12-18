@@ -1,0 +1,37 @@
+{
+  "id": "vastoria:lugar:casas-del-rosal",
+  "kind": "lugar",
+  "title": "Las casas del rosal",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "slug": "casas-del-rosal",
+  "world": "vastoria:mundo:principal",
+  "parent": "vastoria:lugar:rosal-del-estanque",
+  "locationType": "escenario",
+  "description": "Refugios pequeños en la base occidental elevada del rosal, sobre una plataforma de tierra que queda por encima de la depresión del estanque. Las puertas se abren al claro oriental.",
+  "readerDescription": "Carlota y sus vecinos viven al abrigo de las grandes raíces.",
+  "rules": [
+    "Centro del barrio en x=0.180, y=0.300 del plano local. La casa de Carlota está en 0.180,0.310, la de Don Caracol en 0.115,0.375 y el refugio de Doña Mariposa en 0.240,0.245.",
+    "Mantener el estanque al este y fuera de las vistas cerradas del barrio cuando raíces y relieve lo oculten.",
+    "Puertas y umbrales permiten entrar a Don Caracol sin escalones ni pasos sobre raíces altas.",
+    "No dibujar viviendas humanas reducidas entre flores de su misma altura. El rosal sigue siendo monumental."
+  ],
+  "geography": {
+    "referenceMap": "vastoria:mapa:rosal-del-estanque",
+    "x": 0.18,
+    "y": 0.3,
+    "precision": "plano local de producción v1, norte arriba",
+    "editorialSource": "docs/produccion/carlota-cucaracha/geografia.md"
+  },
+  "references": [
+    {
+      "relation": "mundo",
+      "id": "vastoria:mundo:principal"
+    },
+    {
+      "relation": "lugar-padre",
+      "id": "vastoria:lugar:rosal-del-estanque"
+    }
+  ]
+}

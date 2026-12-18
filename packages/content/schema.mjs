@@ -43,9 +43,9 @@ const base = z.object({
 
 const block = z.discriminatedUnion('kind', [
 
-  z.object({ id: text, kind: z.literal('narration'), text }),
+  z.object({ id: text, kind: z.literal('narration'), text, alternateText: z.object({ itemGiven: text, text }).optional() }),
 
-  z.object({ id: text, kind: z.literal('dialogue'), text, speaker: text }),
+  z.object({ id: text, kind: z.literal('dialogue'), text, speaker: text, alternateText: z.object({ itemGiven: text, text }).optional() }),
 
   z.object({ id: text, kind: z.literal('sound'), text, cue: text }),
 
@@ -76,9 +76,10 @@ export const entitySchema = base.superRefine((entity, context) => {
         adventure: z.object({
           fallbackText: text.optional(),
           items: z.array(z.object({ id: text, title: text, description: text, image: text.regex(/^\/(?!\/)[^\s\\]+$/), foundOn: text, giveOn: text, recipient: text, position: z.object({ x: unit, y: unit, width: unit, height: unit }), request: z.object({ message: text, received: text, rotation: z.number().min(-360).max(360).optional(), position: z.object({ x: unit, y: unit, width: unit, height: unit }) }) })).min(1),
-          fork: z.object({ spread: text, item: text, whenGiven: slug, otherwise: slug }),
-          routes: z.array(z.object({ id: slug, ending: text, resolution: text })).length(2),
-        }).optional(),
+          fork: z.object({ spread: text, item: text, whenGiven: slug, otherwise: slug }).optional(),
+          graph: z.object({ start: text, nodes: z.array(z.object({ spread: text, next: text.optional(), defaultChoice: slug.optional(), choices: z.array(z.object({ id: slug, label: text, next: text, item: text.optional() })).min(2).optional() })).min(1) }).optional(),
+          routes: z.array(z.object({ id: slug, ending: text, resolution: text })).min(1),
+        }).refine(value => Boolean(value.fork) !== Boolean(value.graph), 'La aventura necesita fork o graph').optional(),
 
       }),
 
@@ -93,6 +94,7 @@ export const entitySchema = base.superRefine((entity, context) => {
       slug: z.string().regex(/^[a-z0-9-]+$/), laughter: z.object({ start: text.optional(), repeat: text, defaultRepeats: z.number().int().min(1).max(12) }), portrait: text, facePortrait: text, tagline: text,
 
       description: text, readerDescription: text, appearance: z.object({}).passthrough(), voice: z.object({ direction: text }),
+      about: z.array(text).min(1).optional(),
       notebook: z.object({
         editorialStatus: z.enum(['propuesta', 'aprobado']),
         facts: z.array(z.object({ id: slug, label: text, value: text })).min(1),

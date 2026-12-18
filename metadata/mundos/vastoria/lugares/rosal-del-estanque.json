@@ -1,0 +1,33 @@
+{
+  "id": "vastoria:lugar:rosal-del-estanque",
+  "kind": "lugar",
+  "title": "El Rosal del Estanque",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "slug": "rosal-del-estanque",
+  "world": "vastoria:mundo:principal",
+  "parent": null,
+  "locationType": "localidad",
+  "description": "Localidad diminuta en el bosque húmedo del continente occidental de Vastoria, al oeste del cauce principal. Las casas ocupan la base elevada de un rosal y el estanque queda al este, en una depresión del terreno.",
+  "readerDescription": "Entre raíces enormes hay casitas, un camino y un estanque donde cabe una tarde entera.",
+  "rules": [
+    "Conservar el anclaje mundial x=0.218, y=0.310 sobre mapa.webp v1. El marcador representa una localidad diminuta sin tamaño planetario medido.",
+    "En el plano local el norte queda arriba. Las casas están al oeste, el estanque al este y el agua sale hacia el sureste.",
+    "Usar el cuerpo de Carlota sin accesorios como unidad U. Las dimensiones del plano son referencias editoriales, no mediciones del canon.",
+    "Las rosas cercanas miden 5–8 U de diámetro y superan ampliamente a Carlota completa. Consultar la tabla de escala y el mapa antes de ilustrar."
+  ],
+  "geography": {
+    "referenceMap": "vastoria:mapa:mundo",
+    "x": 0.218,
+    "y": 0.31,
+    "precision": "anclaje de producción sobre mapa mundial v1",
+    "editorialSource": "docs/produccion/carlota-cucaracha/geografia.md"
+  },
+  "references": [
+    {
+      "relation": "mundo",
+      "id": "vastoria:mundo:principal"
+    }
+  ]
+}

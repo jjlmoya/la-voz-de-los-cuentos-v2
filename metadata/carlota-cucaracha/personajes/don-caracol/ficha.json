@@ -1,0 +1,173 @@
+{
+  "id": "carlota-cucaracha:personaje:don-caracol",
+  "kind": "personaje",
+  "title": "Don Caracol",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "carlota-cucaracha:saga:principal"
+    },
+    {
+      "relation": "estilo",
+      "id": "carlota-cucaracha:estilo:principal"
+    },
+    {
+      "relation": "mundo",
+      "id": "vastoria:mundo:principal"
+    },
+    {
+      "relation": "especie",
+      "id": "vastoria:especie:caracol"
+    },
+    {
+      "relation": "retrato",
+      "id": "carlota-cucaracha:ilustracion:don-caracol-retrato"
+    },
+    {
+      "relation": "cara",
+      "id": "carlota-cucaracha:ilustracion:don-caracol-cara-frontal"
+    },
+    {
+      "relation": "etapa-vida",
+      "id": "carlota-cucaracha:ilustracion:don-caracol-cara-infancia"
+    },
+    {
+      "relation": "etapa-vida",
+      "id": "carlota-cucaracha:ilustracion:don-caracol-cara-anterior"
+    }
+  ],
+  "slug": "don-caracol",
+  "role": "secundario",
+  "description": "Don Caracol se fija en detalles que otros no ven. Y, cuando menos te lo esperas, suelta un chiste.",
+  "readerDescription": "Don Caracol se fija en detalles que otros no ven. Y, cuando menos te lo esperas, suelta un chiste.",
+  "about": [
+    "Don Caracol disfruta observando cómo cambia un camino. Recuerda los lugares por sus formas y sombras, y al explicarlos se toma tiempo para que nadie se pierda.",
+    "Tiene un humor tranquilo que aparece cuando menos se espera. Le gusta escuchar una idea hasta el final y descubrir un detalle que se le había escapado."
+  ],
+  "appearance": {
+    "direction": "Cuerpo dorado cálido y concha espiral naranja. Dos ojos marrones sobre tentáculos largos, mirada tranquila, sonrisa suave y mejillas rosadas. Sin ropa ni accesorios.",
+    "reference": "metadata/carlota-cucaracha/personajes/don-caracol/imagenes/retrato.webp"
+  },
+  "voice": {
+    "direction": "Pausada y cercana, con humor breve. Habla con seguridad sobre lo que ha observado."
+  },
+  "portrait": "carlota-cucaracha:ilustracion:don-caracol-retrato",
+  "facePortrait": "carlota-cucaracha:ilustracion:don-caracol-cara-frontal",
+  "tagline": "Despacio también se llega.",
+  "laughter": {
+    "start": "¡Jo",
+    "repeat": "jo",
+    "defaultRepeats": 2
+  },
+  "notebook": {
+    "editorialStatus": "propuesta",
+    "facts": [
+      {
+        "id": "sombra",
+        "label": "Su parada favorita",
+        "value": "Una sombra donde caben dos vecinos si se arriman un poco."
+      },
+      {
+        "id": "medida",
+        "label": "Cómo mide una distancia",
+        "value": "Calcula cuántas conchas como la suya cabrían de lado a lado del camino."
+      },
+      {
+        "id": "mirada",
+        "label": "En qué se fija",
+        "value": "En las formas y las sombras que le sirven para recordar un lugar."
+      },
+      {
+        "id": "camino",
+        "label": "Su camino más corto",
+        "value": "Tiene tres paradas. Dice que así se le hace más corto."
+      },
+      {
+        "id": "risa",
+        "label": "Su manera de reír",
+        "value": "Primero le tiembla un tentáculo. Si algo le hace mucha gracia, también le tiembla el otro."
+      },
+      {
+        "id": "duda",
+        "label": "Su señal de duda",
+        "value": "Cuando duda, gira un ojo hacia cada lado del camino."
+      }
+    ],
+    "questions": [
+      {
+        "id": "prisa",
+        "question": "¿Qué te cuesta cuando alguien lleva prisa?",
+        "answer": "Me faltan palabras para explicar lo que veo. Me gusta señalarlo antes de seguir."
+      },
+      {
+        "id": "cambio",
+        "question": "¿Qué haces si cambias de opinión?",
+        "answer": "Lo digo y cuento qué detalle me hizo cambiar. También escucho cómo lo ve el otro."
+      },
+      {
+        "id": "sorpresa",
+        "question": "¿Qué clase de sorpresa te gusta?",
+        "answer": "Una que puedo mirar dos veces. A veces la segunda mirada trae una sonrisa."
+      },
+      {
+        "id": "compania",
+        "question": "¿Cómo sabes si alguien quiere compañía?",
+        "answer": "No siempre lo sé. Me acerco un poquito y dejo que me diga si prefiere estar solo."
+      },
+      {
+        "id": "espera",
+        "question": "¿Te gusta que te hagan esperar?",
+        "answer": "Si puedo mirar alrededor, sí. Siempre hay tiempo para descubrir otro detalle."
+      },
+      {
+        "id": "risa",
+        "question": "¿Qué te hace reír aunque nadie más se ría?",
+        "answer": "Una palabra muy seria que parece tropezar al final."
+      },
+      {
+        "id": "pregunta",
+        "question": "¿Cómo explicas un camino difícil?",
+        "answer": "Voy de curva en curva. Si algo no se entiende, busco una piedra o una sombra que sirva de señal."
+      },
+      {
+        "id": "despacio",
+        "question": "¿Qué te gustaría que entendieran cuando vas despacio?",
+        "answer": "Que voy pensando y mirando. A veces ya tengo la respuesta y todavía disfruto del camino."
+      }
+    ]
+  },
+  "lifeAlbum": {
+    "editorialStatus": "propuesta",
+    "birthday": {
+      "day": 9,
+      "month": 10
+    },
+    "favoriteColor": {
+      "name": "Verde musgo",
+      "hex": "#66834a"
+    },
+    "stages": [
+      {
+        "id": "infancia",
+        "label": "De pequeño",
+        "age": 5,
+        "illustration": "carlota-cucaracha:ilustracion:don-caracol-cara-infancia"
+      },
+      {
+        "id": "anterior",
+        "label": "Cuando dibujaba mapas",
+        "age": 18,
+        "illustration": "carlota-cucaracha:ilustracion:don-caracol-cara-anterior"
+      },
+      {
+        "id": "actual",
+        "label": "Ahora",
+        "age": 40,
+        "illustration": "carlota-cucaracha:ilustracion:don-caracol-cara-frontal"
+      }
+    ]
+  }
+}

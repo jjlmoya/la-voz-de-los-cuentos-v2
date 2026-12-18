@@ -1,0 +1,32 @@
+{
+  "id": "carlota-cucaracha:estilo:principal",
+  "kind": "estilo",
+  "title": "El mundo cálido de Carlota",
+  "status": "aprobado",
+  "version": 1,
+  "language": "es-ES",
+  "medium": "Ilustración infantil pintada según la referencia aprobada de Carlota.",
+  "palette": {
+    "castano": "#824826",
+    "dorado": "#e7b848",
+    "verde": "#799c3c",
+    "rosa": "#e9788e",
+    "crema": "#f9e3ad"
+  },
+  "visualRules": [
+    "Usar docs/referencias/carlota-cucaracha/carlota-referencia.webp como referencia visual aprobada de la protagonista.",
+    "Conservar el aspecto y vestuario de Carlota en cada apertura y retrato.",
+    "Conservar los contornos, la paleta, la pincelada y el sombreado de la referencia aprobada. Evitar el acabado de render 3D.",
+    "Personajes expresivos, composición clara y perspectiva próxima al suelo.",
+    "Dos brazos visibles y dos piernas para Carlota, conforme a su referencia.",
+    "Carlota mantiene la escala cotidiana de una cucaracha. Las rosas enteras son muchísimo mayores que ella, las hojas son recorribles y las raíces forman relieves.",
+    "La referencia aprobada fija personaje y técnica pictórica. Su fondo floral no fija la escala botánica ni se repite como fondo de las aperturas.",
+    "Alternar encuadres y escalas según la acción, conservando la geografía de cada lugar. c01 y c02 se sitúan cerca de casas entre raíces."
+  ],
+  "references": [
+    {
+      "relation": "saga",
+      "id": "carlota-cucaracha:saga:principal"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "carlota-cucaracha:ilustracion:dona-mariposa-retrato",
+  "kind": "ilustracion",
+  "title": "Doña Mariposa — retrato",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "carlota-cucaracha:saga:principal"
+    },
+    {
+      "relation": "personaje",
+      "id": "carlota-cucaracha:personaje:dona-mariposa"
+    },
+    {
+      "relation": "estilo",
+      "id": "carlota-cucaracha:estilo:principal"
+    }
+  ],
+  "file": "metadata/carlota-cucaracha/personajes/dona-mariposa/imagenes/retrato.webp",
+  "alt": "Retrato de cuerpo entero de Doña Mariposa.",
+  "promptBrief": "Doña Mariposa de cuerpo entero. Cuatro alas coral con gotas crema y borde castaño, dos antenas curvas, rostro dorado, dos brazos y dos piernas. Sin ropa ni accesorios. Dibujo pintado según la referencia de la saga.",
+  "productionNote": "Retrato de cuerpo entero sobre fondo crema para las superficies que lo utilizan. Las caras del álbum son archivos transparentes independientes."
+}

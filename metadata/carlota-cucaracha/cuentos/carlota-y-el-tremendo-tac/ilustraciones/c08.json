@@ -1,0 +1,38 @@
+{
+  "id": "carlota-cucaracha:ilustracion:tac-c08",
+  "kind": "ilustracion",
+  "title": "La corteza y las huellas",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "file": "metadata/carlota-cucaracha/cuentos/carlota-y-el-tremendo-tac/imagenes/c08.webp",
+  "alt": "Carlota, con una bota puesta y un pie descalzo, mira la botita atrapada en el barro. La corteza está en suelo firme y asoman los ojos de Don Caracol.",
+  "usedByBlocks": [
+    "c08-01",
+    "c08-02",
+    "c08-03",
+    "c08-04",
+    "c08-05",
+    "c08-06"
+  ],
+  "promptBrief": "Carlota, con una bota puesta y un pie descalzo, mira la botita atrapada en el barro. La corteza está en suelo firme y asoman los ojos de Don Caracol. Conservar la escala y el lugar de docs/produccion/carlota-cucaracha/geografia.md y la referencia aprobada de Carlota.",
+  "layers": [],
+  "references": [
+    {
+      "relation": "saga",
+      "id": "carlota-cucaracha:saga:principal"
+    },
+    {
+      "relation": "estilo",
+      "id": "carlota-cucaracha:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac"
+    },
+    {
+      "relation": "lugar",
+      "id": "vastoria:lugar:camino-de-la-raiz"
+    }
+  ]
+}

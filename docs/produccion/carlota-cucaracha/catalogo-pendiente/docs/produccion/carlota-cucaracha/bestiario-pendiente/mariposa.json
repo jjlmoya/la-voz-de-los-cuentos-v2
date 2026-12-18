@@ -1,0 +1,26 @@
+{
+  "id": "vastoria:especie:mariposa",
+  "kind": "especie",
+  "title": "Mariposa",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "mundo",
+      "id": "vastoria:mundo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac"
+    }
+  ],
+  "slug": "mariposa",
+  "category": "fauna",
+  "featureLabel": "Las alas",
+  "description": "Sus alas se despliegan a ambos lados de un cuerpo fino.",
+  "observation": "Puede volar entre plantas y posarse en hojas.",
+  "file": "metadata/mundos/vastoria/bestiario/mariposa.webp",
+  "alt": "Boceto de campo de mariposa, un ejemplar completo sobre fondo transparente.",
+  "sightings": []
+}

@@ -1,0 +1,152 @@
+{
+  "title": "Carlota y el tremendo tac",
+  "start": "c01",
+  "spreads": [
+    {
+      "id": "c01",
+      "text": "Carlota Cucaracha encontró la música por casualidad.\n\nSe ajustaba el sombrero de flores cuando una de sus botitas de pétalo golpeó una piedra.\n\nTac.\n\nCarlota miró atrás. Se miró las patas. ¡Hasta miró debajo del sombrero!\n\nDespués levantó una pata y volvió a bajarla.\n\nTac.\n\n—¡Ah! Eras tú.",
+      "place": "casas",
+      "wordCount": 48,
+      "next": "c02"
+    },
+    {
+      "id": "c02",
+      "text": "Primero bailó con una bota. Después con la otra. Sus brazos inventaron una reverencia tan complicada que acabó saludándose a sí misma.\n\nTac, tac, tacatac.\n\nLa noche fue apagando las hojas. Carlota seguía probando pasos.\n\n—Este es el último.\n\nTacatacatac.\n\n—Bueno. El último de los que ya me sé.\n\nY empezó a inventar otro.",
+      "place": "casas",
+      "wordCount": 54,
+      "next": "c03"
+    },
+    {
+      "id": "c03",
+      "text": "Don Caracol se asomó. Un ojo miraba hacia el ruido. El otro seguía medio dormido.\n\nTacatac.\n\nDoña Mariposa levantó un borde de la hoja que la tapaba.\n\n—Carlota, ¿puedes parar un momento?\n\n—¡Claro! ¿Queréis ver la vuelta?\n\nDon Caracol bostezó tan despacio que a Carlota le dio tiempo a entenderlo antes de que terminara.",
+      "place": "casas",
+      "wordCount": 54,
+      "next": "c04"
+    },
+    {
+      "id": "c04",
+      "text": "Carlota se quedó con una bota levantada.\n\nMiró las casas oscuras, la hoja que arropaba a Doña Mariposa y los ojos adormilados de Don Caracol.\n\n—Os he despertado.\n\nBajó la bota con cuidado.\n\n—Mañana buscaré otro sitio.\n\n—Podemos ayudarte —dijo Doña Mariposa.\n\n—Después de desayunar —añadió Don Caracol—. Para entonces espero haber terminado este bostezo.",
+      "place": "casas",
+      "wordCount": 55,
+      "next": "c05"
+    },
+    {
+      "id": "c05",
+      "text": "Por la mañana salieron hacia el estanque.\n\nCarlota llevaba las botas puestas y el sombrero bien sujeto. Doña Mariposa iba y venía sobre el camino. Don Caracol avanzaba detrás, examinando cada sombra por si merecía una pequeña parada.\n\nEncontraron una raíz lisa.\n\n—¡Un escenario! —gritó Carlota.\n\nDon Caracol alzó los ojos.\n\n—Primero probamos. Después, a bailar.",
+      "place": "camino-estanque",
+      "wordCount": 56,
+      "next": "c06"
+    },
+    {
+      "id": "c06",
+      "text": "Sobre la raíz, las botas sonaban estupendamente.\n\nTacatac.\n\nDoña Mariposa voló hasta las casas para escuchar. Cuando volvió, negó con la cabeza.\n\n—Desde casa se oye cada tac.\n\nCarlota probó sobre una hoja caída.\n\n¡Crrrac!\n\nLos tres dieron un respingo.\n\n—Esta quiere cantar más alto que yo —dijo Carlota, asomada por el agujero que acababa de abrir bajo una bota.",
+      "place": "camino-estanque",
+      "wordCount": 60,
+      "next": "c07"
+    },
+    {
+      "id": "c07",
+      "text": "Junto al camino había una extensión de barro húmedo y liso.\n\nCarlota apoyó un pie.\n\nChof.\n\nLuego el otro.\n\nChof.\n\n—¡Ahora mis botas hacen otra música!\n\nQuiso levantar una pata. La pata subió. La bota se quedó.\n\nCarlota miró el pie desnudo, luego el barro.\n\n—Pues esta ha decidido bailar por su cuenta.",
+      "place": "camino-estanque",
+      "wordCount": 53,
+      "next": "c08"
+    },
+    {
+      "id": "c08",
+      "text": "Don Caracol se acercó hasta donde el suelo seguía firme.\n\n—Ahí hay un trozo de corteza. Podría servir para apartar el barro.\n\nDoña Mariposa señaló las marcas del suelo.\n\n—Y tus pasos han dejado dibujos.\n\nCarlota miró la corteza. Miró las huellas. Bajo el barro asomaba todavía la punta de su bota.\n\n—No te vayas —le dijo—. Ahora seguimos.",
+      "place": "camino-estanque",
+      "wordCount": 59,
+      "next": "r_pala01"
+    },
+    {
+      "id": "r_pala01",
+      "text": "Carlota cogió la corteza y se sujetó bien a una raíz.\n\nApartó el barro alrededor de la botita, poquito a poco. Cuando tiró, esta salió con un ruido gordo.\n\n¡Plop!\n\nUna gota aterrizó en su sombrero.\n\n—Ya está —dijo Carlota—. Me faltaba una pluma de barro.\n\nDoña Mariposa tuvo que esconder la risa detrás de un ala.",
+      "place": "camino-estanque",
+      "wordCount": 57,
+      "next": "r_pala02"
+    },
+    {
+      "id": "r_pala02",
+      "text": "Limpiaron la bota con hierba húmeda y una hoja.\n\nCarlota volvió a calzársela. Dio unos pasos sobre suelo firme, comprobó que no resbalaba y regresó al borde del barro.\n\nAllí seguían sus huellas, una detrás de otra.\n\n—Parece que alguien ha escrito con mis pies.\n\nDoña Mariposa señaló una marca torcida.\n\n—Aquí pone que casi te caes.\n\n—¡Pero solo casi!",
+      "place": "camino-estanque",
+      "wordCount": 60,
+      "next": "c09"
+    },
+    {
+      "id": "c09",
+      "text": "Llegaron a un rincón del estanque apartado de las casas. Había suelo firme, una piedra baja y una pequeña orilla de barro.\n\nDoña Mariposa voló camino de las casas para escuchar desde lejos.\n\nCuando se posó, Carlota subió por un lado de la piedra y dio tres pasos.\n\nDon Caracol esperó junto al agua.\n\nEsta vez Carlota paró antes de que nadie tuviera que pedírselo.",
+      "place": "rincon-estanque",
+      "wordCount": 65,
+      "next": "c10"
+    },
+    {
+      "id": "c10",
+      "text": "Doña Mariposa regresó. Sobre la raíz descansaba una ramita con dos puntas.\n\n—Desde el camino apenas se oye. ¿Y si bailamos aquí esta tarde?\n\n—Antes de que oscurezca, nos vamos a casa —dijo Don Caracol—. Que yo tardo un poquito.\n\n—Y cuando me quite el sombrero, habrá acabado —prometió Carlota.\n\nLuego volvieron juntos a invitar al vecindario.",
+      "place": "rincon-estanque",
+      "wordCount": 57,
+      "next": "c11"
+    },
+    {
+      "id": "c11",
+      "text": "Por la tarde regresaron con los vecinos. Habían acordado terminar antes de que oscureciera.\n\nCarlota miró las marcas de la orilla y las caras que esperaban. Una ramita podía dibujar el comienzo del baile en el barro.\n\nSe ajustó el sombrero. Esta vez sabía cuándo iba a terminar.",
+      "place": "rincon-estanque",
+      "wordCount": 48
+    },
+    {
+      "id": "f_huellas01",
+      "text": "Carlota eligió la orilla de barro. Con la ramita dibujó una raya curva junto a las huellas.\n\nAl borde del barro dejó una huella corta, otra larga y dos muy juntas. Luego se apartó para que todos pudieran mirar.\n\n—Este baile también se puede seguir con los ojos.\n\nDoña Mariposa señaló dos huellas muy juntas.\n\n—¿Y aquí qué pasó?\n\nCarlota se tocó el ala del sombrero.\n\n—Una reverencia. ¡Pero mis botas no saben escribirla entera!",
+      "place": "rincon-estanque",
+      "wordCount": 75,
+      "next": "f_huellas02"
+    },
+    {
+      "id": "f_huellas02",
+      "text": "Carlota bailó por el borde seco. Con la punta de las botas, rozaba el barro.\n\nCon cada giro, el camino de huellas se hacía un poquito más largo.\n\nDon Caracol se acercó por un lado. Tras él quedó una línea suave que cruzaba entre dos huellas.\n\nCarlota se agachó a mirarla.\n\n—¡Un baile de caracol!\n\n—Todavía estoy entrando —explicó él.\n\nLas risas viajaron alrededor de la orilla.",
+      "place": "rincon-estanque",
+      "wordCount": 67,
+      "next": "f_huellas03"
+    },
+    {
+      "id": "f_huellas03",
+      "text": "Carlota hizo una última curva y se quitó el sombrero.\n\nHabía terminado.\n\nTodos se acercaron a mirar el dibujo, dejando espacio a Don Caracol para continuar su camino.\n\nDoña Mariposa lo recorrió desde arriba.\n\n—Aquí está el principio. Y aquí, la vuelta.\n\nCarlota encontró las dos huellas de su reverencia. Juntó las botas para ver si aún encajaban.\n\nDespués recogieron las hojas que habían usado como asientos.",
+      "place": "rincon-estanque",
+      "wordCount": 67,
+      "next": "f_huellas04"
+    },
+    {
+      "id": "f_huellas04",
+      "text": "De camino a casa, Carlota miró sus botas manchadas.\n\nLas limpió antes de acostarse y las dejó secar junto a la cama.\n\nSu dibujo seguía en la orilla. Tal vez mañana lo cruzara otro visitante o el agua borrara alguna curva.\n\nCarlota se arropó, satisfecha.\n\nElla recordaba el baile entero.\n\nY, justo antes de dormirse, añadió en su imaginación un paso más.",
+      "place": "camino-casa",
+      "wordCount": 62,
+      "ending": true
+    },
+    {
+      "id": "f_semilla01",
+      "text": "Carlota miró al público.\n\n—¡El primer aplauso, cuando levante el sombrero!\n\nLo alzó. Llegaron palmas, aleteos y un silencio muy concentrado de Don Caracol.\n\nSe puso el sombrero otra vez y esperó a que terminaran.\n\n—¡Tenemos de todo!\n\nMarcó un ritmo despacio con las botas. Los vecinos lo probaron. Poco a poco, los sonidos empezaron a encontrarse.\n\nDoña Mariposa se mecía de un lado a otro.",
+      "place": "rincon-estanque",
+      "wordCount": 66,
+      "next": "f_semilla02"
+    },
+    {
+      "id": "f_semilla02",
+      "text": "Carlota empezó a bailar.\n\nTac, tac. Tacatac.\n\nEl público siguió el ritmo con palmas y aleteos.\n\nDon Caracol movía los ojos sobre sus tentáculos. A veces seguía la música y a veces saludaba a quien tenía al lado.\n\nCarlota lo vio y le devolvió el saludo sin perder el paso.\n\nSu sombrero estuvo a punto de escaparse. Lo atrapó justo antes de que saliera volando.",
+      "place": "rincon-estanque",
+      "wordCount": 65,
+      "next": "f_semilla03"
+    },
+    {
+      "id": "f_semilla03",
+      "text": "Carlota abrió los brazos para preparar el final.\n\nDoña Mariposa se quedó quieta.\n\nLos vecinos esperaron.\n\nCarlota dio sus tres últimos pasos.\n\nTac, tac, ¡tac!\n\nSe quitó el sombrero.\n\nSe oyó un aplauso, luego otro, y al fin aplaudieron todos.\n\nDon Caracol bajó un poquito los ojos.\n\n—Una función con sitio para mis tentáculos.\n\nCarlota hizo una reverencia solo para él.",
+      "place": "rincon-estanque",
+      "wordCount": 61,
+      "next": "f_semilla04"
+    },
+    {
+      "id": "f_semilla04",
+      "text": "Recogieron antes de que oscureciera. Dejaron la orilla como la habían encontrado, lista para otra tarde.\n\nEn casa, Carlota dejó sus botas junto a la cama.\n\nEscuchó el silencio del vecindario.\n\nLuego oyó un ronquido, una hoja que se acomodaba y el agua lejana del estanque.\n\nCarlota cerró los ojos.\n\nAquella música también le gustaba.",
+      "place": "casas",
+      "wordCount": 55,
+      "ending": true
+    }
+  ]
+}

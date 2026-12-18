@@ -1,0 +1,173 @@
+{
+  "id": "carlota-cucaracha:personaje:carlota-cucaracha",
+  "kind": "personaje",
+  "title": "Carlota Cucaracha",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "carlota-cucaracha:saga:principal"
+    },
+    {
+      "relation": "estilo",
+      "id": "carlota-cucaracha:estilo:principal"
+    },
+    {
+      "relation": "mundo",
+      "id": "vastoria:mundo:principal"
+    },
+    {
+      "relation": "especie",
+      "id": "vastoria:especie:cucaracha"
+    },
+    {
+      "relation": "retrato",
+      "id": "carlota-cucaracha:ilustracion:carlota-cucaracha-retrato"
+    },
+    {
+      "relation": "cara",
+      "id": "carlota-cucaracha:ilustracion:carlota-cucaracha-cara-frontal"
+    },
+    {
+      "relation": "etapa-vida",
+      "id": "carlota-cucaracha:ilustracion:carlota-cucaracha-cara-infancia"
+    },
+    {
+      "relation": "etapa-vida",
+      "id": "carlota-cucaracha:ilustracion:carlota-cucaracha-cara-anterior"
+    }
+  ],
+  "slug": "carlota-cucaracha",
+  "role": "protagonista",
+  "description": "Curiosa e impaciente, Carlota prueba primero con las botas y pregunta después.",
+  "readerDescription": "Curiosa e impaciente, Carlota prueba primero con las botas y pregunta después.",
+  "about": [
+    "Carlota siente curiosidad por los rincones que no conoce. Le gusta probar ideas moviéndose y se entusiasma tanto que a veces empieza antes de terminar una pregunta.",
+    "Le encanta inventar pasos de claqué. Disfruta cuando los demás se animan a bailar a su manera y presta atención a lo que necesitan para pasarlo bien."
+  ],
+  "appearance": {
+    "direction": "Ojos marrones, caparazón castaño y vientre dorado segmentado. Sombrero de paja de ala ancha con lazo rosa y flores. Hombreras verdes con borde crema y motivos vegetales. Botas rosas con puño crema. Dos brazos visibles y dos piernas como en la referencia aprobada. Conservar antenas, mejillas rosadas y silueta de docs/referencias/carlota-cucaracha/carlota-referencia.webp.",
+    "reference": "docs/referencias/carlota-cucaracha/carlota-referencia.webp"
+  },
+  "voice": {
+    "direction": "Viva y curiosa, con preguntas cortas y entusiasmo. Escucha cuando comprende que ha molestado."
+  },
+  "portrait": "carlota-cucaracha:ilustracion:carlota-cucaracha-retrato",
+  "facePortrait": "carlota-cucaracha:ilustracion:carlota-cucaracha-cara-frontal",
+  "tagline": "¡A ver qué hay un poquito más allá!",
+  "laughter": {
+    "start": "¡Ja",
+    "repeat": "ja",
+    "defaultRepeats": 3
+  },
+  "notebook": {
+    "editorialStatus": "propuesta",
+    "facts": [
+      {
+        "id": "piedras",
+        "label": "Su colección",
+        "value": "Guarda piedras que hacen ruidos distintos. La más pequeña hace clic."
+      },
+      {
+        "id": "mapa",
+        "label": "Su mapa secreto",
+        "value": "Dibuja los caminos de vuelta con puntitos, uno por cada piedra que reconoce."
+      },
+      {
+        "id": "cuesta",
+        "label": "Su paso en las cuestas",
+        "value": "Baja de lado, con una bota detrás de otra."
+      },
+      {
+        "id": "sombrero",
+        "label": "Su sombrero favorito",
+        "value": "El de paja con flores y lazo rosa. Le gusta llevarlo un poquito ladeado."
+      },
+      {
+        "id": "ritmo",
+        "label": "Su ritmo favorito",
+        "value": "Le gustan los pasos que alternan dos golpes rápidos y uno lento."
+      },
+      {
+        "id": "ensayo",
+        "label": "Cómo ensaya",
+        "value": "Repite un paso despacito y luego lo prueba a toda velocidad."
+      }
+    ],
+    "questions": [
+      {
+        "id": "empezar",
+        "question": "¿Qué te cuesta más, empezar o terminar algo?",
+        "answer": "Terminar. Cuando estoy llegando al final se me ocurren dos maneras más de seguir."
+      },
+      {
+        "id": "escuchar",
+        "question": "¿Qué haces si una idea tuya no le gusta a alguien?",
+        "answer": "Le pregunto qué le molesta. A veces puedo cambiar el paso y conservar la diversión."
+      },
+      {
+        "id": "verguenza",
+        "question": "¿Qué te da un poco de vergüenza?",
+        "answer": "Que me miren justo cuando me sale un paso al revés. Si me río primero, puedo probar otra vez."
+      },
+      {
+        "id": "caminos",
+        "question": "¿Cómo eliges entre dos caminos?",
+        "answer": "Me llama el que no alcanzo a ver entero. Antes compruebo si podré volver."
+      },
+      {
+        "id": "preguntas",
+        "question": "¿Por qué haces tantas preguntas?",
+        "answer": "Porque quiero saber de verdad. A veces una respuesta me da ganas de preguntar otra cosa."
+      },
+      {
+        "id": "ensenar",
+        "question": "¿Qué te gusta enseñar a otros?",
+        "answer": "Un paso que puedan cambiar a su manera. Me divierte ver qué se les ocurre."
+      },
+      {
+        "id": "probar",
+        "question": "¿Y si se te ocurren dos maneras de hacer algo?",
+        "answer": "Pruebo las dos, si puedo. Me da curiosidad descubrir cuál me gusta más."
+      },
+      {
+        "id": "sorpresa",
+        "question": "¿Te gusta que te sorprendan?",
+        "answer": "Muchísimo. Solo necesito un momento para quedarme con la boca abierta."
+      }
+    ]
+  },
+  "lifeAlbum": {
+    "editorialStatus": "propuesta",
+    "birthday": {
+      "day": 15,
+      "month": 6
+    },
+    "favoriteColor": {
+      "name": "Rojo pétalo",
+      "hex": "#c94b55"
+    },
+    "stages": [
+      {
+        "id": "infancia",
+        "label": "De pequeña",
+        "age": 1,
+        "illustration": "carlota-cucaracha:ilustracion:carlota-cucaracha-cara-infancia"
+      },
+      {
+        "id": "anterior",
+        "label": "Con su sombrero de lazo",
+        "age": 4,
+        "illustration": "carlota-cucaracha:ilustracion:carlota-cucaracha-cara-anterior"
+      },
+      {
+        "id": "actual",
+        "label": "Ahora",
+        "age": 8,
+        "illustration": "carlota-cucaracha:ilustracion:carlota-cucaracha-cara-frontal"
+      }
+    ]
+  }
+}

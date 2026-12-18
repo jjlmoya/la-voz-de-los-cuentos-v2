@@ -1,0 +1,26 @@
+{
+  "id": "vastoria:especie:rosal",
+  "kind": "especie",
+  "title": "Rosal",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "mundo",
+      "id": "vastoria:mundo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac"
+    }
+  ],
+  "slug": "rosal",
+  "category": "flora",
+  "featureLabel": "Los pétalos",
+  "description": "Sus flores tienen muchos pétalos superpuestos. En las ramas crecen hojas de bordes dentados y pequeñas espinas.",
+  "observation": "Los capullos cerrados y las rosas abiertas pueden compartir una misma planta. Entre sus hojas se forman rincones de sombra.",
+  "file": "metadata/mundos/vastoria/bestiario/rosal.webp",
+  "alt": "Rosal completo con ramas, raíces, hojas dentadas, capullos y tres rosas coral, en boceto de campo.",
+  "sightings": []
+}

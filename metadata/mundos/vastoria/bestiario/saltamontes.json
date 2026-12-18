@@ -1,0 +1,57 @@
+{
+  "id": "vastoria:especie:saltamontes",
+  "kind": "especie",
+  "title": "Saltamontes",
+  "status": "aprobado",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "mundo",
+      "id": "vastoria:mundo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac"
+    }
+  ],
+  "slug": "saltamontes",
+  "category": "fauna",
+  "featureLabel": "Las patas traseras",
+  "description": "Sus patas traseras son largas y se doblan junto al cuerpo. Tiene antenas finas y alas recogidas.",
+  "observation": "Las patas traseras le ayudan a saltar entre los tallos.",
+  "file": "metadata/mundos/vastoria/bestiario/saltamontes.webp",
+  "alt": "Boceto de campo de saltamontes, sobre fondo transparente.",
+  "sightings": [
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "c11-01",
+      "target": {
+        "x": 0.2,
+        "y": 0.87,
+        "width": 0.14,
+        "height": 0.21
+      }
+    },
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "f_semilla01-01",
+      "target": {
+        "x": 0.67,
+        "y": 0.89,
+        "width": 0.16,
+        "height": 0.22
+      }
+    },
+    {
+      "story": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac",
+      "block": "f_semilla02-01",
+      "target": {
+        "x": 0.08,
+        "y": 0.26,
+        "width": 0.16,
+        "height": 0.23
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "carlota-cucaracha:ilustracion:carlota-cucaracha-cara-anterior",
+  "kind": "ilustracion",
+  "title": "Carlota Cucaracha — cara-anterior",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "carlota-cucaracha:saga:principal"
+    },
+    {
+      "relation": "personaje",
+      "id": "carlota-cucaracha:personaje:carlota-cucaracha"
+    },
+    {
+      "relation": "estilo",
+      "id": "carlota-cucaracha:estilo:principal"
+    }
+  ],
+  "file": "metadata/carlota-cucaracha/personajes/carlota-cucaracha/imagenes/cara-anterior.webp",
+  "alt": "Carlota con su sombrero de lazo rosa y antenas cortas.",
+  "promptBrief": "Cabeza frontal de Carlota a los cuatro años. Antenas curvas algo más cortas que las actuales y sombrero pequeño de paja con lazo rosa, sin flores. Ilustración de cabeza recortada con fondo transparente y el dibujo de la referencia aprobada. Sin cuerpo, sombra ni escenario.",
+  "productionNote": "Retrato de cabeza con transparencia real. Las proporciones y los accesorios corresponden a esta etapa del álbum."
+}

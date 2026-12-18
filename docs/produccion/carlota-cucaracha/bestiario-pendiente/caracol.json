@@ -1,0 +1,26 @@
+{
+  "id": "vastoria:especie:caracol",
+  "kind": "especie",
+  "title": "Caracol",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "mundo",
+      "id": "vastoria:mundo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "carlota-cucaracha:cuento:carlota-y-el-tremendo-tac"
+    }
+  ],
+  "slug": "caracol",
+  "category": "fauna",
+  "featureLabel": "La concha",
+  "description": "Su concha naranja dibuja una espiral. El cuerpo blando se extiende por debajo y avanza cerca del suelo.",
+  "observation": "Los ojos se elevan sobre dos tentáculos largos. Otros dos, más cortos, quedan cerca de la boca.",
+  "file": "metadata/mundos/vastoria/bestiario/caracol.webp",
+  "alt": "Caracol de cuerpo dorado y concha naranja en espiral, con dos tentáculos largos y dos cortos, dibujado como boceto de campo.",
+  "sightings": []
+}
