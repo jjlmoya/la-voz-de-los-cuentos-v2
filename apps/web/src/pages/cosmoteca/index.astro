@@ -29,9 +29,9 @@ const planetBodies = solarSystem.planets.map(planet => ({
 const previewWorlds = available.flatMap(entry => {
   const planet = solarSystem.planets.find(body => body.worldSlug === entry.world.slug);
   if (!planet) return [];
-  const previewDiameter = planet.diameter * solarSystem.previewScale;
-  const mobileDiameter = planet.diameter * solarSystem.previewMobileScale;
-  const previewResolution = Math.max(solarSystem.previewResolutionMin, Math.min(solarSystem.previewResolutionMax, Math.round(planet.diameter * solarSystem.previewResolutionScale)));
+  const previewDiameter = planet.diameter * (planet.previewScale ?? solarSystem.previewScale);
+  const mobileDiameter = planet.diameter * (planet.previewMobileScale ?? solarSystem.previewMobileScale);
+  const previewResolution = planet.previewResolution ?? Math.max(solarSystem.previewResolutionMin, Math.min(solarSystem.previewResolutionMax, Math.round(planet.diameter * solarSystem.previewResolutionScale)));
   return [{
     ...entry,
     previewResolution,
@@ -212,7 +212,7 @@ const previewWorlds = available.flatMap(entry => {
     return true;
   }
 
-  function mountGlobe(planet: Element, image: HTMLImageElement, canvas: HTMLCanvasElement) {
+  function mountGlobe(planet: Element, image: HTMLImageElement, canvas: HTMLCanvasElement, renderVisibleQuarter = false) {
     const gl = canvas.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: true });
     if (!gl) return;
     const vertexSource = `
@@ -292,6 +292,10 @@ const previewWorlds = available.flatMap(entry => {
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    if (renderVisibleQuarter) {
+      gl.enable(gl.SCISSOR_TEST);
+      gl.scissor(Math.floor(canvas.width / 2), Math.floor(canvas.height / 2), Math.ceil(canvas.width / 2), Math.ceil(canvas.height / 2));
+    }
 
     let rotation = 0;
     let request = 0;
@@ -365,8 +369,8 @@ const previewWorlds = available.flatMap(entry => {
     const image = sphere.querySelector('img');
     const canvas = sphere.querySelector('canvas');
     if (!image || !canvas) continue;
-    if (image.complete && image.naturalWidth) mountGlobe(sphere, image, canvas);
-    else image.addEventListener('load', () => mountGlobe(sphere, image, canvas), { once: true });
+    if (image.complete && image.naturalWidth) mountGlobe(sphere, image, canvas, true);
+    else image.addEventListener('load', () => mountGlobe(sphere, image, canvas, true), { once: true });
   }
   const solarStage = document.querySelector<HTMLElement>('.solar-system');
   const solarViewport = document.querySelector<HTMLElement>('.cosmoteca-solar');
@@ -501,12 +505,12 @@ const previewWorlds = available.flatMap(entry => {
   .cosmoteca-intro h1 { margin:0;color:#fff4dc;font:clamp(1.5rem,3vw,2.1rem)/1.1 var(--font-display);text-shadow:0 2px 8px #111635,0 3px 20px #111635; }
   .planet-preview { position:absolute;z-index:4;inset:0;pointer-events:none; }
   .planet-preview-card { position:relative;width:100%;height:100%; }
-  .planet-preview-sphere { position:absolute;z-index:1;left:var(--preview-left);top:50%;width:var(--preview-diameter);height:var(--preview-diameter);transform:translateY(-50%);border-radius:50%;overflow:hidden;filter:drop-shadow(0 12px 22px #02050d55); }
+  .planet-preview-sphere { position:absolute;z-index:1;left:var(--preview-left);top:auto;bottom:calc(var(--preview-diameter) * -.5);width:var(--preview-diameter);height:var(--preview-diameter);border-radius:50%;overflow:hidden;filter:drop-shadow(0 12px 22px #02050d55); }
   .planet-preview-sphere img,.planet-preview-sphere canvas { position:absolute;inset:0;display:block;width:100%;height:100%;border-radius:50%;object-fit:cover; }
   .planet-preview-sphere canvas { opacity:0; }
   .planet-preview-sphere.is-projected canvas { opacity:1; }
   .planet-preview-sphere.is-projected img { visibility:hidden; }
-  .planet-preview-card h2 { position:absolute;z-index:0;top:50%;left:var(--preview-offset);transform:translateY(-50%);width:max-content;max-width:calc(100vw - var(--preview-offset));margin:0;padding:13px 28px 13px var(--preview-label-padding);border:1px solid #252525;border-radius:0 999px 999px 0;background:#050505;color:#f5f0e5;font:clamp(1.55rem,2.6vw,2.2rem)/1.08 var(--font-display);letter-spacing:.015em;overflow-wrap:anywhere; }
+  .planet-preview-card h2 { position:absolute;z-index:0;top:calc(100% - var(--preview-offset));left:var(--preview-offset);transform:translateY(-50%);width:max-content;max-width:calc(100vw - var(--preview-offset));margin:0;padding:13px 28px 13px var(--preview-label-padding);border:1px solid #252525;border-radius:0 999px 999px 0;background:#050505;color:#f5f0e5;font:clamp(1.55rem,2.6vw,2.2rem)/1.08 var(--font-display);letter-spacing:.015em;overflow-wrap:anywhere; }
   .planet-orbit .planet {
     position: absolute;
     top: 50%;
@@ -680,8 +684,8 @@ const previewWorlds = available.flatMap(entry => {
   @media (max-width: 650px) {
     .cosmoteca-solar { min-height: clamp(560px, 78svh, 720px); }
     .cosmoteca-intro { top: 16px; left: 18px; }
-    .planet-preview-sphere { left:var(--preview-mobile-left);width:var(--preview-mobile-diameter);height:var(--preview-mobile-diameter); }
-    .planet-preview-card h2 { left:var(--preview-mobile-offset);max-width:calc(100vw - var(--preview-mobile-offset));padding:11px 18px 11px var(--preview-mobile-label-padding);font-size:clamp(1.2rem,5vw,1.65rem); }
+    .planet-preview-sphere { left:var(--preview-mobile-left);bottom:calc(var(--preview-mobile-diameter) * -.5);width:var(--preview-mobile-diameter);height:var(--preview-mobile-diameter); }
+    .planet-preview-card h2 { top:calc(100% - var(--preview-mobile-offset));left:var(--preview-mobile-offset);max-width:calc(100vw - var(--preview-mobile-offset));padding:11px 18px 11px var(--preview-mobile-label-padding);font-size:clamp(1.2rem,5vw,1.65rem); }
     .solar-controls { right:12px;bottom:14px;gap:5px;padding:6px; }
     .solar-controls button { width:42px;height:42px; }
   }
