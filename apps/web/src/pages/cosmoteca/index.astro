@@ -26,6 +26,18 @@ const planetBodies = solarSystem.planets.map(planet => ({
   planet,
   world: planet.worldSlug ? worldsBySlug.get(planet.worldSlug) : undefined,
 }));
+const previewWorlds = available.flatMap(entry => {
+  const planet = solarSystem.planets.find(body => body.worldSlug === entry.world.slug);
+  if (!planet) return [];
+  const previewDiameter = planet.diameter * solarSystem.previewScale;
+  const mobileDiameter = planet.diameter * solarSystem.previewMobileScale;
+  const previewResolution = Math.max(solarSystem.previewResolutionMin, Math.min(solarSystem.previewResolutionMax, Math.round(planet.diameter * solarSystem.previewResolutionScale)));
+  return [{
+    ...entry,
+    previewResolution,
+    previewStyle: `--preview-diameter:${previewDiameter}px;--preview-left:${-previewDiameter / 2}px;--preview-offset:${previewDiameter / 4}px;--preview-label-padding:${previewDiameter / 4 + 32}px;--preview-mobile-diameter:${mobileDiameter}px;--preview-mobile-left:${-mobileDiameter / 2}px;--preview-mobile-offset:${mobileDiameter / 4}px;--preview-mobile-label-padding:${mobileDiameter / 4 + 24}px`,
+  }];
+});
 ---
 <SiteLayout title="Cosmoteca" description="Los mundos de la Cosmoteca de Luna.">
   <section class="cosmoteca-solar" aria-label="Sistema solar de la Cosmoteca">
@@ -43,8 +55,7 @@ const planetBodies = solarSystem.planets.map(planet => ({
               {world ? (
                 <button type="button" class="planet planet-world" aria-label={world.world.title} aria-pressed="false" aria-controls="research" data-world-title={world.world.title} data-world-slug={world.world.slug}>
                   <Image src={world.art.image} alt="" width={800} format="webp" />
-                  <canvas width="300" height="300" aria-hidden="true"></canvas>
-                  <span class="planet-name" hidden>{world.world.title}</span>
+            <canvas width="120" height="120" aria-hidden="true"></canvas>
                 </button>
               ) : <div class="planet planet-shadow" data-profile={planet.profile} aria-hidden="true"></div>}
             </div>
@@ -55,11 +66,30 @@ const planetBodies = solarSystem.planets.map(planet => ({
       <div class="solar-star" style={`--sun-diameter:${solarSystem.sunDiameter}px;left:${solarSystem.sunFocusX}px`} aria-label="Sol" role="img"></div>
     </div>
     <div class="cosmoteca-intro"><h1>Cosmoteca</h1></div>
+    <aside class="planet-preview" data-planet-preview aria-live="polite" aria-label="Vista del planeta" hidden>
+      {previewWorlds.map(({ world, art, previewStyle, previewResolution }) => (
+        <article class="planet-preview-card" data-preview-card={world.slug} style={previewStyle} hidden>
+          <div class="planet-preview-sphere" data-preview-sphere aria-hidden="true">
+            <Image src={art.image} alt="" width={480} format="webp" />
+            <canvas width={previewResolution} height={previewResolution}></canvas>
+          </div>
+          <h2>{world.title}</h2>
+        </article>
+      ))}
+    </aside>
     <nav class="solar-controls" aria-label="Controles del sistema solar">
-      <button type="button" data-zoom-out aria-label="Alejar" title="Alejar">−</button>
-      <output data-zoom-readout aria-live="polite">100 %</output>
-      <button type="button" data-zoom-in aria-label="Acercar" title="Acercar">+</button>
-      <button type="button" class="solar-reset" data-zoom-reset>Centrar</button>
+      <button type="button" data-zoom-out aria-label="Alejar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.4"/><path d="m16 16 4.5 4.5M7.8 10.8h6"/></svg>
+      </button>
+      <button type="button" data-zoom-in aria-label="Acercar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.4"/><path d="m16 16 4.5 4.5M7.8 10.8h6m-3-3v6"/></svg>
+      </button>
+      <button type="button" data-zoom-reset aria-label="Centrar sistema solar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/><circle cx="12" cy="12" r="3.2"/></svg>
+      </button>
+      <button type="button" data-planet-next aria-label="Siguiente planeta">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+      </button>
     </nav>
   </section>
   <section class="research" id="research" aria-label="Investigación de los mundos">
@@ -147,11 +177,19 @@ const planetBodies = solarSystem.planets.map(planet => ({
     button.setAttribute('aria-pressed', String(open));
     const position = button.closest('.planet-orbit')!;
     position.classList.toggle('is-selected', open);
-    position.querySelector<HTMLElement>('.planet-name')!.hidden = !open && !button.matches(':focus');
     const empty = document.querySelector<HTMLElement>('[data-research-empty]');
     if (empty) empty.hidden = open;
     for (const world of document.querySelectorAll<HTMLElement>('[data-research-world]')) {
       world.hidden = !open || world.dataset.researchWorld !== button.dataset.worldSlug;
+    }
+  }
+
+  const preview = document.querySelector<HTMLElement>('[data-planet-preview]');
+
+  function showPlanetPreview(slug?: string) {
+    if (preview) preview.hidden = !slug;
+    for (const card of document.querySelectorAll<HTMLElement>('[data-preview-card]')) {
+      card.hidden = !slug || card.dataset.previewCard !== slug;
     }
   }
 
@@ -169,74 +207,111 @@ const planetBodies = solarSystem.planets.map(planet => ({
     if (selected && selected !== button) showResearch(selected, false);
     selected = button;
     showResearch(button, true);
+    showPlanetPreview(button.dataset.worldSlug);
     if (focus) button.focus({ preventScroll: true });
     return true;
   }
 
   function mountGlobe(planet: Element, image: HTMLImageElement, canvas: HTMLCanvasElement) {
-    const source = document.createElement('canvas');
-    source.width = image.naturalWidth;
-    source.height = image.naturalHeight;
-    const texture = source.getContext('2d');
-    const globe = canvas.getContext('2d');
-    if (!texture || !globe) return;
-    texture.drawImage(image, 0, 0);
-
-    const { width, height } = source;
-    const map = texture.getImageData(0, 0, width, height).data;
-    const frame = globe.createImageData(canvas.width, canvas.height);
-    const radius = canvas.width / 2;
-    const axisTilt = 25 * Math.PI / 180;
-    const sinTilt = Math.sin(axisTilt);
-    const cosTilt = Math.cos(axisTilt);
-    const textureRows = new Uint32Array(canvas.width * canvas.height);
-    const longitudes = new Uint16Array(canvas.width * canvas.height);
-    for (let y = 0; y < canvas.height; y++) {
-      const vertical = (y + .5 - radius) / radius;
-      for (let x = 0; x < canvas.width; x++) {
-        const horizontal = (x + .5 - radius) / radius;
-        const distance = Math.hypot(horizontal, vertical);
-        if (distance > 1) continue;
-
-        const depth = Math.sqrt(1 - distance ** 2);
-        const tiltedLatitude = vertical * cosTilt + horizontal * sinTilt;
-        const tiltedHorizontal = horizontal * cosTilt - vertical * sinTilt;
-        const longitude = Math.atan2(tiltedHorizontal, depth);
-        const pixel = y * canvas.width + x;
-        textureRows[pixel] = Math.min(height - 1, Math.floor((.5 + Math.asin(tiltedLatitude) / Math.PI) * height)) * width * 4;
-        longitudes[pixel] = Math.floor((.37 + longitude / (2 * Math.PI)) * width);
-        frame.data[pixel * 4 + 3] = 255 * Math.min(1, (1 - distance) * radius);
+    const gl = canvas.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: true });
+    if (!gl) return;
+    const vertexSource = `
+      attribute vec2 a_position;
+      varying vec2 v_position;
+      void main() {
+        v_position = a_position;
+        gl_Position = vec4(a_position, 0.0, 1.0);
       }
+    `;
+    const fragmentSource = `
+      precision mediump float;
+      uniform sampler2D u_texture;
+      uniform float u_rotation;
+      varying vec2 v_position;
+      const float PI = 3.141592653589793;
+      void main() {
+        float distanceSquared = dot(v_position, v_position);
+        if (distanceSquared > 1.0) discard;
+        float depth = sqrt(1.0 - distanceSquared);
+        float axisTilt = 0.436332313;
+        float sinTilt = sin(axisTilt);
+        float cosTilt = cos(axisTilt);
+        float latitude = v_position.y * cosTilt + v_position.x * sinTilt;
+        float tiltedHorizontal = v_position.x * cosTilt - v_position.y * sinTilt;
+        float longitude = atan(tiltedHorizontal, depth);
+        float u = fract(0.37 + longitude / (2.0 * PI) + u_rotation);
+        float v = 0.5 + asin(clamp(latitude, -1.0, 1.0)) / PI;
+        vec4 color = texture2D(u_texture, vec2(u, v));
+        vec3 normal = normalize(vec3(v_position, depth));
+        float light = 0.66 + 0.34 * max(0.0, dot(normal, normalize(vec3(-0.35, 0.52, 0.78))));
+        float edge = 1.0 - smoothstep(0.985, 1.0, sqrt(distanceSquared));
+        gl_FragColor = vec4(color.rgb * light, color.a * edge);
+      }
+    `;
+    function compileShader(type: number, source: string) {
+      const shader = gl!.createShader(type);
+      if (!shader) return undefined;
+      gl!.shaderSource(shader, source);
+      gl!.compileShader(shader);
+      if (!gl!.getShaderParameter(shader, gl!.COMPILE_STATUS)) {
+        gl!.deleteShader(shader);
+        return undefined;
+      }
+      return shader;
     }
+    const vertexShader = compileShader(gl.VERTEX_SHADER, vertexSource);
+    const fragmentShader = compileShader(gl.FRAGMENT_SHADER, fragmentSource);
+    if (!vertexShader || !fragmentShader) return;
+    const program = gl.createProgram();
+    if (!program) return;
+    gl.attachShader(program, vertexShader);
+    gl.attachShader(program, fragmentShader);
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
+    gl.useProgram(program);
+
+    const positions = gl.createBuffer();
+    if (!positions) return;
+    gl.bindBuffer(gl.ARRAY_BUFFER, positions);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const positionLocation = gl.getAttribLocation(program, 'a_position');
+    gl.enableVertexAttribArray(positionLocation);
+    gl.vertexAttribPointer(positionLocation, 2, gl.FLOAT, false, 0, 0);
+
+    const texture = gl.createTexture();
+    if (!texture) return;
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, texture);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, 1);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
+    gl.uniform1i(gl.getUniformLocation(program, 'u_texture'), 0);
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+
     let rotation = 0;
     let request = 0;
     let lastFrame: number | undefined;
     let inView = false;
-    const revolutionMs = 45_000;
-
-    function render() {
-      const shift = Math.floor(rotation * width);
-      for (let pixel = 0; pixel < longitudes.length; pixel++) {
-        const to = pixel * 4;
-        if (!frame.data[to + 3]) continue;
-        const from = textureRows[pixel] + ((longitudes[pixel] + shift) % width) * 4;
-        frame.data[to] = map[from];
-        frame.data[to + 1] = map[from + 1];
-        frame.data[to + 2] = map[from + 2];
-      }
-      globe!.putImageData(frame, 0, 0);
-    }
-
+    const revolutionMs = 60_000;
+    const frameInterval = 1000 / 20;
+    const rotationLocation = gl.getUniformLocation(program, 'u_rotation');
     function tick(now: number) {
       const elapsed = now - (lastFrame ?? now);
-      if (lastFrame === undefined || elapsed >= 1000 / 24) {
-        lastFrame = now;
-        rotation = (rotation + elapsed / revolutionMs) % 1;
-        render();
+      if (lastFrame !== undefined && elapsed < frameInterval) {
+        request = requestAnimationFrame(tick);
+        return;
       }
+      rotation = (rotation + elapsed / revolutionMs) % 1;
+      lastFrame = now;
+      gl!.uniform1f(rotationLocation, rotation);
+      gl!.drawArrays(gl!.TRIANGLE_STRIP, 0, 4);
       request = requestAnimationFrame(tick);
     }
-
     function syncMotion() {
       const shouldRotate = inView && !document.hidden && !reducedMotion.matches;
       if (shouldRotate && !request) request = requestAnimationFrame(tick);
@@ -247,31 +322,26 @@ const planetBodies = solarSystem.planets.map(planet => ({
       }
     }
 
-    render();
+    gl.clearColor(0, 0, 0, 0);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     planet.classList.add('is-projected');
     const observer = new IntersectionObserver(([entry]) => {
       inView = entry.isIntersecting;
       syncMotion();
     });
     observer.observe(planet);
-    for (const event of ['pointerenter', 'pointerleave', 'focusin', 'focusout']) {
-      planet.addEventListener(event, syncMotion);
-    }
     reducedMotion.addEventListener('change', syncMotion);
     document.addEventListener('visibilitychange', syncMotion);
   }
 
   for (const planet of document.querySelectorAll<HTMLButtonElement>('.planet-world')) {
-    const name = planet.querySelector<HTMLElement>('.planet-name');
-    planet.addEventListener('focus', () => { if (name) name.hidden = false; });
-    planet.addEventListener('blur', () => {
-      if (name && planet.getAttribute('aria-pressed') !== 'true') name.hidden = true;
-    });
     planet.addEventListener('click', () => {
       const alreadySelected = selected === planet;
       if (selected) showResearch(selected, false);
       selected = alreadySelected ? undefined : planet;
       if (selected) showResearch(selected, true);
+      showPlanetPreview(selected?.dataset.worldSlug);
       writeWorldQuery(selected?.dataset.worldSlug);
     });
     const image = planet.querySelector('img');
@@ -280,9 +350,26 @@ const planetBodies = solarSystem.planets.map(planet => ({
     if (image.complete && image.naturalWidth) mountGlobe(planet, image, canvas);
     else image.addEventListener('load', () => mountGlobe(planet, image, canvas), { once: true });
   }
+  document.querySelector<HTMLButtonElement>('[data-planet-next]')?.addEventListener('click', () => {
+    const knownPlanets = [...document.querySelectorAll<HTMLButtonElement>('.planet-world')];
+    if (!knownPlanets.length) return;
+    const currentIndex = selected ? knownPlanets.indexOf(selected) : -1;
+    const next = knownPlanets[(currentIndex + 1) % knownPlanets.length];
+    if (selected && selected !== next) showResearch(selected, false);
+    selected = next;
+    showResearch(next, true);
+    showPlanetPreview(next.dataset.worldSlug);
+    writeWorldQuery(next.dataset.worldSlug);
+  });
+  for (const sphere of document.querySelectorAll<HTMLElement>('.planet-preview-sphere')) {
+    const image = sphere.querySelector('img');
+    const canvas = sphere.querySelector('canvas');
+    if (!image || !canvas) continue;
+    if (image.complete && image.naturalWidth) mountGlobe(sphere, image, canvas);
+    else image.addEventListener('load', () => mountGlobe(sphere, image, canvas), { once: true });
+  }
   const solarStage = document.querySelector<HTMLElement>('.solar-system');
   const solarViewport = document.querySelector<HTMLElement>('.cosmoteca-solar');
-  const zoomReadout = document.querySelector<HTMLOutputElement>('[data-zoom-readout]');
   let zoom = 1;
   let fitScale = 1;
   let panX = 0;
@@ -296,9 +383,7 @@ const planetBodies = solarSystem.planets.map(planet => ({
     solarStage?.style.setProperty('--pan-x', `${panX}px`);
     solarStage?.style.setProperty('--pan-y', `${panY}px`);
     solarStage?.style.setProperty('--ui-scale', String(uiScale));
-    solarStage?.style.setProperty('--ui-inverse', String(1 / uiScale));
     solarStage?.style.setProperty('--planet-hit-size', `${44 / uiScale}px`);
-    if (zoomReadout) zoomReadout.value = `${Math.round(zoom * 100)} %`;
     const zoomOut = document.querySelector<HTMLButtonElement>('[data-zoom-out]');
     const zoomIn = document.querySelector<HTMLButtonElement>('[data-zoom-in]');
     if (zoomOut) zoomOut.disabled = zoom <= .6;
@@ -345,13 +430,7 @@ const planetBodies = solarSystem.planets.map(planet => ({
   renderSolarView();
   if (solarViewport) new ResizeObserver(() => { updateFitScale(); renderSolarView(); }).observe(solarViewport);
   const requestedWorld = new URLSearchParams(window.location.search).get('mundo');
-  if (!selectWorld(requestedWorld ?? '')) {
-    const defaultWorld = document.querySelector<HTMLButtonElement>('.planet-world')?.dataset.worldSlug;
-    if (defaultWorld) {
-      selectWorld(defaultWorld);
-      writeWorldQuery(defaultWorld);
-    }
-  }
+  if (requestedWorld) selectWorld(requestedWorld);
   for (const world of document.querySelectorAll<HTMLElement>('[data-research-world]')) {
     const tabs = world.querySelectorAll<HTMLButtonElement>('[data-research-tab]');
     const stage = world.querySelector<HTMLElement>('[data-research-stage]');
@@ -367,6 +446,7 @@ const planetBodies = solarSystem.planets.map(planet => ({
   document.querySelector('.cosmoteca-solar')?.addEventListener('keydown', event => {
     if (!(event instanceof KeyboardEvent) || event.key !== 'Escape' || !selected) return;
     showResearch(selected, false);
+    showPlanetPreview();
     selected.focus();
     selected = undefined;
     writeWorldQuery();
@@ -419,6 +499,14 @@ const planetBodies = solarSystem.planets.map(planet => ({
   }
   .cosmoteca-intro { position:absolute;z-index:4;top:clamp(14px,2.4vw,30px);left:clamp(14px,2.4vw,30px);display:flex;align-items:center; }
   .cosmoteca-intro h1 { margin:0;color:#fff4dc;font:clamp(1.5rem,3vw,2.1rem)/1.1 var(--font-display);text-shadow:0 2px 8px #111635,0 3px 20px #111635; }
+  .planet-preview { position:absolute;z-index:4;inset:0;pointer-events:none; }
+  .planet-preview-card { position:relative;width:100%;height:100%; }
+  .planet-preview-sphere { position:absolute;z-index:1;left:var(--preview-left);top:50%;width:var(--preview-diameter);height:var(--preview-diameter);transform:translateY(-50%);border-radius:50%;overflow:hidden;filter:drop-shadow(0 12px 22px #02050d55); }
+  .planet-preview-sphere img,.planet-preview-sphere canvas { position:absolute;inset:0;display:block;width:100%;height:100%;border-radius:50%;object-fit:cover; }
+  .planet-preview-sphere canvas { opacity:0; }
+  .planet-preview-sphere.is-projected canvas { opacity:1; }
+  .planet-preview-sphere.is-projected img { visibility:hidden; }
+  .planet-preview-card h2 { position:absolute;z-index:0;top:50%;left:var(--preview-offset);transform:translateY(-50%);width:max-content;max-width:calc(100vw - var(--preview-offset));margin:0;padding:13px 28px 13px var(--preview-label-padding);border:1px solid #252525;border-radius:0 999px 999px 0;background:#050505;color:#f5f0e5;font:clamp(1.55rem,2.6vw,2.2rem)/1.08 var(--font-display);letter-spacing:.015em;overflow-wrap:anywhere; }
   .planet-orbit .planet {
     position: absolute;
     top: 50%;
@@ -478,33 +566,13 @@ const planetBodies = solarSystem.planets.map(planet => ({
   .is-selected .planet-world {
     box-shadow: 0 0 0 4px #b7eeff9c, 0 0 28px 8px #80d5ffb3, 0 0 58px 12px #6699f0af;
   }
-  .planet-name {
-    position: absolute;
-    top: -9px;
-    left: 50%;
-    z-index: 2;
-    transform: translate(-50%, -100%) scaleX(var(--ui-inverse, 1)) scaleY(calc(var(--vertical-projection) * var(--ui-inverse, 1)));
-    transform-origin: bottom center;
-    padding: 5px 11px;
-    border: 1px solid #f8e6bf77;
-    border-radius: 999px;
-    background: #111a38dc;
-    color: #fff3da;
-    pointer-events: none;
-  }
-  .planet-name {
-    white-space: nowrap;
-    font: 1.05rem var(--font-display);
-    text-shadow: 0 2px 12px #111635, 0 3px 4px #111635;
-  }
-  .planet-name[hidden] { display: none; }
   @keyframes planet-revolution { from { offset-distance: var(--orbit-phase); } to { offset-distance: calc(var(--orbit-phase) + 100%); } }
-  .solar-controls { position:absolute;z-index:5;right:clamp(14px,2.4vw,30px);bottom:clamp(14px,2.4vw,30px);display:flex;align-items:center;gap:5px;padding:6px;border:1px solid #fff4dc77;border-radius:999px;background:#101a38c9;box-shadow:0 4px 18px #070d2180;backdrop-filter:blur(8px); }
-  .solar-controls button { display:grid;place-items:center;min-width:40px;height:40px;padding:0 12px;border:0;border-radius:999px;background:#fff2dc;color:#24374c;font:800 1.25rem var(--font-ui);cursor:pointer; }
-  .solar-controls button:hover { background:#fff; }
+  .solar-controls { position:absolute;z-index:5;right:clamp(14px,2.4vw,30px);bottom:clamp(14px,2.4vw,30px);display:flex;align-items:center;gap:8px;padding:8px;border:1px solid #fff1d988;border-radius:999px;background:#0c1731d9;box-shadow:0 8px 26px #050a1c99;backdrop-filter:blur(12px); }
+  .solar-controls button { display:grid;place-items:center;width:46px;height:46px;padding:0;border:1px solid #f1dfbb55;border-radius:50%;background:#162541;color:#fff1d9;cursor:pointer;transition:background .16s ease,border-color .16s ease,transform .16s ease; }
+  .solar-controls button svg { width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round; }
+  .solar-controls button:hover { transform:translateY(-1px);border-color:#f6dfa6;background:#243858; }
   .solar-controls button:focus-visible { outline:3px solid #ffe4a0;outline-offset:3px; }
-  .solar-controls output { min-width:54px;color:#fff4dc;text-align:center;font:700 .88rem var(--font-ui); }
-  .solar-controls .solar-reset { min-width:auto;font-size:.85rem; }
+  .solar-controls button:disabled { opacity:.42;cursor:default;transform:none; }
   .research { min-height: 620px; display: grid; background: var(--site-bg); color: var(--site-ink); padding: 0 clamp(16px, 3vw, 40px) 50px; }
   .research-empty { align-self: center; text-align: center; font: 1.1rem var(--font-ui); color: var(--muted); }
   .research-world { width: min(100%, 1440px); margin: 0 auto; }
@@ -612,6 +680,10 @@ const planetBodies = solarSystem.planets.map(planet => ({
   @media (max-width: 650px) {
     .cosmoteca-solar { min-height: clamp(560px, 78svh, 720px); }
     .cosmoteca-intro { top: 16px; left: 18px; }
+    .planet-preview-sphere { left:var(--preview-mobile-left);width:var(--preview-mobile-diameter);height:var(--preview-mobile-diameter); }
+    .planet-preview-card h2 { left:var(--preview-mobile-offset);max-width:calc(100vw - var(--preview-mobile-offset));padding:11px 18px 11px var(--preview-mobile-label-padding);font-size:clamp(1.2rem,5vw,1.65rem); }
+    .solar-controls { right:12px;bottom:14px;gap:5px;padding:6px; }
+    .solar-controls button { width:42px;height:42px; }
   }
   @media (prefers-reduced-motion: reduce) { .planet-world { transition: none; }.planet-carrier { animation: none; } }
 </style>

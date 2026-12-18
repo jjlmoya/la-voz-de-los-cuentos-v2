@@ -4,6 +4,11 @@ export const solarSystem = {
   sunDiameter: 180,
   sunFocusX: 3300,
   verticalProjection: 0.69,
+  previewScale: 3,
+  previewMobileScale: 2.3,
+  previewResolutionScale: 1.5,
+  previewResolutionMin: 192,
+  previewResolutionMax: 384,
   planets: [
     { id: 'planet-01', worldSlug: null, profile: 'rocky', semiMajor: 140, eccentricity: 0.12, diameter: 12, period: 18, phase: 8 },
     { id: 'planet-02', worldSlug: null, profile: 'rocky', semiMajor: 215, eccentricity: 0.12, diameter: 16, period: 23, phase: 47 },
