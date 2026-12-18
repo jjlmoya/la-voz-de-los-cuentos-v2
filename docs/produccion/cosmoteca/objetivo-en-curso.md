@@ -161,3 +161,9 @@ La Cosmoteca se considera lista para una revisión cuando el ciclo no deja regre
 - Comparé `cosmoteca-hud-before.jpg`, `cosmoteca-hud-after.jpg` y la imagen servida por la entrada de QA. Los tres archivos tienen el mismo SHA-256; el antes y el después no documentan el cambio de tamaño aunque el código y el navegador muestren 44 px tras recargar.
 - Las nuevas capturas completas del viewport tampoco encuadraron el HUD y no se adjuntan como comparación. No se modificó el código de la interfaz por este hallazgo.
 - Próximo paso concreto: recapturar solo la barra de controles desde el preview interno en el mismo viewport, verificando los límites del recorte en cada archivo; antes debe mostrar 42 px y después 44 px. Mantener la entrada anterior pendiente y no marcarla revisada.
+
+## Corrección de evidencia del HUD — 2026-12-18
+
+- Capturé dos PNG del mismo viewport del navegador interno (737 × 1136 CSS px), con Pendaria activa y zoom 1; recorté después la barra en el mismo rectángulo de 250 × 120 px. El estado anterior usa 42 px por botón y el posterior 44 px. Los hashes SHA-256 de los recortes son distintos y la diferencia se ve en la fila de iconos.
+- Archivos para la entrada de seguimiento: `C:/Users/34677/AppData/Local/Temp/cosmoteca-qa-recapture/before-hud.png` y `C:/Users/34677/AppData/Local/Temp/cosmoteca-qa-recapture/after-hud.png`. El editor de AI QA no permite sustituir capturas; la entrada original permanece pendiente con sus archivos, y la nueva entrada adjunta la comparación corregida.
+- La comparación ilustra el cambio de tamaño en la misma ubicación. La prueba interactiva responsive y la entrada táctil física se documentan aparte; esta captura no las sustituye.
