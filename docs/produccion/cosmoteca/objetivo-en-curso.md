@@ -93,3 +93,11 @@ La Cosmoteca se considera lista para una revisión cuando el ciclo no deja regre
 - La interfaz estática no cambió. AI QA Inbox recibe una captura final de la misma ruta, con Pendaria seleccionada y zoom 1; no adjunto captura anterior porque no hay diferencia visual que comparar.
 - El navegador interno no admite `Input.dispatchTouchEvent`; la prueba de movimiento usa puntero emulado en viewport móvil y no sustituye un teléfono físico. Siguiente paso concreto: probar en un móvil real los arrastres que empiezan sobre cada mundo y la selección por toque mientras orbitan.
 - `npm run lint`, `npm test` (65 pruebas), la validación de contenido (135 entidades, 654 referencias cruzadas) y `npm run build` pasaron. El build conserva el aviso conocido del chunk `game.*` superior a 500 KB, fuera de la Cosmoteca.
+
+## Iteración: medir cadencia tras el ajuste de cámara — 2026-12-18
+
+- Revisé el preview interno en `/cosmoteca/?mundo=pendaria`, viewport CSS 390 × 844, Pendaria activa y zoom 1. Los nueve cuerpos orbitales seguían animándose, sin desbordamiento horizontal.
+- Una muestra de `requestAnimationFrame` de 2,5 s dio 150 intervalos tanto con CPU 1× como 4×. En 1×: mediana 16,7 ms, percentil 95 16,8 ms y máximo 17,4 ms. En 4×: mediana 16,7 ms, percentil 95 16,8 ms y máximo 16,9 ms. Ninguna muestra superó 20 ms y `PerformanceObserver` no registró tareas largas durante esas mediciones.
+- Esta emulación mide llamadas de animación en el navegador interno de escritorio; no mide presentación en pantalla ni GPU de un teléfono. No encontré una regresión de rendimiento que justifique tocar la animación.
+- Dejé el resultado y los pasos de QA en AI QA Inbox, con captura del estado estático actual y sin captura anterior porque no hubo cambio visual.
+- Siguiente paso concreto: repetir en un teléfono físico la selección por toque y el arrastre iniciado sobre los blancos táctiles, midiendo la presentación real de los nueve cuerpos.
