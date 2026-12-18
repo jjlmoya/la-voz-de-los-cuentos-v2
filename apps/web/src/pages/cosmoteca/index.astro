@@ -10,6 +10,7 @@ import leyes from '../../theme/imagenes/cosmoteca-leyes-v2.webp';
 import investigar from '../../theme/imagenes/cosmoteca-investigar-v2.webp';
 import ColorInvestigation from '../../components/ColorInvestigation.astro';
 import CosmotecaLawCard from '../../components/CosmotecaLawCard.astro';
+import CosmotecaFieldLaw from '../../components/CosmotecaFieldLaw.astro';
 import notas from '../../theme/imagenes/cosmoteca-notas-v2.webp';
 
 
@@ -87,7 +88,7 @@ const positions = [
                   <p>{scene.text}</p>
                 </div>
                 {scene.illustration && (
-                  <figure class="journal-polaroid">
+                  <figure class="journal-polaroid journal-scrap">
                     <Image src={scene.illustration} alt={scene.alt ?? ''} width={1536} height={1024} format="webp" />
                     <figcaption>{scene.photoNote ?? scene.title}</figcaption>
                   </figure>
@@ -96,7 +97,7 @@ const positions = [
             ))}
           </div>
           <div class="research-copy research-laws" data-research-panel="laws" hidden>
-            {research?.laws?.map(law => <CosmotecaLawCard law={law} />)}
+            {research?.laws?.map(law => law.format === 'field' ? <CosmotecaFieldLaw law={law} /> : <CosmotecaLawCard law={law} />)}
           </div>
           {!research?.investigation && <div class="research-copy research-empty-state" data-research-panel="explore"><p>Todavía no hay juegos de investigación.</p></div>}
           {research?.investigation === 'color' && <section class="investigation-library" data-research-panel="explore" aria-label={`Investigaciones de ${world.title}`}>
@@ -428,6 +429,9 @@ const positions = [
   .journal-copy h4 { margin: 0 0 .6rem; color: var(--site-ink); font: clamp(1.45rem, 2.6vw, 2.05rem)/1.15 var(--font-display); }
   .journal-copy > p:last-child { margin: 0; font: clamp(1.08rem, 1.7vw, 1.3rem)/1.58 var(--font-story); }
   .journal-polaroid { width: min(100%, 570px); justify-self: center; margin: 0; padding: clamp(.65rem, 1.5vw, 1rem); padding-bottom: 1.15rem; background: #fffaf0; box-shadow: 0 12px 24px rgb(0 0 0 / .2); transform: rotate(-1.2deg); }
+  .journal-scrap { position:relative; clip-path:polygon(0 1%, 13% 0, 27% 1%, 43% 0, 60% 1%, 77% 0, 100% 1%, 99% 18%, 100% 37%, 99% 56%, 100% 78%, 99% 100%, 80% 99%, 63% 100%, 43% 99%, 25% 100%, 0 99%, 1% 78%, 0 58%, 1% 38%, 0 20%); }
+  .journal-scrap::before { content:''; position:absolute; z-index:1; top:.35rem; right:1.4rem; width:4.7rem; height:1rem; background:#d8bf83b8; transform:rotate(7deg); box-shadow:0 1px 3px #4a403433; }
+  .journal-scrap img { border:1px solid #d5c7a8; }
   .journal-entry-reverse .journal-polaroid { transform: rotate(1.2deg); }
   .journal-polaroid img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: #e7e1d5; }
   .journal-polaroid figcaption { min-height: 2.2em; margin: .7rem .25rem 0; color: #4a4034; text-align: center; font: italic clamp(1rem, 1.8vw, 1.25rem)/1.2 var(--font-story); }

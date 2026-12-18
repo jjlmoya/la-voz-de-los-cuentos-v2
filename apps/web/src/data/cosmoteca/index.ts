@@ -1,6 +1,7 @@
 import type { ImageMetadata } from 'astro';
 
-type Law = {
+type DetailedLaw = {
+  format?: 'detailed';
   title: string;
   byline: string;
   fieldTitle: string;
@@ -41,13 +42,34 @@ type Law = {
   calculationResult: string;
 };
 
+type FieldLaw = {
+  format: 'field';
+  title: string;
+  byline: string;
+  observation: string;
+  observationImage: ImageMetadata;
+  observationAlt: string;
+  observationCaption: string;
+  firstTitle: string;
+  firstAttempt: string;
+  firstImage: ImageMetadata;
+  firstAlt: string;
+  methodTitle: string;
+  method: string;
+  methodImage: ImageMetadata;
+  methodAlt: string;
+  steps: string[];
+  result: string;
+  openQuestion: string;
+};
+
 type Research = {
   orbitScale?: number;
   aboutTitle?: string;
   aboutByline?: string;
   aboutIntro?: string;
   about?: { title: string; text: string; photoNote?: string; illustration?: ImageMetadata; alt?: string }[];
-  laws?: Law[];
+  laws?: (DetailedLaw | FieldLaw)[];
   portrait: ImageMetadata;
   investigation: string | null;
   notes: { state: string; title: string; text: string }[];

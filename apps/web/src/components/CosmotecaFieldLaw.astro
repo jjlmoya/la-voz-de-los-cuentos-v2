@@ -1,0 +1,80 @@
+---
+import { Image } from 'astro:assets';
+const { law } = Astro.props;
+---
+<article class="field-law">
+  <header class="field-law-heading">
+    <p>{law.byline}</p>
+    <h3>{law.title}</h3>
+    <span>Cuaderno de investigación</span>
+  </header>
+
+  <section class="field-observation">
+    <figure class="paper-cutout map-cutout">
+      <Image src={law.observationImage} alt={law.observationAlt} width={1536} format="webp" />
+      <figcaption>{law.observationCaption}</figcaption>
+    </figure>
+    <div>
+      <p class="field-step">01 · Lo que vi</p>
+      <h4>El color cambia poco a poco hacia el norte</h4>
+      <p>{law.observation}</p>
+    </div>
+  </section>
+
+  <section class="field-first-attempt">
+    <div>
+      <p class="field-step">02 · Mi primer intento</p>
+      <h4>{law.firstTitle}</h4>
+      <p>{law.firstAttempt}</p>
+    </div>
+    <figure class="paper-cutout small-cutout">
+      <Image src={law.firstImage} alt={law.firstAlt} width={1024} format="webp" />
+    </figure>
+  </section>
+
+  <section class="field-method">
+    <header>
+      <p class="field-step">03 · Una prueba mejor</p>
+      <h4>{law.methodTitle}</h4>
+      <p>{law.method}</p>
+    </header>
+    <figure class="paper-cutout method-cutout">
+      <Image src={law.methodImage} alt={law.methodAlt} width={1536} format="webp" />
+    </figure>
+    <ol>{law.steps.map(step => <li>{step}</li>)}</ol>
+  </section>
+
+  <section class="field-result">
+    <p class="field-step">04 · Lo que puedo decir</p>
+    <p>{law.result}</p>
+    <aside><strong>La pregunta sigue abierta</strong><span>{law.openQuestion}</span></aside>
+  </section>
+</article>
+
+<style>
+  .field-law { color:var(--page-ink); text-align:left; }
+  .field-law-heading { position:relative; padding:clamp(1.2rem,3vw,2.4rem) clamp(1.2rem,4vw,3.2rem) 1.4rem; border-bottom:1px solid var(--line); }
+  .field-law-heading > p,.field-step { margin:0 0 .45rem; color:var(--accent); font:700 .78rem var(--font-ui); letter-spacing:.08em; text-transform:uppercase; }
+  .field-law-heading h3 { margin:0; color:var(--page-ink); font:clamp(2rem,4vw,3rem)/1.08 var(--font-display); }
+  .field-law-heading span { display:inline-block; margin-top:.8rem; padding:.35rem .7rem; border:1px solid var(--line); border-radius:2px; background:#fffaf0; color:var(--muted); font:.78rem var(--font-ui); transform:rotate(-1deg); }
+  .field-observation,.field-first-attempt { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); align-items:center; gap:clamp(1rem,3vw,2.5rem); padding:clamp(1.2rem,3vw,2rem) clamp(1.2rem,4vw,3.2rem); border-bottom:1px solid var(--line); }
+  .field-observation > div,.field-first-attempt > div { max-width:52ch; }
+  .field-law h4 { margin:0 0 .55rem; font:clamp(1.4rem,2.5vw,1.9rem)/1.15 var(--font-display); }
+  .field-law p:not(.field-step) { margin:.4rem 0 0; font:clamp(1.05rem,1.7vw,1.2rem)/1.55 var(--font-story); }
+  .paper-cutout { width:min(100%,560px); justify-self:center; margin:0; padding:0 0 .6rem; }
+  .paper-cutout img { display:block; width:100%; height:auto; filter:drop-shadow(0 7px 5px #20394c28); }
+  figcaption { margin-top:.3rem; text-align:center; color:var(--muted); font:italic 1rem var(--font-story); }
+  .small-cutout { width:min(100%,330px); }
+  .field-method { padding:clamp(1.2rem,3vw,2rem) clamp(1.2rem,4vw,3.2rem); border-bottom:1px solid var(--line); }
+  .field-method > header { max-width:66ch; margin-bottom:.8rem; }
+  .method-cutout { width:min(100%,650px); }
+  .field-method ol { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; max-width:1000px; margin:1rem auto 0; padding:0; list-style:none; counter-reset:steps; }
+  .field-method li { counter-increment:steps; position:relative; padding:.6rem .8rem .6rem 2.7rem; border-inline-start:1px solid var(--line); font:1rem/1.5 var(--font-story); }
+  .field-method li::before { content:counter(steps); position:absolute; left:.65rem; top:.5rem; color:var(--accent); font:700 1.1rem var(--font-ui); }
+  .field-result { padding:clamp(1.2rem,3vw,2rem) clamp(1.2rem,4vw,3.2rem); text-align:center; }
+  .field-result > p:not(.field-step) { max-width:70ch; margin:.6rem auto 1rem; font:1.12rem/1.55 var(--font-story); }
+  .field-result aside { display:grid; gap:.3rem; width:fit-content; max-width:70ch; margin:auto; padding:.8rem 1.2rem; border-inline-start:5px solid var(--highlight); background:var(--surface-alt); text-align:left; }
+  .field-result aside strong { color:var(--accent); font:700 1.05rem var(--font-display); }
+  .field-result aside span { font:1rem/1.45 var(--font-story); }
+  @media(max-width:680px) { .field-observation,.field-first-attempt { grid-template-columns:1fr; }.field-first-attempt .small-cutout { order:-1; }.field-method ol { grid-template-columns:1fr; gap:.4rem; }.paper-cutout { width:95%; } }
+</style>
