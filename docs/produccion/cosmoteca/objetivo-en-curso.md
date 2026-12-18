@@ -235,3 +235,10 @@ La Cosmoteca se considera lista para una revisión cuando el ciclo no deja regre
 - En el preview, al volver a la parte superior se reanudaron las 18 animaciones, Pendaria siguió seleccionada, la URL conservó `?mundo=pendaria` y la posición del planeta cambió durante los siguientes 700 ms. Con movimiento reducido, la animación orbital siguió desactivada. A 390 px de ancho no hubo desbordamiento horizontal.
 - La captura final de Pendaria, visible y en el viewport normal, está adjunta en AI QA Inbox. No adjunto un antes: la pausa solo ocurre fuera de pantalla y no cambia la apariencia del estado capturado.
 - Próxima comprobación: repetir la cadencia y los gestos en un teléfono físico y medir la presentación de GPU; el navegador interno no sustituye ese dispositivo.
+
+## Auditoría: disponibilidad de dispositivo Android — 2026-12-18
+
+- `adb devices -l` no encontró ningún dispositivo conectado. Hay AVDs `Pixel_7` y `Medium_Phone_API_36.1`, pero el Pixel 7 no arrancó con la configuración normal porque falta el controlador Android Emulator Hypervisor.
+- Probé el mismo AVD con renderizado por software. El emulador informó 2.280,23 MB disponibles y exigió 7.372,80 MB para su partición de datos; terminó sin registrar dispositivo en ADB. No cambié la configuración del AVD ni el espacio del sistema.
+- Por tanto, no hay una nueva medición de toque ni de cadencia en hardware Android. Las verificaciones móviles anteriores siguen siendo emulación de navegador en escritorio.
+- Próxima comprobación: repetir la selección, el arrastre desde el área táctil y el gesto vertical con un teléfono Android conectado por USB; si se usa este preview local, reenviar el puerto 4321 con `adb reverse tcp:4321 tcp:4321`. Después medir la cadencia con movimiento normal y reducido.
