@@ -23,9 +23,18 @@ test('los controles de hoja siguen al libro y actualizan la página activa', () 
   assert.ok(start >= 0 && controls > start);
   assert.match(reader.slice(controls), /data-book-previous[\s\S]*?data-reading-progress[\s\S]*?data-book-next/);
   assert.doesNotMatch(book, /\.book-toolbar\s*\{[^}]*position:\s*(fixed|sticky)/);
-  assert.match(script, /query\('\[data-book-next\]'\)\.addEventListener/);
-  assert.match(script, /query\('\[data-book-previous\]'\)\.addEventListener/);
+  assert.match(script, /\[data-book-next\], \[data-book-corner-next\]/);
+  assert.match(script, /\[data-book-previous\], \[data-book-corner-previous\]/);
   assert.match(script, /spread\.dataset\.active = ''/);
+});
+
+test('las esquinas inferiores del libro pasan página además de las flechas', () => {
+  assert.match(reader, /data-book-corner-previous[^>]*aria-label="Volver a la hoja anterior"/);
+  assert.match(reader, /data-book-corner-next[^>]*aria-label="Pasar a la hoja siguiente"/);
+  assert.match(script, /\[data-book-previous\], \[data-book-corner-previous\]/);
+  assert.match(script, /\[data-book-next\], \[data-book-corner-next\]/);
+  assert.match(book, /\.book-corner \{ position: absolute; z-index: 5; bottom: 0; width: 58px; height: 58px;/);
+  assert.match(book, /:root\[data-theme='dark'\] \.book-corner \.fold \{ background: linear-gradient/);
 });
 
 test('las tarjetas usan los datos de cada saga y se adaptan al ancho', () => {

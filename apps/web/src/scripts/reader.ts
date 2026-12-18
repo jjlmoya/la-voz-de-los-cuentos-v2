@@ -228,9 +228,9 @@ async function showSpread(index: number, persist = true, scrollOnMobile = true, 
   syncMusicFocalPoints();
   const first = current === 0;
   const last = current === spreads.length - 1;
-  all<HTMLButtonElement>('[data-book-previous]').forEach(button => { button.disabled = first; });
+  all<HTMLButtonElement>('[data-book-previous], [data-book-corner-previous]').forEach(button => { button.disabled = first; });
   all<HTMLButtonElement>('[data-first-page]').forEach(button => { button.disabled = first; });
-  all<HTMLButtonElement>('[data-book-next]').forEach(button => { button.disabled = last; });
+  all<HTMLButtonElement>('[data-book-next], [data-book-corner-next]').forEach(button => { button.disabled = last; });
   query('[data-book-end]').hidden = !last;
   query('[data-page-announcement]').textContent = last ? 'Última hoja. Fin del cuento.' : 'Hoja ' + (current + 1);
   const readingProgress = query('[data-reading-progress]');
@@ -305,8 +305,8 @@ async function turnFromFooter(forward: boolean) {
     book.scrollIntoView({ behavior:'instant', block:'start' });
   }
 }
-query('[data-book-next]').addEventListener('click', () => { void turnFromFooter(true); });
-query('[data-book-previous]').addEventListener('click', () => { void turnFromFooter(false); });
+all<HTMLButtonElement>('[data-book-next], [data-book-corner-next]').forEach(button => button.addEventListener('click', () => { void turnFromFooter(true); }));
+all<HTMLButtonElement>('[data-book-previous], [data-book-corner-previous]').forEach(button => button.addEventListener('click', () => { void turnFromFooter(false); }));
 all('[data-first-page]').forEach(button => button.addEventListener('click', async () => {
   if (turning || current === 0) return;
   await moveToSpread(0, false);
