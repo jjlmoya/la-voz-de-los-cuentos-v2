@@ -1,0 +1,25 @@
+{
+  "id": "tupi:ilustracion:portada-saga",
+  "kind": "ilustracion",
+  "title": "Tupi y su Sombrero · maqueta",
+  "status": "borrador",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "tupi:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "tupi:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "tupi:cuento:tupi-y-el-agujero-de-repuesto"
+    }
+  ],
+  "file": "metadata/tupi/imagenes/portada-saga.webp",
+  "alt": "Maqueta de Tupi y su sombrero ante una cabaña entre rocas.",
+  "promptBrief": "Plano general de la cabaña. Sustituir esta maqueta por arte original basado en la referencia de Tupi."
+}

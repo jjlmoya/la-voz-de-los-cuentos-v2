@@ -32,6 +32,17 @@
           "scene": "01-la-vega"
         }
       ]
+    },
+    {
+      "place": "tupi:lugar:bosque-de-los-susurros",
+      "x": 0.34,
+      "y": 0.17,
+      "discoveredBy": [
+        {
+          "story": "tupi:cuento:tupi-y-el-agujero-de-repuesto",
+          "scene": "01-el-norte"
+        }
+      ]
     }
   ],
   "references": [
@@ -70,6 +81,14 @@
     {
       "relation": "cuento",
       "id": "finalizador:cuento:los-pantalones-del-rey"
+    },
+    {
+      "relation": "lugar",
+      "id": "tupi:lugar:bosque-de-los-susurros"
+    },
+    {
+      "relation": "cuento",
+      "id": "tupi:cuento:tupi-y-el-agujero-de-repuesto"
     }
   ],
   "artwork": "finalizador:ilustracion:pendaria-inacabada-v2",

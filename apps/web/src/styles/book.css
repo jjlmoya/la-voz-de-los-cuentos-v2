@@ -581,6 +581,19 @@ body.focus-mode .reader-tools { visibility:hidden; }
   .book-copy { padding: 24px clamp(18px, 2vw, 30px) 54px; }
 }
 
+/* Preserve the whole picture when the text needs more room than a facing page. */
+@media screen and (min-width: 941px) {
+  html[data-reading-layout="stacked"] .reading-area { max-width: 760px; margin-bottom: 40px; padding: 18px 16px 0; }
+  html[data-reading-layout="stacked"] .storybook { overflow: hidden; border-radius: 14px 14px 5px 5px; }
+  html[data-reading-layout="stacked"] .storybook::after { display: none; }
+  html[data-reading-layout="stacked"] .book-spread { display: flex; flex-direction: column; min-height: 0; border-radius: 0; }
+  html[data-reading-layout="stacked"] .book-picture { flex: 0 0 auto; width: 100%; height: auto; min-height: 0; aspect-ratio: var(--art-ratio, 1122 / 1402); }
+  html[data-reading-layout="stacked"] .book-copy { padding: 30px clamp(22px, 6vw, 42px) 82px; box-shadow: none; }
+  html[data-reading-layout="stacked"] .page-text p.story-line { font-size: var(--reading-size); line-height: 1.7; margin-bottom: .75em; }
+  html[data-reading-layout="stacked"] .printed-page-number--text { bottom: 18px; }
+  html[data-reading-layout="stacked"] .book-corner { display: block; }
+}
+
 /* One short cue per page turn, anchored to the source in the illustration. */
 [data-cued] .sound-burst--illustrated { transform-origin: bottom center; }
 .book-spread[data-active] [data-cued] .sound-burst {
@@ -657,4 +670,22 @@ body.focus-mode .reader-tools { visibility:hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
   .book-spread[data-active] [data-layer="dialogue"] .illustration-dialogue { animation: none; }
+}
+
+/* Pendaria conserva los grises y mueve apenas el encuadre. */
+.illustration-scene[data-atmosphere="graphite"] { transform: none; }
+.book-spread[data-active] .illustration-scene[data-atmosphere="graphite"] {
+  animation: graphite-breathe var(--graphite-time, 16s) ease-in-out infinite;
+  transform-origin: 50% 50%;
+}
+@keyframes graphite-breathe {
+  0%, 100% { transform: scale(1.001); }
+  50% { transform: scale(var(--graphite-scale, 1.006)); }
+}
+.book-spread[data-active] .illustration-scene[data-atmosphere="graphite"][data-quiet] {
+  animation-duration: 24s;
+}
+[data-atmosphere="graphite"] .sound-burst--illustrated { filter: drop-shadow(0 1px 1px #34343255); }
+@media (prefers-reduced-motion: reduce) {
+  .book-spread[data-active] .illustration-scene[data-atmosphere="graphite"] { animation:none; transform:none; }
 }

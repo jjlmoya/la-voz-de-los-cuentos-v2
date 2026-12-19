@@ -1,0 +1,61 @@
+{
+  "id": "tupi:ilustracion:06-la-silla",
+  "kind": "ilustracion",
+  "title": "La silla · maqueta",
+  "status": "borrador",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "tupi:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "tupi:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "tupi:cuento:tupi-y-el-agujero-de-repuesto"
+    },
+    {
+      "relation": "lugar",
+      "id": "tupi:lugar:bosque-de-los-susurros"
+    },
+    {
+      "relation": "efecto-visual",
+      "id": "tupi:ilustracion:sonido-fuuu"
+    }
+  ],
+  "file": "metadata/tupi/cuentos/tupi-y-el-agujero-de-repuesto/imagenes/06-la-silla.webp",
+  "alt": "Maqueta de la estufa, la silla y la puerta abierta con el recorte de Tupi en el centro.",
+  "promptBrief": "Plano abierto interior. Interior abierto. La puerta golpea la pared sin desprenderse de sus bisagras. Estufa apagada, silla deslizándose hacia las rodillas de Tupi, paño levantado por el viento. Agujero ocupa el hueco de la puerta; pestillo sin apoyo. Usar directamente docs/referencias/tupi-y-su-sombrero/tupi-referencia.webp. Ceras y grafito gris sobre papel, trazos discontinuos y blancos visibles. Respetar la escala del sombrero y de Tupi. Consultar encargos-arte.json. Arte definitivo pendiente.",
+  "usedByBlocks": [
+    "06-la-silla-b1",
+    "06-la-silla-b2",
+    "06-la-silla-b3",
+    "06-la-silla-b4",
+    "06-la-silla-b5"
+  ],
+  "layers": [
+    {
+      "type": "atmosphere",
+      "style": "graphite",
+      "intensity": "soft",
+      "duration": 14,
+      "travel": 0.005
+    },
+    {
+      "type": "onomatopoeia",
+      "text": "¡Fuuu!",
+      "artwork": "tupi:ilustracion:sonido-fuuu",
+      "position": {
+        "left": 0.52,
+        "top": 0.23,
+        "width": 0.27
+      },
+      "motion": "gentle",
+      "delay": 0.15
+    }
+  ]
+}

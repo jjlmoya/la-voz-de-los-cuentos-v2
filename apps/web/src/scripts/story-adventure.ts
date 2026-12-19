@@ -14,6 +14,7 @@ export function bindStoryAdventure(book: HTMLElement, state: AdventureState, opt
   current: () => string;
   persist: () => void;
   routeChanged: () => void;
+  advance: () => void;
   itemTransferred: (itemId: string, delivered: boolean) => void;
   message: (text: string) => void;
 }) {
@@ -22,6 +23,34 @@ export function bindStoryAdventure(book: HTMLElement, state: AdventureState, opt
   const storyId = book.dataset.storyId!;
   const wasGiven = (id: string) => Array.isArray(state.givenItems) && state.givenItems.includes(id);
   const inventoryItem = (item: StoryAdventure['items'][number]) => ({ id: item.id, title: item.title, description: item.description, image: item.image, world: book.dataset.worldTitle ?? '', sourceTitle: book.dataset.storyTitle, sourceHref: location.pathname + '?hoja=' + encodeURIComponent(item.foundOn) });
+  const freeNodes = adventure.graph?.nodes.filter(node => node.choices?.every(choice => !choice.item)) ?? [];
+  function choose(spread: string, id: string) {
+    const node = freeNodes.find(node => node.spread === spread);
+    if (options.current() !== spread || !node?.choices?.some(choice => choice.id === id)) return;
+    if (state.choices?.[spread] !== id) {
+      const descendants = new Set<string>();
+      const nodes = new Map(adventure!.graph!.nodes.map(node => [node.spread, node]));
+      function visit(target: string) {
+        if (descendants.has(target)) return;
+        descendants.add(target);
+        const next = nodes.get(target);
+        for (const child of next?.choices?.map(choice => choice.next) ?? (next?.next ? [next.next] : [])) visit(child);
+      }
+      for (const choice of node.choices) visit(choice.next);
+      state.choices = Object.fromEntries(Object.entries(state.choices ?? {}).filter(([key]) => !descendants.has(key)));
+      state.choices[spread] = id;
+      state.furthestSpread = undefined;
+      options.routeChanged();
+      options.persist();
+      refresh();
+    }
+  }
+  for (const button of book.querySelectorAll<HTMLButtonElement>('[data-story-choice]')) {
+    button.addEventListener('click', () => {
+      choose(button.dataset.choiceSpread!, button.dataset.storyChoice!);
+      options.advance();
+    });
+  }
   function transfer(item: StoryAdventure['items'][number]) {
     if (options.current() !== item.giveOn) return;
     const takingBack = wasGiven(item.id);
@@ -43,6 +72,9 @@ export function bindStoryAdventure(book: HTMLElement, state: AdventureState, opt
     options.message(takingBack ? `${item.title} vuelve a tu mochila.` : `Has entregado ${item.title} a ${item.recipientName}.`);
   }
   function refresh() {
+    for (const button of book.querySelectorAll<HTMLButtonElement>('[data-story-choice]')) {
+      button.setAttribute('aria-pressed', String(state.choices?.[button.dataset.choiceSpread!] === button.dataset.storyChoice));
+    }
     for (const alternative of book.querySelectorAll<HTMLElement>('[data-block-alternative]')) {
       const active = wasGiven(alternative.dataset.blockAlternative!);
       alternative.hidden = !active;
@@ -117,7 +149,11 @@ export function bindStoryAdventure(book: HTMLElement, state: AdventureState, opt
   return {
     definition: adventure,
     beforeNext() {
-      if (adventure.graph) return;
+      if (adventure.graph) {
+        const node = freeNodes.find(node => node.spread === options.current());
+        if (node?.defaultChoice && !state.choices?.[node.spread]) choose(node.spread, node.defaultChoice);
+        return;
+      }
       if (options.current() !== adventure.fork!.spread) return;
       const route = nextStoryRoute(adventure, state);
       if (state.route !== route) {

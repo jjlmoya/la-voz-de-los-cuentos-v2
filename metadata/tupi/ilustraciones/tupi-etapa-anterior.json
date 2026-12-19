@@ -1,0 +1,25 @@
+{
+  "id": "tupi:ilustracion:tupi-etapa-anterior",
+  "kind": "ilustracion",
+  "title": "Tupi a los 8 años · maqueta",
+  "status": "borrador",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "tupi:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "tupi:estilo:principal"
+    },
+    {
+      "relation": "personaje",
+      "id": "tupi:personaje:tupi"
+    }
+  ],
+  "file": "metadata/tupi/personajes/tupi/imagenes/etapa-anterior.webp",
+  "alt": "Estudio esquemático propuesto de Tupi a los 8 años.",
+  "promptBrief": "Cara más estrecha, mechones largos en puntas y mirada alerta. Sin sombrero."
+}

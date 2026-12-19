@@ -15,7 +15,7 @@ function allSpeciesInWorld(worldId: string) {
 
 export function speciesInWorld(worldId: string) {
   return allSpeciesInWorld(worldId)
-    .filter(entity => entity.status === 'aprobado')
+    .filter(entity => entity.status === 'aprobado' || (entity.status === 'propuesta' && entity.preview === true))
     .sort((a, b) => a.title.localeCompare(b.title, 'es'));
 }
 
@@ -25,7 +25,8 @@ export function speciesTargetsBySpread(story) {
     spread.blocks.map(block => [block, spread.id]),
   ));
   for (const { entity, relation } of catalog.related(story.id)) {
-    if (relation !== 'cuento' || entity.kind !== 'especie' || entity.status !== 'aprobado') continue;
+    if (relation !== 'cuento' || entity.kind !== 'especie') continue;
+    if (entity.status !== 'aprobado' && !(entity.status === 'propuesta' && entity.preview === true && story.status === 'borrador')) continue;
     for (const { story: storyId, block, target } of entity.sightings) {
       if (storyId !== story.id || !target) continue;
       const spread = spreadByBlock.get(block);

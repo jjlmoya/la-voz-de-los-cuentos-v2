@@ -1,0 +1,78 @@
+{
+  "id": "tupi:ilustracion:11-la-noche-del-silbido",
+  "kind": "ilustracion",
+  "title": "La noche del silbido · maqueta",
+  "status": "borrador",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "tupi:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "tupi:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "tupi:cuento:tupi-y-el-agujero-de-repuesto"
+    },
+    {
+      "relation": "lugar",
+      "id": "tupi:lugar:bosque-de-los-susurros"
+    },
+    {
+      "relation": "efecto-visual",
+      "id": "tupi:ilustracion:sonido-chas"
+    },
+    {
+      "relation": "efecto-visual",
+      "id": "tupi:ilustracion:sonido-fiiiiii"
+    }
+  ],
+  "file": "metadata/tupi/cuentos/tupi-y-el-agujero-de-repuesto/imagenes/11-la-noche-del-silbido.webp",
+  "alt": "Maqueta de Tupi, el sombrero y la puerta durante el traslado.",
+  "promptBrief": "Plano medio en diagonal. Plano medio diagonal. Tupi tira del ala hacia el marco y la dobla hacia la copa. El sombrero intenta recogerla. La puerta cierra; el agujero queda alto en la copa. Rama de tirar. Un único agujero pasa del marco a la copa. Usar directamente docs/referencias/tupi-y-su-sombrero/tupi-referencia.webp. Ceras y grafito gris sobre papel, trazos discontinuos y blancos visibles. Respetar la escala del sombrero y de Tupi. Consultar encargos-arte.json. Arte definitivo pendiente.",
+  "usedByBlocks": [
+    "11-la-noche-del-silbido-b1",
+    "11-la-noche-del-silbido-b2",
+    "11-la-noche-del-silbido-b3",
+    "11-la-noche-del-silbido-b4",
+    "11-la-noche-del-silbido-b5",
+    "11-la-noche-del-silbido-b6"
+  ],
+  "layers": [
+    {
+      "type": "atmosphere",
+      "style": "graphite",
+      "intensity": "soft",
+      "duration": 18,
+      "travel": 0.005
+    },
+    {
+      "type": "onomatopoeia",
+      "text": "¡Chas!",
+      "artwork": "tupi:ilustracion:sonido-chas",
+      "position": {
+        "left": 0.72,
+        "top": 0.28,
+        "width": 0.19
+      },
+      "motion": "gentle",
+      "delay": 0.15
+    },
+    {
+      "type": "onomatopoeia",
+      "text": "¡Fiiiiii!",
+      "artwork": "tupi:ilustracion:sonido-fiiiiii",
+      "position": {
+        "left": 0.42,
+        "top": 0.12,
+        "width": 0.28
+      },
+      "motion": "gentle",
+      "delay": 2.1
+    }
+  ]
+}

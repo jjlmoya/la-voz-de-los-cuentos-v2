@@ -1,0 +1,178 @@
+{
+  "id": "tupi:personaje:sombrero",
+  "kind": "personaje",
+  "title": "Sombrero",
+  "status": "borrador",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "tupi:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "tupi:estilo:principal"
+    },
+    {
+      "relation": "retrato",
+      "id": "tupi:ilustracion:retrato-sombrero"
+    },
+    {
+      "relation": "cara",
+      "id": "tupi:ilustracion:cara-sombrero"
+    },
+    {
+      "relation": "personaje",
+      "id": "tupi:personaje:tupi"
+    },
+    {
+      "relation": "etapa-vida",
+      "id": "tupi:ilustracion:sombrero-primera-infancia"
+    },
+    {
+      "relation": "etapa-vida",
+      "id": "tupi:ilustracion:sombrero-etapa-anterior"
+    }
+  ],
+  "slug": "sombrero",
+  "role": "personaje-del-cuento",
+  "description": "Un sombrero enorme y parlante, de sonrisa dentada y humor cruel.",
+  "readerDescription": "Un sombrero enorme y parlante, de sonrisa dentada y humor cruel.",
+  "tagline": "Compañero de Tupi",
+  "portrait": "tupi:ilustracion:retrato-sombrero",
+  "facePortrait": "tupi:ilustracion:cara-sombrero",
+  "appearance": {
+    "build": "Sombrero gigantesco de copa torcida, ala enrollada, ojos entrecerrados y dientes triangulares.",
+    "hair": "No tiene pelo.",
+    "clothes": []
+  },
+  "voice": {
+    "direction": "Habla con solemnidad fingida y disfruta de las consecuencias de sus atajos."
+  },
+  "about": [
+    "Sombrero tiene opiniones para casi todo y una forma muy solemne de expresarlas. Le divierte ver qué ocurre cuando alguien sigue sus consejos.",
+    "Vive con Tupi, cuya atención busca incluso cuando finge querer silencio. No le gusta quedarse sin público."
+  ],
+  "laughter": {
+    "start": "¡Ja",
+    "repeat": "ja",
+    "defaultRepeats": 3
+  },
+  "notebook": {
+    "editorialStatus": "propuesta",
+    "facts": [
+      {
+        "id": "dato-1",
+        "label": "Mi mejor saludo",
+        "value": "Una inclinación del ala. Una sola, para que dure el efecto."
+      },
+      {
+        "id": "dato-2",
+        "label": "Mi sitio",
+        "value": "La parte más caliente del banco, si me dejan elegir."
+      },
+      {
+        "id": "dato-3",
+        "label": "Mis pliegues",
+        "value": "El polvo se esconde en ellos y luego me hace estornudar."
+      },
+      {
+        "id": "dato-4",
+        "label": "Mi risa",
+        "value": "Me gusta empezar en voz baja y acabar con tres grandes ja."
+      },
+      {
+        "id": "dato-5",
+        "label": "Mi descanso",
+        "value": "Quiero la copa bien apoyada y el ala libre para moverse."
+      },
+      {
+        "id": "dato-6",
+        "label": "Mi compañía",
+        "value": "Necesito a alguien que escuche mis comentarios. Tupi siempre tiene algo que añadir."
+      }
+    ],
+    "questions": [
+      {
+        "id": "nombre",
+        "question": "¿Cómo quieres que te llamen?",
+        "answer": "Sombrero, con mayúscula si estás escribiendo. He tenido tiempo de sobra para pensar en un título más largo.",
+        "shortAnswer": "Sombrero, con mayúscula si estás escribiendo. He tenido tiempo de sobra para pensar en un título más largo."
+      },
+      {
+        "id": "risa",
+        "question": "¿Qué te hace reír de verdad?",
+        "answer": "Una cosa que sale al revés de como la había imaginado. Me río antes de decidir si me conviene.",
+        "shortAnswer": "Una cosa que sale al revés de como la había imaginado. Me río antes de decidir si me conviene."
+      },
+      {
+        "id": "pliegues",
+        "question": "¿Qué hay entre tus pliegues?",
+        "answer": "Polvo, casi siempre. Me gusta decir que son secretos, pero me hacen estornudar demasiado.",
+        "shortAnswer": "Polvo, casi siempre. Me gusta decir que son secretos, pero me hacen estornudar demasiado."
+      },
+      {
+        "id": "frio",
+        "question": "¿Te gusta el frío?",
+        "answer": "Me gusta verlo por la ventana. Desde dentro, con la copa bien lejos del cristal.",
+        "shortAnswer": "Me gusta verlo por la ventana. Desde dentro, con la copa bien lejos del cristal."
+      },
+      {
+        "id": "saludo",
+        "question": "¿Qué haces cuando te aburres?",
+        "answer": "Me invento títulos larguísimos para cosas pequeñas. A una mota de polvo la llamé Señora de las Siete Esquinas.",
+        "shortAnswer": "Me invento títulos larguísimos para cosas pequeñas. A una mota de polvo la llamé Señora de las Siete Esquinas."
+      },
+      {
+        "id": "sonrisa",
+        "question": "¿Siempre estás contento cuando sonríes?",
+        "answer": "A veces estoy pensando. Me cuesta mucho poner cara de pensar con tantos dientes a la vista.",
+        "shortAnswer": "A veces estoy pensando. Me cuesta mucho poner cara de pensar con tantos dientes a la vista."
+      },
+      {
+        "id": "compania",
+        "question": "¿Te gusta estar a solas?",
+        "answer": "Un ratito. Después necesito que alguien escuche mis excelentes comentarios, aunque diga que no son excelentes.",
+        "shortAnswer": "Un ratito. Después necesito que alguien escuche mis excelentes comentarios, aunque diga que no son excelentes."
+      },
+      {
+        "id": "polvo",
+        "question": "¿Qué te cuesta admitir?",
+        "answer": "Que a veces no sé la respuesta. Entonces hago una pregunta muy seria y espero a que Tupi se distraiga.",
+        "shortAnswer": "Que a veces no sé la respuesta. Entonces hago una pregunta muy seria y espero a que Tupi se distraiga."
+      }
+    ]
+  },
+  "lifeAlbum": {
+    "editorialStatus": "propuesta",
+    "birthday": {
+      "day": 7,
+      "month": 11
+    },
+    "favoriteColor": {
+      "name": "Gris carbón",
+      "hex": "#414141"
+    },
+    "stages": [
+      {
+        "id": "primera-infancia",
+        "label": "Primeros años despierto",
+        "age": 4,
+        "illustration": "tupi:ilustracion:sombrero-primera-infancia"
+      },
+      {
+        "id": "etapa-anterior",
+        "label": "La copa crece",
+        "age": 14,
+        "illustration": "tupi:ilustracion:sombrero-etapa-anterior"
+      },
+      {
+        "id": "actual",
+        "label": "Ahora",
+        "age": 35,
+        "illustration": "tupi:ilustracion:cara-sombrero"
+      }
+    ]
+  }
+}

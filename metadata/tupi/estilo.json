@@ -1,0 +1,31 @@
+{
+  "id": "tupi:estilo:principal",
+  "kind": "estilo",
+  "title": "Ceras y grafito del norte",
+  "status": "borrador",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "tupi:saga"
+    }
+  ],
+  "medium": "Ceras y grafito sobre papel claro, con grises suaves y contornos selectivos.",
+  "palette": {
+    "papel": "#f3f2ef",
+    "grafito": "#343432",
+    "gris": "#999993"
+  },
+  "visualRules": [
+    "Referencia visual directa en docs/referencias/tupi-y-su-sombrero/tupi-referencia.webp.",
+    "Tupi pequeño y abatido; sombrero mucho mayor, copa torcida en espiral, ala enrollada y sonrisa de dientes triangulares.",
+    "El norte carece de color. Conservar siluetas legibles y zonas de papel sin rellenar.",
+    "Variar los planos según la acción. Evitar el rayado uniforme, el desenfoque y el acabado tridimensional."
+  ],
+  "avoid": [
+    "Color saturado",
+    "Volumen de plástico",
+    "Fondo completamente rayado"
+  ]
+}

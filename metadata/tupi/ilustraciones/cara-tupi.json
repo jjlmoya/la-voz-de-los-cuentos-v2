@@ -1,0 +1,25 @@
+{
+  "id": "tupi:ilustracion:cara-tupi",
+  "kind": "ilustracion",
+  "title": "Cara de Tupi · maqueta",
+  "status": "borrador",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "tupi:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "tupi:estilo:principal"
+    },
+    {
+      "relation": "personaje",
+      "id": "tupi:personaje:tupi"
+    }
+  ],
+  "file": "metadata/tupi/personajes/tupi/imagenes/cara.webp",
+  "alt": "Recorte de referencia de la cara de Tupi, usado como maqueta.",
+  "promptBrief": "Cara frontal. Sustituir esta maqueta por arte original basado en la referencia de Tupi."
+}

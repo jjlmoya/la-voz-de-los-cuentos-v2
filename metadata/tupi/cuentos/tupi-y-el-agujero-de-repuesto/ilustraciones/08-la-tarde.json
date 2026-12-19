@@ -1,0 +1,43 @@
+{
+  "id": "tupi:ilustracion:08-la-tarde",
+  "kind": "ilustracion",
+  "title": "La tarde · maqueta",
+  "status": "borrador",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "tupi:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "tupi:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "tupi:cuento:tupi-y-el-agujero-de-repuesto"
+    },
+    {
+      "relation": "lugar",
+      "id": "tupi:lugar:bosque-de-los-susurros"
+    }
+  ],
+  "file": "metadata/tupi/cuentos/tupi-y-el-agujero-de-repuesto/imagenes/08-la-tarde.webp",
+  "alt": "Maqueta de Tupi sentado junto a la estufa y un paño a un lado.",
+  "promptBrief": "Plano lateral de la estufa. Lateral de la estufa al caer la tarde. Tupi sopla las brasas y la ceniza se le posa en el pelo. Luz rasante sobre la mesa, manta a un lado. Estufa con brasas; puerta abierta al viento. Usar directamente docs/referencias/tupi-y-su-sombrero/tupi-referencia.webp. Ceras y grafito gris sobre papel, trazos discontinuos y blancos visibles. Respetar la escala del sombrero y de Tupi. Consultar encargos-arte.json. Arte definitivo pendiente.",
+  "usedByBlocks": [
+    "08-la-tarde-b1",
+    "08-la-tarde-b2",
+    "08-la-tarde-b3"
+  ],
+  "layers": [
+    {
+      "type": "atmosphere",
+      "style": "graphite",
+      "intensity": "soft",
+      "duration": 18,
+      "travel": 0.005
+    }
+  ]
+}

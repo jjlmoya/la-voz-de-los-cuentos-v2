@@ -1,0 +1,49 @@
+{
+  "id": "tupi:ilustracion:15-el-trato",
+  "kind": "ilustracion",
+  "title": "El trato · maqueta",
+  "status": "borrador",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "tupi:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "tupi:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "tupi:cuento:tupi-y-el-agujero-de-repuesto"
+    },
+    {
+      "relation": "lugar",
+      "id": "tupi:lugar:bosque-de-los-susurros"
+    }
+  ],
+  "file": "metadata/tupi/cuentos/tupi-y-el-agujero-de-repuesto/imagenes/15-el-trato.webp",
+  "alt": "Maqueta del sombrero junto a Tupi, con la bota y la manta cerca del perchero.",
+  "promptBrief": "Plano medio a ras de manta. Plano medio a ras de manta. Tupi suelta el ala y trae la bota desde la cama al marco. El sombrero espera junto al hueco; el cojín cuelga del perchero. Rama de soltar. Agujero todavía en la puerta. Usar directamente docs/referencias/tupi-y-su-sombrero/tupi-referencia.webp. Ceras y grafito gris sobre papel, trazos discontinuos y blancos visibles. Respetar la escala del sombrero y de Tupi. Consultar encargos-arte.json. Arte definitivo pendiente.",
+  "usedByBlocks": [
+    "15-el-trato-b1",
+    "15-el-trato-b2",
+    "15-el-trato-b3",
+    "15-el-trato-b4",
+    "15-el-trato-b5",
+    "15-el-trato-b6",
+    "15-el-trato-b7",
+    "15-el-trato-b8",
+    "15-el-trato-b9"
+  ],
+  "layers": [
+    {
+      "type": "atmosphere",
+      "style": "graphite",
+      "intensity": "soft",
+      "duration": 14,
+      "travel": 0.005
+    }
+  ]
+}

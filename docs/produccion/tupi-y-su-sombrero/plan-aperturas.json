@@ -1,0 +1,510 @@
+[
+  {
+    "id": "01-el-norte",
+    "title": "El norte",
+    "shot": "Plano general exterior",
+    "brief": "Cabaña resguardada entre dos brazos de roca abiertos. Tupi vuelve con leña por el ramal de ladera. El bosque gris ocupa la distancia.",
+    "zones": [
+      [
+        "Roca abierta",
+        0.08,
+        0.12,
+        0.55,
+        0.27
+      ],
+      [
+        "Cabaña",
+        0.55,
+        0.43,
+        0.35,
+        0.27
+      ],
+      [
+        "Tupi",
+        0.22,
+        0.68,
+        0.16,
+        0.23
+      ]
+    ]
+  },
+  {
+    "id": "02-el-dedo",
+    "title": "El dedo frío",
+    "shot": "Plano detalle bajo",
+    "brief": "Bota izquierda con el dedo asomado; Tupi deja la leña y se quita la bota. El sombrero espera en el perchero del interior.",
+    "zones": [
+      [
+        "Bota y dedo",
+        0.12,
+        0.49,
+        0.57,
+        0.35
+      ],
+      [
+        "Perchero",
+        0.68,
+        0.1,
+        0.23,
+        0.3
+      ]
+    ]
+  },
+  {
+    "id": "03-la-aguja",
+    "title": "La aguja",
+    "shot": "Plano medio lateral",
+    "brief": "Tupi prepara el hilo junto a la taza. El sombrero enorme se adelanta desde el perchero hacia la bota. En el rincón del techo descansa una araña gris en el borde de su tela abierta.",
+    "zones": [
+      [
+        "Tupi e hilo",
+        0.08,
+        0.19,
+        0.4,
+        0.65
+      ],
+      [
+        "Sombrero",
+        0.49,
+        0.42,
+        0.38,
+        0.35
+      ],
+      [
+        "Bota",
+        0.6,
+        0.79,
+        0.25,
+        0.15
+      ],
+      [
+        "Araña",
+        0.82,
+        0.09,
+        0.13,
+        0.21
+      ]
+    ]
+  },
+  {
+    "id": "04-el-traslado",
+    "title": "El traslado",
+    "shot": "Plano detalle de contacto",
+    "brief": "El ala toca el borde de la suela y lleva el agujero a la taza sobre el cazo. La gota cae dentro del cazo.",
+    "zones": [
+      [
+        "Suela",
+        0.07,
+        0.13,
+        0.39,
+        0.32
+      ],
+      [
+        "Ala",
+        0.28,
+        0.37,
+        0.52,
+        0.21
+      ],
+      [
+        "Taza y cazo",
+        0.58,
+        0.55,
+        0.32,
+        0.32
+      ]
+    ]
+  },
+  {
+    "id": "05-el-marco",
+    "title": "El marco",
+    "shot": "Contraplano desde fuera",
+    "brief": "Tupi abre la puerta. El sombrero roza el marco con el agujero todavía en el ala. El vano se abre al viento.",
+    "zones": [
+      [
+        "Puerta",
+        0.07,
+        0.12,
+        0.35,
+        0.74
+      ],
+      [
+        "Sombrero",
+        0.43,
+        0.28,
+        0.38,
+        0.35
+      ],
+      [
+        "Tupi",
+        0.65,
+        0.52,
+        0.27,
+        0.36
+      ]
+    ]
+  },
+  {
+    "id": "06-la-silla",
+    "title": "La silla",
+    "shot": "Plano abierto interior",
+    "brief": "El viento apaga la estufa y empuja la silla hacia las rodillas de Tupi. La puerta sigue en sus bisagras y golpea la pared.",
+    "zones": [
+      [
+        "Estufa",
+        0.08,
+        0.42,
+        0.22,
+        0.31
+      ],
+      [
+        "Tupi y silla",
+        0.39,
+        0.47,
+        0.41,
+        0.4
+      ],
+      [
+        "Vano",
+        0.77,
+        0.08,
+        0.2,
+        0.41
+      ]
+    ]
+  },
+  {
+    "id": "07-la-manta",
+    "title": "La manta",
+    "shot": "Plano bajo",
+    "brief": "El sombrero se refugia bajo la manta. Solo asoman la punta de la copa y dos dientes. Tupi recoge el paño.",
+    "zones": [
+      [
+        "Sombrero bajo manta",
+        0.09,
+        0.41,
+        0.53,
+        0.43
+      ],
+      [
+        "Tupi",
+        0.62,
+        0.18,
+        0.29,
+        0.64
+      ]
+    ]
+  },
+  {
+    "id": "08-la-tarde",
+    "title": "La tarde",
+    "shot": "Plano lateral de la estufa",
+    "brief": "La luz cae sobre el suelo. Tupi sopla las brasas y una ráfaga le deja ceniza en el pelo.",
+    "zones": [
+      [
+        "Tupi",
+        0.26,
+        0.2,
+        0.4,
+        0.65
+      ],
+      [
+        "Estufa",
+        0.04,
+        0.46,
+        0.25,
+        0.35
+      ],
+      [
+        "Manta",
+        0.66,
+        0.65,
+        0.28,
+        0.2
+      ]
+    ]
+  },
+  {
+    "id": "09-la-tentacion",
+    "title": "La tentación",
+    "shot": "Plano sobre el hombro",
+    "brief": "Tupi se cubre con la manta. Mira el ala que asoma, el vano abierto y la bota sana junto a la cama.",
+    "zones": [
+      [
+        "Tupi",
+        0.04,
+        0.19,
+        0.35,
+        0.72
+      ],
+      [
+        "Ala",
+        0.37,
+        0.55,
+        0.23,
+        0.2
+      ],
+      [
+        "Vano",
+        0.66,
+        0.11,
+        0.29,
+        0.52
+      ],
+      [
+        "Bota",
+        0.72,
+        0.74,
+        0.2,
+        0.15
+      ]
+    ]
+  },
+  {
+    "id": "10-el-ala",
+    "title": "El ala",
+    "shot": "Primerísimo plano",
+    "brief": "La mano de Tupi sostiene la punta temblorosa del ala. Al fondo se distinguen el marco y la bota.",
+    "zones": [
+      [
+        "Mano y ala",
+        0.12,
+        0.3,
+        0.67,
+        0.47
+      ],
+      [
+        "Marco",
+        0.75,
+        0.08,
+        0.19,
+        0.26
+      ],
+      [
+        "Bota",
+        0.73,
+        0.79,
+        0.21,
+        0.13
+      ]
+    ]
+  },
+  {
+    "id": "11-la-noche-del-silbido",
+    "title": "La noche del silbido",
+    "shot": "Plano medio en diagonal",
+    "brief": "Tupi tira del ala hacia el marco y la dobla hacia la copa. El agujero se instala en el sombrero y la puerta se cierra.",
+    "zones": [
+      [
+        "Tupi",
+        0.05,
+        0.27,
+        0.38,
+        0.65
+      ],
+      [
+        "Sombrero",
+        0.34,
+        0.19,
+        0.45,
+        0.42
+      ],
+      [
+        "Puerta",
+        0.78,
+        0.08,
+        0.18,
+        0.74
+      ]
+    ]
+  },
+  {
+    "id": "12-el-silbido",
+    "title": "El silbido",
+    "shot": "Plano detalle de la copa",
+    "brief": "El agujero en la copa silba al respirar. El sombrero vuelve la sonrisa hacia la pared mientras Tupi recupera el calor.",
+    "zones": [
+      [
+        "Copa y agujero",
+        0.1,
+        0.09,
+        0.66,
+        0.65
+      ],
+      [
+        "Estufa",
+        0.75,
+        0.59,
+        0.19,
+        0.27
+      ]
+    ]
+  },
+  {
+    "id": "13-el-remiendo",
+    "title": "El remiendo",
+    "shot": "Plano de manos",
+    "brief": "El sombrero sostiene el paño mientras Tupi cose la copa. La costura tapa el agujero.",
+    "zones": [
+      [
+        "Manos y costura",
+        0.15,
+        0.29,
+        0.7,
+        0.42
+      ],
+      [
+        "Copa",
+        0.12,
+        0.1,
+        0.57,
+        0.27
+      ]
+    ]
+  },
+  {
+    "id": "14-la-manta-compartida",
+    "title": "La manta tendida",
+    "shot": "Plano general quieto",
+    "brief": "Tupi ofrece un extremo de la manta al sombrero colgado del perchero. El sombrero tarda en sujetarlo.",
+    "zones": [
+      [
+        "Tupi y banco",
+        0.06,
+        0.35,
+        0.42,
+        0.51
+      ],
+      [
+        "Manta",
+        0.36,
+        0.49,
+        0.4,
+        0.25
+      ],
+      [
+        "Perchero",
+        0.74,
+        0.13,
+        0.22,
+        0.62
+      ]
+    ]
+  },
+  {
+    "id": "15-el-trato",
+    "title": "El trato",
+    "shot": "Plano medio a ras de manta",
+    "brief": "Tupi suelta el ala y deja la bota junto al marco. Ambos negocian el cojín que cuelga del perchero.",
+    "zones": [
+      [
+        "Sombrero",
+        0.05,
+        0.29,
+        0.48,
+        0.48
+      ],
+      [
+        "Tupi",
+        0.52,
+        0.2,
+        0.4,
+        0.66
+      ],
+      [
+        "Bota",
+        0.64,
+        0.76,
+        0.24,
+        0.15
+      ]
+    ]
+  },
+  {
+    "id": "16-el-regreso",
+    "title": "El regreso",
+    "shot": "Plano detalle del traslado",
+    "brief": "El viento hincha la copa mientras el agujero pasa del marco a la suela. Tupi sujeta el sombrero.",
+    "zones": [
+      [
+        "Sombrero",
+        0.14,
+        0.12,
+        0.64,
+        0.45
+      ],
+      [
+        "Bota",
+        0.4,
+        0.63,
+        0.49,
+        0.26
+      ],
+      [
+        "Marco",
+        0.02,
+        0.09,
+        0.15,
+        0.76
+      ]
+    ]
+  },
+  {
+    "id": "17-la-costura",
+    "title": "La costura",
+    "shot": "Plano lateral de la mesa",
+    "brief": "Con la luz de la estufa, Tupi cose el paño a la suela y el sombrero lo sujeta con el ala.",
+    "zones": [
+      [
+        "Bota y costura",
+        0.23,
+        0.52,
+        0.5,
+        0.24
+      ],
+      [
+        "Tupi",
+        0.03,
+        0.19,
+        0.37,
+        0.58
+      ],
+      [
+        "Sombrero",
+        0.62,
+        0.17,
+        0.34,
+        0.42
+      ]
+    ]
+  },
+  {
+    "id": "18-el-viento-llama",
+    "title": "El viento llama",
+    "shot": "Plano general desde la puerta",
+    "brief": "Tupi y el sombrero comparten el banco junto a la estufa. Fuera, el viento vuelve a llamar. Ninguno se levanta.",
+    "zones": [
+      [
+        "Tupi y sombrero",
+        0.14,
+        0.27,
+        0.53,
+        0.51
+      ],
+      [
+        "Estufa",
+        0.67,
+        0.48,
+        0.23,
+        0.34
+      ],
+      [
+        "Puerta",
+        0.76,
+        0.08,
+        0.2,
+        0.38
+      ]
+    ]
+  }
+]

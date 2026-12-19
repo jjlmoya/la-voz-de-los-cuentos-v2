@@ -1,0 +1,142 @@
+{
+  "estado": "propuesta",
+  "comun": {
+    "referenciaDirecta": "docs/referencias/tupi-y-su-sombrero/tupi-referencia.webp",
+    "formato": "Cuadrado, imagen a sangre. Mantener caras y acción dentro del 85 % central.",
+    "estilo": "Ceras y grafito grises sobre papel claro. Trazo discontinuo, blancos visibles y detalle selectivo. Roca abierta y bosque escaso. Evitar 3D, contorno vectorial uniforme, relleno integral y desenfoque.",
+    "tupi": "Hechicero pequeño, espalda vencida, pelo oscuro en puntas, ojos caídos y boca de puntadas como motivo gráfico. Sin lesión ni explicación añadida.",
+    "sombrero": "Copa enorme torcida con espiral a la izquierda, ala caída a la izquierda y enrollada a la derecha, envés oscuro, ojos oblicuos y sonrisa de dientes triangulares. Ala de tres a cuatro anchos de cara. Mantener escala al apoyarlo o colgarlo.",
+    "escenario": "Cabaña resguardada entre roca ramificada, puerta y perchero físicamente sostenidos. Mantener la orientación de estufa, banco, cama, puerta y percha. Grises del norte, sin color saturado ni flora o fauna añadidas.",
+    "exportacion": "WebP cuadrado, máximo 2200 px por lado y 1536 KiB. Comprobar recorte real y ajustar las zonas interactivas al arte final."
+  },
+  "aperturas": [
+    {
+      "id": "01-el-norte",
+      "plano": "Plano general exterior",
+      "accion": "Exterior lejano, vista desde la ladera. La roca se abre en dos brazos y deja libre el cielo. Tupi regresa sin el sombrero, pequeño a escala de la puerta, con un brazo lleno de leña.",
+      "estado": "Sombrero dentro de la cabaña, fuera de campo.",
+      "hallazgos": []
+    },
+    {
+      "id": "02-el-dedo",
+      "plano": "Plano detalle bajo",
+      "accion": "Detalle desde el suelo. La bota izquierda está apoyada y un dedo asoma por la suela rota. La leña queda junto a la entrada. Al fondo el ala del sombrero descansa en un gancho visible.",
+      "estado": "Agujero en la suela izquierda.",
+      "hallazgos": []
+    },
+    {
+      "id": "03-la-aguja",
+      "plano": "Plano medio lateral",
+      "accion": "Plano lateral de la mesa. Tupi, encorvado, sostiene aguja e hilo; el sombrero estira un ala desde el perchero hacia la bota. Taza a salvo junto al fuego. En el rincón superior derecho una araña gris de ocho patas descansa en una tela abierta.",
+      "estado": "Agujero aún en la suela. Único avistamiento de araña.",
+      "hallazgos": [
+        "arana-de-trama-abierta"
+      ]
+    },
+    {
+      "id": "04-el-traslado",
+      "plano": "Plano detalle de contacto",
+      "accion": "Detalle del contacto. El ala toca el borde de la suela y después el de la taza; mostrar el único agujero ya en la taza. La gota cae dentro del cazo. La mano de Tupi sostiene la taza.",
+      "estado": "Suela sana, agujero en la taza.",
+      "hallazgos": []
+    },
+    {
+      "id": "05-el-marco",
+      "plano": "Contraplano desde fuera",
+      "accion": "Contraplano desde fuera. Tupi abre la puerta, el sombrero se estira desde el interior y toca con el ala el marco. Se ven las bisagras. El agujero se ensancha siguiendo el vano.",
+      "estado": "Taza sana; agujero creciendo en el marco.",
+      "hallazgos": []
+    },
+    {
+      "id": "06-la-silla",
+      "plano": "Plano abierto interior",
+      "accion": "Interior abierto. La puerta golpea la pared sin desprenderse de sus bisagras. Estufa apagada, silla deslizándose hacia las rodillas de Tupi, paño levantado por el viento.",
+      "estado": "Agujero ocupa el hueco de la puerta; pestillo sin apoyo.",
+      "hallazgos": []
+    },
+    {
+      "id": "07-la-manta",
+      "plano": "Plano bajo",
+      "accion": "Plano bajo desde el banco. Tupi recoge la silla y el paño; la tapa queda cerca de la cama. El sombrero se oculta bajo la manta, con solo la punta y dos dientes visibles.",
+      "estado": "El hueco de la puerta permanece abierto.",
+      "hallazgos": []
+    },
+    {
+      "id": "08-la-tarde",
+      "plano": "Plano lateral de la estufa",
+      "accion": "Lateral de la estufa al caer la tarde. Tupi sopla las brasas y la ceniza se le posa en el pelo. Luz rasante sobre la mesa, manta a un lado.",
+      "estado": "Estufa con brasas; puerta abierta al viento.",
+      "hallazgos": []
+    },
+    {
+      "id": "09-la-tentacion",
+      "plano": "Plano sobre el hombro",
+      "accion": "Desde detrás del hombro de Tupi, mirar hacia la puerta y la bota sana junto a la cama. El ala del sombrero asoma bajo la manta.",
+      "estado": "Tupi contempla trasladar el agujero a la copa.",
+      "hallazgos": []
+    },
+    {
+      "id": "10-el-ala",
+      "plano": "Primerísimo plano",
+      "accion": "Primerísimo plano de los dedos de Tupi sosteniendo la punta temblorosa del ala. En segundo término quedan el marco y la bota sana.",
+      "estado": "El lector puede tirar o soltar el ala. Ningún traslado todavía.",
+      "hallazgos": []
+    },
+    {
+      "id": "11-la-noche-del-silbido",
+      "plano": "Plano medio en diagonal",
+      "accion": "Plano medio diagonal. Tupi tira del ala hacia el marco y la dobla hacia la copa. El sombrero intenta recogerla. La puerta cierra; el agujero queda alto en la copa.",
+      "estado": "Rama de tirar. Un único agujero pasa del marco a la copa.",
+      "hallazgos": []
+    },
+    {
+      "id": "12-el-silbido",
+      "plano": "Plano detalle de la copa",
+      "accion": "Detalle de la copa perforada, con la sonrisa vuelta hacia la pared. El silbido nace del agujero alto. Al fondo Tupi recupera el calor junto a la estufa.",
+      "estado": "Agujero en la copa, sin remiendo todavía.",
+      "hallazgos": []
+    },
+    {
+      "id": "13-el-remiendo",
+      "plano": "Plano de manos",
+      "accion": "Detalle de manos en la mesa. Tupi cose sobre la copa mientras el ala del sombrero sujeta el paño. Mostrar la última puntada y el borde de la costura.",
+      "estado": "Paño en la copa; la bota sigue sana.",
+      "hallazgos": []
+    },
+    {
+      "id": "14-la-manta-compartida",
+      "plano": "Plano general quieto",
+      "accion": "Plano general quieto. Tupi tiende un extremo de la manta desde el banco hacia el sombrero colgado del gancho. El ala tarda en agarrarlo. Estufa encendida.",
+      "estado": "Final de tirar. Copa remendada y puerta cerrada.",
+      "hallazgos": []
+    },
+    {
+      "id": "15-el-trato",
+      "plano": "Plano medio a ras de manta",
+      "accion": "Plano medio a ras de manta. Tupi suelta el ala y trae la bota desde la cama al marco. El sombrero espera junto al hueco; el cojín cuelga del perchero.",
+      "estado": "Rama de soltar. Agujero todavía en la puerta.",
+      "hallazgos": []
+    },
+    {
+      "id": "16-el-regreso",
+      "plano": "Plano detalle del traslado",
+      "accion": "Detalle del traslado de vuelta. El ala lleva el agujero del marco a la suela. El viento hincha la copa y Tupi la sujeta. Mostrar marco recuperado y bota perforada.",
+      "estado": "Un agujero vuelve a la bota. Pestillo recuperado.",
+      "hallazgos": []
+    },
+    {
+      "id": "17-la-costura",
+      "plano": "Plano lateral de la mesa",
+      "accion": "Lateral de la mesa a la luz de la estufa. Tupi cose el paño a la suela de la bota; el sombrero sostiene el paño con el ala. Su boca queda libre para hablar.",
+      "estado": "Paño en la suela, copa sin agujero.",
+      "hallazgos": []
+    },
+    {
+      "id": "18-el-viento-llama",
+      "plano": "Plano general desde la puerta",
+      "accion": "Plano general desde la puerta cerrada. Tupi y el sombrero comparten el banco junto a la estufa. El sombrero dobla un ala para hacer sitio. El viento queda fuera.",
+      "estado": "Final de soltar. Bota remendada y puerta cerrada.",
+      "hallazgos": []
+    }
+  ]
+}

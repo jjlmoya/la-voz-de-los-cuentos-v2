@@ -1,0 +1,967 @@
+{
+  "id": "tupi:cuento:tupi-y-el-agujero-de-repuesto",
+  "kind": "cuento",
+  "title": "Tupi y el agujero de repuesto",
+  "status": "borrador",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "tupi:saga"
+    },
+    {
+      "relation": "mundo",
+      "id": "finalizador:mundo:principal"
+    },
+    {
+      "relation": "lugar",
+      "id": "tupi:lugar:bosque-de-los-susurros"
+    },
+    {
+      "relation": "personaje",
+      "id": "tupi:personaje:tupi"
+    },
+    {
+      "relation": "personaje",
+      "id": "tupi:personaje:sombrero"
+    },
+    {
+      "relation": "portada",
+      "id": "tupi:ilustracion:portada-cuento"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "tupi:ilustracion:01-el-norte"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "tupi:ilustracion:02-el-dedo"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "tupi:ilustracion:03-la-aguja"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "tupi:ilustracion:04-el-traslado"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "tupi:ilustracion:05-el-marco"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "tupi:ilustracion:06-la-silla"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "tupi:ilustracion:07-la-manta"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "tupi:ilustracion:08-la-tarde"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "tupi:ilustracion:09-la-tentacion"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "tupi:ilustracion:10-el-ala"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "tupi:ilustracion:11-la-noche-del-silbido"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "tupi:ilustracion:12-el-silbido"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "tupi:ilustracion:13-el-remiendo"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "tupi:ilustracion:14-la-manta-compartida"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "tupi:ilustracion:15-el-trato"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "tupi:ilustracion:16-el-regreso"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "tupi:ilustracion:17-la-costura"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "tupi:ilustracion:18-el-viento-llama"
+    }
+  ],
+  "slug": "tupi-y-el-agujero-de-repuesto",
+  "order": 1,
+  "subtitle": "Una mala idea entra por la puerta.",
+  "description": "Un agujero viaja de la bota a la taza y al marco. Tupi tendrá que decidir qué hacer con el ala temblorosa de su sombrero.",
+  "origin": {
+    "title": "Tupi y su Sombrero",
+    "source": "https://lavozdeloscuentos.es/cuento/tupi-y-su-sombrero/",
+    "approach": "Se conservan el hechicero pequeño, el sombrero cruel y el bosque. La trama y la magia del agujero son nuevas."
+  },
+  "cast": [
+    "tupi:personaje:tupi",
+    "tupi:personaje:sombrero"
+  ],
+  "setting": "tupi:lugar:bosque-de-los-susurros",
+  "world": "finalizador:mundo:principal",
+  "hero": "tupi:ilustracion:portada-cuento",
+  "locations": [
+    "tupi:lugar:bosque-de-los-susurros"
+  ],
+  "scenes": [
+    {
+      "id": "01-el-norte",
+      "title": "El norte",
+      "places": [
+        "tupi:lugar:bosque-de-los-susurros"
+      ],
+      "blocks": [
+        {
+          "id": "01-el-norte-b1",
+          "kind": "narration",
+          "text": "En el camino hacia el norte de Pendaria, Tupi había visto apagarse los colores poco a poco. Ahora, desde la ventana de su cabaña, el bosque parecía dibujado con la punta de una rama. En un libro guardaba una hoja que había traído del sur. Ya casi no se acordaba de qué color había sido."
+        }
+      ]
+    },
+    {
+      "id": "02-el-dedo",
+      "title": "El dedo frío",
+      "places": [
+        "tupi:lugar:bosque-de-los-susurros"
+      ],
+      "blocks": [
+        {
+          "id": "02-el-dedo-b1",
+          "kind": "narration",
+          "text": "Aquella tarde volvió a la cabaña con leña bajo un brazo y un dedo del pie asomado por la bota."
+        },
+        {
+          "id": "02-el-dedo-b2",
+          "kind": "dialogue",
+          "text": "—Se te está entrando el suelo —dijo el sombrero desde el perchero.",
+          "speaker": "tupi:personaje:sombrero"
+        },
+        {
+          "id": "02-el-dedo-b3",
+          "kind": "narration",
+          "text": "Tupi dejó la leña en el suelo. Se quitó la bota y metió un dedo por el agujero."
+        },
+        {
+          "id": "02-el-dedo-b4",
+          "kind": "dialogue",
+          "text": "—Podías haberme avisado.",
+          "speaker": "tupi:personaje:tupi"
+        },
+        {
+          "id": "02-el-dedo-b5",
+          "kind": "dialogue",
+          "text": "—Te avisé cuando todavía era pequeño. Me gusta ver crecer las cosas.",
+          "speaker": "tupi:personaje:sombrero"
+        }
+      ]
+    },
+    {
+      "id": "03-la-aguja",
+      "title": "La aguja",
+      "places": [
+        "tupi:lugar:bosque-de-los-susurros"
+      ],
+      "blocks": [
+        {
+          "id": "03-la-aguja-b1",
+          "kind": "narration",
+          "text": "Tupi preparó el té, dejó la taza junto al fuego y buscó su costurero. Encontró la aguja, el hilo y un trocito de paño. En un rincón del techo colgaba una telaraña abierta por un lado. Una araña gris descansaba en el borde. Antes de que pudiera enhebrar la aguja, el sombrero ya estaba encima de la bota."
+        },
+        {
+          "id": "03-la-aguja-b2",
+          "kind": "dialogue",
+          "text": "—Deja eso —dijo Tupi—. Sé coser.",
+          "speaker": "tupi:personaje:tupi"
+        },
+        {
+          "id": "03-la-aguja-b3",
+          "kind": "dialogue",
+          "text": "—Y yo sé ahorrar hilo. Mira cómo el hueco toma la forma del borde nuevo.",
+          "speaker": "tupi:personaje:sombrero"
+        }
+      ]
+    },
+    {
+      "id": "04-el-traslado",
+      "title": "El traslado",
+      "places": [
+        "tupi:lugar:bosque-de-los-susurros"
+      ],
+      "blocks": [
+        {
+          "id": "04-el-traslado-b1",
+          "kind": "narration",
+          "text": "El ala del sombrero se dobló hasta tocar el borde del agujero. Lo levantó como una miga y rozó con él el borde de la taza. Solo había un agujero, pero ahora estaba en otra parte. Hubo un pequeño chasquido. La suela quedó entera y el té empezó a gotear por un agujero en la taza."
+        }
+      ]
+    },
+    {
+      "id": "05-el-marco",
+      "title": "El marco",
+      "places": [
+        "tupi:lugar:bosque-de-los-susurros"
+      ],
+      "blocks": [
+        {
+          "id": "05-el-marco-b1",
+          "kind": "narration",
+          "text": "Tupi levantó la taza sobre el cazo. El último hilo de té cayó dentro."
+        },
+        {
+          "id": "05-el-marco-b2",
+          "kind": "dialogue",
+          "text": "—Muy bonito —dijo—. ¿Y ahora?",
+          "speaker": "tupi:personaje:tupi"
+        },
+        {
+          "id": "05-el-marco-b3",
+          "kind": "dialogue",
+          "text": "—Ahora lo tiro fuera. Tú abre la puerta.",
+          "speaker": "tupi:personaje:sombrero"
+        },
+        {
+          "id": "05-el-marco-b4",
+          "kind": "narration",
+          "text": "El sombrero rozó el agujero de la taza con el ala y lo levantó. Tupi abrió la puerta. El sombrero se estiró hacia fuera y rozó el marco. El agujero trepó por la madera hasta ocupar todo el hueco de la puerta."
+        }
+      ]
+    },
+    {
+      "id": "06-la-silla",
+      "title": "La silla",
+      "places": [
+        "tupi:lugar:bosque-de-los-susurros"
+      ],
+      "blocks": [
+        {
+          "id": "06-la-silla-b1",
+          "kind": "narration",
+          "text": "¡Fuuu! El viento apagó la estufa y lanzó el paño al otro lado de la habitación."
+        },
+        {
+          "id": "06-la-silla-b2",
+          "kind": "dialogue",
+          "text": "—Ya está fuera —dijo el sombrero.",
+          "speaker": "tupi:personaje:sombrero"
+        },
+        {
+          "id": "06-la-silla-b3",
+          "kind": "narration",
+          "text": "Una ráfaga le levantó el ala."
+        },
+        {
+          "id": "06-la-silla-b4",
+          "kind": "dialogue",
+          "text": "—Bueno. Fuera y dentro.",
+          "speaker": "tupi:personaje:sombrero"
+        },
+        {
+          "id": "06-la-silla-b5",
+          "kind": "narration",
+          "text": "Tupi empujó la puerta. Las bisagras aún la sujetaban, pero el pestillo ya no tenía dónde engancharse. Una ráfaga abrió la puerta y la dejó dando golpes contra la pared."
+        }
+      ]
+    },
+    {
+      "id": "07-la-manta",
+      "title": "La manta",
+      "places": [
+        "tupi:lugar:bosque-de-los-susurros"
+      ],
+      "blocks": [
+        {
+          "id": "07-la-manta-b1",
+          "kind": "narration",
+          "text": "Tupi puso una silla delante. La silla patinó por el suelo hasta chocar con sus rodillas."
+        },
+        {
+          "id": "07-la-manta-b2",
+          "kind": "dialogue",
+          "text": "—Gracias por sentarte —dijo el sombrero—. Me estaba cansando de verte trabajar.",
+          "speaker": "tupi:personaje:sombrero"
+        },
+        {
+          "id": "07-la-manta-b3",
+          "kind": "narration",
+          "text": "Tupi recogió la silla. Después recogió el paño. Por último recogió la tapa del cazo, que había rodado bajo la cama. Cuando se incorporó, le castañeteaban los dientes."
+        },
+        {
+          "id": "07-la-manta-b4",
+          "kind": "narration",
+          "text": "El sombrero se había metido bajo la manta. Solo se veían la punta de su copa y dos dientes de la sonrisa."
+        }
+      ]
+    },
+    {
+      "id": "08-la-tarde",
+      "title": "La tarde",
+      "places": [
+        "tupi:lugar:bosque-de-los-susurros"
+      ],
+      "blocks": [
+        {
+          "id": "08-la-tarde-b1",
+          "kind": "dialogue",
+          "text": "—Podrías ayudar —dijo Tupi.",
+          "speaker": "tupi:personaje:tupi"
+        },
+        {
+          "id": "08-la-tarde-b2",
+          "kind": "dialogue",
+          "text": "—Estoy guardando el calor. Si quieres, ven aquí y guardamos la mitad cada uno.",
+          "speaker": "tupi:personaje:sombrero"
+        },
+        {
+          "id": "08-la-tarde-b3",
+          "kind": "narration",
+          "text": "La luz se fue de la ventana a la mesa y de la mesa al suelo. Tupi avivó las brasas con un soplido. Una ráfaga se llevó la ceniza y la depositó en su pelo."
+        }
+      ]
+    },
+    {
+      "id": "09-la-tentacion",
+      "title": "La tentación",
+      "places": [
+        "tupi:lugar:bosque-de-los-susurros"
+      ],
+      "blocks": [
+        {
+          "id": "09-la-tentacion-b1",
+          "kind": "dialogue",
+          "text": "—Te has puesto viejo de golpe —dijo el sombrero.",
+          "speaker": "tupi:personaje:sombrero"
+        },
+        {
+          "id": "09-la-tentacion-b2",
+          "kind": "narration",
+          "text": "Tupi se cubrió los hombros con la manta. Entonces vio algo que hasta aquel momento no había querido mirar. Si el ala tocaba el borde del agujero de la puerta y después la copa, el agujero se quedaría en el sombrero. Podría cerrar la puerta, encender la estufa y dejarlo toda la noche silbando en el perchero."
+        },
+        {
+          "id": "09-la-tentacion-b3",
+          "kind": "narration",
+          "text": "Alargó la mano. El sombrero se quedó muy quieto."
+        }
+      ]
+    },
+    {
+      "id": "10-el-ala",
+      "title": "El ala",
+      "places": [
+        "tupi:lugar:bosque-de-los-susurros"
+      ],
+      "blocks": [
+        {
+          "id": "10-el-ala-b1",
+          "kind": "narration",
+          "text": "Tupi cogió la punta del ala. Temblaba entre sus dedos."
+        },
+        {
+          "id": "10-el-ala-b2",
+          "kind": "dialogue",
+          "text": "—Sabes que puedo hacerlo —dijo.",
+          "speaker": "tupi:personaje:tupi"
+        },
+        {
+          "id": "10-el-ala-b3",
+          "kind": "dialogue",
+          "text": "—Lo sé. Yo te enseñé.",
+          "speaker": "tupi:personaje:sombrero"
+        },
+        {
+          "id": "10-el-ala-b4",
+          "kind": "narration",
+          "text": "Tupi miró la puerta abierta. Luego miró la bota entera, junto a la cama."
+        }
+      ]
+    },
+    {
+      "id": "11-la-noche-del-silbido",
+      "title": "La noche del silbido",
+      "places": [
+        "tupi:lugar:bosque-de-los-susurros"
+      ],
+      "blocks": [
+        {
+          "id": "11-la-noche-del-silbido-b1",
+          "kind": "narration",
+          "text": "Tupi tiró del ala y la acercó al marco. El sombrero intentó recogerla, pero la punta ya había tocado el agujero. Tupi la dobló hacia la copa."
+        },
+        {
+          "id": "11-la-noche-del-silbido-b2",
+          "kind": "narration",
+          "text": "¡Chas!"
+        },
+        {
+          "id": "11-la-noche-del-silbido-b3",
+          "kind": "narration",
+          "text": "El agujero desapareció del marco. Tupi cerró la puerta y apoyó la espalda en la madera. Por fin había silencio."
+        },
+        {
+          "id": "11-la-noche-del-silbido-b4",
+          "kind": "narration",
+          "text": "Entonces el sombrero estornudó."
+        },
+        {
+          "id": "11-la-noche-del-silbido-b5",
+          "kind": "narration",
+          "text": "¡Fiiiiii!"
+        },
+        {
+          "id": "11-la-noche-del-silbido-b6",
+          "kind": "narration",
+          "text": "El agujero le había quedado en lo alto de la copa. Cada vez que respiraba, el sombrero soltaba un silbido por allí."
+        }
+      ]
+    },
+    {
+      "id": "12-el-silbido",
+      "title": "El silbido",
+      "places": [
+        "tupi:lugar:bosque-de-los-susurros"
+      ],
+      "blocks": [
+        {
+          "id": "12-el-silbido-b1",
+          "kind": "dialogue",
+          "text": "—Qué voz tan bonita te ha quedado —dijo Tupi.",
+          "speaker": "tupi:personaje:tupi"
+        },
+        {
+          "id": "12-el-silbido-b2",
+          "kind": "narration",
+          "text": "El sombrero no respondió. Se arrastró hasta el perchero y se colgó de un gancho, con la sonrisa vuelta hacia la pared."
+        },
+        {
+          "id": "12-el-silbido-b3",
+          "kind": "narration",
+          "text": "Tupi encendió la estufa. Calentó el té que quedaba en el cazo, lo vertió en la taza sana y se sentó a beber. Cada vez que el sombrero tomaba aire, volvía a silbar. Al cabo de un rato, Tupi dejó la taza."
+        }
+      ]
+    },
+    {
+      "id": "13-el-remiendo",
+      "title": "El remiendo",
+      "places": [
+        "tupi:lugar:bosque-de-los-susurros"
+      ],
+      "blocks": [
+        {
+          "id": "13-el-remiendo-b1",
+          "kind": "dialogue",
+          "text": "—Tengo paño para un remiendo.",
+          "speaker": "tupi:personaje:tupi"
+        },
+        {
+          "id": "13-el-remiendo-b2",
+          "kind": "dialogue",
+          "text": "—Pues cose —dijo el sombrero, sin volverse.",
+          "speaker": "tupi:personaje:sombrero"
+        },
+        {
+          "id": "13-el-remiendo-b3",
+          "kind": "narration",
+          "text": "Tupi acercó el perchero a la mesa. El sombrero sujetó el paño mientras él daba las puntadas. El paño tapó el agujero. Era una costura larga. Cuando acabaron, ya no silbaba nadie."
+        }
+      ]
+    },
+    {
+      "id": "14-la-manta-compartida",
+      "title": "La manta tendida",
+      "places": [
+        "tupi:lugar:bosque-de-los-susurros"
+      ],
+      "blocks": [
+        {
+          "id": "14-la-manta-compartida-b1",
+          "kind": "narration",
+          "text": "Tupi puso la manta sobre el banco, como todas las noches. El sombrero se quedó en el perchero."
+        },
+        {
+          "id": "14-la-manta-compartida-b2",
+          "kind": "dialogue",
+          "text": "—¿No vienes? —preguntó Tupi.",
+          "speaker": "tupi:personaje:tupi"
+        },
+        {
+          "id": "14-la-manta-compartida-b3",
+          "kind": "dialogue",
+          "text": "—Hoy guardo el calor aquí.",
+          "speaker": "tupi:personaje:sombrero"
+        },
+        {
+          "id": "14-la-manta-compartida-b4",
+          "kind": "narration",
+          "text": "Tupi dejó un extremo de la manta colgando hacia el perchero. El sombrero tardó un buen rato en agarrarlo. Tupi se quedó con la mano abierta hasta que sintió que tiraban un poquito."
+        }
+      ]
+    },
+    {
+      "id": "15-el-trato",
+      "title": "El trato",
+      "places": [
+        "tupi:lugar:bosque-de-los-susurros"
+      ],
+      "blocks": [
+        {
+          "id": "15-el-trato-b1",
+          "kind": "narration",
+          "text": "Tupi abrió los dedos. La punta del ala cayó sobre la manta."
+        },
+        {
+          "id": "15-el-trato-b2",
+          "kind": "dialogue",
+          "text": "—Podrías haberlo hecho —murmuró el sombrero.",
+          "speaker": "tupi:personaje:sombrero"
+        },
+        {
+          "id": "15-el-trato-b3",
+          "kind": "dialogue",
+          "text": "—Sí. Ahora necesito que me ayudes.",
+          "speaker": "tupi:personaje:tupi"
+        },
+        {
+          "id": "15-el-trato-b4",
+          "kind": "narration",
+          "text": "Tupi fue hasta la cama, recogió la bota y la dejó junto al marco."
+        },
+        {
+          "id": "15-el-trato-b5",
+          "kind": "dialogue",
+          "text": "—¿Y yo qué gano? —preguntó el sombrero.",
+          "speaker": "tupi:personaje:sombrero"
+        },
+        {
+          "id": "15-el-trato-b6",
+          "kind": "narration",
+          "text": "Tupi miró el cojín que colgaba del perchero."
+        },
+        {
+          "id": "15-el-trato-b7",
+          "kind": "dialogue",
+          "text": "—El cojín esta noche.",
+          "speaker": "tupi:personaje:tupi"
+        },
+        {
+          "id": "15-el-trato-b8",
+          "kind": "dialogue",
+          "text": "—Dos noches.",
+          "speaker": "tupi:personaje:sombrero"
+        },
+        {
+          "id": "15-el-trato-b9",
+          "kind": "dialogue",
+          "text": "—Una. Y mañana te sacudo el polvo.",
+          "speaker": "tupi:personaje:tupi"
+        }
+      ]
+    },
+    {
+      "id": "16-el-regreso",
+      "title": "El regreso",
+      "places": [
+        "tupi:lugar:bosque-de-los-susurros"
+      ],
+      "blocks": [
+        {
+          "id": "16-el-regreso-b1",
+          "kind": "narration",
+          "text": "El sombrero alargó el ala hasta el borde del agujero y se lo llevó. ¡Fuuu! El viento le hinchó la copa como una vela. Tupi lo agarró antes de que saliera volando."
+        },
+        {
+          "id": "16-el-regreso-b2",
+          "kind": "dialogue",
+          "text": "—Despacio —dijo el sombrero—. Tengo la cabeza llena de invierno.",
+          "speaker": "tupi:personaje:sombrero"
+        },
+        {
+          "id": "16-el-regreso-b3",
+          "kind": "narration",
+          "text": "El sombrero rozó la suela con la otra punta del ala. El agujero saltó a la bota y la puerta pudo cerrarse. Tupi corrió el pestillo."
+        }
+      ]
+    },
+    {
+      "id": "17-la-costura",
+      "title": "La costura",
+      "places": [
+        "tupi:lugar:bosque-de-los-susurros"
+      ],
+      "blocks": [
+        {
+          "id": "17-la-costura-b1",
+          "kind": "narration",
+          "text": "Tupi volvió a prender la estufa y acercó la silla a su luz. El sombrero sujetó el paño con el ala. Cada vez que Tupi pinchaba el paño, decía «ay»."
+        },
+        {
+          "id": "17-la-costura-b2",
+          "kind": "dialogue",
+          "text": "—La bota es mía —dijo Tupi.",
+          "speaker": "tupi:personaje:tupi"
+        },
+        {
+          "id": "17-la-costura-b3",
+          "kind": "dialogue",
+          "text": "—Ya. Pero los pinchazos se oyen mejor si los digo yo.",
+          "speaker": "tupi:personaje:sombrero"
+        }
+      ]
+    },
+    {
+      "id": "18-el-viento-llama",
+      "title": "El viento llama",
+      "places": [
+        "tupi:lugar:bosque-de-los-susurros"
+      ],
+      "blocks": [
+        {
+          "id": "18-el-viento-llama-b1",
+          "kind": "narration",
+          "text": "Tupi cosió el último punto. Después puso el sombrero sobre el banco, cerca del calor. El sombrero se estiró hasta ocuparlo entero."
+        },
+        {
+          "id": "18-el-viento-llama-b2",
+          "kind": "dialogue",
+          "text": "—Haz sitio.",
+          "speaker": "tupi:personaje:tupi"
+        },
+        {
+          "id": "18-el-viento-llama-b3",
+          "kind": "narration",
+          "text": "El sombrero dobló un ala y se deslizó un palmo. Tupi se sentó a su lado."
+        },
+        {
+          "id": "18-el-viento-llama-b4",
+          "kind": "narration",
+          "text": "Fuera volvió a llamar el viento."
+        },
+        {
+          "id": "18-el-viento-llama-b5",
+          "kind": "dialogue",
+          "text": "—¿Le abrimos? —dijo el sombrero.",
+          "speaker": "tupi:personaje:sombrero"
+        },
+        {
+          "id": "18-el-viento-llama-b6",
+          "kind": "dialogue",
+          "text": "—Si trae su propia manta.",
+          "speaker": "tupi:personaje:tupi"
+        },
+        {
+          "id": "18-el-viento-llama-b7",
+          "kind": "narration",
+          "text": "Se quedaron escuchando. El viento llamó dos veces más. Ninguno se levantó."
+        }
+      ]
+    }
+  ],
+  "book": {
+    "format": "libro-ilustrado",
+    "spreads": [
+      {
+        "id": "01-el-norte",
+        "illustration": "tupi:ilustracion:01-el-norte",
+        "blocks": [
+          "01-el-norte-b1"
+        ]
+      },
+      {
+        "id": "02-el-dedo",
+        "illustration": "tupi:ilustracion:02-el-dedo",
+        "blocks": [
+          "02-el-dedo-b1",
+          "02-el-dedo-b2",
+          "02-el-dedo-b3",
+          "02-el-dedo-b4",
+          "02-el-dedo-b5"
+        ]
+      },
+      {
+        "id": "03-la-aguja",
+        "illustration": "tupi:ilustracion:03-la-aguja",
+        "blocks": [
+          "03-la-aguja-b1",
+          "03-la-aguja-b2",
+          "03-la-aguja-b3"
+        ]
+      },
+      {
+        "id": "04-el-traslado",
+        "illustration": "tupi:ilustracion:04-el-traslado",
+        "blocks": [
+          "04-el-traslado-b1"
+        ]
+      },
+      {
+        "id": "05-el-marco",
+        "illustration": "tupi:ilustracion:05-el-marco",
+        "blocks": [
+          "05-el-marco-b1",
+          "05-el-marco-b2",
+          "05-el-marco-b3",
+          "05-el-marco-b4"
+        ]
+      },
+      {
+        "id": "06-la-silla",
+        "illustration": "tupi:ilustracion:06-la-silla",
+        "blocks": [
+          "06-la-silla-b1",
+          "06-la-silla-b2",
+          "06-la-silla-b3",
+          "06-la-silla-b4",
+          "06-la-silla-b5"
+        ]
+      },
+      {
+        "id": "07-la-manta",
+        "illustration": "tupi:ilustracion:07-la-manta",
+        "blocks": [
+          "07-la-manta-b1",
+          "07-la-manta-b2",
+          "07-la-manta-b3",
+          "07-la-manta-b4"
+        ]
+      },
+      {
+        "id": "08-la-tarde",
+        "illustration": "tupi:ilustracion:08-la-tarde",
+        "blocks": [
+          "08-la-tarde-b1",
+          "08-la-tarde-b2",
+          "08-la-tarde-b3"
+        ]
+      },
+      {
+        "id": "09-la-tentacion",
+        "illustration": "tupi:ilustracion:09-la-tentacion",
+        "blocks": [
+          "09-la-tentacion-b1",
+          "09-la-tentacion-b2",
+          "09-la-tentacion-b3"
+        ]
+      },
+      {
+        "id": "10-el-ala",
+        "illustration": "tupi:ilustracion:10-el-ala",
+        "blocks": [
+          "10-el-ala-b1",
+          "10-el-ala-b2",
+          "10-el-ala-b3",
+          "10-el-ala-b4"
+        ]
+      },
+      {
+        "id": "11-la-noche-del-silbido",
+        "illustration": "tupi:ilustracion:11-la-noche-del-silbido",
+        "blocks": [
+          "11-la-noche-del-silbido-b1",
+          "11-la-noche-del-silbido-b2",
+          "11-la-noche-del-silbido-b3",
+          "11-la-noche-del-silbido-b4",
+          "11-la-noche-del-silbido-b5",
+          "11-la-noche-del-silbido-b6"
+        ]
+      },
+      {
+        "id": "12-el-silbido",
+        "illustration": "tupi:ilustracion:12-el-silbido",
+        "blocks": [
+          "12-el-silbido-b1",
+          "12-el-silbido-b2",
+          "12-el-silbido-b3"
+        ]
+      },
+      {
+        "id": "13-el-remiendo",
+        "illustration": "tupi:ilustracion:13-el-remiendo",
+        "blocks": [
+          "13-el-remiendo-b1",
+          "13-el-remiendo-b2",
+          "13-el-remiendo-b3"
+        ]
+      },
+      {
+        "id": "14-la-manta-compartida",
+        "illustration": "tupi:ilustracion:14-la-manta-compartida",
+        "blocks": [
+          "14-la-manta-compartida-b1",
+          "14-la-manta-compartida-b2",
+          "14-la-manta-compartida-b3",
+          "14-la-manta-compartida-b4"
+        ]
+      },
+      {
+        "id": "15-el-trato",
+        "illustration": "tupi:ilustracion:15-el-trato",
+        "blocks": [
+          "15-el-trato-b1",
+          "15-el-trato-b2",
+          "15-el-trato-b3",
+          "15-el-trato-b4",
+          "15-el-trato-b5",
+          "15-el-trato-b6",
+          "15-el-trato-b7",
+          "15-el-trato-b8",
+          "15-el-trato-b9"
+        ]
+      },
+      {
+        "id": "16-el-regreso",
+        "illustration": "tupi:ilustracion:16-el-regreso",
+        "blocks": [
+          "16-el-regreso-b1",
+          "16-el-regreso-b2",
+          "16-el-regreso-b3"
+        ]
+      },
+      {
+        "id": "17-la-costura",
+        "illustration": "tupi:ilustracion:17-la-costura",
+        "blocks": [
+          "17-la-costura-b1",
+          "17-la-costura-b2",
+          "17-la-costura-b3"
+        ]
+      },
+      {
+        "id": "18-el-viento-llama",
+        "illustration": "tupi:ilustracion:18-el-viento-llama",
+        "blocks": [
+          "18-el-viento-llama-b1",
+          "18-el-viento-llama-b2",
+          "18-el-viento-llama-b3",
+          "18-el-viento-llama-b4",
+          "18-el-viento-llama-b5",
+          "18-el-viento-llama-b6",
+          "18-el-viento-llama-b7"
+        ]
+      }
+    ],
+    "adventure": {
+      "items": [],
+      "graph": {
+        "start": "01-el-norte",
+        "nodes": [
+          {
+            "spread": "01-el-norte",
+            "next": "02-el-dedo"
+          },
+          {
+            "spread": "02-el-dedo",
+            "next": "03-la-aguja"
+          },
+          {
+            "spread": "03-la-aguja",
+            "next": "04-el-traslado"
+          },
+          {
+            "spread": "04-el-traslado",
+            "next": "05-el-marco"
+          },
+          {
+            "spread": "05-el-marco",
+            "next": "06-la-silla"
+          },
+          {
+            "spread": "06-la-silla",
+            "next": "07-la-manta"
+          },
+          {
+            "spread": "07-la-manta",
+            "next": "08-la-tarde"
+          },
+          {
+            "spread": "08-la-tarde",
+            "next": "09-la-tentacion"
+          },
+          {
+            "spread": "09-la-tentacion",
+            "next": "10-el-ala"
+          },
+          {
+            "spread": "10-el-ala",
+            "defaultChoice": "soltar",
+            "choices": [
+              {
+                "id": "tirar",
+                "label": "Tirar del ala",
+                "next": "11-la-noche-del-silbido"
+              },
+              {
+                "id": "soltar",
+                "label": "Soltar el ala",
+                "next": "15-el-trato"
+              }
+            ]
+          },
+          {
+            "spread": "11-la-noche-del-silbido",
+            "next": "12-el-silbido"
+          },
+          {
+            "spread": "12-el-silbido",
+            "next": "13-el-remiendo"
+          },
+          {
+            "spread": "13-el-remiendo",
+            "next": "14-la-manta-compartida"
+          },
+          {
+            "spread": "14-la-manta-compartida"
+          },
+          {
+            "spread": "15-el-trato",
+            "next": "16-el-regreso"
+          },
+          {
+            "spread": "16-el-regreso",
+            "next": "17-la-costura"
+          },
+          {
+            "spread": "17-la-costura",
+            "next": "18-el-viento-llama"
+          },
+          {
+            "spread": "18-el-viento-llama"
+          }
+        ]
+      },
+      "routes": [
+        {
+          "id": "noche-del-silbido",
+          "ending": "14-la-manta-compartida",
+          "resolution": "Tupi fuerza el traslado y remienda la copa. El sombrero necesita tiempo para acercarse de nuevo."
+        },
+        {
+          "id": "costura-compartida",
+          "ending": "18-el-viento-llama",
+          "resolution": "Tupi suelta el ala. Los dos negocian el traslado y cosen la bota."
+        }
+      ]
+    }
+  },
+  "closure": {
+    "type": "conclusivo",
+    "resolution": "La puerta vuelve a cerrar en ambos recorridos. La relación cambia según lo que hace Tupi con el ala.",
+    "sequelRequired": false
+  }
+}

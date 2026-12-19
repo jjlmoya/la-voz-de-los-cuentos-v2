@@ -1,0 +1,185 @@
+{
+  "version": 1,
+  "images": [
+    {
+      "id": "01",
+      "title": "Retrato completo de Tupi",
+      "destination": "metadata/tupi/personajes/tupi/imagenes/retrato.webp",
+      "transparent": false
+    },
+    {
+      "id": "02",
+      "title": "Retrato completo de Sombrero",
+      "destination": "metadata/tupi/personajes/sombrero/imagenes/retrato.webp",
+      "transparent": false
+    },
+    {
+      "id": "03",
+      "title": "Cara actual de Tupi",
+      "destination": "metadata/tupi/personajes/tupi/imagenes/cara.webp",
+      "transparent": false
+    },
+    {
+      "id": "04",
+      "title": "Cara actual de Sombrero",
+      "destination": "metadata/tupi/personajes/sombrero/imagenes/cara.webp",
+      "transparent": false
+    },
+    {
+      "id": "05",
+      "title": "Tupi a los 3 años",
+      "destination": "metadata/tupi/personajes/tupi/imagenes/primera-infancia.webp",
+      "transparent": false
+    },
+    {
+      "id": "06",
+      "title": "Tupi a los 8 años",
+      "destination": "metadata/tupi/personajes/tupi/imagenes/etapa-anterior.webp",
+      "transparent": false
+    },
+    {
+      "id": "07",
+      "title": "Sombrero a los 4 años",
+      "destination": "metadata/tupi/personajes/sombrero/imagenes/primera-infancia.webp",
+      "transparent": false
+    },
+    {
+      "id": "08",
+      "title": "Sombrero a los 14 años",
+      "destination": "metadata/tupi/personajes/sombrero/imagenes/etapa-anterior.webp",
+      "transparent": false
+    },
+    {
+      "id": "09",
+      "title": "Lámina de la araña de trama abierta",
+      "destination": "metadata/mundos/pendaria/bestiario/arana-de-trama-abierta.webp",
+      "transparent": true
+    },
+    {
+      "id": "10",
+      "title": "01-el-norte · El norte",
+      "destination": "metadata/tupi/cuentos/tupi-y-el-agujero-de-repuesto/imagenes/01-el-norte.webp",
+      "transparent": false
+    },
+    {
+      "id": "11",
+      "title": "02-el-dedo · El dedo frío",
+      "destination": "metadata/tupi/cuentos/tupi-y-el-agujero-de-repuesto/imagenes/02-el-dedo.webp",
+      "transparent": false
+    },
+    {
+      "id": "12",
+      "title": "03-la-aguja · La aguja",
+      "destination": "metadata/tupi/cuentos/tupi-y-el-agujero-de-repuesto/imagenes/03-la-aguja.webp",
+      "transparent": false
+    },
+    {
+      "id": "13",
+      "title": "04-el-traslado · El traslado",
+      "destination": "metadata/tupi/cuentos/tupi-y-el-agujero-de-repuesto/imagenes/04-el-traslado.webp",
+      "transparent": false
+    },
+    {
+      "id": "14",
+      "title": "05-el-marco · El marco",
+      "destination": "metadata/tupi/cuentos/tupi-y-el-agujero-de-repuesto/imagenes/05-el-marco.webp",
+      "transparent": false
+    },
+    {
+      "id": "15",
+      "title": "06-la-silla · La silla",
+      "destination": "metadata/tupi/cuentos/tupi-y-el-agujero-de-repuesto/imagenes/06-la-silla.webp",
+      "transparent": false
+    },
+    {
+      "id": "16",
+      "title": "07-la-manta · La manta",
+      "destination": "metadata/tupi/cuentos/tupi-y-el-agujero-de-repuesto/imagenes/07-la-manta.webp",
+      "transparent": false
+    },
+    {
+      "id": "17",
+      "title": "08-la-tarde · La tarde",
+      "destination": "metadata/tupi/cuentos/tupi-y-el-agujero-de-repuesto/imagenes/08-la-tarde.webp",
+      "transparent": false
+    },
+    {
+      "id": "18",
+      "title": "09-la-tentacion · La tentación",
+      "destination": "metadata/tupi/cuentos/tupi-y-el-agujero-de-repuesto/imagenes/09-la-tentacion.webp",
+      "transparent": false
+    },
+    {
+      "id": "19",
+      "title": "10-el-ala · El ala",
+      "destination": "metadata/tupi/cuentos/tupi-y-el-agujero-de-repuesto/imagenes/10-el-ala.webp",
+      "transparent": false
+    },
+    {
+      "id": "20",
+      "title": "11-la-noche-del-silbido · La noche del silbido",
+      "destination": "metadata/tupi/cuentos/tupi-y-el-agujero-de-repuesto/imagenes/11-la-noche-del-silbido.webp",
+      "transparent": false
+    },
+    {
+      "id": "21",
+      "title": "12-el-silbido · El silbido",
+      "destination": "metadata/tupi/cuentos/tupi-y-el-agujero-de-repuesto/imagenes/12-el-silbido.webp",
+      "transparent": false
+    },
+    {
+      "id": "22",
+      "title": "13-el-remiendo · El remiendo",
+      "destination": "metadata/tupi/cuentos/tupi-y-el-agujero-de-repuesto/imagenes/13-el-remiendo.webp",
+      "transparent": false
+    },
+    {
+      "id": "23",
+      "title": "14-la-manta-compartida · La manta tendida",
+      "destination": "metadata/tupi/cuentos/tupi-y-el-agujero-de-repuesto/imagenes/14-la-manta-compartida.webp",
+      "transparent": false
+    },
+    {
+      "id": "24",
+      "title": "15-el-trato · El trato",
+      "destination": "metadata/tupi/cuentos/tupi-y-el-agujero-de-repuesto/imagenes/15-el-trato.webp",
+      "transparent": false
+    },
+    {
+      "id": "25",
+      "title": "16-el-regreso · El regreso",
+      "destination": "metadata/tupi/cuentos/tupi-y-el-agujero-de-repuesto/imagenes/16-el-regreso.webp",
+      "transparent": false
+    },
+    {
+      "id": "26",
+      "title": "17-la-costura · La costura",
+      "destination": "metadata/tupi/cuentos/tupi-y-el-agujero-de-repuesto/imagenes/17-la-costura.webp",
+      "transparent": false
+    },
+    {
+      "id": "27",
+      "title": "18-el-viento-llama · El viento llama",
+      "destination": "metadata/tupi/cuentos/tupi-y-el-agujero-de-repuesto/imagenes/18-el-viento-llama.webp",
+      "transparent": false
+    },
+    {
+      "id": "28",
+      "title": "Portada de saga",
+      "destination": "metadata/tupi/imagenes/portada-saga.webp",
+      "transparent": false
+    },
+    {
+      "id": "29",
+      "title": "Portada del cuento",
+      "destination": "metadata/tupi/cuentos/tupi-y-el-agujero-de-repuesto/imagenes/portada.webp",
+      "transparent": false
+    },
+    {
+      "id": "30",
+      "title": "Icono del Bosque de los Susurros",
+      "destination": "metadata/tupi/imagenes/mapa-bosque.webp",
+      "transparent": false
+    }
+  ]
+}

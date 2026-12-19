@@ -1,0 +1,25 @@
+{
+  "id": "tupi:ilustracion:tupi-primera-infancia",
+  "kind": "ilustracion",
+  "title": "Tupi a los 3 años · maqueta",
+  "status": "borrador",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "tupi:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "tupi:estilo:principal"
+    },
+    {
+      "relation": "personaje",
+      "id": "tupi:personaje:tupi"
+    }
+  ],
+  "file": "metadata/tupi/personajes/tupi/imagenes/primera-infancia.webp",
+  "alt": "Estudio esquemático propuesto de Tupi a los 3 años.",
+  "promptBrief": "Cara redonda, mejillas amplias, ojos abiertos y pelo corto desigual. Sin sombrero."
+}

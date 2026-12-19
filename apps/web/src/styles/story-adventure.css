@@ -59,3 +59,7 @@
 .story-object-missing[data-object-highlight][data-object-state='held']::before {
   background: radial-gradient(ellipse, #ffeab5d9, transparent 74%);
 }
+.story-actions { display:flex; flex-wrap:wrap; gap:.55rem; margin-top:1rem; }
+.story-actions button { min-height:44px; padding:.55rem .85rem; border:1px solid var(--accent); border-radius:12px; color:var(--page-ink); background:var(--accent-soft); font:700 .95rem var(--font-ui); }
+.story-actions button:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+.story-actions button[aria-pressed="true"] { border-width:2px; }

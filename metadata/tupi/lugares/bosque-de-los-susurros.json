@@ -1,0 +1,34 @@
+{
+  "id": "tupi:lugar:bosque-de-los-susurros",
+  "kind": "lugar",
+  "title": "Bosque de los Susurros",
+  "status": "borrador",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "tupi:saga"
+    },
+    {
+      "relation": "mundo",
+      "id": "finalizador:mundo:principal"
+    },
+    {
+      "relation": "ilustracion-mapa",
+      "id": "tupi:ilustracion:mapa-bosque"
+    }
+  ],
+  "slug": "bosque-de-los-susurros",
+  "world": "finalizador:mundo:principal",
+  "mapIcon": "tupi:ilustracion:mapa-bosque",
+  "locationType": "localidad",
+  "parent": null,
+  "description": "Bosque solitario del norte de Pendaria. Entre dos brazos de roca abiertos al viento queda la cabaña de Tupi.",
+  "readerDescription": "Un bosque gris y silencioso. El viento pasa entre las rocas y llama a la puerta de una cabaña.",
+  "rules": [
+    "La roca se ramifica y permanece abierta.",
+    "El acceso propuesto sigue un ramal de ladera desde el sur.",
+    "El norte carece de color; se desconoce la causa de la pérdida de color."
+  ]
+}

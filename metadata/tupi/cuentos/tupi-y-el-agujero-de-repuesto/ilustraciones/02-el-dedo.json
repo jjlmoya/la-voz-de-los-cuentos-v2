@@ -1,0 +1,45 @@
+{
+  "id": "tupi:ilustracion:02-el-dedo",
+  "kind": "ilustracion",
+  "title": "El dedo frío · maqueta",
+  "status": "borrador",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "tupi:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "tupi:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "tupi:cuento:tupi-y-el-agujero-de-repuesto"
+    },
+    {
+      "relation": "lugar",
+      "id": "tupi:lugar:bosque-de-los-susurros"
+    }
+  ],
+  "file": "metadata/tupi/cuentos/tupi-y-el-agujero-de-repuesto/imagenes/02-el-dedo.webp",
+  "alt": "Maqueta interior con el sombrero sobre el perchero y unas manos junto al banco.",
+  "promptBrief": "Plano detalle bajo. Detalle desde el suelo. La bota izquierda está apoyada y un dedo asoma por la suela rota. La leña queda junto a la entrada. Al fondo el ala del sombrero descansa en un gancho visible. Agujero en la suela izquierda. Usar directamente docs/referencias/tupi-y-su-sombrero/tupi-referencia.webp. Ceras y grafito gris sobre papel, trazos discontinuos y blancos visibles. Respetar la escala del sombrero y de Tupi. Consultar encargos-arte.json. Arte definitivo pendiente.",
+  "usedByBlocks": [
+    "02-el-dedo-b1",
+    "02-el-dedo-b2",
+    "02-el-dedo-b3",
+    "02-el-dedo-b4",
+    "02-el-dedo-b5"
+  ],
+  "layers": [
+    {
+      "type": "atmosphere",
+      "style": "graphite",
+      "intensity": "soft",
+      "duration": 18,
+      "travel": 0.005
+    }
+  ]
+}

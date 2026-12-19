@@ -1,0 +1,43 @@
+{
+  "id": "tupi:ilustracion:09-la-tentacion",
+  "kind": "ilustracion",
+  "title": "La tentación · maqueta",
+  "status": "borrador",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "tupi:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "tupi:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "tupi:cuento:tupi-y-el-agujero-de-repuesto"
+    },
+    {
+      "relation": "lugar",
+      "id": "tupi:lugar:bosque-de-los-susurros"
+    }
+  ],
+  "file": "metadata/tupi/cuentos/tupi-y-el-agujero-de-repuesto/imagenes/09-la-tentacion.webp",
+  "alt": "Maqueta de la cara de Tupi, el ala del sombrero y la bota junto a la puerta abierta.",
+  "promptBrief": "Plano sobre el hombro. Desde detrás del hombro de Tupi, mirar hacia la puerta y la bota sana junto a la cama. El ala del sombrero asoma bajo la manta. Tupi contempla trasladar el agujero a la copa. Usar directamente docs/referencias/tupi-y-su-sombrero/tupi-referencia.webp. Ceras y grafito gris sobre papel, trazos discontinuos y blancos visibles. Respetar la escala del sombrero y de Tupi. Consultar encargos-arte.json. Arte definitivo pendiente.",
+  "usedByBlocks": [
+    "09-la-tentacion-b1",
+    "09-la-tentacion-b2",
+    "09-la-tentacion-b3"
+  ],
+  "layers": [
+    {
+      "type": "atmosphere",
+      "style": "graphite",
+      "intensity": "soft",
+      "duration": 14,
+      "travel": 0.005
+    }
+  ]
+}

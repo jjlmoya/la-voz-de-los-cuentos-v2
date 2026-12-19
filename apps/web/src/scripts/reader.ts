@@ -110,7 +110,7 @@ function persistReading() {
 }
 function syncMarkers() {
   const startSeen = (saved.furthestSpread ?? 0) > 0 || (!!saved.spreadId && saved.spreadId !== allSpreads[0]?.dataset.spreadId);
-  const forkIndex = adventure ? spreads.findIndex(spread => spread.dataset.spreadId === adventure.fork?.spread) : -1;
+  const forkIndex = adventure ? spreads.findIndex(spread => spread.dataset.spreadId === (adventure.fork?.spread ?? forkMarker?.dataset.markerTarget)) : -1;
   const forkSeen = !!forkMarker && forkIndex >= 0 && (saved.furthestSpread ?? -1) >= forkIndex;
   startMarker.toggleAttribute('data-visible', startSeen);
   if (forkMarker) forkMarker.toggleAttribute('data-visible', forkSeen);
@@ -122,6 +122,7 @@ syncMarkers();
 refreshPath();
 const adventureController = bindStoryAdventure(book, saved, {
   current: () => spreads[current].dataset.spreadId!, persist: persistReading, routeChanged: () => { refreshPath(); void showSpread(current, false); },
+  advance: () => { void advance(); },
   itemTransferred: (itemId, delivered) => {
     if (delivered) recordMemory('give:' + itemId);
     storyMissions.filter(mission => mission.completion.type === 'item-delivered' && mission.completion.itemId === itemId).forEach(mission => setStoryMissionComplete(mission.id, delivered)); },
@@ -134,6 +135,7 @@ async function advance() {
 }
 let turning = false;
 let font = Number.isInteger(preferences.font) ? Math.min(3, Math.max(-1, preferences.font!)) : 0;
+const stackedReader = () => matchMedia('(max-width: 1100px)').matches || font >= 2;
 let toastTimer: ReturnType<typeof setTimeout>;
 function toast(message: string) {
   clearTimeout(toastTimer);
@@ -181,7 +183,7 @@ async function showSpread(index: number, persist = true, scrollOnMobile = true, 
   if (persist && target === current) return;
   const animate = !night.checked && (persist || animateInitial) && target !== previous && !matchMedia('(prefers-reduced-motion: reduce)').matches;
   const forward = target > previous;
-  const mobile = matchMedia('(max-width: 940px)').matches;
+  const mobile = stackedReader();
   let leaf: HTMLElement | null = null;
   let stationary: HTMLElement | null = null;
   if (animate && !mobile) {
@@ -287,8 +289,9 @@ async function moveToSpread(target: number, scrollOnMobile = true) {
     await showSpread(current + Math.sign(target - current), true, scrollOnMobile, false, true);
   }
 }
-const requestedSpread = new URLSearchParams(location.search).get('hoja');
 const navigationType = performance.getEntriesByType('navigation')[0]?.type;
+const requestedSpread = navigationType === 'reload' && saved.spreadId
+  ? null : new URLSearchParams(location.search).get('hoja');
 const resumeSpread = !requestedSpread && (navigationType === 'reload' || location.hash === '#lectura') ? saved.spreadId : undefined;
 const initialId = initialStorySpread(pages, adventure, saved, requestedSpread, resumeSpread);
 const initialIndex = Math.max(0, spreads.findIndex(spread => spread.dataset.spreadId === initialId));
@@ -301,7 +304,7 @@ async function turnFromFooter(forward: boolean) {
   const previous = current;
   if (forward) await advance();
   else await showSpread(current - 1);
-  if (current !== previous && book.getBoundingClientRect().top < 0 && !matchMedia('(max-width: 940px)').matches) {
+  if (current !== previous && book.getBoundingClientRect().top < 0 && !stackedReader()) {
     book.scrollIntoView({ behavior:'instant', block:'start' });
   }
 }
@@ -314,7 +317,7 @@ all('[data-first-page]').forEach(button => button.addEventListener('click', asyn
 forkMarker?.addEventListener('click', async event => {
   event.preventDefault();
   if (turning || !adventure) return;
-  const target = spreads.findIndex(spread => spread.dataset.spreadId === adventure.fork?.spread);
+  const target = spreads.findIndex(spread => spread.dataset.spreadId === (adventure.fork?.spread ?? forkMarker.dataset.markerTarget));
   await moveToSpread(target);
 });
 query('[data-restart]').addEventListener('click', async () => {
@@ -369,9 +372,13 @@ settings.addEventListener('click', event => {
 });
 function applyPreferences() {
   document.documentElement.style.setProperty('--reading-size', (20 + font * 2) / 16 + 'rem');
+  document.documentElement.dataset.readingLayout = stackedReader() ? 'stacked' : 'spread';
   query('[data-font-label]').textContent = ['Pequeño', 'Normal', 'Grande', 'Muy grande', 'Extra grande'][font + 1];
   all<HTMLButtonElement>('[data-font]').forEach(button => { button.disabled = Number(button.dataset.font) < 0 ? font === -1 : font === 3; });
 }
+window.addEventListener('resize', () => {
+  document.documentElement.dataset.readingLayout = stackedReader() ? 'stacked' : 'spread';
+}, { passive: true });
 applyPreferences();
 all('[data-font]').forEach(button => button.addEventListener('click', () => {
   font = Math.min(3, Math.max(-1, font + Number(button.dataset.font)));

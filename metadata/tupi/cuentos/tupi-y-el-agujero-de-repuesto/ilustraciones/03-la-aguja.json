@@ -1,0 +1,43 @@
+{
+  "id": "tupi:ilustracion:03-la-aguja",
+  "kind": "ilustracion",
+  "title": "La aguja · maqueta",
+  "status": "borrador",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "tupi:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "tupi:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "tupi:cuento:tupi-y-el-agujero-de-repuesto"
+    },
+    {
+      "relation": "lugar",
+      "id": "tupi:lugar:bosque-de-los-susurros"
+    }
+  ],
+  "file": "metadata/tupi/cuentos/tupi-y-el-agujero-de-repuesto/imagenes/03-la-aguja.webp",
+  "alt": "Maqueta de Tupi sentado, el sombrero junto a la taza, una bota sobre el banco y la araña en una tela abierta junto al techo.",
+  "promptBrief": "Plano medio lateral. Plano lateral de la mesa. Tupi, encorvado, sostiene aguja e hilo; el sombrero estira un ala desde el perchero hacia la bota. Taza a salvo junto al fuego. En el rincón superior derecho una araña gris de ocho patas descansa en una tela abierta. Agujero aún en la suela. Único avistamiento de araña. Usar directamente docs/referencias/tupi-y-su-sombrero/tupi-referencia.webp. Ceras y grafito gris sobre papel, trazos discontinuos y blancos visibles. Respetar la escala del sombrero y de Tupi. Consultar encargos-arte.json. Arte definitivo pendiente.",
+  "usedByBlocks": [
+    "03-la-aguja-b1",
+    "03-la-aguja-b2",
+    "03-la-aguja-b3"
+  ],
+  "layers": [
+    {
+      "type": "atmosphere",
+      "style": "graphite",
+      "intensity": "soft",
+      "duration": 14,
+      "travel": 0.005
+    }
+  ]
+}

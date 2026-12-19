@@ -51,6 +51,10 @@ Los habitantes prefieren construir y vivir en la zona coloreada por costumbres y
 
 La distribución del color coincide con el eje norte-sur del planeta.
 
+## Vida en el norte
+
+El norte alberga menos vida visible que el sur. Conserva fauna propia, adaptada a los rincones y refugios de la región. La escasez no implica ausencia de vida. La relación entre la distribución de la vida y la pérdida de color sigue sin establecerse.
+
 ## Geografía y lugares
 
 Pendaria es el primer mundo de La Voz de los Cuentos. Villa a Medias es la primera localidad que conocemos de este planeta. La villa construida queda entera en el hemisferio sur y llega hasta el ecuador. Al norte habría ido la otra mitad del asentamiento, que quedó sin construir.

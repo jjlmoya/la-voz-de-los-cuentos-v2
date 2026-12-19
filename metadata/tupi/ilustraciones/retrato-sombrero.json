@@ -1,0 +1,25 @@
+{
+  "id": "tupi:ilustracion:retrato-sombrero",
+  "kind": "ilustracion",
+  "title": "Retrato de Sombrero · maqueta",
+  "status": "borrador",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "tupi:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "tupi:estilo:principal"
+    },
+    {
+      "relation": "personaje",
+      "id": "tupi:personaje:sombrero"
+    }
+  ],
+  "file": "metadata/tupi/personajes/sombrero/imagenes/retrato.webp",
+  "alt": "Maqueta del sombrero completo, recortado de la referencia.",
+  "promptBrief": "Retrato individual. Sustituir esta maqueta por arte original basado en la referencia de Tupi."
+}

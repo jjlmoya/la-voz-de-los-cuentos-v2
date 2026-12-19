@@ -1,0 +1,43 @@
+{
+  "id": "tupi:ilustracion:12-el-silbido",
+  "kind": "ilustracion",
+  "title": "El silbido · maqueta",
+  "status": "borrador",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "tupi:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "tupi:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "tupi:cuento:tupi-y-el-agujero-de-repuesto"
+    },
+    {
+      "relation": "lugar",
+      "id": "tupi:lugar:bosque-de-los-susurros"
+    }
+  ],
+  "file": "metadata/tupi/cuentos/tupi-y-el-agujero-de-repuesto/imagenes/12-el-silbido.webp",
+  "alt": "Maqueta de detalle de la copa del sombrero cerca de la estufa.",
+  "promptBrief": "Plano detalle de la copa. Detalle de la copa perforada, con la sonrisa vuelta hacia la pared. El silbido nace del agujero alto. Al fondo Tupi recupera el calor junto a la estufa. Agujero en la copa, sin remiendo todavía. Usar directamente docs/referencias/tupi-y-su-sombrero/tupi-referencia.webp. Ceras y grafito gris sobre papel, trazos discontinuos y blancos visibles. Respetar la escala del sombrero y de Tupi. Consultar encargos-arte.json. Arte definitivo pendiente.",
+  "usedByBlocks": [
+    "12-el-silbido-b1",
+    "12-el-silbido-b2",
+    "12-el-silbido-b3"
+  ],
+  "layers": [
+    {
+      "type": "atmosphere",
+      "style": "graphite",
+      "intensity": "soft",
+      "duration": 14,
+      "travel": 0.005
+    }
+  ]
+}

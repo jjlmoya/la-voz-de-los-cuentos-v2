@@ -1,0 +1,48 @@
+{
+  "id": "tupi:saga",
+  "kind": "saga",
+  "title": "Tupi y su Sombrero",
+  "status": "borrador",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "estilo",
+      "id": "tupi:estilo:principal"
+    },
+    {
+      "relation": "protagonista",
+      "id": "tupi:personaje:tupi"
+    },
+    {
+      "relation": "personaje",
+      "id": "tupi:personaje:sombrero"
+    },
+    {
+      "relation": "mundo",
+      "id": "finalizador:mundo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "tupi:cuento:tupi-y-el-agujero-de-repuesto"
+    },
+    {
+      "relation": "portada",
+      "id": "tupi:ilustracion:portada-saga"
+    }
+  ],
+  "slug": "tupi-y-su-sombrero",
+  "logline": "En el norte de Pendaria, Tupi comparte su cabaña con un sombrero enorme que siempre tiene una mala idea.",
+  "readerTagline": "Dos compañeros y una cabaña demasiado silenciosa.",
+  "audience": {
+    "ageMin": 7,
+    "ageMax": 10,
+    "description": "Lectura en voz alta con humor inquietante para niños."
+  },
+  "presentation": {
+    "hero": "tupi:ilustracion:portada-saga",
+    "world": "finalizador:mundo:principal",
+    "invitation": "¿Qué habrá tramado hoy el sombrero?",
+    "description": "Entra en la cabaña de Tupi, en el norte sin color de Pendaria."
+  }
+}

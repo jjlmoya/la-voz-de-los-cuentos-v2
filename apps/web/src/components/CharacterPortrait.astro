@@ -1,0 +1,30 @@
+---
+import { Image } from 'astro:assets';
+import { illustration } from '../lib/catalog';
+
+const { character } = Astro.props;
+const portrait = illustration(character.portrait);
+const face = illustration(character.facePortrait);
+---
+<section class="character-portraits" aria-label={`Retratos de ${character.title}`}>
+  <div class="portrait-face">
+    <Image src={face.image} alt={face.entity.alt} width={280} height={280} fit="contain" format="webp"/>
+  </div>
+  <details>
+    <summary>Ver retrato completo</summary>
+    <figure>
+      <Image src={portrait.image} alt={portrait.entity.alt} widths={[360,720,1080]} sizes="(max-width: 600px) 85vw, 460px" format="webp"/>
+      <figcaption>{character.title}</figcaption>
+    </figure>
+  </details>
+</section>
+<style>
+.character-portraits { width:min(660px,94%); margin:28px auto; text-align:center; color:var(--site-ink); }
+.portrait-face { width:min(190px,42vw); aspect-ratio:1; margin:0 auto 15px; border:1px solid var(--line); border-radius:50%; overflow:hidden; background:var(--surface); }
+.portrait-face img { width:100%; height:100%; object-fit:cover; }
+summary { cursor:pointer; display:inline-block; padding:.55em 1em; color:var(--accent); border:1px solid var(--line); border-radius:2em; font-weight:700; }
+summary:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+figure { margin:18px auto 0; width:min(460px,100%); }
+figure img { width:100%; height:auto; border-radius:14px; }
+figcaption { margin-top:8px; }
+</style>

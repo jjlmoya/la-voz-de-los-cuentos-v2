@@ -1,0 +1,44 @@
+{
+  "id": "tupi:ilustracion:14-la-manta-compartida",
+  "kind": "ilustracion",
+  "title": "La manta tendida · maqueta",
+  "status": "borrador",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "tupi:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "tupi:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "tupi:cuento:tupi-y-el-agujero-de-repuesto"
+    },
+    {
+      "relation": "lugar",
+      "id": "tupi:lugar:bosque-de-los-susurros"
+    }
+  ],
+  "file": "metadata/tupi/cuentos/tupi-y-el-agujero-de-repuesto/imagenes/14-la-manta-compartida.webp",
+  "alt": "Maqueta de Tupi junto al banco y el sombrero cerca del perchero.",
+  "promptBrief": "Plano general quieto. Plano general quieto. Tupi tiende un extremo de la manta desde el banco hacia el sombrero colgado del gancho. El ala tarda en agarrarlo. Estufa encendida. Final de tirar. Copa remendada y puerta cerrada. Usar directamente docs/referencias/tupi-y-su-sombrero/tupi-referencia.webp. Ceras y grafito gris sobre papel, trazos discontinuos y blancos visibles. Respetar la escala del sombrero y de Tupi. Consultar encargos-arte.json. Arte definitivo pendiente.",
+  "usedByBlocks": [
+    "14-la-manta-compartida-b1",
+    "14-la-manta-compartida-b2",
+    "14-la-manta-compartida-b3",
+    "14-la-manta-compartida-b4"
+  ],
+  "layers": [
+    {
+      "type": "atmosphere",
+      "style": "graphite",
+      "intensity": "soft",
+      "duration": 24,
+      "travel": 0
+    }
+  ]
+}

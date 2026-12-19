@@ -1,0 +1,21 @@
+{
+  "id": "tupi:ilustracion:sonido-fuuu",
+  "kind": "ilustracion",
+  "title": "Sonido ¡Fuuu!",
+  "status": "borrador",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "tupi:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "tupi:estilo:principal"
+    }
+  ],
+  "file": "metadata/tupi/imagenes/efectos/fuuu.webp",
+  "alt": "La onomatopeya ¡Fuuu! en letras de grafito inclinadas, con pequeñas rayas de movimiento.",
+  "promptBrief": "Recurso tipográfico transparente para ¡Fuuu!. Letras grises de grafito, textura irregular y contorno legible."
+}

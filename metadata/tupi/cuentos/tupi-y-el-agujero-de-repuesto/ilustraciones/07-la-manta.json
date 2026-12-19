@@ -1,0 +1,44 @@
+{
+  "id": "tupi:ilustracion:07-la-manta",
+  "kind": "ilustracion",
+  "title": "La manta · maqueta",
+  "status": "borrador",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "tupi:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "tupi:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "tupi:cuento:tupi-y-el-agujero-de-repuesto"
+    },
+    {
+      "relation": "lugar",
+      "id": "tupi:lugar:bosque-de-los-susurros"
+    }
+  ],
+  "file": "metadata/tupi/cuentos/tupi-y-el-agujero-de-repuesto/imagenes/07-la-manta.webp",
+  "alt": "Maqueta a ras del banco con el sombrero, el paño y un recorte de la cara de Tupi.",
+  "promptBrief": "Plano bajo. Plano bajo desde el banco. Tupi recoge la silla y el paño; la tapa queda cerca de la cama. El sombrero se oculta bajo la manta, con solo la punta y dos dientes visibles. El hueco de la puerta permanece abierto. Usar directamente docs/referencias/tupi-y-su-sombrero/tupi-referencia.webp. Ceras y grafito gris sobre papel, trazos discontinuos y blancos visibles. Respetar la escala del sombrero y de Tupi. Consultar encargos-arte.json. Arte definitivo pendiente.",
+  "usedByBlocks": [
+    "07-la-manta-b1",
+    "07-la-manta-b2",
+    "07-la-manta-b3",
+    "07-la-manta-b4"
+  ],
+  "layers": [
+    {
+      "type": "atmosphere",
+      "style": "graphite",
+      "intensity": "soft",
+      "duration": 16,
+      "travel": 0.005
+    }
+  ]
+}

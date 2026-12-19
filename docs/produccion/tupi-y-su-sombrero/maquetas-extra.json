@@ -1,0 +1,121 @@
+[
+  {
+    "title": "Tupi y su Sombrero",
+    "file": "metadata/tupi/imagenes/portada-saga.webp",
+    "shot": "Plano general de la cabaña",
+    "zones": [
+      [
+        "Tupi y sombrero",
+        0.08,
+        0.25,
+        0.4,
+        0.62
+      ],
+      [
+        "Cabaña y norte",
+        0.48,
+        0.13,
+        0.47,
+        0.69
+      ]
+    ]
+  },
+  {
+    "title": "El agujero de repuesto",
+    "file": "metadata/tupi/cuentos/tupi-y-el-agujero-de-repuesto/imagenes/portada.webp",
+    "shot": "Plano medio de la puerta",
+    "zones": [
+      [
+        "Tupi",
+        0.04,
+        0.25,
+        0.35,
+        0.64
+      ],
+      [
+        "Sombrero",
+        0.35,
+        0.17,
+        0.42,
+        0.49
+      ],
+      [
+        "Marco",
+        0.76,
+        0.1,
+        0.2,
+        0.75
+      ]
+    ]
+  },
+  {
+    "title": "Bosque de los Susurros",
+    "file": "metadata/tupi/imagenes/mapa-bosque.webp",
+    "shot": "Icono de lugar",
+    "zones": [
+      [
+        "Cabaña entre rocas",
+        0.13,
+        0.22,
+        0.74,
+        0.57
+      ]
+    ]
+  },
+  {
+    "title": "Retrato de Tupi",
+    "file": "metadata/tupi/personajes/tupi/imagenes/retrato.webp",
+    "shot": "Retrato individual",
+    "zones": [
+      [
+        "Figura completa",
+        0.2,
+        0.12,
+        0.6,
+        0.77
+      ]
+    ]
+  },
+  {
+    "title": "Cara de Tupi",
+    "file": "metadata/tupi/personajes/tupi/imagenes/cara.webp",
+    "shot": "Cara frontal",
+    "zones": [
+      [
+        "Cabeza y rasgos",
+        0.2,
+        0.15,
+        0.6,
+        0.7
+      ]
+    ]
+  },
+  {
+    "title": "Retrato de Sombrero",
+    "file": "metadata/tupi/personajes/sombrero/imagenes/retrato.webp",
+    "shot": "Retrato individual",
+    "zones": [
+      [
+        "Figura completa",
+        0.2,
+        0.12,
+        0.6,
+        0.77
+      ]
+    ]
+  },
+  {
+    "title": "Cara de Sombrero",
+    "file": "metadata/tupi/personajes/sombrero/imagenes/cara.webp",
+    "shot": "Cara frontal",
+    "zones": [
+      [
+        "Cabeza y rasgos",
+        0.2,
+        0.15,
+        0.6,
+        0.7
+      ]
+    ]
+  }
+]

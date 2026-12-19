@@ -1,0 +1,25 @@
+{
+  "id": "tupi:ilustracion:cara-sombrero",
+  "kind": "ilustracion",
+  "title": "Cara de Sombrero · maqueta",
+  "status": "borrador",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "tupi:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "tupi:estilo:principal"
+    },
+    {
+      "relation": "personaje",
+      "id": "tupi:personaje:sombrero"
+    }
+  ],
+  "file": "metadata/tupi/personajes/sombrero/imagenes/cara.webp",
+  "alt": "Recorte de referencia de los ojos y la sonrisa del sombrero, usado como maqueta.",
+  "promptBrief": "Cara frontal. Sustituir esta maqueta por arte original basado en la referencia de Tupi."
+}

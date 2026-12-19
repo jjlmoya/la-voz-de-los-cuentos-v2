@@ -1,0 +1,25 @@
+{
+  "id": "tupi:ilustracion:sombrero-primera-infancia",
+  "kind": "ilustracion",
+  "title": "Sombrero a los 4 años · maqueta",
+  "status": "borrador",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "tupi:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "tupi:estilo:principal"
+    },
+    {
+      "relation": "personaje",
+      "id": "tupi:personaje:sombrero"
+    }
+  ],
+  "file": "metadata/tupi/personajes/sombrero/imagenes/primera-infancia.webp",
+  "alt": "Estudio esquemático propuesto de Sombrero a los 4 años.",
+  "promptBrief": "Copa corta apenas curva, ala sencilla y pocos dientes triangulares."
+}

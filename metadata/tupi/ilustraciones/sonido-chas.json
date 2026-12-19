@@ -1,0 +1,21 @@
+{
+  "id": "tupi:ilustracion:sonido-chas",
+  "kind": "ilustracion",
+  "title": "Sonido ¡Chas!",
+  "status": "borrador",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "tupi:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "tupi:estilo:principal"
+    }
+  ],
+  "file": "metadata/tupi/imagenes/efectos/chas.webp",
+  "alt": "La onomatopeya ¡Chas! en letras de grafito inclinadas, con pequeñas rayas de movimiento.",
+  "promptBrief": "Recurso tipográfico transparente para ¡Chas!. Letras grises de grafito, textura irregular y contorno legible."
+}

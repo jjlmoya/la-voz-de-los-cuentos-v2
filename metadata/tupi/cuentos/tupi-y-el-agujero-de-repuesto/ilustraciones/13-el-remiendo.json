@@ -1,0 +1,43 @@
+{
+  "id": "tupi:ilustracion:13-el-remiendo",
+  "kind": "ilustracion",
+  "title": "El remiendo · maqueta",
+  "status": "borrador",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "tupi:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "tupi:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "tupi:cuento:tupi-y-el-agujero-de-repuesto"
+    },
+    {
+      "relation": "lugar",
+      "id": "tupi:lugar:bosque-de-los-susurros"
+    }
+  ],
+  "file": "metadata/tupi/cuentos/tupi-y-el-agujero-de-repuesto/imagenes/13-el-remiendo.webp",
+  "alt": "Maqueta de la copa y las manos de Tupi sobre la mesa de costura.",
+  "promptBrief": "Plano de manos. Detalle de manos en la mesa. Tupi cose sobre la copa mientras el ala del sombrero sujeta el paño. Mostrar la última puntada y el borde de la costura. Paño en la copa; la bota sigue sana. Usar directamente docs/referencias/tupi-y-su-sombrero/tupi-referencia.webp. Ceras y grafito gris sobre papel, trazos discontinuos y blancos visibles. Respetar la escala del sombrero y de Tupi. Consultar encargos-arte.json. Arte definitivo pendiente.",
+  "usedByBlocks": [
+    "13-el-remiendo-b1",
+    "13-el-remiendo-b2",
+    "13-el-remiendo-b3"
+  ],
+  "layers": [
+    {
+      "type": "atmosphere",
+      "style": "graphite",
+      "intensity": "soft",
+      "duration": 24,
+      "travel": 0
+    }
+  ]
+}

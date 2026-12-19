@@ -1,0 +1,25 @@
+{
+  "id": "tupi:ilustracion:retrato-tupi",
+  "kind": "ilustracion",
+  "title": "Retrato de Tupi · maqueta",
+  "status": "borrador",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "tupi:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "tupi:estilo:principal"
+    },
+    {
+      "relation": "personaje",
+      "id": "tupi:personaje:tupi"
+    }
+  ],
+  "file": "metadata/tupi/personajes/tupi/imagenes/retrato.webp",
+  "alt": "Maqueta de Tupi sentado, recortado de la referencia.",
+  "promptBrief": "Retrato individual. Sustituir esta maqueta por arte original basado en la referencia de Tupi."
+}

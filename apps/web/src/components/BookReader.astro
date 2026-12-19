@@ -19,6 +19,8 @@ const spreads = paginateStory(story);
 const speciesTargets = speciesTargetsBySpread(story);
 const adventure = story.book.adventure ? { ...story.book.adventure, items: story.book.adventure.items.map(item => ({ ...item, recipientName: catalog.get(item.recipient).title })) } : undefined;
 const forkItem = adventure?.fork ? adventure.items.find(item => item.id === adventure.fork.item) : undefined;
+const freeChoices = adventure?.graph?.nodes.filter(node => node.choices && node.choices.every(choice => !choice.item)) ?? [];
+const graphBookmark = freeChoices[0]?.spread;
 const fallbackPath = storyPath(spreads, adventure);
 const fallbackSpreads = new Set(fallbackPath.map(spread => spread.id));
 const missions = [...(story.book.missions ?? []).map(mission => ({ ...mission, id: `${story.id}:${mission.id}`, storyId: story.id })), ...storyWardrobeMissions(story.id)];
@@ -31,8 +33,10 @@ const endings = new Set(adventure ? adventure.routes.map(route => route.ending) 
     </div>
     <div class="storybook" data-book data-adventure={adventure ? JSON.stringify(adventure) : undefined} data-missions={JSON.stringify(missions)} data-story-id={story.id} data-story-title={story.title} data-world-title={catalog.get(story.world).title} tabindex="0" aria-label={`${story.title}, libro ilustrado`}>
       {spreads.map((spread, index) => {
+        const choices = freeChoices.find(node => node.spread === spread.id)?.choices;
         const art = illustration(spread.illustration);
         const sound = art.entity.layers?.find(layer => layer.type === 'onomatopoeia');
+        const graphite = art.entity.layers?.find(layer => layer.type === 'atmosphere' && layer.style === 'graphite');
         const music = art.entity.layers?.find(layer => layer.type === 'music');
         const laughter = art.entity.layers?.find(layer => layer.type === 'laugh');
         const targets = speciesTargets.get(spread.id);
@@ -42,7 +46,7 @@ const endings = new Set(adventure ? adventure.routes.map(route => route.ending) 
         const kingDrop = story.id === 'finalizador:cuento:los-pantalones-del-rey' && spread.id === '10-la-corona';
         return <article class="book-spread" data-spread={index} data-spread-id={spread.id} data-story-route={spread.route} data-fallback-hidden={!fallbackSpreads.has(spread.id) ? '' : undefined} data-active={index === 0 ? '' : undefined} aria-label={`Páginas ${index * 2 + 1} y ${index * 2 + 2}`}>
           <figure class="book-picture" data-motion={sound?.sceneMotion} data-motion-pattern={sound?.sceneMotionPattern} style={`--art-ratio:${art.image.width} / ${art.image.height};--scene-motion-scale:${sound?.sceneMotionZoom ?? 1.003};--scene-motion-duration:${sound?.sceneMotionDuration ?? 3.6}s;${sound?.sceneFocus || sound?.origin ? `--sound-origin-x:${(sound.sceneFocus ?? sound.origin).left * 100}%;--sound-origin-y:${(sound.sceneFocus ?? sound.origin).top * 100}%;` : ''}`}>
-            <div class="illustration-scene" data-laugh={laughter && laughter.delay == null ? '' : undefined} style={laughter ? `--laugh-focus-x:${laughter.position.left * 100}%;--laugh-focus-y:${laughter.position.top * 100}%;` : undefined}>
+            <div class="illustration-scene" data-atmosphere={graphite ? 'graphite' : undefined} data-quiet={graphite && graphite.travel === 0 ? '' : undefined} data-laugh={laughter && laughter.delay == null ? '' : undefined} style={`${laughter ? `--laugh-focus-x:${laughter.position.left * 100}%;--laugh-focus-y:${laughter.position.top * 100}%;` : ''}${graphite ? `--graphite-scale:${1 + (graphite.travel ?? .006)};--graphite-time:${graphite.duration ?? 16}s;` : ''}`}>
             <div class="illustration-zoom" data-zoom={music?.camera ? 'pulse' : undefined} data-music-source-x={music?.camera ? music.position.left : undefined} data-music-source-y={music?.camera ? music.position.top : undefined} style={music?.camera ? `--music-zoom:${music.camera.zoom};--music-camera-duration:${music.camera.duration}s;--music-focus-x:${music.position.left * 100}%;--music-focus-y:${music.position.top * 100}%;` : undefined}>
             <div class:list={['illustration-artwork', { 'illustration-artwork--search': targets || objects.length || requests.length }]}>
               <Image src={art.image} alt={art.entity.alt} widths={[480, 720, 1024]} sizes="(max-width: 940px) min(100vw, 660px), min(50vw, 577px)" format="webp" quality={85} loading={index === 0 ? 'eager' : 'lazy'} fetchpriority={index === 0 ? 'high' : undefined} />
@@ -63,6 +67,9 @@ const endings = new Set(adventure ? adventure.routes.map(route => route.ending) 
           </figure>
           <div class="book-copy story-prose"><div class="page-text">
             {spread.blocks.map((block, blockIndex) => <p id={block.id} class:list={['story-line', { dialogue: block.kind === 'dialogue', 'drop-cap': index === 0 && blockIndex === 0, 'sound-word': /^(¡[A-Z]|Clin,)/.test(block.text) }]}>{block.alternateText ? <><span data-block-base>{block.text}</span><span data-block-alternative={block.alternateText.itemGiven} hidden>{block.alternateText.text}</span></> : block.text}</p>)}
+            {choices && <div class="story-actions" role="group" aria-label="Qué hace el personaje" data-free-actions>
+              {choices.map(choice => <button type="button" data-story-choice={choice.id} data-choice-spread={spread.id} aria-pressed="false">{choice.label}</button>)}
+            </div>}
             {requests.length > 0 && adventure?.fallbackText && <noscript><p class="story-line">{adventure.fallbackText}</p></noscript>}
             {endings.has(spread.id) && <div class="printed-end"><span aria-hidden="true">✦</span><p>Fin</p></div>}
           </div><span class="printed-page-number printed-page-number--text">{index * 2 + 2}</span></div>
@@ -74,6 +81,7 @@ const endings = new Set(adventure ? adventure.routes.map(route => route.ending) 
     <nav class="book-markers" data-book-markers aria-label="Atajos del cuento" aria-hidden="true">
       <button class="book-marker book-marker--start" data-marker="start" data-first-page aria-label="Volver a la primera hoja" disabled><span class="book-marker-number" aria-hidden="true">1</span></button>
       {adventure && forkItem && <a class="book-marker book-marker--branch" data-marker="fork" href={`?hoja=${encodeURIComponent(adventure.fork.spread)}`} aria-label={`Ir a la bifurcación marcada por ${forkItem.title}`}><img src={forkItem.image} alt="" width="28" height="24" loading="lazy" /></a>}
+      {graphBookmark && <a class="book-marker book-marker--branch" data-marker="fork" data-marker-target={graphBookmark} href={`?hoja=${encodeURIComponent(graphBookmark)}`} aria-label="Volver a la decisión"><span aria-hidden="true">⑂</span></a>}
     </nav>
     <nav class="book-toolbar" aria-label="Páginas del cuento">
       <div class="page-controls" role="group" aria-label="Cambiar de hoja">
@@ -84,8 +92,8 @@ const endings = new Set(adventure ? adventure.routes.map(route => route.ending) 
     </nav>
     <p class="sr-only" aria-live="polite" data-page-announcement></p>
     <BookCompletion />
-    <noscript><style>.book-toolbar,.reader-tools{display:none!important}.storybook{display:block}.storybook>.book-spread:not([data-active]){display:grid!important;visibility:visible;pointer-events:auto}.book-spread{margin-bottom:24px}@media(max-width:940px){.storybook>.book-spread:not([data-active]){display:flex!important}}</style></noscript>
-    {adventure && <noscript><style>.storybook > [data-fallback-hidden]{display:none!important}</style></noscript>}
+    <noscript><style>.book-toolbar,.reader-tools,.story-actions{display:none!important}.storybook{display:block}.storybook>.book-spread:not([data-active]){display:grid!important;visibility:visible;pointer-events:auto}.book-spread{margin-bottom:24px}@media(max-width:940px){.storybook>.book-spread:not([data-active]){display:flex!important}}</style></noscript>
+    {adventure && <noscript><style>.storybook > .book-spread[data-fallback-hidden]{display:none!important}</style></noscript>}
   </div>
 </section>
 

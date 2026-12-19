@@ -26,7 +26,7 @@ return <div class="illustration-layer" data-layer={layer.type} data-cued={layer.
     {layer.artwork ? <Image src={illustrationImage(layer.artwork)} alt="" class="sound-burst-art" /> : [...layer.text].map((letter, letterIndex) => <span class="comic-letter" style={`--letter-index:${letterIndex};--letter-delay:${letterIndex * .13}s;`}>{letter}</span>)}
   </div>)}
 </>}
-{layer.type === 'atmosphere' && <div class="illustration-atmosphere"><span class="illustration-light"/>{Array.from({length:20},(_,i)=><span class="ambient-mote" style={`--mote-x:${8+(i*37)%84}%;--mote-y:${15+(i*23)%75}%;--mote-delay:${i*-.43}s;--mote-size:${8+(i%4)*5}px;`}/>)}</div>}
+{layer.type === 'atmosphere' && layer.style !== 'graphite' && <div class="illustration-atmosphere"><span class="illustration-light"/>{Array.from({length:20},(_,i)=><span class="ambient-mote" style={`--mote-x:${8+(i*37)%84}%;--mote-y:${15+(i*23)%75}%;--mote-delay:${i*-.43}s;--mote-size:${8+(i%4)*5}px;`}/>)}</div>}
 </div>;
 })}
 </div>

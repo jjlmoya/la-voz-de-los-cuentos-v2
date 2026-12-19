@@ -1,0 +1,44 @@
+{
+  "id": "tupi:ilustracion:10-el-ala",
+  "kind": "ilustracion",
+  "title": "El ala · maqueta",
+  "status": "borrador",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "tupi:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "tupi:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "tupi:cuento:tupi-y-el-agujero-de-repuesto"
+    },
+    {
+      "relation": "lugar",
+      "id": "tupi:lugar:bosque-de-los-susurros"
+    }
+  ],
+  "file": "metadata/tupi/cuentos/tupi-y-el-agujero-de-repuesto/imagenes/10-el-ala.webp",
+  "alt": "Maqueta de detalle del ala del sombrero y las manos de Tupi ante el marco.",
+  "promptBrief": "Primerísimo plano. Primerísimo plano de los dedos de Tupi sosteniendo la punta temblorosa del ala. En segundo término quedan el marco y la bota sana. El lector puede tirar o soltar el ala. Ningún traslado todavía. Usar directamente docs/referencias/tupi-y-su-sombrero/tupi-referencia.webp. Ceras y grafito gris sobre papel, trazos discontinuos y blancos visibles. Respetar la escala del sombrero y de Tupi. Consultar encargos-arte.json. Arte definitivo pendiente.",
+  "usedByBlocks": [
+    "10-el-ala-b1",
+    "10-el-ala-b2",
+    "10-el-ala-b3",
+    "10-el-ala-b4"
+  ],
+  "layers": [
+    {
+      "type": "atmosphere",
+      "style": "graphite",
+      "intensity": "soft",
+      "duration": 24,
+      "travel": 0
+    }
+  ]
+}

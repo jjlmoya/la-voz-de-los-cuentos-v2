@@ -1,0 +1,180 @@
+{
+  "id": "tupi:personaje:tupi",
+  "kind": "personaje",
+  "title": "Tupi",
+  "status": "borrador",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "tupi:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "tupi:estilo:principal"
+    },
+    {
+      "relation": "retrato",
+      "id": "tupi:ilustracion:retrato-tupi"
+    },
+    {
+      "relation": "cara",
+      "id": "tupi:ilustracion:cara-tupi"
+    },
+    {
+      "relation": "personaje",
+      "id": "tupi:personaje:sombrero"
+    },
+    {
+      "relation": "etapa-vida",
+      "id": "tupi:ilustracion:tupi-primera-infancia"
+    },
+    {
+      "relation": "etapa-vida",
+      "id": "tupi:ilustracion:tupi-etapa-anterior"
+    }
+  ],
+  "slug": "tupi",
+  "role": "personaje-del-cuento",
+  "description": "Un hechicero pequeño y paciente que aprecia el calor y el silencio.",
+  "readerDescription": "Un hechicero pequeño y paciente que aprecia el calor y el silencio.",
+  "tagline": "Hechicero del norte",
+  "portrait": "tupi:ilustracion:retrato-tupi",
+  "facePortrait": "tupi:ilustracion:cara-tupi",
+  "appearance": {
+    "build": "Pequeño, encorvado y de ojos grandes.",
+    "hair": "Maraña de pelo oscuro.",
+    "clothes": [
+      "Ropa de bordes irregulares y botas gastadas."
+    ]
+  },
+  "voice": {
+    "direction": "Busca soluciones prácticas y suele responder con humor seco."
+  },
+  "about": [
+    "Tupi es un hechicero de manos pacientes. Le gusta entender qué cambia cuando prueba un hechizo y conservar las cosas que todavía sirven.",
+    "Vive en el norte de Pendaria, donde aprecia el silencio. Su compañero es el sombrero, con quien comparte techo y discusiones de voz baja."
+  ],
+  "laughter": {
+    "start": "¡Ja",
+    "repeat": "ja",
+    "defaultRepeats": 3
+  },
+  "notebook": {
+    "editorialStatus": "propuesta",
+    "facts": [
+      {
+        "id": "dato-1",
+        "label": "Mi bebida",
+        "value": "Té caliente y poco dulce. Si se enfría, lo acerca otra vez a la estufa."
+      },
+      {
+        "id": "dato-2",
+        "label": "Mis manos",
+        "value": "Prefiero enhebrar la aguja a la luz de la ventana."
+      },
+      {
+        "id": "dato-3",
+        "label": "Un ruido amable",
+        "value": "El crujido de la leña cuando empieza a prender."
+      },
+      {
+        "id": "dato-4",
+        "label": "Mi asiento",
+        "value": "El extremo del banco que queda más cerca del calor."
+      },
+      {
+        "id": "dato-5",
+        "label": "Mi paso",
+        "value": "Camino despacio por la roca suelta y más deprisa cuando sopla el viento."
+      },
+      {
+        "id": "dato-6",
+        "label": "Mi risa",
+        "value": "Me sale bajita. A veces parece que estoy tosiendo."
+      }
+    ],
+    "questions": [
+      {
+        "id": "silencio",
+        "question": "¿Cómo sabes que hay silencio?",
+        "answer": "Escucho un momento. Si puedo oír mi propia respiración, me quedo muy quieto para no estropearlo.",
+        "shortAnswer": "Escucho un momento. Si puedo oír mi propia respiración, me quedo muy quieto para no estropearlo."
+      },
+      {
+        "id": "te",
+        "question": "¿Cómo te gusta el té?",
+        "answer": "Caliente y poco dulce. Si sabe demasiado a azúcar, siento que me he bebido la merienda antes de tiempo.",
+        "shortAnswer": "Caliente y poco dulce. Si sabe demasiado a azúcar, siento que me he bebido la merienda antes de tiempo."
+      },
+      {
+        "id": "paciencia",
+        "question": "¿Tienes mucha paciencia?",
+        "answer": "Para desenredar un hilo, sí. Para que alguien me diga que tire más fuerte, bastante menos.",
+        "shortAnswer": "Para desenredar un hilo, sí. Para que alguien me diga que tire más fuerte, bastante menos."
+      },
+      {
+        "id": "rio",
+        "question": "¿Qué clase de bromas te gustan?",
+        "answer": "Las que puedo devolver. Si la broma deja a alguien sin ganas de hablar, prefiero dejarla ahí.",
+        "shortAnswer": "Las que puedo devolver. Si la broma deja a alguien sin ganas de hablar, prefiero dejarla ahí."
+      },
+      {
+        "id": "casa",
+        "question": "¿Qué echas de menos del sur?",
+        "answer": "Los colores de las hojas mojadas. Recuerdo que algunas parecían distintas según de dónde venía la luz.",
+        "shortAnswer": "Los colores de las hojas mojadas, que cambiaban con la luz."
+      },
+      {
+        "id": "magia",
+        "question": "¿Cómo practicas los hechizos?",
+        "answer": "Empiezo despacio y miro qué cambia. Si me distraigo, luego no sé qué parte hice con magia y cuál con las manos.",
+        "shortAnswer": "Empiezo despacio y miro qué cambia. Si me distraigo, luego no sé qué parte hice con magia y cuál con las manos."
+      },
+      {
+        "id": "ropa",
+        "question": "¿Por qué llevas ropa remendada?",
+        "answer": "Porque aún abriga. Procuro poner los remiendos donde pueda alcanzarlos sin tener que quitarme toda la ropa.",
+        "shortAnswer": "Porque aún abriga. Procuro poner los remiendos donde pueda alcanzarlos sin tener que quitarme toda la ropa."
+      },
+      {
+        "id": "viento",
+        "question": "¿Cómo duermes cuando sopla el viento?",
+        "answer": "Me tapo una oreja con la manta. La otra la dejo libre para enterarme si la puerta empieza a golpear.",
+        "shortAnswer": "Me tapo una oreja con la manta. La otra la dejo libre para enterarme si la puerta empieza a golpear."
+      }
+    ]
+  },
+  "lifeAlbum": {
+    "editorialStatus": "propuesta",
+    "birthday": {
+      "day": 12,
+      "month": 3
+    },
+    "favoriteColor": {
+      "name": "Azul pizarra",
+      "hex": "#66717c"
+    },
+    "stages": [
+      {
+        "id": "primera-infancia",
+        "label": "Primeros años",
+        "age": 3,
+        "illustration": "tupi:ilustracion:tupi-primera-infancia"
+      },
+      {
+        "id": "etapa-anterior",
+        "label": "Infancia",
+        "age": 8,
+        "illustration": "tupi:ilustracion:tupi-etapa-anterior"
+      },
+      {
+        "id": "actual",
+        "label": "Ahora",
+        "age": 28,
+        "illustration": "tupi:ilustracion:cara-tupi"
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "tupi:ilustracion:sonido-fiiiiii",
+  "kind": "ilustracion",
+  "title": "Sonido ¡Fiiiiii!",
+  "status": "borrador",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "tupi:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "tupi:estilo:principal"
+    }
+  ],
+  "file": "metadata/tupi/imagenes/efectos/fiiiiii.webp",
+  "alt": "La onomatopeya ¡Fiiiiii! en letras de grafito inclinadas, con pequeñas rayas de movimiento.",
+  "promptBrief": "Recurso tipográfico transparente para ¡Fiiiiii!. Letras grises de grafito, textura irregular y contorno legible."
+}

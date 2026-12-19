@@ -16,7 +16,7 @@ const soundOrigin = z.object({ left: unit, top: unit });
 const illustrationLayer = z.discriminatedUnion('type', [
   z.object({ type: z.literal('music'), style: z.enum(['incomplete', 'crooked', 'complete', 'quiet']), position: effectPosition, bpm: z.number().int().min(30).max(240).optional(), camera: z.object({ zoom: z.number().min(1).max(1.05), duration: z.number().min(6).max(60) }).optional() }),
   z.object({ type: z.literal('onomatopoeia'), text, artwork: text.optional(), position: onomatopoeiaPosition, sceneMotion: z.enum(['squeak', 'impact', 'wobble', 'vibration']).optional(), sceneMotionPattern: z.enum(['staccato']).optional(), sceneMotionZoom: z.number().min(1).max(1.05).optional(), sceneMotionDuration: z.number().min(.5).max(12).optional(), sceneFocus: soundOrigin.optional(), repeatDirection: z.enum(['path', 'same']).default('path'), motion: z.enum(['playful', 'distant', 'gentle', 'illustrated']).default('playful'), delay: z.number().min(0).max(10).optional(), repeats: z.number().int().min(1).max(8).default(1), rhythm: z.number().min(.2).max(2).default(.7), loop: z.number().min(1.2).max(12).default(3.2), spacing: z.number().min(0).max(.2).default(.04), rise: z.number().min(0).max(.1).default(.012), origin: soundOrigin.optional() }),
-  z.object({ type: z.literal('atmosphere'), style: z.enum(['enchanted', 'gentle']), intensity: z.enum(['soft', 'lively']) }),
+  z.object({ type: z.literal('atmosphere'), style: z.enum(['enchanted', 'gentle', 'graphite']), intensity: z.enum(['soft', 'lively']), duration: z.number().min(8).max(30).optional(), travel: z.number().min(0).max(.015).optional() }),
   z.object({ type: z.literal('dialogue'), speaker: text, text, position: effectPosition, delay: z.number().min(0).max(10).optional() }),
   z.object({ type: z.literal('laugh'), delay: z.number().min(0).max(10).optional(), character: text, position: effectPosition, repeats: z.number().int().min(1).max(12).default(3), deviation: z.number().min(-4).max(4).default(1.2) }),
 ]);
@@ -75,11 +75,11 @@ export const entitySchema = base.superRefine((entity, context) => {
         spreads: z.array(z.object({ id: text, illustration: text, blocks: z.array(text).min(1), route: slug.optional() })).min(1),
         adventure: z.object({
           fallbackText: text.optional(),
-          items: z.array(z.object({ id: text, title: text, description: text, image: text.regex(/^\/(?!\/)[^\s\\]+$/), foundOn: text, giveOn: text, recipient: text, pickupSceneImage: text.regex(/^\/(?!\/)[^\s\\]+$/).optional(), highlight: z.boolean().optional(), position: z.object({ x: unit, y: unit, width: unit, height: unit }), request: z.object({ message: text, received: text, rotation: z.number().min(-360).max(360).optional(), position: z.object({ x: unit, y: unit, width: unit, height: unit }) }) })).min(1),
+          items: z.array(z.object({ id: text, title: text, description: text, image: text.regex(/^\/(?!\/)[^\s\\]+$/), foundOn: text, giveOn: text, recipient: text, pickupSceneImage: text.regex(/^\/(?!\/)[^\s\\]+$/).optional(), highlight: z.boolean().optional(), position: z.object({ x: unit, y: unit, width: unit, height: unit }), request: z.object({ message: text, received: text, rotation: z.number().min(-360).max(360).optional(), position: z.object({ x: unit, y: unit, width: unit, height: unit }) }) })),
           fork: z.object({ spread: text, item: text, whenGiven: slug, otherwise: slug }).optional(),
           graph: z.object({ start: text, nodes: z.array(z.object({ spread: text, next: text.optional(), defaultChoice: slug.optional(), choices: z.array(z.object({ id: slug, label: text, next: text, item: text.optional() })).min(2).optional() })).min(1) }).optional(),
           routes: z.array(z.object({ id: slug, ending: text, resolution: text })).min(1),
-        }).refine(value => Boolean(value.fork) !== Boolean(value.graph), 'La aventura necesita fork o graph').optional(),
+        }).refine(value => Boolean(value.fork) !== Boolean(value.graph) && (!value.fork || value.items.length > 0), 'La aventura necesita fork con objeto o graph').optional(),
 
       }),
 
@@ -112,6 +112,7 @@ export const entitySchema = base.superRefine((entity, context) => {
     mundo: z.object({ name: text, slug, description: text, readerDescription: text, map: text, rules: z.array(text).min(1), connections: z.array(worldConnectionSchema).optional() }),
     especie: z.object({
       slug, category: z.enum(['flora', 'fauna']), description: text, observation: text,
+      preview: z.boolean().optional(),
       file: text.regex(/\.webp$/), alt: text,
       featureLabel: text.optional(),
       sightings: z.array(z.object({
