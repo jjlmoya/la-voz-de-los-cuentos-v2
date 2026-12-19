@@ -23,9 +23,9 @@ export default {
       alt: 'Un sendero se ramifica entre hierbas, flores y colinas verdes del sur de Pendaria.',
     },
     {
-      title: 'Conté tres brazos… y me mojé',
-      text: 'En la Vega de los Tres Hilos oí el agua antes de verla. El río se repartía en tres brazos anchos. Me agaché para contar dónde iba cada uno; al inclinarme demasiado, ¡plip!, una gota me cayó en la nariz. El agua seguía su viaje por varios caminos. Anoté los tres y dejé espacio por si mañana descubro otro recodo.',
-      photoNote: 'La gota que interrumpió mi cuenta',
+      title: 'El toc del muelle',
+      text: 'En la Vega de los Tres Hilos me senté en el borde de un muelle. El agua golpeaba los postes con un toc, toc. Apoyé la oreja en una tabla y el sonido me llegó mucho más cerca. Desde allí dibujé los tres brazos del río. Junto al muelle puse una orejita para recordar dónde me había sentado.',
+      photoNote: 'El agua golpea los postes del muelle',
       illustration: riverJournal,
       alt: 'Un río azul se divide en tres brazos entre juncos y pequeñas islas de la Vega de los Tres Hilos.',
     },
