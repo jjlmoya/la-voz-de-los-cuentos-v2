@@ -2,6 +2,18 @@
 const { objects, requests, aspectRatio } = Astro.props;
 ---
 <div class="story-object-plane" style={`--object-art-ratio:${aspectRatio}`}>
-  {objects.map(item => <button type="button" class="story-object-target" data-story-object={item.id} aria-label={`Recoger ${item.title}`} hidden style={`--object-x:${item.position.x * 100}%;--object-y:${item.position.y * 100}%;--object-width:${item.position.width * 100}%;--object-height:${item.position.height * 100}%`}><img src={item.image} alt="" width="160" height="32"/></button>)}
-  {requests.map(item => <button type="button" class="story-object-target story-object-missing" data-story-request={item.id} aria-label={`Examinar la silueta: ${item.title}`} aria-expanded="false" aria-controls={`object-message-${item.id}`} hidden style={`--object-x:${item.request.position.x * 100}%;--object-y:${item.request.position.y * 100}%;--object-width:${item.request.position.width * 100}%;--object-height:${item.request.position.height * 100}%`}>{item.request.rotation !== undefined ? <img class="story-object-art" src={item.image} alt="" style={`transform:rotate(${item.request.rotation}deg)`}/> : <svg class="story-object-art" viewBox="0 0 110 640" aria-hidden="true"><image href={item.image} width="640" height="110" transform="translate(0 640) rotate(-90)"/></svg>}</button>)}
+  {objects.map(item => <>
+    <button type="button" class:list={['story-object-target', item.pickupSceneImage && 'story-object-painted']} data-story-object={item.id} data-object-highlight={item.highlight ? "" : undefined} aria-label={`Recoger ${item.title}`} hidden style={`--object-x:${item.position.x * 100}%;--object-y:${item.position.y * 100}%;--object-width:${item.position.width * 100}%;--object-height:${item.position.height * 100}%`}>
+      {!item.pickupSceneImage && <img src={item.image} alt="" width="160" height="32"/>}
+    </button>
+    {item.pickupSceneImage && <img class="story-object-pickup-scene" src={item.pickupSceneImage} alt="" loading="lazy" decoding="async"/>}
+  </>)}
+  {requests.map(item => {
+    const { x, y, width, height, rotation } = item.request.position;
+    return <button type="button" class="story-object-target story-object-missing" data-story-request={item.id} data-object-highlight={item.highlight ? "" : undefined} aria-label={`Examinar la silueta: ${item.title}`} aria-expanded="false" aria-controls={`object-message-${item.id}`} hidden style={`--object-x:${x * 100}%;--object-y:${y * 100}%;--object-width:${width * 100}%;--object-height:${height * 100}%`}>
+      {rotation !== undefined
+        ? <img class="story-object-art" src={item.image} alt="" style={`transform:rotate(${rotation}deg)`}/>
+        : <svg class="story-object-art" viewBox="0 0 110 640" aria-hidden="true"><image href={item.image} width="640" height="110" transform="translate(0 640) rotate(-90)"/></svg>}
+    </button>;
+  })}
 </div>

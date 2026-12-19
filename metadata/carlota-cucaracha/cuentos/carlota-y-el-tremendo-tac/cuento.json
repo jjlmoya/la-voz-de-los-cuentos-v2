@@ -170,7 +170,7 @@
         {
           "id": "c04-02",
           "kind": "narration",
-          "text": "Miró las casas oscuras, la hoja que arropaba a Doña Mariposa y los ojos adormilados de Don Caracol."
+          "text": "Miró las casas en penumbra, la hoja que arropaba a Doña Mariposa y los ojos adormilados de Don Caracol."
         },
         {
           "id": "c04-03",
@@ -408,7 +408,7 @@
         {
           "id": "r_pala01-02",
           "kind": "narration",
-          "text": "Apartó el barro alrededor de la botita, poquito a poco. Cuando tiró, esta salió con un ruido gordo."
+          "text": "Apartó el barro alrededor de la botita, poquito a poco. Dejó la corteza y tiró de la bota. Salió con un ruido gordo."
         },
         {
           "id": "r_pala01-03",
@@ -423,7 +423,7 @@
         {
           "id": "r_pala01-05",
           "kind": "dialogue",
-          "text": "—Ya está —dijo Carlota—. Me faltaba una pluma de barro.",
+          "text": "—¡Ya tengo la bota! —dijo Carlota—. Y el sombrero tiene una mancha nueva.",
           "speaker": "carlota-cucaracha:personaje:carlota-cucaracha"
         },
         {
@@ -500,7 +500,7 @@
         {
           "id": "c09-03",
           "kind": "narration",
-          "text": "Cuando se posó, Carlota subió por un lado de la piedra y dio tres pasos."
+          "text": "Mientras Doña Mariposa escuchaba desde el camino, Carlota subió a la piedra y dio tres pasos."
         },
         {
           "id": "c09-04",
@@ -590,7 +590,7 @@
         {
           "id": "f_huellas01-02",
           "kind": "narration",
-          "text": "Al borde del barro dejó una huella corta, otra larga y dos muy juntas. Luego se apartó para que todos pudieran mirar."
+          "text": "Con las botas dejó una huella corta, otra larga y dos muy juntas al borde del barro. Luego se apartó para que todos pudieran mirar."
         },
         {
           "id": "f_huellas01-03",
@@ -729,12 +729,12 @@
         {
           "id": "f_huellas04-02",
           "kind": "narration",
-          "text": "Las limpió antes de acostarse y las dejó secar junto a la cama."
+          "text": "Ya en casa, las limpió antes de acostarse y las dejó secar junto a la cama."
         },
         {
           "id": "f_huellas04-03",
           "kind": "narration",
-          "text": "Su dibujo seguía en la orilla. Tal vez mañana lo cruzara otro visitante o el agua borrara alguna curva."
+          "text": "Su dibujo seguía en la orilla. Quizá mañana alguien deje otra huella encima. Quizá el agua borre una curva."
         },
         {
           "id": "f_huellas04-04",
@@ -790,7 +790,7 @@
         {
           "id": "f_semilla01-06",
           "kind": "narration",
-          "text": "Marcó un ritmo despacio con las botas. Los vecinos lo probaron. Poco a poco, los sonidos empezaron a encontrarse."
+          "text": "Marcó un ritmo despacio con las botas. Los vecinos lo probaron. Al poco, las palmas y las botas sonaban a la vez."
         },
         {
           "id": "f_semilla01-07",
@@ -1235,22 +1235,24 @@
           "giveOn": "c11",
           "recipient": "carlota-cucaracha:personaje:carlota-cucaracha",
           "position": {
-            "x": 0.24,
-            "y": 0.69,
-            "width": 0.14,
-            "height": 0.1
+            "x": 0.425,
+            "y": 0.772,
+            "width": 0.26,
+            "height": 0.11
           },
           "request": {
-            "message": "Una ramita serviría para dibujar en el barro.",
+            "message": "Junto a mis botas hay sitio para la ramita. ¿Me la traes?",
             "received": "¡Gracias! Voy a dibujar una curva.",
             "position": {
-              "x": 0.46,
-              "y": 0.72,
-              "width": 0.11,
-              "height": 0.1,
-              "rotation": -20
+              "x": 0.53,
+              "y": 0.68,
+              "width": 0.48,
+              "height": 0.39,
+              "rotation": 32
             }
-          }
+          },
+          "highlight": true,
+          "pickupSceneImage": "/objetos/ramita-sobre-la-raiz.webp"
         }
       ],
       "fork": {

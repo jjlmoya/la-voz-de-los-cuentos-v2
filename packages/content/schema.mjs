@@ -75,7 +75,7 @@ export const entitySchema = base.superRefine((entity, context) => {
         spreads: z.array(z.object({ id: text, illustration: text, blocks: z.array(text).min(1), route: slug.optional() })).min(1),
         adventure: z.object({
           fallbackText: text.optional(),
-          items: z.array(z.object({ id: text, title: text, description: text, image: text.regex(/^\/(?!\/)[^\s\\]+$/), foundOn: text, giveOn: text, recipient: text, position: z.object({ x: unit, y: unit, width: unit, height: unit }), request: z.object({ message: text, received: text, rotation: z.number().min(-360).max(360).optional(), position: z.object({ x: unit, y: unit, width: unit, height: unit }) }) })).min(1),
+          items: z.array(z.object({ id: text, title: text, description: text, image: text.regex(/^\/(?!\/)[^\s\\]+$/), foundOn: text, giveOn: text, recipient: text, pickupSceneImage: text.regex(/^\/(?!\/)[^\s\\]+$/).optional(), highlight: z.boolean().optional(), position: z.object({ x: unit, y: unit, width: unit, height: unit }), request: z.object({ message: text, received: text, rotation: z.number().min(-360).max(360).optional(), position: z.object({ x: unit, y: unit, width: unit, height: unit }) }) })).min(1),
           fork: z.object({ spread: text, item: text, whenGiven: slug, otherwise: slug }).optional(),
           graph: z.object({ start: text, nodes: z.array(z.object({ spread: text, next: text.optional(), defaultChoice: slug.optional(), choices: z.array(z.object({ id: slug, label: text, next: text, item: text.optional() })).min(2).optional() })).min(1) }).optional(),
           routes: z.array(z.object({ id: slug, ending: text, resolution: text })).min(1),

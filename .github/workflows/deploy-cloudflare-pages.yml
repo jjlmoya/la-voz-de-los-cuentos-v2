@@ -36,6 +36,9 @@ jobs:
       - name: Build website
         run: npm run build
 
+      - name: Test world maps
+        run: npm run test:maps
+
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v4
         with:

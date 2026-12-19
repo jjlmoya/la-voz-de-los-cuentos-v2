@@ -58,7 +58,7 @@ export function bindStoryAdventure(book: HTMLElement, state: AdventureState, opt
       book.querySelectorAll<HTMLButtonElement>('[data-story-request]').forEach(button => {
         if (button.dataset.storyRequest !== item.id) return;
         button.hidden = false;
-        button.dataset.objectState = wasGiven(item.id) ? 'given' : 'missing';
+        button.dataset.objectState = wasGiven(item.id) ? 'given' : item.highlight && owned.has(item.id) ? 'held' : 'missing';
         button.setAttribute('aria-label', wasGiven(item.id) ? `${item.title}, con ${item.recipientName}` : owned.has(item.id) ? 'Examinar ' + item.title : 'Examinar la silueta: ' + item.title);
       });
       const currentItem = inventory.find(entry => entry.id === item.id);

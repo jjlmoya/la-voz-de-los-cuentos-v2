@@ -16,6 +16,8 @@ const rewardImage = missionReward ? `/armario/${missionReward.thumbnail}.webp` :
 <style>
   .wardrobe-drop { position:absolute; z-index:8; left:var(--drop-x); top:var(--drop-y); width:36px; height:36px; transform:translate(-50%,-50%); pointer-events:auto; }
   .wardrobe-drop button { position:relative; width:100%; height:100%; border:1px solid #fff0b8; border-radius:50%; color:#fff0a5; background:radial-gradient(circle at 35% 30%,#fff5bf,#e7a24a 28%,#8353b3 70%,#322460); box-shadow:0 0 0 3px #fff3bd77,0 0 18px 7px #f4c252aa; cursor:pointer; animation:drop-glimmer 1.65s ease-in-out infinite; }
+  .wardrobe-drop button[hidden], .wardrobe-drop output[hidden] { display:none; }
+  .wardrobe-drop output { pointer-events:none; }
   .wardrobe-drop button span { display:block; font-size:23px; text-shadow:0 0 8px white; }
   .wardrobe-drop button:hover,.wardrobe-drop button:focus-visible { opacity:1; transform:scale(1.13); }
   .wardrobe-drop output { position:absolute; top:calc(100% + 11px); left:50%; transform:translateX(-50%); display:flex; align-items:center; gap:9px; width:220px; max-width:min(220px,70vw); padding:8px 11px 8px 7px; border:1px solid #fff1bd; border-radius:16px; background:linear-gradient(135deg,#fff8df,#f6dfae); color:#294331; font:700 .82rem/1.2 var(--font-ui); box-shadow:0 0 0 3px #a46bc544,0 5px 16px #24160c66; animation:reward-pop .38s cubic-bezier(.2,1.5,.4,1) both; }
@@ -31,6 +33,7 @@ const rewardImage = missionReward ? `/armario/${missionReward.thumbnail}.webp` :
   @media(prefers-reduced-motion:reduce) { .wardrobe-drop button,.wardrobe-drop output { animation:none; } }
 </style>
 <script>
+  import { hideCollectedReaderMarkers } from '../lib/reader-discovery-settings';
   import { progress } from '../lib/progress.ts';
   import { setStoryMissionComplete } from '../lib/reader-missions';
   const drops = document.querySelectorAll<HTMLElement>('[data-wardrobe-drop]');
@@ -38,12 +41,29 @@ const rewardImage = missionReward ? `/armario/${missionReward.thumbnail}.webp` :
     const id = drop.dataset.wardrobeDrop!;
     const button = drop.querySelector('button')!;
     const output = drop.querySelector('output')!;
+    let rewardTimer: ReturnType<typeof setTimeout>;
+    const dismissReward = () => {
+      clearTimeout(rewardTimer);
+      output.hidden = true;
+    };
+    drop.closest('[data-book]')?.addEventListener('cuentos:page-changed', dismissReward);
     const found = () => {
+      if (hideCollectedReaderMarkers) {
+        button.hidden = button.disabled = true;
+        drop.style.pointerEvents = 'none';
+      }
       button.setAttribute('aria-label', drop.dataset.label + ', disponible en el armario');
       drop.dataset.found = '';
     };
-    if (progress.getItem('cuentos:armario:drop:'+id) === '1') found();
+    const refresh = () => {
+      if (progress.getItem('cuentos:armario:drop:'+id) === '1') found();
+    };
+    refresh();
+    window.addEventListener('storage', refresh);
+    window.addEventListener('pageshow', refresh);
+    window.addEventListener('cuentos:wardrobe-drop', refresh);
     button.onclick = () => {
+      if (button.disabled) return;
       if (!drop.hasAttribute('data-found')) {
         progress.setItem('cuentos:armario:drop:'+id, '1');
         setStoryMissionComplete(drop.dataset.missionId!, true);
@@ -52,6 +72,7 @@ const rewardImage = missionReward ? `/armario/${missionReward.thumbnail}.webp` :
       }
       output.setAttribute('aria-label','Misión completada. '+drop.dataset.label+' desbloqueado.');
       output.hidden = false;
+      if (hideCollectedReaderMarkers) rewardTimer = setTimeout(dismissReward, 2600);
     };
   }
 </script>

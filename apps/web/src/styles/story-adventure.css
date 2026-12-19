@@ -19,3 +19,43 @@
 .inventory-use { min-height:44px;padding:8px 14px;border:1px solid var(--accent);border-radius:12px;background:var(--accent-soft); }
 @keyframes story-object-glimmer { 0%,65%,100% { opacity:.15;transform:scale(.6); } 78% { opacity:1;transform:scale(1.2); } }
 @media (prefers-reduced-motion:reduce) { .story-object-target::after { animation:none; }.story-object-target img,.story-object-missing .story-object-art { transition:none; } }
+
+.story-object-target[data-object-highlight] img {
+  filter: drop-shadow(0 2px 2px #351c10) drop-shadow(0 0 3px #ffe2a0);
+}
+.story-object-target[data-object-highlight]::after {
+  top: 16%;
+  right: 14%;
+  width: 10px;
+  height: 10px;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  animation: none;
+}
+.story-object-missing[data-object-highlight]::before {
+  background: radial-gradient(ellipse, #ffe7b0a8, transparent 70%);
+}
+.story-object-missing[data-object-highlight]:is([data-object-state='missing'], [data-object-state='held']) img {
+  opacity: .9;
+  filter: brightness(0) saturate(100%) invert(20%) sepia(28%) saturate(1160%) hue-rotate(339deg) drop-shadow(0 1px 0 #fff0bd) drop-shadow(0 -1px 0 #ffda8b);
+}
+.story-object-missing[data-object-highlight][data-object-state='held'] img {
+  filter: brightness(0) saturate(100%) invert(20%) sepia(30%) saturate(1160%) hue-rotate(339deg) drop-shadow(0 0 3px #fff0ae) drop-shadow(0 0 2px #ffe39c);
+}
+
+.story-object-pickup-scene {
+  display: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.story-object-painted:not([hidden]) + .story-object-pickup-scene { display: block; }
+.story-object-painted { z-index: 1; transform: translate(-50%, -50%); }
+.story-object-painted[data-object-highlight]::after { display: none; }
+.story-object-painted:hover, .story-object-painted:focus-visible {
+  background: radial-gradient(ellipse, #ffdb7c38, transparent 70%);
+}
+.story-object-missing[data-object-highlight][data-object-state='held']::before {
+  background: radial-gradient(ellipse, #ffeab5d9, transparent 74%);
+}

@@ -1,3 +1,4 @@
+import { hideCollectedReaderMarkers } from '../lib/reader-discovery-settings';
 import { discoverSpecies, hasDiscoveredSpecies } from './species-progress';
 
 const markersBySpecies = new Map<string, (() => void)[]>();
@@ -33,6 +34,11 @@ for (const scene of document.querySelectorAll<HTMLElement>('[data-species-scene]
     target.hidden = false;
     hotspot.hidden = false;
     const markFound = () => {
+      if (hideCollectedReaderMarkers) {
+        target.hidden = target.disabled = true;
+        hotspot.hidden = hotspot.disabled = true;
+        return;
+      }
       target.dataset.found = '';
       target.setAttribute('aria-label', `Hallazgo guardado: ${title}`);
     };
@@ -40,6 +46,7 @@ for (const scene of document.querySelectorAll<HTMLElement>('[data-species-scene]
     markers.push(markFound);
     markersBySpecies.set(id, markers);
     const discover = () => {
+      if (target.disabled) return;
       const firstFind = discoverSpecies(id);
       markers.forEach(mark => mark());
       if (firstFind) window.dispatchEvent(new CustomEvent('cuentos:species-discovered', { detail: { id } }));
