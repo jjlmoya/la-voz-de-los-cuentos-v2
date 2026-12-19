@@ -1,7 +1,7 @@
 {
   "id": "tupi:ilustracion:cara-tupi",
   "kind": "ilustracion",
-  "title": "Cara de Tupi · maqueta",
+  "title": "Cara de Tupi · actual",
   "status": "borrador",
   "version": 1,
   "language": "es-ES",
@@ -20,6 +20,6 @@
     }
   ],
   "file": "metadata/tupi/personajes/tupi/imagenes/cara.webp",
-  "alt": "Recorte de referencia de la cara de Tupi, usado como maqueta.",
-  "promptBrief": "Cara frontal. Sustituir esta maqueta por arte original basado en la referencia de Tupi."
+  "alt": "Cara frontal de Tupi, con pelo oscuro en puntas, ojos cansados y boca de puntadas tenue.",
+  "promptBrief": "Cara frontal de perfil y tarjeta compartida, aislada con transparencia real. Ojos asimétricos caídos y pelo oscuro. La boca tiene pocas puntadas pequeñas de bajo contraste."
 }

@@ -1,7 +1,7 @@
 {
   "id": "tupi:ilustracion:portada-saga",
   "kind": "ilustracion",
-  "title": "Tupi y su Sombrero · maqueta",
+  "title": "Tupi y su Sombrero · portada",
   "status": "borrador",
   "version": 1,
   "language": "es-ES",
@@ -20,6 +20,6 @@
     }
   ],
   "file": "metadata/tupi/imagenes/portada-saga.webp",
-  "alt": "Maqueta de Tupi y su sombrero ante una cabaña entre rocas.",
-  "promptBrief": "Plano general de la cabaña. Sustituir esta maqueta por arte original basado en la referencia de Tupi."
+  "alt": "Tupi y Sombrero, separados y de distinta escala, junto a su cabaña entre dos brazos de roca del norte.",
+  "promptBrief": "Portada cuadrada en grafito y ceras grises. La cabaña pequeña se resguarda entre dos brazos ramificados de roca, con bosque escaso y cielo abierto. Tupi y Sombrero aparecen juntos, separados y con su diferencia de escala clara. Sin letras ni animales."
 }

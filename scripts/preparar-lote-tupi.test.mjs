@@ -53,3 +53,15 @@ test('se rechazan encuadres no cuadrados y destinos fuera de la carpeta de revis
     await assert.rejects(stageBatch(manifest,source,join(temporary,'revision')),/destino no válido/);
   } finally { await rm(temporary,{recursive:true,force:true}); }
 });
+
+test('admite aperturas verticales 3:4 y rechaza otra proporción', async () => {
+  const temporary = await mkdtemp(join(tmpdir(),'tupi-lote-test-'));
+  try {
+    const source=join(temporary,'originales'); await mkdir(source);
+    const manifest={images:[{id:'10',title:'Apertura',destination:'metadata/tupi/apertura.webp',transparent:false,aspectRatio:0.75}]};
+    await sharp({create:{width:90,height:120,channels:3,background:'#ddd'}}).png().toFile(join(source,'10.png'));
+    assert.deepEqual((await inspectBatch(manifest,source)).errors,[]);
+    await sharp({create:{width:120,height:90,channels:3,background:'#ddd'}}).png().toFile(join(source,'10.png'));
+    assert.match((await inspectBatch(manifest,source)).errors[0],/vertical 3:4/);
+  } finally { await rm(temporary,{recursive:true,force:true}); }
+});

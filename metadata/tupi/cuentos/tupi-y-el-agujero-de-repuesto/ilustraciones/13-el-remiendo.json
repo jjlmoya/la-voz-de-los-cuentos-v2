@@ -1,7 +1,7 @@
 {
   "id": "tupi:ilustracion:13-el-remiendo",
   "kind": "ilustracion",
-  "title": "El remiendo · maqueta",
+  "title": "El remiendo",
   "status": "borrador",
   "version": 1,
   "language": "es-ES",
@@ -24,8 +24,8 @@
     }
   ],
   "file": "metadata/tupi/cuentos/tupi-y-el-agujero-de-repuesto/imagenes/13-el-remiendo.webp",
-  "alt": "Maqueta de la copa y las manos de Tupi sobre la mesa de costura.",
-  "promptBrief": "Plano de manos. Detalle de manos en la mesa. Tupi cose sobre la copa mientras el ala del sombrero sujeta el paño. Mostrar la última puntada y el borde de la costura. Paño en la copa; la bota sigue sana. Usar directamente docs/referencias/tupi-y-su-sombrero/tupi-referencia.webp. Ceras y grafito gris sobre papel, trazos discontinuos y blancos visibles. Respetar la escala del sombrero y de Tupi. Consultar encargos-arte.json. Arte definitivo pendiente.",
+  "alt": "Tupi cose un parche sobre la copa mientras el ala del sombrero sostiene la tela. La bota permanece sana.",
+  "promptBrief": "Tupi da la última puntada a un parche en la copa de Sombrero; el ala sostiene la tela mientras él cose. La abertura queda cubierta por la costura y la bota sigue sana. Grafito y ceras grises sobre papel.",
   "usedByBlocks": [
     "13-el-remiendo-b1",
     "13-el-remiendo-b2",

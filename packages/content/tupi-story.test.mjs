@@ -11,7 +11,7 @@ const { spreads, adventure } = story.book;
 
 test('el manuscrito y el libro conservan cada párrafo en orden', async () => {
   const manuscript = await readFile(new URL('../../docs/produccion/tupi-y-su-sombrero/manuscrito.md', import.meta.url), 'utf8');
-  const paragraphs = manuscript.split('\n\n').map(p => p.trim()).filter(p => p && !p.startsWith('#'));
+  const paragraphs = manuscript.split(/\r?\n\r?\n/).map(p => p.trim()).filter(p => p && !p.startsWith('#'));
   assert.deepEqual(story.scenes.flatMap(scene => scene.blocks.map(block => block.text)), paragraphs);
   const blocks = new Map(story.scenes.flatMap(scene => scene.blocks.map(block => [block.id, block.text])));
   for (const spread of spreads) {
@@ -59,7 +59,11 @@ test('los álbumes de Tupi y Sombrero tienen tres etapas distintas y referencias
     assert.equal(album.stages.length, 3);
     assert.equal(album.stages.at(-1).illustration, character.facePortrait);
     assert.equal(new Set(album.stages.map(stage => stage.illustration)).size, 3);
-    assert.ok(album.stages[0].age < album.stages[1].age && album.stages[1].age < album.stages[2].age);
+    if (who === 'tupi') {
+      assert.ok(album.stages[0].age < album.stages[1].age && album.stages[1].age < album.stages[2].age);
+    } else {
+      assert.deepEqual(album.stages.map(stage => stage.ageLabel), ['Miles de años', 'Cientos de años', 'Actualidad']);
+    }
     assert.equal(character.notebook.facts.length, 6);
     assert.equal(character.notebook.questions.length, 8);
     for (const stage of album.stages) {

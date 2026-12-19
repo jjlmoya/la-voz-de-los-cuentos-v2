@@ -1,7 +1,7 @@
 {
   "id": "tupi:ilustracion:17-la-costura",
   "kind": "ilustracion",
-  "title": "La costura · maqueta",
+  "title": "La costura",
   "status": "borrador",
   "version": 1,
   "language": "es-ES",
@@ -24,8 +24,8 @@
     }
   ],
   "file": "metadata/tupi/cuentos/tupi-y-el-agujero-de-repuesto/imagenes/17-la-costura.webp",
-  "alt": "Maqueta de Tupi y el sombrero ante la bota, la mesa y la estufa.",
-  "promptBrief": "Plano lateral de la mesa. Lateral de la mesa a la luz de la estufa. Tupi cose el paño a la suela de la bota; el sombrero sostiene el paño con el ala. Su boca queda libre para hablar. Paño en la suela, copa sin agujero. Usar directamente docs/referencias/tupi-y-su-sombrero/tupi-referencia.webp. Ceras y grafito gris sobre papel, trazos discontinuos y blancos visibles. Respetar la escala del sombrero y de Tupi. Consultar encargos-arte.json. Arte definitivo pendiente.",
+  "alt": "Tupi cose un parche en la suela de la bota y mantiene la boca libre; Sombrero sujeta la tela con el ala.",
+  "promptBrief": "Plano lateral de la mesa junto al fogón. Tupi cose el parche que cubre el agujero de la suela; Sombrero sujeta la tela con el ala. La boca de Tupi queda libre para hablar. La puerta está cerrada y el marco restaurado. Grafito y ceras grises sobre papel.",
   "usedByBlocks": [
     "17-la-costura-b1",
     "17-la-costura-b2",

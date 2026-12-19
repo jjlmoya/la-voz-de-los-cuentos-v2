@@ -104,7 +104,7 @@ export const entitySchema = base.superRefine((entity, context) => {
         editorialStatus: z.enum(['propuesta','aprobado']),
         birthday: z.object({day:z.number().int().min(1).max(31),month:z.number().int().min(1).max(12)}).refine(date=>new Date(Date.UTC(2000,date.month-1,date.day)).getUTCMonth()===date.month-1,'Cumpleaños imposible'),
         favoriteColor: z.object({name:text,hex:z.string().regex(/^#[0-9a-f]{6}$/i)}),
-        stages: z.array(z.object({id:slug,label:text,age:z.number().int().nonnegative(),illustration:text})).min(1),
+        stages: z.array(z.object({id:slug,label:text,age:z.number().int().nonnegative().optional(),ageLabel:text.optional(),illustration:text}).refine(stage => stage.age !== undefined || stage.ageLabel !== undefined,'Cada etapa necesita edad o etiqueta de edad')).min(1),
       }).optional(),
 
     }),

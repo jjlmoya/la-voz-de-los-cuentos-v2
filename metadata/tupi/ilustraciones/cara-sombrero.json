@@ -1,7 +1,7 @@
 {
   "id": "tupi:ilustracion:cara-sombrero",
   "kind": "ilustracion",
-  "title": "Cara de Sombrero · maqueta",
+  "title": "Cara de Sombrero · actual",
   "status": "borrador",
   "version": 1,
   "language": "es-ES",
@@ -20,6 +20,6 @@
     }
   ],
   "file": "metadata/tupi/personajes/sombrero/imagenes/cara.webp",
-  "alt": "Recorte de referencia de los ojos y la sonrisa del sombrero, usado como maqueta.",
-  "promptBrief": "Cara frontal. Sustituir esta maqueta por arte original basado en la referencia de Tupi."
+  "alt": "Sombrero aislado sobre fondo transparente, con ceño pesado, mirada estrecha y hostil, y mueca de dientes triangulares.",
+  "promptBrief": "Usar como referencia visual directa el retrato original de Sombrero: conservar inclinación, copa curvada y proporciones. Expresión de mala leche, ojos muy entornados y mueca tensa con dientes triangulares; nunca sonrisa feliz o amistosa."
 }

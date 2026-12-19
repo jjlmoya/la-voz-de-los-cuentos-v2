@@ -12,16 +12,16 @@
   "description": "Es una araña gris de ocho patas. Teje una red pequeña con una abertura hacia un lado y suele descansar en el borde, cerca de la pared.",
   "observation": "Se refugia en grietas y rincones protegidos del viento del norte. Las patas le permiten notar las vibraciones de los hilos.",
   "file": "metadata/mundos/pendaria/bestiario/arana-de-trama-abierta.webp",
-  "alt": "Maqueta esquemática de una araña gris de ocho patas y su tela abierta.",
+  "alt": "Ilustración aislada de una araña gris de ocho patas en una pequeña tela abierta hacia un lado, sobre fondo transparente.",
   "sightings": [
     {
       "story": "tupi:cuento:tupi-y-el-agujero-de-repuesto",
       "block": "03-la-aguja-b1",
       "target": {
-        "x": 0.843,
-        "y": 0.307,
-        "width": 0.116,
-        "height": 0.148
+        "x": 0.86,
+        "y": 0.18,
+        "width": 0.08,
+        "height": 0.07
       }
     }
   ],

@@ -135,7 +135,7 @@ async function advance() {
 }
 let turning = false;
 let font = Number.isInteger(preferences.font) ? Math.min(3, Math.max(-1, preferences.font!)) : 0;
-const stackedReader = () => matchMedia('(max-width: 1100px)').matches || font >= 2;
+const stackedReader = () => matchMedia('(max-width: 940px)').matches;
 let toastTimer: ReturnType<typeof setTimeout>;
 function toast(message: string) {
   clearTimeout(toastTimer);

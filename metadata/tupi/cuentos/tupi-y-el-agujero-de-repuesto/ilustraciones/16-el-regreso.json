@@ -1,7 +1,7 @@
 {
   "id": "tupi:ilustracion:16-el-regreso",
   "kind": "ilustracion",
-  "title": "El regreso · maqueta",
+  "title": "El regreso",
   "status": "borrador",
   "version": 1,
   "language": "es-ES",
@@ -28,8 +28,8 @@
     }
   ],
   "file": "metadata/tupi/cuentos/tupi-y-el-agujero-de-repuesto/imagenes/16-el-regreso.webp",
-  "alt": "Maqueta de detalle del sombrero y unas manos sobre el marco y la bota.",
-  "promptBrief": "Plano detalle del traslado. Detalle del traslado de vuelta. El ala lleva el agujero del marco a la suela. El viento hincha la copa y Tupi la sujeta. Mostrar marco recuperado y bota perforada. Un agujero vuelve a la bota. Pestillo recuperado. Usar directamente docs/referencias/tupi-y-su-sombrero/tupi-referencia.webp. Ceras y grafito gris sobre papel, trazos discontinuos y blancos visibles. Respetar la escala del sombrero y de Tupi. Consultar encargos-arte.json. Arte definitivo pendiente.",
+  "alt": "Tupi sujeta el sombrero que se hincha con el viento; el marco queda restaurado y el agujero aparece ahora en la suela de la bota.",
+  "promptBrief": "Detalle dinámico del regreso: Tupi sostiene a Sombrero mientras el ala lleva el único agujero del marco restaurado a la suela de la bota izquierda. La puerta está cerrada y el sombrero no tiene agujero. Grafito y ceras grises sobre papel.",
   "usedByBlocks": [
     "16-el-regreso-b1",
     "16-el-regreso-b2",

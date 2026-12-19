@@ -422,19 +422,7 @@ button:disabled { cursor: default; }
 .quest-complete > span { display: block; color: #986726; font-size: 2rem; letter-spacing: 8px; }
 .quest-complete h4 { margin: 8px 0; font: 1.6rem/1.3 var(--font-display); }
 @keyframes quest-prize { 0% { opacity:0; transform:scale(.3); } 70% { opacity:1; transform:scale(1.35); } 100% { opacity:1; transform:scale(1); } }
-.scratch-portrait { position: relative; --scratch-size: 187px; }
-.scratch-portrait img { display: block; max-width: var(--scratch-size); margin-inline: auto; }
-.scratch-portrait:not(.is-revealed) img { clip-path: inset(1px round 16%); }
-.scratch-portrait:not(.is-revealed):not([data-scratch-ready]) img { opacity: 0; }
-.scratch-coating { position: absolute; z-index: 1; left: 50%; top: 14px; width: min(calc(100% - 28px),var(--scratch-size)); height: calc(100% - 28px); border-radius: 16%; transform: translateX(-50%); touch-action: none; cursor: crosshair; transition: opacity .65s,transform .65s; }
-.scratch-portrait:not([data-scratch-ready]) .scratch-coating { background: #c1c5cb; }
-.scratch-portrait.is-revealed .scratch-coating { opacity: 0; transform: translateX(-50%) scale(1.05); pointer-events: none; }
-.scratch-portrait.is-revealed img { opacity: 1; }
-.scratch-portrait.is-celebrating img { animation: portrait-discovery .65s ease-out both; }
-.scratch-keyboard { position: absolute; z-index: 3; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
-.scratch-keyboard:focus-visible { width: auto; height: auto; min-height: 44px; left: 0; right: 0; bottom: 0; padding: 8px; overflow: visible; clip-path: none; color: var(--page-ink); background: var(--page); border-radius: 12px; }
-@keyframes portrait-discovery { 0% { transform: scale(.8); } 65% { transform: scale(1.07); } 100% { transform: scale(1); } }
-@media (max-width:600px) { .character-notebook { width: calc(100% - 28px); padding: 26px 17px; }.quest-board { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 15px; }.quest-face { min-height: 225px; padding: 18px 12px; }.quest-card-title { font-size: 1.15rem; }.quest-card-answer { font-size: 1.1rem; }.quest-card-hint { font-size: .95rem; }.quest-heading h3 { font-size: 1.5rem; }.quest-stars { gap: 7px; }.quest-stars li { width: 29px; height: 29px; font-size: 1.3rem; }.question-quest .quest-face { min-height: 290px; padding: 18px 12px; }.question-quest .quest-card-title { font-size: 1.15rem; }.question-quest .quest-card-answer { font-size: 1.1rem; }.scratch-portrait { --scratch-size: 99px; }.scratch-coating { top: 3px; width: min(calc(100% - 6px),var(--scratch-size)); height: calc(100% - 6px); } }
+@media (max-width:600px) { .character-notebook { width: calc(100% - 28px); padding: 26px 17px; }.quest-board { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 15px; }.quest-face { min-height: 225px; padding: 18px 12px; }.quest-card-title { font-size: 1.15rem; }.quest-card-answer { font-size: 1.1rem; }.quest-card-hint { font-size: .95rem; }.quest-heading h3 { font-size: 1.5rem; }.quest-stars { gap: 7px; }.quest-stars li { width: 29px; height: 29px; font-size: 1.3rem; }.question-quest .quest-face { min-height: 290px; padding: 18px 12px; }.question-quest .quest-card-title { font-size: 1.15rem; }.question-quest .quest-card-answer { font-size: 1.1rem; } }
 .sheet-saga { display: inline-block; margin-bottom: 20px; color: var(--accent); font-size: .85rem; }
 .sheet-copy h1 { margin: 10px 0 20px; font-size: 3.3rem; }
 .sheet-copy p { margin-bottom: 18px; font: 400 1.05rem/1.9 var(--font-story); }
@@ -579,19 +567,6 @@ body.focus-mode .reader-tools { visibility:hidden; }
   .book-picture { min-height: 0; }
   .book-picture::before { content: ""; display: block; width: 100%; aspect-ratio: var(--art-ratio); }
   .book-copy { padding: 24px clamp(18px, 2vw, 30px) 54px; }
-}
-
-/* Preserve the whole picture when the text needs more room than a facing page. */
-@media screen and (min-width: 941px) {
-  html[data-reading-layout="stacked"] .reading-area { max-width: 760px; margin-bottom: 40px; padding: 18px 16px 0; }
-  html[data-reading-layout="stacked"] .storybook { overflow: hidden; border-radius: 14px 14px 5px 5px; }
-  html[data-reading-layout="stacked"] .storybook::after { display: none; }
-  html[data-reading-layout="stacked"] .book-spread { display: flex; flex-direction: column; min-height: 0; border-radius: 0; }
-  html[data-reading-layout="stacked"] .book-picture { flex: 0 0 auto; width: 100%; height: auto; min-height: 0; aspect-ratio: var(--art-ratio, 1122 / 1402); }
-  html[data-reading-layout="stacked"] .book-copy { padding: 30px clamp(22px, 6vw, 42px) 82px; box-shadow: none; }
-  html[data-reading-layout="stacked"] .page-text p.story-line { font-size: var(--reading-size); line-height: 1.7; margin-bottom: .75em; }
-  html[data-reading-layout="stacked"] .printed-page-number--text { bottom: 18px; }
-  html[data-reading-layout="stacked"] .book-corner { display: block; }
 }
 
 /* One short cue per page turn, anchored to the source in the illustration. */

@@ -1,7 +1,7 @@
 {
   "id": "tupi:ilustracion:12-el-silbido",
   "kind": "ilustracion",
-  "title": "El silbido · maqueta",
+  "title": "El silbido",
   "status": "borrador",
   "version": 1,
   "language": "es-ES",
@@ -24,8 +24,8 @@
     }
   ],
   "file": "metadata/tupi/cuentos/tupi-y-el-agujero-de-repuesto/imagenes/12-el-silbido.webp",
-  "alt": "Maqueta de detalle de la copa del sombrero cerca de la estufa.",
-  "promptBrief": "Plano detalle de la copa. Detalle de la copa perforada, con la sonrisa vuelta hacia la pared. El silbido nace del agujero alto. Al fondo Tupi recupera el calor junto a la estufa. Agujero en la copa, sin remiendo todavía. Usar directamente docs/referencias/tupi-y-su-sombrero/tupi-referencia.webp. Ceras y grafito gris sobre papel, trazos discontinuos y blancos visibles. Respetar la escala del sombrero y de Tupi. Consultar encargos-arte.json. Arte definitivo pendiente.",
+  "alt": "La copa de Sombrero tiene un agujero alto que silba; su cara mira hacia la pared mientras Tupi recupera el calor junto al fogón.",
+  "promptBrief": "Detalle de la copa perforada de Sombrero, con la cara vuelta hacia la pared y unas líneas finas de aire que salen del único agujero alto. Tupi descansa junto al fogón. La puerta está cerrada y el sombrero aún no tiene remiendo. Grafito y ceras grises sobre papel.",
   "usedByBlocks": [
     "12-el-silbido-b1",
     "12-el-silbido-b2",

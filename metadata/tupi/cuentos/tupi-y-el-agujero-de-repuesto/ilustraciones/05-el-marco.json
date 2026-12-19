@@ -1,7 +1,7 @@
 {
   "id": "tupi:ilustracion:05-el-marco",
   "kind": "ilustracion",
-  "title": "El marco · maqueta",
+  "title": "El marco",
   "status": "borrador",
   "version": 1,
   "language": "es-ES",
@@ -24,8 +24,8 @@
     }
   ],
   "file": "metadata/tupi/cuentos/tupi-y-el-agujero-de-repuesto/imagenes/05-el-marco.webp",
-  "alt": "Maqueta del marco abierto y recortes de Tupi y el sombrero vistos desde fuera.",
-  "promptBrief": "Contraplano desde fuera. Contraplano desde fuera. Tupi abre la puerta, el sombrero se estira desde el interior y toca con el ala el marco. Se ven las bisagras. El agujero se ensancha siguiendo el vano. Taza sana; agujero creciendo en el marco. Usar directamente docs/referencias/tupi-y-su-sombrero/tupi-referencia.webp. Ceras y grafito gris sobre papel, trazos discontinuos y blancos visibles. Respetar la escala del sombrero y de Tupi. Consultar encargos-arte.json. Arte definitivo pendiente.",
+  "alt": "Tupi abre la puerta desde fuera mientras el sombrero estira el ala desde dentro; un único hueco mágico empieza a crecer alrededor del marco.",
+  "promptBrief": "Contraplano exterior de la cabaña. Tupi abre una puerta todavía sujeta por bisagras; desde dentro, Sombrero extiende el ala hasta el marco. Un único agujero irregular se ensancha alrededor del vano. Grafito y ceras grises sobre papel.",
   "usedByBlocks": [
     "05-el-marco-b1",
     "05-el-marco-b2",

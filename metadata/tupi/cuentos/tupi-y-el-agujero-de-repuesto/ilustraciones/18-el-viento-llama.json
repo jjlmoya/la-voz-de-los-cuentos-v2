@@ -1,7 +1,7 @@
 {
   "id": "tupi:ilustracion:18-el-viento-llama",
   "kind": "ilustracion",
-  "title": "El viento llama · maqueta",
+  "title": "El viento llama",
   "status": "borrador",
   "version": 1,
   "language": "es-ES",
@@ -24,8 +24,8 @@
     }
   ],
   "file": "metadata/tupi/cuentos/tupi-y-el-agujero-de-repuesto/imagenes/18-el-viento-llama.webp",
-  "alt": "Maqueta de Tupi sentado y el sombrero junto al banco, con la estufa y la puerta al fondo.",
-  "promptBrief": "Plano general desde la puerta. Plano general desde la puerta cerrada. Tupi y el sombrero comparten el banco junto a la estufa. El sombrero dobla un ala para hacer sitio. El viento queda fuera. Final de soltar. Bota remendada y puerta cerrada. Usar directamente docs/referencias/tupi-y-su-sombrero/tupi-referencia.webp. Ceras y grafito gris sobre papel, trazos discontinuos y blancos visibles. Respetar la escala del sombrero y de Tupi. Consultar encargos-arte.json. Arte definitivo pendiente.",
+  "alt": "Tupi y Sombrero comparten el banco junto al fogón. La bota remendada descansa cerca; la puerta cerrada mantiene el viento fuera.",
+  "promptBrief": "Plano general desde la puerta cerrada: Tupi y Sombrero comparten el banco junto al fogón; el sombrero dobla un ala para hacerle sitio. La bota tiene un remiendo en la suela y el viento queda fuera. Final completo en grafito y ceras grises sobre papel.",
   "usedByBlocks": [
     "18-el-viento-llama-b1",
     "18-el-viento-llama-b2",

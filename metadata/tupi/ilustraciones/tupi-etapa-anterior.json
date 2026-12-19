@@ -1,7 +1,7 @@
 {
   "id": "tupi:ilustracion:tupi-etapa-anterior",
   "kind": "ilustracion",
-  "title": "Tupi a los 8 años · maqueta",
+  "title": "Tupi a los 18 años · estudio de vida",
   "status": "borrador",
   "version": 1,
   "language": "es-ES",
@@ -20,6 +20,6 @@
     }
   ],
   "file": "metadata/tupi/personajes/tupi/imagenes/etapa-anterior.webp",
-  "alt": "Estudio esquemático propuesto de Tupi a los 8 años.",
-  "promptBrief": "Cara más estrecha, mechones largos en puntas y mirada alerta. Sin sombrero."
+  "alt": "Cara de Tupi a los 18 años, casi sin color y empezando a definirse en trazos de grafito.",
+  "promptBrief": "Retrato aislado de cara con transparencia real. A los 18 años tiene el rostro más estrecho, mirada más cansada y mechones largos. Casi todo en grafito y lápiz gris; apenas queda un rastro cálido de pigmento. El trazo a mano empieza a sustituir el volumen pintado de la etapa de los 10 años y se acerca al Tupi actual. Sin sombrero. La pérdida de color se explica en la historia, no en la ilustración."
 }

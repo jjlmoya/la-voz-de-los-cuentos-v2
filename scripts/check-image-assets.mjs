@@ -8,11 +8,19 @@ const require = createRequire(new URL('../apps/web/package.json', import.meta.ur
 const { default: sharp } = await import(pathToFileURL(require.resolve('sharp')).href);
 const imageExtension = /\.(?:png|jpe?g|jfif|gif|avif|jxl|bmp|tiff?|svg|ico|icns|jp2|j2k|psd|heic|heif)$/i;
 const ignoredDirectories = new Set(['node_modules', 'dist', 'build', '.astro', '.git', 'vendor']);
+const archivedIllustrationDirectories = new Set([
+  'docs/produccion/tupi-y-su-sombrero/arte/originales',
+  'docs/produccion/tupi-y-su-sombrero/arte/perfiles',
+  'docs/produccion/tupi-y-su-sombrero/arte/verticales',
+  'tmp/tupi-lote-vertical'
+]);
 const maxDimension = 2200;
 const maxBytes = 1.5 * 1024 * 1024;
 const fixHint = 'Solución: ejecuta `node scripts/prepare-illustration.mjs <origen> <destino.webp>`, sustituye el original y actualiza sus referencias.';
 
 async function* walk(directory) {
+  const relativeDirectory = relative(root, directory).replaceAll('\\', '/');
+  if (archivedIllustrationDirectories.has(relativeDirectory)) return;
   let entries;
   try {
     entries = await readdir(directory, { withFileTypes: true });

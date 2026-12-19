@@ -37,8 +37,8 @@
   ],
   "slug": "sombrero",
   "role": "personaje-del-cuento",
-  "description": "Un sombrero enorme y parlante, de sonrisa dentada y humor cruel.",
-  "readerDescription": "Un sombrero enorme y parlante, de sonrisa dentada y humor cruel.",
+  "description": "Un sombrero enorme y parlante, de copa torcida, mirada oblicua y una mueca llena de mala leche.",
+  "readerDescription": "Un sombrero enorme y parlante, de copa torcida, mirada oblicua y una mueca llena de mala leche.",
   "tagline": "Compañero de Tupi",
   "portrait": "tupi:ilustracion:retrato-sombrero",
   "facePortrait": "tupi:ilustracion:cara-sombrero",
@@ -156,21 +156,21 @@
     },
     "stages": [
       {
-        "id": "primera-infancia",
-        "label": "Primeros años despierto",
-        "age": 4,
+        "id": "miles-de-anos",
+        "label": "Primera alegría",
+        "ageLabel": "Miles de años",
         "illustration": "tupi:ilustracion:sombrero-primera-infancia"
       },
       {
-        "id": "etapa-anterior",
-        "label": "La copa crece",
-        "age": 14,
+        "id": "cientos-de-anos",
+        "label": "Aún conserva el color",
+        "ageLabel": "Cientos de años",
         "illustration": "tupi:ilustracion:sombrero-etapa-anterior"
       },
       {
         "id": "actual",
         "label": "Ahora",
-        "age": 35,
+        "ageLabel": "Actualidad",
         "illustration": "tupi:ilustracion:cara-sombrero"
       }
     ]

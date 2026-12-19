@@ -1,7 +1,7 @@
 {
   "id": "tupi:ilustracion:portada-cuento",
   "kind": "ilustracion",
-  "title": "El agujero de repuesto · maqueta",
+  "title": "El agujero de repuesto · portada",
   "status": "borrador",
   "version": 1,
   "language": "es-ES",
@@ -20,6 +20,6 @@
     }
   ],
   "file": "metadata/tupi/cuentos/tupi-y-el-agujero-de-repuesto/imagenes/portada.webp",
-  "alt": "Maqueta de Tupi y el sombrero junto a una puerta abierta.",
-  "promptBrief": "Plano medio de la puerta. Sustituir esta maqueta por arte original basado en la referencia de Tupi."
+  "alt": "Tupi sostiene el ala de Sombrero junto a la puerta abierta; el único agujero se extiende alrededor del vano.",
+  "promptBrief": "Portada cuadrada de página completa en grafito y ceras grises. Tupi sostiene la punta del ala; un único Sombrero extiende el ala desde dentro hacia el marco. Un agujero grande ocupa el vano. Composición tensa distinta de la portada de saga; sin texto, duplicados ni hojas decorativas."
 }

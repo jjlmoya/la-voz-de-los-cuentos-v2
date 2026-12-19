@@ -319,8 +319,9 @@ export function createCatalog(input) {
         let previousAge = -1;
         for (const stage of entity.lifeAlbum.stages) {
           if (ids.has(stage.id) || images.has(stage.illustration)) throw new Error(`${entity.id}: etapas o imágenes repetidas en el álbum`);
-          if (stage.age <= previousAge) throw new Error(`${entity.id}: las etapas deben avanzar en edad`);
-          ids.add(stage.id); images.add(stage.illustration); previousAge = stage.age;
+          if (stage.age !== undefined && stage.age <= previousAge) throw new Error(`${entity.id}: las etapas con edad numérica deben avanzar en edad`);
+          ids.add(stage.id); images.add(stage.illustration);
+          if (stage.age !== undefined) previousAge = stage.age;
           requireKind(stage.illustration, 'ilustracion', entity.id);
           const art = byId.get(stage.illustration);
           const subjects = art.references.filter(ref=>ref.relation==='personaje');

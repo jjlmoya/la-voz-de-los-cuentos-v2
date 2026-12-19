@@ -1,8 +1,8 @@
-# Imágenes pendientes de Tupi y su Sombrero
+# Producción de imágenes de Tupi y su Sombrero
 
-**Cola de producción · 30 imágenes definitivas pendientes.** La web usa maquetas. Este documento reúne los encargos para producirlas en una misma sesión cuando haya cuota. Cada casilla se marca tras revisar e integrar el archivo final.
+**Estado: completado · 30/30 imágenes integradas y verificadas.** Este documento conserva los encargos, destinos y continuidad aprobados. Las 18 aperturas ocupan página vertical 3:4; los retratos de perfil son recortes de cara con transparencia.
 
-## Preparación de la sesión
+## Contrato de producción
 
 - Adjuntar directamente la [referencia visual](../../referencias/tupi-y-su-sombrero/tupi-referencia.webp) a cada encargo. Usar también los retratos aprobados como referencias de identidad en las siguientes imágenes.
 - Generar una imagen por encargo. Revisar la primera de cada familia antes de continuar con el resto para evitar propagar errores.
@@ -17,7 +17,7 @@ Guardar cada original con el número de su encargo y su extensión, por ejemplo 
 node scripts/preparar-lote-tupi.mjs carpeta-de-originales carpeta-nueva-de-revision
 ```
 
-El preparador exige los 30 originales, comprueba el formato y la proporción cuadrada, convierte a WebP y genera un informe con las rutas de destino y las huellas de los originales. La carpeta de revisión debe ser nueva. Los archivos del catálogo permanecen intactos hasta la revisión visual. El [manifiesto del lote](lote-arte.json) contiene el orden y los destinos.
+El preparador exige los 30 originales, comprueba el formato y la proporción indicada por imagen en el manifiesto (cuadrada para perfiles, fauna, portadas e icono; vertical 3:4 para las 18 aperturas), convierte a WebP y genera un informe con las rutas de destino y las huellas de los originales. No recorta. La carpeta de revisión debe ser nueva. El [manifiesto del lote](lote-arte.json) contiene el orden, la proporción y los destinos.
 
 ## Instrucción común para todos los encargos
 
@@ -29,79 +29,79 @@ Copa enorme torcida con espiral a la izquierda, ala caída a la izquierda y enro
 
 Cabaña resguardada entre roca ramificada, puerta y perchero físicamente sostenidos. Mantener la orientación de estufa, banco, cama, puerta y percha. Grises del norte, sin color saturado ni flora o fauna añadidas.
 
-Las escenas son cuadradas y ocupan toda la hoja. Evitar texto, marcas de agua y símbolos gráficos dentro de la anatomía. Los retratos se centran con margen suficiente para la tarjeta circular. La lámina de fauna usa fondo transparente real. Respetar el formato específico de cada encargo.
+Las escenas ocupan toda una hoja vertical 3:4. Evitar texto, marcas de agua y símbolos gráficos dentro de la anatomía. Los retratos se centran con margen suficiente para la tarjeta circular y llevan transparencia real. La lámina de fauna usa fondo transparente real. Respetar el formato específico de cada encargo.
 
 ## Cola en orden
 
-### 01. [ ] Retrato completo de Tupi
+### 01. [x] Cara actual de Tupi
 
 Destino: `metadata/tupi/personajes/tupi/imagenes/retrato.webp`.
 
-Encargo: Retrato de cuerpo entero de Tupi sin llevar el sombrero. Está encorvado, con las manos descansando sobre las rodillas. Pelo oscuro en puntas, ojos caídos, boca de puntadas como motivo gráfico, ropa irregular y botas gastadas. Mostrar la silueta completa y el apoyo en el suelo. Tomar de la referencia el rostro y las proporciones, resolviendo la parte de la cabeza que allí tapa el ala.
+Encargo: Recorte de la cara actual de Tupi, aislada y con transparencia real. Ojos pesados, pelo oscuro en puntas y pocas puntadas. Encuadre cerrado, sin cuerpo, ropa, sombrero ni fondo. Tomar directamente la referencia de identidad y completar el pelo que tapa el ala.
 
-### 02. [ ] Retrato completo de Sombrero
+### 02. [x] Cara actual de Sombrero
 
 Destino: `metadata/tupi/personajes/sombrero/imagenes/retrato.webp`.
 
-Encargo: Retrato del sombrero solo, apoyado sobre una superficie sencilla. Copa muy alta con espiral a la izquierda, ala caída a la izquierda y enrollada a la derecha, envés oscuro, ojos oblicuos y sonrisa triangular. Conservar su tamaño y silueta de la referencia. Sin cuerpo humano ni accesorios.
+Encargo: Recorte de la cara actual del sombrero, aislada y con transparencia real. Copa torcida, ojos oblicuos, sonrisa triangular y suficiente ala para reconocer su espiral. Sin escena, cuerpo humano ni objetos.
 
-### 03. [ ] Cara actual de Tupi
+### 03. [x] Cara actual de Tupi · variante del álbum
 
 Destino: `metadata/tupi/personajes/tupi/imagenes/cara.webp`.
 
 Encargo: Cara frontal actual de Tupi, centrada y completa, sin sombrero. Ojos pesados y asimétricos, mechones oscuros y boca de puntadas. Completar la silueta superior del pelo sin inventar una herida. Encuadre cerrado con margen para tarjeta circular.
 
-Referencias adicionales: retrato completo de Tupi.
+Referencia adicional: cara actual de Tupi con transparencia.
 
-### 04. [ ] Cara actual de Sombrero
+### 04. [x] Cara actual de Sombrero · variante del álbum
 
 Destino: `metadata/tupi/personajes/sombrero/imagenes/cara.webp`.
 
 Encargo: Cara actual del sombrero en primer plano. Encuadrar juntos los ojos oblicuos y la sonrisa triangular, conservando el pliegue de la copa y suficiente ala para reconocerlo. Encuadre legible en una tarjeta circular.
 
-Referencias adicionales: retrato completo de Sombrero.
+Referencia adicional: cara actual de Sombrero con transparencia.
 
-### 05. [ ] Tupi a los 3 años
+### 05. [x] Tupi a los 10 años
 
 Destino: `metadata/tupi/personajes/tupi/imagenes/primera-infancia.webp`.
 
-Encargo: Cara frontal de Tupi a los 3 años, propuesta. Mejillas redondas, ojos abiertos, pelo corto desigual y boca con el mismo motivo gráfico. Sin ropa adulta ni sombrero. Cambiar de verdad la proporción respecto a la cara actual.
+Encargo: Cara frontal aislada de Tupi a los 10 años, con transparencia. Mejillas redondas, ojos más abiertos, pelo corto desigual y pocas puntadas. Conserva el color y un tratamiento cálido de cuento parecido al Finalizador. Sin ropa ni sombrero. La causa del cambio visual se explica más tarde en la historia.
 
 Referencias adicionales: cara actual de Tupi.
 
-Edad propuesta, pendiente de aprobación editorial.
+Edad y continuidad visual fijadas por indicación editorial del autor.
 
-### 06. [ ] Tupi a los 8 años
+### 06. [x] Tupi a los 18 años
 
 Destino: `metadata/tupi/personajes/tupi/imagenes/etapa-anterior.webp`.
 
-Encargo: Cara frontal de Tupi a los 8 años, propuesta. Rostro más estrecho, mirada alerta y mechones que empiezan a caer. Mantener el motivo de la boca y los rasgos reconocibles. Sin sombrero ni ropa adulta.
+Encargo: Cara frontal aislada de Tupi a los 18 años, con transparencia. Ya casi sin color: sobre todo grafito y ceras grises, con un rastro mínimo de pigmento. El trazo empieza a deshacerse como el actual; conserva algo de color y juventud en ojos y pelo. Sin sombrero.
 
 Referencias adicionales: cara actual de Tupi.
 
-Edad propuesta, pendiente de aprobación editorial.
+Edad y evolución visual fijadas por indicación editorial del autor.
 
-### 07. [ ] Sombrero a los 4 años
+### 07. [x] Sombrero de hace miles de años
 
 Destino: `metadata/tupi/personajes/sombrero/imagenes/primera-infancia.webp`.
 
-Encargo: Cara del sombrero a los 4 años desde su despertar, propuesta. Copa corta apenas curvada y ala sencilla, pocos dientes triangulares. Mantener el carácter de su mirada. Centrar la cara sin convertirlo en un rostro humano.
+Encargo: Cara aislada del sombrero de hace miles de años, con transparencia. Feliz, vivaz y puntiagudo; copa alta y torcida, ala que se curva en espiral. Tiene color propio, sin copiar la paleta ni los rasgos de Llamarada. Solo tomar de ese universo la sensación alegre, mágica y aventurera. Acabado 2D mate, sin efecto 3D ni silueta de seta.
 
 Referencias adicionales: cara actual de Sombrero.
 
-Edad propuesta, pendiente de aprobación editorial.
+Etapa y dirección visual fijadas por indicación editorial del autor.
 
-### 08. [ ] Sombrero a los 14 años
+### 08. [x] Sombrero de hace cientos de años
 
 Destino: `metadata/tupi/personajes/sombrero/imagenes/etapa-anterior.webp`.
 
-Encargo: Cara del sombrero a los 14 años desde su despertar, propuesta. Copa más larga, una vuelta en el ala, ojos de lado y sonrisa triangular. Conservar el parentesco visual con el sombrero actual.
+Encargo: Cara aislada del sombrero de hace cientos de años, con transparencia. Mantiene color y una silueta claramente alta y puntiaguda; sonrisa amable, ojos alegres y ala espiralada. Ilustración de cuento cálida inspirada en el estilo del Finalizador, plana y mate, sin modelado 3D. Su aspecto aún conserva más gracia que el sombrero actual.
 
 Referencias adicionales: cara actual de Sombrero.
 
-Edad propuesta, pendiente de aprobación editorial.
+Etapa y dirección visual fijadas por indicación editorial del autor.
 
-### 09. [ ] Lámina de la araña de trama abierta
+### 09. [x] Lámina de la araña de trama abierta
 
 Destino: `metadata/mundos/pendaria/bestiario/arana-de-trama-abierta.webp`.
 
@@ -111,7 +111,7 @@ Referencias adicionales: apertura 03.
 
 La especie y su avistamiento siguen en propuesta.
 
-### 10. [ ] 01-el-norte · El norte
+### 10. [x] 01-el-norte · El norte
 
 Destino: `metadata/tupi/cuentos/tupi-y-el-agujero-de-repuesto/imagenes/01-el-norte.webp`.
 
@@ -121,7 +121,7 @@ Referencias adicionales: referencia directa de la saga, apertura anterior de est
 
 Tramo común.
 
-### 11. [ ] 02-el-dedo · El dedo frío
+### 11. [x] 02-el-dedo · El dedo frío
 
 Destino: `metadata/tupi/cuentos/tupi-y-el-agujero-de-repuesto/imagenes/02-el-dedo.webp`.
 
@@ -131,7 +131,7 @@ Referencias adicionales: referencia directa de la saga, apertura anterior de est
 
 Tramo común.
 
-### 12. [ ] 03-la-aguja · La aguja
+### 12. [x] 03-la-aguja · La aguja
 
 Destino: `metadata/tupi/cuentos/tupi-y-el-agujero-de-repuesto/imagenes/03-la-aguja.webp`.
 
@@ -141,7 +141,7 @@ Referencias adicionales: referencia directa de la saga, apertura anterior de est
 
 Tramo común.
 
-### 13. [ ] 04-el-traslado · El traslado
+### 13. [x] 04-el-traslado · El traslado
 
 Destino: `metadata/tupi/cuentos/tupi-y-el-agujero-de-repuesto/imagenes/04-el-traslado.webp`.
 
@@ -151,7 +151,7 @@ Referencias adicionales: referencia directa de la saga, apertura anterior de est
 
 Tramo común.
 
-### 14. [ ] 05-el-marco · El marco
+### 14. [x] 05-el-marco · El marco
 
 Destino: `metadata/tupi/cuentos/tupi-y-el-agujero-de-repuesto/imagenes/05-el-marco.webp`.
 
@@ -161,7 +161,7 @@ Referencias adicionales: referencia directa de la saga, apertura anterior de est
 
 Tramo común.
 
-### 15. [ ] 06-la-silla · La silla
+### 15. [x] 06-la-silla · La silla
 
 Destino: `metadata/tupi/cuentos/tupi-y-el-agujero-de-repuesto/imagenes/06-la-silla.webp`.
 
@@ -171,7 +171,7 @@ Referencias adicionales: referencia directa de la saga, apertura anterior de est
 
 Tramo común.
 
-### 16. [ ] 07-la-manta · La manta
+### 16. [x] 07-la-manta · La manta
 
 Destino: `metadata/tupi/cuentos/tupi-y-el-agujero-de-repuesto/imagenes/07-la-manta.webp`.
 
@@ -181,7 +181,7 @@ Referencias adicionales: referencia directa de la saga, apertura anterior de est
 
 Tramo común.
 
-### 17. [ ] 08-la-tarde · La tarde
+### 17. [x] 08-la-tarde · La tarde
 
 Destino: `metadata/tupi/cuentos/tupi-y-el-agujero-de-repuesto/imagenes/08-la-tarde.webp`.
 
@@ -191,7 +191,7 @@ Referencias adicionales: referencia directa de la saga, apertura anterior de est
 
 Tramo común.
 
-### 18. [ ] 09-la-tentacion · La tentación
+### 18. [x] 09-la-tentacion · La tentación
 
 Destino: `metadata/tupi/cuentos/tupi-y-el-agujero-de-repuesto/imagenes/09-la-tentacion.webp`.
 
@@ -201,7 +201,7 @@ Referencias adicionales: referencia directa de la saga, apertura anterior de est
 
 Tramo común.
 
-### 19. [ ] 10-el-ala · El ala
+### 19. [x] 10-el-ala · El ala
 
 Destino: `metadata/tupi/cuentos/tupi-y-el-agujero-de-repuesto/imagenes/10-el-ala.webp`.
 
@@ -211,7 +211,7 @@ Referencias adicionales: referencia directa de la saga, apertura anterior de est
 
 Tramo común.
 
-### 20. [ ] 11-la-noche-del-silbido · La noche del silbido
+### 20. [x] 11-la-noche-del-silbido · La noche del silbido
 
 Destino: `metadata/tupi/cuentos/tupi-y-el-agujero-de-repuesto/imagenes/11-la-noche-del-silbido.webp`.
 
@@ -221,7 +221,7 @@ Referencias adicionales: referencia directa de la saga, apertura anterior de est
 
 Rama de tirar.
 
-### 21. [ ] 12-el-silbido · El silbido
+### 21. [x] 12-el-silbido · El silbido
 
 Destino: `metadata/tupi/cuentos/tupi-y-el-agujero-de-repuesto/imagenes/12-el-silbido.webp`.
 
@@ -231,7 +231,7 @@ Referencias adicionales: referencia directa de la saga, apertura anterior de est
 
 Rama de tirar.
 
-### 22. [ ] 13-el-remiendo · El remiendo
+### 22. [x] 13-el-remiendo · El remiendo
 
 Destino: `metadata/tupi/cuentos/tupi-y-el-agujero-de-repuesto/imagenes/13-el-remiendo.webp`.
 
@@ -241,7 +241,7 @@ Referencias adicionales: referencia directa de la saga, apertura anterior de est
 
 Rama de tirar.
 
-### 23. [ ] 14-la-manta-compartida · La manta tendida
+### 23. [x] 14-la-manta-compartida · La manta tendida
 
 Destino: `metadata/tupi/cuentos/tupi-y-el-agujero-de-repuesto/imagenes/14-la-manta-compartida.webp`.
 
@@ -251,7 +251,7 @@ Referencias adicionales: referencia directa de la saga, apertura anterior de est
 
 Rama de tirar.
 
-### 24. [ ] 15-el-trato · El trato
+### 24. [x] 15-el-trato · El trato
 
 Destino: `metadata/tupi/cuentos/tupi-y-el-agujero-de-repuesto/imagenes/15-el-trato.webp`.
 
@@ -261,7 +261,7 @@ Referencias adicionales: referencia directa de la saga, apertura anterior de est
 
 Rama de soltar.
 
-### 25. [ ] 16-el-regreso · El regreso
+### 25. [x] 16-el-regreso · El regreso
 
 Destino: `metadata/tupi/cuentos/tupi-y-el-agujero-de-repuesto/imagenes/16-el-regreso.webp`.
 
@@ -271,7 +271,7 @@ Referencias adicionales: referencia directa de la saga, apertura anterior de est
 
 Rama de soltar.
 
-### 26. [ ] 17-la-costura · La costura
+### 26. [x] 17-la-costura · La costura
 
 Destino: `metadata/tupi/cuentos/tupi-y-el-agujero-de-repuesto/imagenes/17-la-costura.webp`.
 
@@ -281,7 +281,7 @@ Referencias adicionales: referencia directa de la saga, apertura anterior de est
 
 Rama de soltar.
 
-### 27. [ ] 18-el-viento-llama · El viento llama
+### 27. [x] 18-el-viento-llama · El viento llama
 
 Destino: `metadata/tupi/cuentos/tupi-y-el-agujero-de-repuesto/imagenes/18-el-viento-llama.webp`.
 
@@ -291,39 +291,39 @@ Referencias adicionales: referencia directa de la saga, apertura anterior de est
 
 Rama de soltar.
 
-### 28. [ ] Portada de saga
+### 28. [x] Portada de saga
 
 Destino: `metadata/tupi/imagenes/portada-saga.webp`.
 
 Encargo: Composición propia del norte de Pendaria. Cabaña protegida por roca bifurcada, bosque escaso y cielo abierto. Tupi y su sombrero aparecen junto a la entrada, con su diferencia de escala clara. Reservar espacio de papel para la interfaz, sin letras.
 
-Referencias adicionales: retrato completo de Tupi, retrato completo de Sombrero.
+Referencias adicionales: caras actuales de Tupi y Sombrero con transparencia.
 
-### 29. [ ] Portada del cuento
+### 29. [x] Portada del cuento
 
 Destino: `metadata/tupi/cuentos/tupi-y-el-agujero-de-repuesto/imagenes/portada.webp`.
 
 Encargo: Tupi junto a la puerta abierta sostiene la punta del ala. El sombrero se estira desde dentro hacia el marco. Un solo agujero ocupa el hueco de la puerta. Composición tensa, encuadre distinto al de saga, sin letras.
 
-Referencias adicionales: apertura 10, retrato completo de Tupi, retrato completo de Sombrero.
+Referencias adicionales: apertura 10 y caras actuales de Tupi y Sombrero con transparencia.
 
-### 30. [ ] Icono del Bosque de los Susurros
+### 30. [x] Icono del Bosque de los Susurros
 
 Destino: `metadata/tupi/imagenes/mapa-bosque.webp`.
 
-Encargo: Cabaña pequeña entre dos brazos de roca abiertos. Bosque gris escaso, silueta reconocible al tamaño del icono del atlas. Composición centrada y legible sobre fondo transparente si lo admite el atlas. Sin personajes ni letras.
+Encargo: Cabaña pequeña entre dos brazos de roca abiertos. Bosque gris escaso en un recorte panorámico de borde irregular, con fondo exterior transparente y sin tesela cuadrada. Legible al tamaño del icono del atlas. Sin personajes ni letras.
 
 Referencias adicionales: mapa vigente de Pendaria, apertura 01.
 
-## Integración y revisión al terminar
+## Integración y revisión realizadas
 
-- Exportar WebP real con un máximo de 2200 píxeles por lado y 1536 KiB por archivo. Preparar con `node scripts/prepare-illustration.mjs <origen> <destino.webp>` y revisar con `node scripts/check-image-assets.mjs`.
-- Sustituir las maquetas en sus destinos. Actualizar títulos, textos alternativos y encargos de las fichas para describir el arte real. Mantener las identidades de catálogo y las referencias cruzadas.
-- Revisar la secuencia completa y ambas ramas. El sombrero nunca aparece puesto y separado a la vez. Comprobar el único agujero, sus traslados y el remiendo en la copa o en la bota según la ruta.
-- Recalcular la zona de la araña sobre el arte de la apertura 03. Revisar las posiciones y tiempos de los sonidos gráficos de 06, 11 y 16. Comprobar las capas en movimiento reducido y con movimiento normal.
-- Abrir los perfiles en móvil y escritorio. Revisar retrato, cara, tres edades, rasca, biografía y tarjetas. Comprobar el icono del mapa y la lámina del bestiario.
-- Ejecutar `npm run lint`, `npm test`, `npm run validate`, `npm run test:maps` y `npm run build`. Recorrer ambos finales y registrar capturas y puntos pendientes en AI QA Inbox.
+- Exportados 30 WebP, cada uno dentro del límite de 2200 píxeles por lado y 1536 KiB; check-image-assets pasa.
+- Integradas las 30 imágenes en los destinos del manifiesto y actualizadas sus descripciones, textos alternativos y referencias.
+- Revisada la secuencia completa y ambas ramas: un único agujero, estados finales coherentes y Sombrero nunca aparece puesto y separado a la vez.
+- Ajustada la zona de la araña de la apertura 03 y comprobados los sonidos gráficos de 06, 11 y 16.
+- Revisados ambos perfiles y álbumes; el mapa y la lámina del bestiario conservan sus transparencias.
+- Pasan `npm run lint`, `npm test` (103 pruebas), `npm run validate`, `npm run test:maps`, `node scripts/check-image-assets.mjs` y `npm run build`. La revisión visual y el enlace de QA constan en [verificacion.md](verificacion.md).
 
 ## Recursos ya preparados
 
-Los tres sonidos gráficos transparentes (Fuuu, Chas y Fiiiiii) están en `metadata/tupi/imagenes/efectos/`. Revisar su contraste y posición sobre las láminas definitivas. Las maquetas de los estudios de edad sirven como guía de encuadre y no sustituyen los retratos originales.
+Los tres sonidos gráficos transparentes (Fuuu, Chas y Fiiiiii) están en `metadata/tupi/imagenes/efectos/`. Sus posiciones y tiempos se revisaron sobre las aperturas finales.

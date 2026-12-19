@@ -20,12 +20,14 @@
   "visualRules": [
     "Referencia visual directa en docs/referencias/tupi-y-su-sombrero/tupi-referencia.webp.",
     "Tupi pequeño y abatido; sombrero mucho mayor, copa torcida en espiral, ala enrollada y sonrisa de dientes triangulares.",
-    "El norte carece de color. Conservar siluetas legibles y zonas de papel sin rellenar.",
+    "El norte carece de color en la actualidad. En las etapas anteriores, Tupi y Sombrero conservan color. Al perderlo juntos, el Sombrero también pierde su forma puntiaguda y alegre y se va degradando. Esta evolución es parte del lore y se explicará después en el relato.",
+    "A los 10 años Tupi conserva color y un tratamiento cálido parecido al Finalizador; a los 18 casi no conserva pigmento y empieza a definirse en trazos de grafito. Sombrero de hace miles de años toma de Llamarada solo sus vibes alegres y aventureras, no sus colores ni sus rasgos; hace cientos de años usa el estilo del Finalizador. Ambas etapas son felices y puntiagudas, sin silueta de seta ni acabado 3D.",
     "Variar los planos según la acción. Evitar el rayado uniforme, el desenfoque y el acabado tridimensional."
   ],
   "avoid": [
     "Color saturado",
     "Volumen de plástico",
-    "Fondo completamente rayado"
+    "Fondo completamente rayado",
+    "Silueta de seta"
   ]
 }

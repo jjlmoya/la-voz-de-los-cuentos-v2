@@ -158,15 +158,15 @@
     },
     "stages": [
       {
-        "id": "primera-infancia",
-        "label": "Primeros años",
-        "age": 3,
+        "id": "edad-10",
+        "label": "Niñez",
+        "age": 10,
         "illustration": "tupi:ilustracion:tupi-primera-infancia"
       },
       {
-        "id": "etapa-anterior",
-        "label": "Infancia",
-        "age": 8,
+        "id": "edad-18",
+        "label": "Juventud",
+        "age": 18,
         "illustration": "tupi:ilustracion:tupi-etapa-anterior"
       },
       {

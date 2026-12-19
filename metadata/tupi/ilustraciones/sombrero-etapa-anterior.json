@@ -1,7 +1,7 @@
 {
   "id": "tupi:ilustracion:sombrero-etapa-anterior",
   "kind": "ilustracion",
-  "title": "Sombrero a los 14 años · maqueta",
+  "title": "Sombrero de hace cientos de años · El Finalizador",
   "status": "borrador",
   "version": 1,
   "language": "es-ES",
@@ -15,11 +15,15 @@
       "id": "tupi:estilo:principal"
     },
     {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
       "relation": "personaje",
       "id": "tupi:personaje:sombrero"
     }
   ],
   "file": "metadata/tupi/personajes/sombrero/imagenes/etapa-anterior.webp",
-  "alt": "Estudio esquemático propuesto de Sombrero a los 14 años.",
-  "promptBrief": "Copa más larga, una vuelta en el ala y ojos mirando de lado."
+  "alt": "Sombrero alegre y puntiagudo, aún con color, en su etapa de hace cientos de años.",
+  "promptBrief": "Cabeza completa aislada con transparencia real. Sombrero de hace cientos de años, de copa larga y fina, alegre y amable, todavía a color. Usar el estilo de álbum infantil cálido de El Finalizador con acabado 2D mate. Los colores empiezan a apagarse, antes de la degradación actual. Mantener espiral y ala asimétrica."
 }

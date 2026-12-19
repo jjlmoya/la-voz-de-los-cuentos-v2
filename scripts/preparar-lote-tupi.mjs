@@ -28,8 +28,11 @@ export async function inspectBatch(manifest, sourceDirectory) {
       const meta = await image.metadata();
       if (!meta.width || !meta.height || !extensions.has(meta.format)) throw new Error('formato no admitido');
       if (meta.pages && meta.pages > 1) throw new Error('se necesita una imagen de una sola página');
-      if (Math.max(meta.width / meta.height, meta.height / meta.width) > 1.04) {
-        throw new Error('se esperaba una imagen cuadrada, sin recorte automático');
+      const actualAspectRatio = meta.width / meta.height;
+      const expectedAspectRatio = item.aspectRatio ?? 1;
+      if (Math.abs(actualAspectRatio - expectedAspectRatio) > 0.035) {
+        const shape = expectedAspectRatio === 0.75 ? 'vertical 3:4' : 'cuadrada';
+        throw new Error(`se esperaba una imagen ${shape}, sin recorte automático`);
       }
       if (item.transparent) {
         if (!meta.hasAlpha) throw new Error('la lámina necesita transparencia');
@@ -76,6 +79,7 @@ export async function stageBatch(manifest, sourceDirectory, destinationDirectory
       report.push({
         id: item.id, title: item.title, source: basename(source), sha256,
         destination: item.destination, width: final.width, height: final.height,
+        aspectRatio: Number((final.width / final.height).toFixed(3)),
         bytes: data.length, transparent: final.hasAlpha,
         warnings: Math.min(meta.width, meta.height) < 1000 ? ['Resolución de origen inferior a 1000 píxeles.'] : [],
         review: 'pendiente'

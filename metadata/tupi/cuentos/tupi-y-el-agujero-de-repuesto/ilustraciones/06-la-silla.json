@@ -1,7 +1,7 @@
 {
   "id": "tupi:ilustracion:06-la-silla",
   "kind": "ilustracion",
-  "title": "La silla · maqueta",
+  "title": "La silla",
   "status": "borrador",
   "version": 1,
   "language": "es-ES",
@@ -28,8 +28,8 @@
     }
   ],
   "file": "metadata/tupi/cuentos/tupi-y-el-agujero-de-repuesto/imagenes/06-la-silla.webp",
-  "alt": "Maqueta de la estufa, la silla y la puerta abierta con el recorte de Tupi en el centro.",
-  "promptBrief": "Plano abierto interior. Interior abierto. La puerta golpea la pared sin desprenderse de sus bisagras. Estufa apagada, silla deslizándose hacia las rodillas de Tupi, paño levantado por el viento. Agujero ocupa el hueco de la puerta; pestillo sin apoyo. Usar directamente docs/referencias/tupi-y-su-sombrero/tupi-referencia.webp. Ceras y grafito gris sobre papel, trazos discontinuos y blancos visibles. Respetar la escala del sombrero y de Tupi. Consultar encargos-arte.json. Arte definitivo pendiente.",
+  "alt": "El viento entra por el hueco de la puerta; Tupi se protege con una silla que se desliza hacia sus rodillas mientras se levanta un paño.",
+  "promptBrief": "Interior amplio de la cabaña durante una ráfaga. La puerta golpea la pared sin salir de sus bisagras, el agujero ocupa el vano, la silla se desliza hacia Tupi y un paño se levanta. El fogón está apagado; Sombrero permanece separado de Tupi. Grafito y ceras grises sobre papel.",
   "usedByBlocks": [
     "06-la-silla-b1",
     "06-la-silla-b2",

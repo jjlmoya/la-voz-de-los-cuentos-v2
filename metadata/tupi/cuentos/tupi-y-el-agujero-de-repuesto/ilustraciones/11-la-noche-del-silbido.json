@@ -1,7 +1,7 @@
 {
   "id": "tupi:ilustracion:11-la-noche-del-silbido",
   "kind": "ilustracion",
-  "title": "La noche del silbido · maqueta",
+  "title": "La noche del silbido",
   "status": "borrador",
   "version": 1,
   "language": "es-ES",
@@ -32,8 +32,8 @@
     }
   ],
   "file": "metadata/tupi/cuentos/tupi-y-el-agujero-de-repuesto/imagenes/11-la-noche-del-silbido.webp",
-  "alt": "Maqueta de Tupi, el sombrero y la puerta durante el traslado.",
-  "promptBrief": "Plano medio en diagonal. Plano medio diagonal. Tupi tira del ala hacia el marco y la dobla hacia la copa. El sombrero intenta recogerla. La puerta cierra; el agujero queda alto en la copa. Rama de tirar. Un único agujero pasa del marco a la copa. Usar directamente docs/referencias/tupi-y-su-sombrero/tupi-referencia.webp. Ceras y grafito gris sobre papel, trazos discontinuos y blancos visibles. Respetar la escala del sombrero y de Tupi. Consultar encargos-arte.json. Arte definitivo pendiente.",
+  "alt": "Tupi tira del ala hacia la copa; la puerta se cierra y el único agujero pasa a la parte alta del sombrero.",
+  "promptBrief": "Escena nocturna en diagonal: Tupi tira del ala hacia Sombrero mientras la puerta se cierra. El único agujero acaba alto en la copa; puerta y marco quedan intactos. Grafito y ceras grises sobre papel.",
   "usedByBlocks": [
     "11-la-noche-del-silbido-b1",
     "11-la-noche-del-silbido-b2",

@@ -1,7 +1,7 @@
 {
   "id": "tupi:ilustracion:mapa-bosque",
   "kind": "ilustracion",
-  "title": "Bosque de los Susurros · maqueta",
+  "title": "Bosque de los Susurros · icono",
   "status": "borrador",
   "version": 1,
   "language": "es-ES",
@@ -20,6 +20,6 @@
     }
   ],
   "file": "metadata/tupi/imagenes/mapa-bosque.webp",
-  "alt": "Maqueta de una cabaña entre dos brazos de roca.",
-  "promptBrief": "Icono de lugar. Sustituir esta maqueta por arte original basado en la referencia de Tupi."
+  "alt": "Recorte panorámico transparente de la cabaña entre dos brazos de roca, árboles escasos y terreno pedregoso del norte.",
+  "promptBrief": "Icono panorámico horizontal con contorno troquelado irregular, nunca una tesela cuadrada. Mantener la escena y el grafito original; el exterior del recorte queda transparente y se conserva la textura de papel dentro de la silueta."
 }

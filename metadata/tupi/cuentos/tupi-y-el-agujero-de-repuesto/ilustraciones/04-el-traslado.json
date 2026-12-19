@@ -1,7 +1,7 @@
 {
   "id": "tupi:ilustracion:04-el-traslado",
   "kind": "ilustracion",
-  "title": "El traslado · maqueta",
+  "title": "El traslado",
   "status": "borrador",
   "version": 1,
   "language": "es-ES",
@@ -24,8 +24,8 @@
     }
   ],
   "file": "metadata/tupi/cuentos/tupi-y-el-agujero-de-repuesto/imagenes/04-el-traslado.webp",
-  "alt": "Maqueta de detalle con una bota, el ala del sombrero y una taza sobre el cazo.",
-  "promptBrief": "Plano detalle de contacto. Detalle del contacto. El ala toca el borde de la suela y después el de la taza; mostrar el único agujero ya en la taza. La gota cae dentro del cazo. La mano de Tupi sostiene la taza. Suela sana, agujero en la taza. Usar directamente docs/referencias/tupi-y-su-sombrero/tupi-referencia.webp. Ceras y grafito gris sobre papel, trazos discontinuos y blancos visibles. Respetar la escala del sombrero y de Tupi. Consultar encargos-arte.json. Arte definitivo pendiente.",
+  "alt": "Tupi sostiene una taza con un único agujero; una gota cae al cazo. La bota está sana y el sombrero toca el borde de la taza con el ala.",
+  "promptBrief": "Detalle de manos, taza y cazo: el ala de Sombrero toca la taza sostenida por Tupi; un agujero en la cerámica deja caer una gota. La bota cercana ya está sana. Grafito y ceras grises sobre papel. No aparece la araña.",
   "usedByBlocks": [
     "04-el-traslado-b1"
   ],

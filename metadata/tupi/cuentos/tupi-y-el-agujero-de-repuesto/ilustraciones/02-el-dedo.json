@@ -1,7 +1,7 @@
 {
   "id": "tupi:ilustracion:02-el-dedo",
   "kind": "ilustracion",
-  "title": "El dedo frío · maqueta",
+  "title": "El dedo frío",
   "status": "borrador",
   "version": 1,
   "language": "es-ES",
@@ -24,8 +24,8 @@
     }
   ],
   "file": "metadata/tupi/cuentos/tupi-y-el-agujero-de-repuesto/imagenes/02-el-dedo.webp",
-  "alt": "Maqueta interior con el sombrero sobre el perchero y unas manos junto al banco.",
-  "promptBrief": "Plano detalle bajo. Detalle desde el suelo. La bota izquierda está apoyada y un dedo asoma por la suela rota. La leña queda junto a la entrada. Al fondo el ala del sombrero descansa en un gancho visible. Agujero en la suela izquierda. Usar directamente docs/referencias/tupi-y-su-sombrero/tupi-referencia.webp. Ceras y grafito gris sobre papel, trazos discontinuos y blancos visibles. Respetar la escala del sombrero y de Tupi. Consultar encargos-arte.json. Arte definitivo pendiente.",
+  "alt": "Primer plano de la bota izquierda gastada de Tupi, con un dedo asomado por la suela rota. Al fondo, leña junto a la entrada y el sombrero colgado de un gancho.",
+  "promptBrief": "Detalle bajo dentro de la cabaña: bota izquierda con el dedo del pie asomando por un único agujero en la suela, leña junto a la entrada y el sombrero separado de Tupi, colgado en un gancho. Grafito y ceras grises sobre papel.",
   "usedByBlocks": [
     "02-el-dedo-b1",
     "02-el-dedo-b2",

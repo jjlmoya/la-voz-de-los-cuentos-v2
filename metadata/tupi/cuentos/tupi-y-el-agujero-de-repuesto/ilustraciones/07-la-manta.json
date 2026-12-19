@@ -1,7 +1,7 @@
 {
   "id": "tupi:ilustracion:07-la-manta",
   "kind": "ilustracion",
-  "title": "La manta · maqueta",
+  "title": "La manta",
   "status": "borrador",
   "version": 1,
   "language": "es-ES",
@@ -24,8 +24,8 @@
     }
   ],
   "file": "metadata/tupi/cuentos/tupi-y-el-agujero-de-repuesto/imagenes/07-la-manta.webp",
-  "alt": "Maqueta a ras del banco con el sombrero, el paño y un recorte de la cara de Tupi.",
-  "promptBrief": "Plano bajo. Plano bajo desde el banco. Tupi recoge la silla y el paño; la tapa queda cerca de la cama. El sombrero se oculta bajo la manta, con solo la punta y dos dientes visibles. El hueco de la puerta permanece abierto. Usar directamente docs/referencias/tupi-y-su-sombrero/tupi-referencia.webp. Ceras y grafito gris sobre papel, trazos discontinuos y blancos visibles. Respetar la escala del sombrero y de Tupi. Consultar encargos-arte.json. Arte definitivo pendiente.",
+  "alt": "Tupi recoge la silla y el paño; bajo la manta solo asoman la punta del sombrero y dos dientes. El hueco de la puerta sigue abierto.",
+  "promptBrief": "Plano bajo del banco. Tupi recoge la silla y el paño mientras la punta torcida de Sombrero y dos dientes asoman bajo la manta de la cama. El gran hueco del vano permanece abierto. Grafito y ceras grises sobre papel.",
   "usedByBlocks": [
     "07-la-manta-b1",
     "07-la-manta-b2",

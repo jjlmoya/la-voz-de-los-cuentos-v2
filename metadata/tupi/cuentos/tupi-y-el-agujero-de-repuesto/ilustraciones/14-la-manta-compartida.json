@@ -1,7 +1,7 @@
 {
   "id": "tupi:ilustracion:14-la-manta-compartida",
   "kind": "ilustracion",
-  "title": "La manta tendida · maqueta",
+  "title": "La manta tendida",
   "status": "borrador",
   "version": 1,
   "language": "es-ES",
@@ -24,8 +24,8 @@
     }
   ],
   "file": "metadata/tupi/cuentos/tupi-y-el-agujero-de-repuesto/imagenes/14-la-manta-compartida.webp",
-  "alt": "Maqueta de Tupi junto al banco y el sombrero cerca del perchero.",
-  "promptBrief": "Plano general quieto. Plano general quieto. Tupi tiende un extremo de la manta desde el banco hacia el sombrero colgado del gancho. El ala tarda en agarrarlo. Estufa encendida. Final de tirar. Copa remendada y puerta cerrada. Usar directamente docs/referencias/tupi-y-su-sombrero/tupi-referencia.webp. Ceras y grafito gris sobre papel, trazos discontinuos y blancos visibles. Respetar la escala del sombrero y de Tupi. Consultar encargos-arte.json. Arte definitivo pendiente.",
+  "alt": "Tupi ofrece un extremo de la manta a Sombrero, colgado del gancho; el parche de la copa está cosido y la puerta cerrada.",
+  "promptBrief": "Plano general tranquilo: Tupi ofrece un extremo de la manta a Sombrero, colgado de un gancho firme. La copa está remendada, el fogón encendido y la puerta cerrada con el marco intacto. Sus gestos son cautos y amables. Grafito y ceras grises sobre papel.",
   "usedByBlocks": [
     "14-la-manta-compartida-b1",
     "14-la-manta-compartida-b2",

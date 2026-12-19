@@ -1,7 +1,7 @@
 {
   "id": "tupi:ilustracion:retrato-tupi",
   "kind": "ilustracion",
-  "title": "Retrato de Tupi · maqueta",
+  "title": "Cara de Tupi para el perfil",
   "status": "borrador",
   "version": 1,
   "language": "es-ES",
@@ -20,6 +20,6 @@
     }
   ],
   "file": "metadata/tupi/personajes/tupi/imagenes/retrato.webp",
-  "alt": "Maqueta de Tupi sentado, recortado de la referencia.",
-  "promptBrief": "Retrato individual. Sustituir esta maqueta por arte original basado en la referencia de Tupi."
+  "alt": "Cara de Tupi aislada sobre fondo transparente, con ojos caídos y pocas puntadas tenues.",
+  "promptBrief": "Cara frontal aislada para el perfil, sin cuello ni cuerpo, mirando al lector, con fondo transparente real. Mantener el grafito irregular del diseño actual y dejar la boca de puntadas discreta."
 }

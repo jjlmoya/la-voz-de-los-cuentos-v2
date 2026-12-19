@@ -1,7 +1,7 @@
 {
   "id": "tupi:ilustracion:tupi-primera-infancia",
   "kind": "ilustracion",
-  "title": "Tupi a los 3 años · maqueta",
+  "title": "Tupi a los 10 años · estudio de vida",
   "status": "borrador",
   "version": 1,
   "language": "es-ES",
@@ -15,11 +15,15 @@
       "id": "tupi:estilo:principal"
     },
     {
+      "relation": "estilo",
+      "id": "finalizador:estilo:principal"
+    },
+    {
       "relation": "personaje",
       "id": "tupi:personaje:tupi"
     }
   ],
   "file": "metadata/tupi/personajes/tupi/imagenes/primera-infancia.webp",
-  "alt": "Estudio esquemático propuesto de Tupi a los 3 años.",
-  "promptBrief": "Cara redonda, mejillas amplias, ojos abiertos y pelo corto desigual. Sin sombrero."
+  "alt": "Cara de Tupi a los 10 años, a color, antes de perder el color del norte.",
+  "promptBrief": "Retrato aislado de cara con transparencia real. A los 10 años, Tupi conserva color y tiene un estilo de álbum cálido como El Finalizador. Mejillas redondas, ojos más abiertos, pelo corto desigual y pocas puntadas tenues. Sin sombrero. No explicar todavía la diferencia de estilo."
 }

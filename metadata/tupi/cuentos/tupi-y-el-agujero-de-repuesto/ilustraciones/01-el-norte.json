@@ -1,7 +1,7 @@
 {
   "id": "tupi:ilustracion:01-el-norte",
   "kind": "ilustracion",
-  "title": "El norte · maqueta",
+  "title": "El norte",
   "status": "borrador",
   "version": 1,
   "language": "es-ES",
@@ -24,8 +24,8 @@
     }
   ],
   "file": "metadata/tupi/cuentos/tupi-y-el-agujero-de-repuesto/imagenes/01-el-norte.webp",
-  "alt": "Maqueta del paisaje de roca abierta con una cabaña y un recorte pequeño de Tupi.",
-  "promptBrief": "Plano general exterior. Exterior lejano, vista desde la ladera. La roca se abre en dos brazos y deja libre el cielo. Tupi regresa sin el sombrero, pequeño a escala de la puerta, con un brazo lleno de leña. Sombrero dentro de la cabaña, fuera de campo. Usar directamente docs/referencias/tupi-y-su-sombrero/tupi-referencia.webp. Ceras y grafito gris sobre papel, trazos discontinuos y blancos visibles. Respetar la escala del sombrero y de Tupi. Consultar encargos-arte.json. Arte definitivo pendiente.",
+  "alt": "Tupi vuelve con leña hacia su cabaña, pequeña entre dos grandes brazos de roca desnuda. No lleva el sombrero.",
+  "promptBrief": "Plano general de la ladera del norte de Pendaria, con cabaña de madera resguardada entre roca ramificada, cielo abierto y bosque escaso. Tupi regresa sin el sombrero, pequeño frente a la puerta, con un brazo lleno de leña. Ilustración de página completa en grafito y ceras grises sobre papel.",
   "usedByBlocks": [
     "01-el-norte-b1"
   ],
