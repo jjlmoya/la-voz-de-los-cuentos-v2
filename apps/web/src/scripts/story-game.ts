@@ -2,6 +2,7 @@ import { progress } from '../lib/progress.ts';
 import type { GameOptions } from '@gamebob/nora-violin';
 import { readerInventory } from '../lib/reader-inventory';
 import { recordDiscovery } from '../lib/world-progress';
+import { hasCompletedStory } from '../lib/story-game-access';
 type GameHandle = { destroy(): void; pause(): void };
 
 const kingAssets = {
@@ -40,7 +41,7 @@ document.querySelectorAll<HTMLElement>('[data-story-game]').forEach(portal => {
     if (!requiredStoryVersion) return false;
     try {
       const reading = JSON.parse(progress.getItem(`cuentos:libro:${requiredStory}:${requiredStoryVersion}`) ?? 'null');
-      return reading?.finished === true && reading?.saved === true && reading?.readThrough === true;
+      return hasCompletedStory(reading);
     } catch { return false; }
   };
   const isAvailable = () => (!requiredItem || readerInventory().list().some(item => item.id === requiredItem)) && hasFinishedStory();
