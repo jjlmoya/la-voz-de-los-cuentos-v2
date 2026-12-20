@@ -22,6 +22,25 @@ test('sin mapa interior el destino abre la hoja real que descubre el lugar',asyn
   assert.equal(views.length,1);
   assert.deepEqual(views[0].spots[0].target,{kind:'story',href:'/cuentos/un-cuento/?hoja=primera-hoja'});
 });
+test('dos cuentos en el mismo lugar comparten un marcador y conservan sus aperturas', async () => {
+  const catalog = fixture({ childArt: false });
+  catalog.entities.push({
+    id: 'second', slug: 'otro-cuento', title: 'Otro cuento', hero: 'second-cover',
+    scenes: [{ id: 'arrival', blocks: [{ id: 'b2', kind: 'narration', text: 'Hola de nuevo' }] }],
+    book: { spreads: [{ id: 'la-llegada', blocks: ['b2'] }] },
+  });
+  const point = catalog.get('world').points[0];
+  point.discoveredBy.push({ story: 'second', scene: 'arrival' }, { story: 'story', scene: 'intro' });
+  const [view] = await compileMapRegistry(catalog, 'world', resolve);
+  assert.equal(view.spots.length, 1);
+  assert.deepEqual(view.spots[0].target, {
+    kind: 'stories',
+    stories: [
+      { href: '/cuentos/un-cuento/?hoja=primera-hoja' },
+      { href: '/cuentos/otro-cuento/?hoja=la-llegada', title: 'Otro cuento', image: { src: '/second-cover.webp', alt: 'Un mapa' } },
+    ],
+  });
+});
 test('no se inventan coordenadas para puntos todavía sin colocar',async()=>{
   const views=await compileMapRegistry(fixture({position:false}),'world',resolve);
   assert.deepEqual(views[0].spots,[]);

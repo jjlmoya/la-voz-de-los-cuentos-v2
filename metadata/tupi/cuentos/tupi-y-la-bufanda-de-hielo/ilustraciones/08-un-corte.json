@@ -1,0 +1,45 @@
+{
+  "id": "tupi:ilustracion:bufanda-08-un-corte",
+  "kind": "ilustracion",
+  "title": "Un corte",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "tupi:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "tupi:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "tupi:cuento:tupi-y-la-bufanda-de-hielo"
+    },
+    {
+      "relation": "lugar",
+      "id": "tupi:lugar:bosque-de-los-susurros"
+    }
+  ],
+  "file": "metadata/tupi/cuentos/tupi-y-la-bufanda-de-hielo/imagenes/08-un-corte.webp",
+  "alt": "Tupi corta la bufanda sobre el hielo. El sombrero sale despedido hacia atrás.",
+  "layers": [
+    {
+      "type": "atmosphere",
+      "style": "graphite",
+      "intensity": "soft",
+      "duration": 18,
+      "travel": 0.005
+    }
+  ],
+  "promptBrief": "Ilustración vertical 1122 × 1402. Grafito y cera gris con la referencia visual de Tupi. Tupi corta la bufanda sobre el hielo. El sombrero sale despedido hacia atrás.",
+  "usedByBlocks": [
+    "08-un-corte-b1",
+    "08-un-corte-b2",
+    "08-un-corte-b3",
+    "08-un-corte-b4",
+    "08-un-corte-b5"
+  ]
+}

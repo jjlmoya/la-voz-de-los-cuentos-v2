@@ -2,8 +2,14 @@ import { z } from 'zod';
 
 const unit = z.number().min(0).max(1);
 export const positionSchema = z.tuple([unit, unit]);
+const storyLinkSchema = z.object({
+  href: z.string().regex(/^\/cuentos\/[a-z0-9-]+\/(?:\?hoja=[a-z0-9-]+)?$/),
+  title: z.string().optional(),
+  image: z.object({src:z.string(),alt:z.string()}).optional(),
+}).strict();
 export const mapTargetSchema = z.discriminatedUnion('kind', [
-  z.object({ kind: z.literal('story'), href: z.string().regex(/^\/cuentos\/[a-z0-9-]+\/(?:\?hoja=[a-z0-9-]+)?$/), title: z.string().optional(), image: z.object({src:z.string(),alt:z.string()}).optional() }).strict(),
+  storyLinkSchema.extend({ kind: z.literal('story') }),
+  z.object({ kind: z.literal('stories'), stories: z.array(storyLinkSchema).min(2) }).strict(),
   z.object({ kind: z.literal('map'), id: z.string().min(1) }).strict(),
 ]);
 export const mapSpotSchema = z.object({

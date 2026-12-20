@@ -1,0 +1,42 @@
+{
+  "id": "tupi:ilustracion:bufanda-06-la-placa-suelta",
+  "kind": "ilustracion",
+  "title": "La placa suelta",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "tupi:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "tupi:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "tupi:cuento:tupi-y-la-bufanda-de-hielo"
+    },
+    {
+      "relation": "lugar",
+      "id": "tupi:lugar:bosque-de-los-susurros"
+    }
+  ],
+  "file": "metadata/tupi/cuentos/tupi-y-la-bufanda-de-hielo/imagenes/06-la-placa-suelta.webp",
+  "alt": "La cuña levanta la placa de hielo. El sombrero la empuja y Tupi sostiene la bufanda mientras la placa se desprende.",
+  "layers": [
+    {
+      "type": "atmosphere",
+      "style": "graphite",
+      "intensity": "soft",
+      "duration": 18,
+      "travel": 0.005
+    }
+  ],
+  "promptBrief": "Ilustración vertical 1122 × 1402. Grafito y cera gris con la referencia visual de Tupi. La cuña levanta la placa de hielo. El sombrero la empuja y Tupi sostiene la bufanda mientras la placa se desprende.",
+  "usedByBlocks": [
+    "06-la-placa-suelta-b1",
+    "06-la-placa-suelta-b2"
+  ]
+}

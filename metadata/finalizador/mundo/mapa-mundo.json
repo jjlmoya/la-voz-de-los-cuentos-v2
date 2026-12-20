@@ -41,6 +41,10 @@
         {
           "story": "tupi:cuento:tupi-y-el-agujero-de-repuesto",
           "scene": "01-el-norte"
+        },
+        {
+          "story": "tupi:cuento:tupi-y-la-bufanda-de-hielo",
+          "scene": "01-la-cuerda"
         }
       ]
     }
@@ -89,6 +93,10 @@
     {
       "relation": "cuento",
       "id": "tupi:cuento:tupi-y-el-agujero-de-repuesto"
+    },
+    {
+      "relation": "cuento",
+      "id": "tupi:cuento:tupi-y-la-bufanda-de-hielo"
     }
   ],
   "artwork": "finalizador:ilustracion:pendaria-inacabada-v2",

@@ -17,13 +17,23 @@ export async function compileMapRegistry(catalog, rootId, resolveArtwork, { prev
       let target;
       if (childMap && childMap !== map.id && available.has(childMap)) target = {kind:'map',id:childMap};
       else {
-        const source = point.discoveredBy[0];
-        const story = catalog.get(source.story);
-        const scene = story.scenes.find(scene => scene.id === source.scene);
-        const block = scene.blocks.find(block => block.kind !== 'sound');
-        const spread = story.book.spreads.find(spread => spread.blocks.includes(block.id));
-        const cover = story.hero ? await resolveArtwork(story.hero) : undefined;
-        target = {kind:'story',...(story.title ? {title:story.title} : {}),...(cover ? {image:{src:cover.src,alt:cover.alt}} : {}),href:`/cuentos/${story.slug}/${spread ? `?hoja=${spread.id}` : ''}`};
+        const sources = new Map();
+        for (const source of point.discoveredBy) {
+          if (!sources.has(source.story)) sources.set(source.story, source.scene);
+        }
+        const stories = await Promise.all([...sources].map(async ([storyId, sceneId]) => {
+          const story = catalog.get(storyId);
+          const scene = story.scenes.find(scene => scene.id === sceneId);
+          const block = scene.blocks.find(block => block.kind !== 'sound');
+          const spread = story.book.spreads.find(spread => spread.blocks.includes(block.id));
+          const cover = story.hero ? await resolveArtwork(story.hero) : undefined;
+          return {
+            ...(story.title ? {title:story.title} : {}),
+            ...(cover ? {image:{src:cover.src,alt:cover.alt}} : {}),
+            href:`/cuentos/${story.slug}/${spread ? `?hoja=${spread.id}` : ''}`,
+          };
+        }));
+        target = stories.length === 1 ? {kind:'story', ...stories[0]} : {kind:'stories', stories};
       }
       const icon = place.mapIcon ? await resolveArtwork(place.mapIcon) : undefined;
       const cutNorth = place.geography?.builtHemisphere === 'sur' && point.y === (map.equator ?? .5);

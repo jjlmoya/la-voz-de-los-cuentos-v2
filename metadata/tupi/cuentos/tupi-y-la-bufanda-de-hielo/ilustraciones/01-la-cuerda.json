@@ -1,0 +1,45 @@
+{
+  "id": "tupi:ilustracion:bufanda-01-la-cuerda",
+  "kind": "ilustracion",
+  "title": "La bufanda tendida",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "tupi:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "tupi:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "tupi:cuento:tupi-y-la-bufanda-de-hielo"
+    },
+    {
+      "relation": "lugar",
+      "id": "tupi:lugar:bosque-de-los-susurros"
+    }
+  ],
+  "file": "metadata/tupi/cuentos/tupi-y-la-bufanda-de-hielo/imagenes/01-la-cuerda.webp",
+  "alt": "Tupi tiende una bufanda con dos rayas oscuras detrás de la cabaña. El sombrero lo mira desde un tocón.",
+  "layers": [
+    {
+      "type": "atmosphere",
+      "style": "graphite",
+      "intensity": "soft",
+      "duration": 18,
+      "travel": 0.005
+    }
+  ],
+  "promptBrief": "Ilustración vertical 1122 × 1402. Grafito y cera gris con la referencia visual de Tupi. Tupi tiende una bufanda con dos rayas oscuras detrás de la cabaña. El sombrero lo mira desde un tocón.",
+  "usedByBlocks": [
+    "01-la-cuerda-b1",
+    "01-la-cuerda-b2",
+    "01-la-cuerda-b3",
+    "01-la-cuerda-b4",
+    "01-la-cuerda-b5"
+  ]
+}

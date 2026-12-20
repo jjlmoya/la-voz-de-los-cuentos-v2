@@ -3,7 +3,7 @@
   "kind": "ilustracion",
   "title": "Bosque de los Susurros · icono",
   "status": "borrador",
-  "version": 1,
+  "version": 3,
   "language": "es-ES",
   "references": [
     {
@@ -19,7 +19,7 @@
       "id": "tupi:lugar:bosque-de-los-susurros"
     }
   ],
-  "file": "metadata/tupi/imagenes/mapa-bosque.webp",
-  "alt": "Recorte panorámico transparente de la cabaña entre dos brazos de roca, árboles escasos y terreno pedregoso del norte.",
-  "promptBrief": "Icono panorámico horizontal con contorno troquelado irregular, nunca una tesela cuadrada. Mantener la escena y el grafito original; el exterior del recorte queda transparente y se conserva la textura de papel dentro de la silueta."
+  "file": "metadata/tupi/imagenes/mapa-bosque-papel.webp",
+  "alt": "Una cabaña entre colinas y árboles escasos, dibujada en tonos suaves de papel.",
+  "promptBrief": "Icono transparente de la cabaña integrado en el terreno del atlas. Igualar los tonos marfil, beige y las sombras tenues del papel inmediato. Bordes irregulares y difuminados sin silueta blanca ni gris."
 }

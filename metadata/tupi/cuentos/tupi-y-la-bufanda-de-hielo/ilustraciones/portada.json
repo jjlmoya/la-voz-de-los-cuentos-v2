@@ -1,0 +1,25 @@
+{
+  "id": "tupi:ilustracion:bufanda-portada",
+  "kind": "ilustracion",
+  "title": "Portada de Tupi y la bufanda de hielo",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "tupi:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "tupi:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "tupi:cuento:tupi-y-la-bufanda-de-hielo"
+    }
+  ],
+  "file": "metadata/tupi/cuentos/tupi-y-la-bufanda-de-hielo/imagenes/portada.webp",
+  "alt": "Tupi y el sombrero al pie de una roca helada, unidos a ella por una bufanda gris.",
+  "promptBrief": "Composición vertical en grafito gris de Tupi, el sombrero y la bufanda tirante en el norte de Pendaria."
+}

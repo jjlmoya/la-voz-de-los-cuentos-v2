@@ -1,0 +1,43 @@
+{
+  "id": "tupi:ilustracion:bufanda-05-las-dos-salidas",
+  "kind": "ilustracion",
+  "title": "Las dos salidas",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "tupi:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "tupi:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "tupi:cuento:tupi-y-la-bufanda-de-hielo"
+    },
+    {
+      "relation": "lugar",
+      "id": "tupi:lugar:bosque-de-los-susurros"
+    }
+  ],
+  "file": "metadata/tupi/cuentos/tupi-y-la-bufanda-de-hielo/imagenes/05-las-dos-salidas.webp",
+  "alt": "Tupi se agacha junto a la roca. El sombrero espera con la bufanda anudada bajo el ala y el otro extremo pegado al hielo.",
+  "layers": [
+    {
+      "type": "atmosphere",
+      "style": "graphite",
+      "intensity": "soft",
+      "duration": 18,
+      "travel": 0
+    }
+  ],
+  "promptBrief": "Ilustración vertical 1122 × 1402. Grafito y cera gris con la referencia visual de Tupi. Tupi se agacha junto a la roca. El sombrero espera con la bufanda anudada bajo el ala y el otro extremo pegado al hielo.",
+  "usedByBlocks": [
+    "05-las-dos-salidas-b1",
+    "05-las-dos-salidas-b2",
+    "05-las-dos-salidas-b3"
+  ]
+}

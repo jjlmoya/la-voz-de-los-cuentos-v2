@@ -4,7 +4,7 @@ export function compileGates(rules, stories, maps) {
   return rules.map(rule => {
     const {map,place,requires} = rule;
     const target = maps.find(entry => entry.id === map)?.spots.find(spot => spot.place === place);
-    if (!target || target.target?.kind === 'story' || targets.has(place) || !requires.length)
+    if (!target || target.target?.kind === 'story' || target.target?.kind === 'stories' || targets.has(place) || !requires.length)
       throw new Error('Destino opcional inválido: ' + place);
     targets.add(place);
     const needs = requires.map(({story,item,route,consume = false}) => {

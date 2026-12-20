@@ -1,0 +1,42 @@
+{
+  "id": "pendaria:especie:escarabajo-de-grieta",
+  "kind": "especie",
+  "title": "Escarabajo de grieta",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "preview": true,
+  "slug": "escarabajo-de-grieta",
+  "category": "fauna",
+  "featureLabel": "Sus élitros",
+  "description": "Tiene seis patas, dos antenas cortas y dos cubiertas duras en el lomo. Sus bordes dejan una raya abierta por la que se ve una membrana gris.",
+  "observation": "Lo he visto refugiarse en grietas secas, bajo la corteza suelta y entre piedras resguardadas del viento. Si algo se mueve cerca, recoge las antenas y se mete más adentro.",
+  "file": "metadata/mundos/pendaria/bestiario/escarabajo-de-grieta.webp",
+  "alt": "Un escarabajo gris de seis patas, con una membrana visible entre las dos cubiertas duras del lomo.",
+  "sightings": [
+    {
+      "story": "tupi:cuento:tupi-y-la-bufanda-de-hielo",
+      "block": "04-el-tocon-b2",
+      "target": {
+        "x": 0.217,
+        "y": 0.552,
+        "width": 0.132,
+        "height": 0.082
+      }
+    }
+  ],
+  "references": [
+    {
+      "relation": "mundo",
+      "id": "finalizador:mundo:principal"
+    },
+    {
+      "relation": "lugar",
+      "id": "tupi:lugar:bosque-de-los-susurros"
+    },
+    {
+      "relation": "cuento",
+      "id": "tupi:cuento:tupi-y-la-bufanda-de-hielo"
+    }
+  ]
+}

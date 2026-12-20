@@ -29,6 +29,10 @@
     {
       "relation": "portada",
       "id": "tupi:ilustracion:portada-saga"
+    },
+    {
+      "relation": "cuento",
+      "id": "tupi:cuento:tupi-y-la-bufanda-de-hielo"
     }
   ],
   "slug": "tupi-y-su-sombrero",

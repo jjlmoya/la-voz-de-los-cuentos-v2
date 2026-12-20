@@ -1,0 +1,45 @@
+{
+  "id": "tupi:ilustracion:bufanda-07-la-bufanda-entera",
+  "kind": "ilustracion",
+  "title": "La bufanda entera",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "tupi:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "tupi:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "tupi:cuento:tupi-y-la-bufanda-de-hielo"
+    },
+    {
+      "relation": "lugar",
+      "id": "tupi:lugar:bosque-de-los-susurros"
+    }
+  ],
+  "file": "metadata/tupi/cuentos/tupi-y-la-bufanda-de-hielo/imagenes/07-la-bufanda-entera.webp",
+  "alt": "El sombrero y Tupi descansan junto a la estufa. La bufanda entera cuelga de dos clavijas.",
+  "layers": [
+    {
+      "type": "atmosphere",
+      "style": "graphite",
+      "intensity": "soft",
+      "duration": 18,
+      "travel": 0
+    }
+  ],
+  "promptBrief": "Ilustración vertical 1122 × 1402. Grafito y cera gris con la referencia visual de Tupi. El sombrero y Tupi descansan junto a la estufa. La bufanda entera cuelga de dos clavijas.",
+  "usedByBlocks": [
+    "07-la-bufanda-entera-b1",
+    "07-la-bufanda-entera-b2",
+    "07-la-bufanda-entera-b3",
+    "07-la-bufanda-entera-b4",
+    "07-la-bufanda-entera-b5"
+  ]
+}

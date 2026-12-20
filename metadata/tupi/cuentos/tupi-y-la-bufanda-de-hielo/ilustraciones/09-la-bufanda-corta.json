@@ -1,0 +1,45 @@
+{
+  "id": "tupi:ilustracion:bufanda-09-la-bufanda-corta",
+  "kind": "ilustracion",
+  "title": "La bufanda corta",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "tupi:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "tupi:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "tupi:cuento:tupi-y-la-bufanda-de-hielo"
+    },
+    {
+      "relation": "lugar",
+      "id": "tupi:lugar:bosque-de-los-susurros"
+    }
+  ],
+  "file": "metadata/tupi/cuentos/tupi-y-la-bufanda-de-hielo/imagenes/09-la-bufanda-corta.webp",
+  "alt": "Tupi bebe de una taza junto a la estufa con la bufanda corta puesta. El sombrero se arrima a su propia taza.",
+  "layers": [
+    {
+      "type": "atmosphere",
+      "style": "graphite",
+      "intensity": "soft",
+      "duration": 18,
+      "travel": 0
+    }
+  ],
+  "promptBrief": "Ilustración vertical 1122 × 1402. Grafito y cera gris con la referencia visual de Tupi. Tupi bebe de una taza junto a la estufa con la bufanda corta puesta. El sombrero se arrima a su propia taza.",
+  "usedByBlocks": [
+    "09-la-bufanda-corta-b1",
+    "09-la-bufanda-corta-b2",
+    "09-la-bufanda-corta-b3",
+    "09-la-bufanda-corta-b4",
+    "09-la-bufanda-corta-b5"
+  ]
+}

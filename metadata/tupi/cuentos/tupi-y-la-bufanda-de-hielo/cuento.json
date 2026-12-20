@@ -1,0 +1,518 @@
+{
+  "id": "tupi:cuento:tupi-y-la-bufanda-de-hielo",
+  "kind": "cuento",
+  "title": "Tupi y la bufanda de hielo",
+  "status": "borrador",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "tupi:saga"
+    },
+    {
+      "relation": "mundo",
+      "id": "finalizador:mundo:principal"
+    },
+    {
+      "relation": "lugar",
+      "id": "tupi:lugar:bosque-de-los-susurros"
+    },
+    {
+      "relation": "personaje",
+      "id": "tupi:personaje:tupi"
+    },
+    {
+      "relation": "personaje",
+      "id": "tupi:personaje:sombrero"
+    },
+    {
+      "relation": "portada",
+      "id": "tupi:ilustracion:bufanda-portada"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "tupi:ilustracion:bufanda-01-la-cuerda"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "tupi:ilustracion:bufanda-02-la-bufanda"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "tupi:ilustracion:bufanda-03-la-punta-helada"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "tupi:ilustracion:bufanda-04-el-tocon"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "tupi:ilustracion:bufanda-05-las-dos-salidas"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "tupi:ilustracion:bufanda-06-la-placa-suelta"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "tupi:ilustracion:bufanda-07-la-bufanda-entera"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "tupi:ilustracion:bufanda-08-un-corte"
+    },
+    {
+      "relation": "ilustracion",
+      "id": "tupi:ilustracion:bufanda-09-la-bufanda-corta"
+    }
+  ],
+  "slug": "tupi-y-la-bufanda-de-hielo",
+  "order": 2,
+  "subtitle": "Una bufanda prestada se pega más de la cuenta.",
+  "description": "El sombrero se prueba la bufanda húmeda de Tupi y queda prendido a una placa de hielo. Una cuña podría salvar la lana entera.",
+  "cast": [
+    "tupi:personaje:tupi",
+    "tupi:personaje:sombrero"
+  ],
+  "setting": "tupi:lugar:bosque-de-los-susurros",
+  "world": "finalizador:mundo:principal",
+  "hero": "tupi:ilustracion:bufanda-portada",
+  "locations": [
+    "tupi:lugar:bosque-de-los-susurros"
+  ],
+  "scenes": [
+    {
+      "id": "01-la-cuerda",
+      "title": "La bufanda tendida",
+      "places": [
+        "tupi:lugar:bosque-de-los-susurros"
+      ],
+      "blocks": [
+        {
+          "id": "01-la-cuerda-b1",
+          "kind": "narration",
+          "text": "Tupi tendió la bufanda al sol, en una cuerda detrás de la cabaña. Era gris clara, con dos rayas oscuras. Todavía goteaba."
+        },
+        {
+          "id": "01-la-cuerda-b2",
+          "kind": "narration",
+          "text": "El sombrero lo miraba desde un tocón."
+        },
+        {
+          "id": "01-la-cuerda-b3",
+          "kind": "dialogue",
+          "text": "—¿Qué tengo que hacer para que me laves a mí también?",
+          "speaker": "tupi:personaje:sombrero"
+        },
+        {
+          "id": "01-la-cuerda-b4",
+          "kind": "dialogue",
+          "text": "—Dejar de hablar el tiempo que tarda el agua en hervir.",
+          "speaker": "tupi:personaje:tupi"
+        },
+        {
+          "id": "01-la-cuerda-b5",
+          "kind": "narration",
+          "text": "El sombrero se quedó callado. Antes de que saliera la primera burbuja, preguntó si faltaba mucho."
+        }
+      ]
+    },
+    {
+      "id": "02-la-bufanda",
+      "title": "La bufanda puesta",
+      "places": [
+        "tupi:lugar:bosque-de-los-susurros"
+      ],
+      "blocks": [
+        {
+          "id": "02-la-bufanda-b1",
+          "kind": "narration",
+          "text": "Mientras Tupi echaba las hojas de té, el sombrero se arrimó a la cuerda y se enrolló la bufanda alrededor de la copa. Se hizo un nudo bajo el ala. Un extremo cayó sobre una placa de hielo viejo pegada a la roca."
+        },
+        {
+          "id": "02-la-bufanda-b2",
+          "kind": "narration",
+          "text": "El sol se escondió tras las ramas. Cuando Tupi volvió con la taza, el sombrero seguía en la misma postura."
+        },
+        {
+          "id": "02-la-bufanda-b3",
+          "kind": "dialogue",
+          "text": "—Se me ha quedado puesta.",
+          "speaker": "tupi:personaje:sombrero"
+        }
+      ]
+    },
+    {
+      "id": "03-la-punta-helada",
+      "title": "La punta helada",
+      "places": [
+        "tupi:lugar:bosque-de-los-susurros"
+      ],
+      "blocks": [
+        {
+          "id": "03-la-punta-helada-b1",
+          "kind": "narration",
+          "text": "Tupi tiró de la lana junto a la roca. La lana crujió. Tiró un poquito más y el sombrero abrió la boca de golpe."
+        },
+        {
+          "id": "03-la-punta-helada-b2",
+          "kind": "dialogue",
+          "text": "—Como sigas, vas a tener que llevarme por piezas.",
+          "speaker": "tupi:personaje:sombrero"
+        },
+        {
+          "id": "03-la-punta-helada-b3",
+          "kind": "narration",
+          "text": "Tupi soltó la lana. Del gancho de la pared descolgó su chaleco gris y se abrochó el alamar. El sombrero levantó los ojos."
+        },
+        {
+          "id": "03-la-punta-helada-b4",
+          "kind": "dialogue",
+          "text": "—¿Te vas mucho rato?",
+          "speaker": "tupi:personaje:sombrero"
+        },
+        {
+          "id": "03-la-punta-helada-b5",
+          "kind": "dialogue",
+          "text": "—El justo para que me eches de menos.",
+          "speaker": "tupi:personaje:tupi"
+        }
+      ]
+    },
+    {
+      "id": "04-el-tocon",
+      "title": "El tocón",
+      "places": [
+        "tupi:lugar:bosque-de-los-susurros"
+      ],
+      "blocks": [
+        {
+          "id": "04-el-tocon-b1",
+          "kind": "narration",
+          "text": "El leñero estaba al otro lado de la cabaña. Sobre el tocón, entre dos astillas, descansaba una cuña de fresno con dos muescas. Tupi la usaba para separar los leños cuando se quedaban trabados."
+        },
+        {
+          "id": "04-el-tocon-b2",
+          "kind": "narration",
+          "text": "Un escarabajo gris salió de una grieta entre dos piedras. Se quedó allí tan quieto que Tupi vio moverse primero su sombra. Del otro lado de la cabaña llegó la voz del sombrero."
+        },
+        {
+          "id": "04-el-tocon-b3",
+          "kind": "dialogue",
+          "text": "—¡Ya te echo de menos!",
+          "speaker": "tupi:personaje:sombrero"
+        }
+      ]
+    },
+    {
+      "id": "05-las-dos-salidas",
+      "title": "Las dos salidas",
+      "places": [
+        "tupi:lugar:bosque-de-los-susurros"
+      ],
+      "blocks": [
+        {
+          "id": "05-las-dos-salidas-b1",
+          "kind": "narration",
+          "text": "Tupi volvió junto a la roca. El sombrero seguía atado. Los dos miraron la rendija entre el hielo y la piedra."
+        },
+        {
+          "id": "05-las-dos-salidas-b2",
+          "kind": "dialogue",
+          "text": "—¿Has visto la cuña? —dijo el sombrero—. Si me la das, la meto por debajo y levanto la placa.",
+          "speaker": "tupi:personaje:sombrero"
+        },
+        {
+          "id": "05-las-dos-salidas-b3",
+          "kind": "narration",
+          "text": "Tupi palpó las tijeras en el bolsillo del chaleco. Podía cortar la lana junto al hielo. De un modo u otro, iban a cenar dentro."
+        }
+      ]
+    },
+    {
+      "id": "06-la-placa-suelta",
+      "title": "La placa suelta",
+      "places": [
+        "tupi:lugar:bosque-de-los-susurros"
+      ],
+      "blocks": [
+        {
+          "id": "06-la-placa-suelta-b1",
+          "kind": "narration",
+          "text": "Tupi le dio la cuña. El sombrero la apretó entre los dientes, metió la punta por debajo de la placa y empujó. La placa se levantó por un lado. Tupi la sujetó con las dos manos antes de que le cayera al sombrero en la cara."
+        },
+        {
+          "id": "06-la-placa-suelta-b2",
+          "kind": "dialogue",
+          "text": "—¿Ves? —dijo el sombrero cuando pudo escupir la cuña—. Con los dientes también sé hacer cosas buenas.",
+          "speaker": "tupi:personaje:sombrero"
+        }
+      ]
+    },
+    {
+      "id": "07-la-bufanda-entera",
+      "title": "La bufanda entera",
+      "places": [
+        "tupi:lugar:bosque-de-los-susurros"
+      ],
+      "blocks": [
+        {
+          "id": "07-la-bufanda-entera-b1",
+          "kind": "narration",
+          "text": "Dentro, Tupi dejó el hielo en un cuenco, cerca de la estufa. Al cabo de un rato, la lana se soltó. La escurrió y la tendió de dos clavijas junto a la ventana. Las dos rayas seguían enteras."
+        },
+        {
+          "id": "07-la-bufanda-entera-b2",
+          "kind": "dialogue",
+          "text": "—¿Me la prestas cuando se seque? —preguntó el sombrero.",
+          "speaker": "tupi:personaje:sombrero"
+        },
+        {
+          "id": "07-la-bufanda-entera-b3",
+          "kind": "narration",
+          "text": "Tupi puso dos tazas sobre la mesa."
+        },
+        {
+          "id": "07-la-bufanda-entera-b4",
+          "kind": "dialogue",
+          "text": "—Si tienes prisa, puedes ir a enfriar la cabeza a la roca.",
+          "speaker": "tupi:personaje:tupi"
+        },
+        {
+          "id": "07-la-bufanda-entera-b5",
+          "kind": "narration",
+          "text": "El sombrero acercó su taza."
+        }
+      ]
+    },
+    {
+      "id": "08-un-corte",
+      "title": "Un corte",
+      "places": [
+        "tupi:lugar:bosque-de-los-susurros"
+      ],
+      "blocks": [
+        {
+          "id": "08-un-corte-b1",
+          "kind": "narration",
+          "text": "Tupi sacó las tijeras. Sujetó la lana entre la roca y el ala y dio un corte. El sombrero salió rodando hacia atrás. La punta de la bufanda se quedó pegada al hielo."
+        },
+        {
+          "id": "08-un-corte-b2",
+          "kind": "dialogue",
+          "text": "—He visto pasar mi vida entera —dijo el sombrero, tumbado boca arriba.",
+          "speaker": "tupi:personaje:sombrero"
+        },
+        {
+          "id": "08-un-corte-b3",
+          "kind": "dialogue",
+          "text": "—¿Y has visto en qué momento te ponías mi bufanda?",
+          "speaker": "tupi:personaje:tupi"
+        },
+        {
+          "id": "08-un-corte-b4",
+          "kind": "narration",
+          "text": "El sombrero pensó un poco."
+        },
+        {
+          "id": "08-un-corte-b5",
+          "kind": "dialogue",
+          "text": "—Es la parte que más despacio ha pasado.",
+          "speaker": "tupi:personaje:sombrero"
+        }
+      ]
+    },
+    {
+      "id": "09-la-bufanda-corta",
+      "title": "La bufanda corta",
+      "places": [
+        "tupi:lugar:bosque-de-los-susurros"
+      ],
+      "blocks": [
+        {
+          "id": "09-la-bufanda-corta-b1",
+          "kind": "narration",
+          "text": "Dentro, Tupi se puso la bufanda corta. Una raya había quedado en la roca. La otra le rozaba la barbilla."
+        },
+        {
+          "id": "09-la-bufanda-corta-b2",
+          "kind": "narration",
+          "text": "El sombrero se acomodó entre Tupi y la estufa."
+        },
+        {
+          "id": "09-la-bufanda-corta-b3",
+          "kind": "dialogue",
+          "text": "—Mañana podemos ir a buscar la otra raya.",
+          "speaker": "tupi:personaje:sombrero"
+        },
+        {
+          "id": "09-la-bufanda-corta-b4",
+          "kind": "narration",
+          "text": "Tupi le pasó una taza."
+        },
+        {
+          "id": "09-la-bufanda-corta-b5",
+          "kind": "dialogue",
+          "text": "—Mañana. Déjala que disfrute del fresco.",
+          "speaker": "tupi:personaje:tupi"
+        }
+      ]
+    }
+  ],
+  "book": {
+    "format": "libro-ilustrado",
+    "spreads": [
+      {
+        "id": "01-la-cuerda",
+        "illustration": "tupi:ilustracion:bufanda-01-la-cuerda",
+        "blocks": [
+          "01-la-cuerda-b1",
+          "01-la-cuerda-b2",
+          "01-la-cuerda-b3",
+          "01-la-cuerda-b4",
+          "01-la-cuerda-b5"
+        ]
+      },
+      {
+        "id": "02-la-bufanda",
+        "illustration": "tupi:ilustracion:bufanda-02-la-bufanda",
+        "blocks": [
+          "02-la-bufanda-b1",
+          "02-la-bufanda-b2",
+          "02-la-bufanda-b3"
+        ]
+      },
+      {
+        "id": "03-la-punta-helada",
+        "illustration": "tupi:ilustracion:bufanda-03-la-punta-helada",
+        "blocks": [
+          "03-la-punta-helada-b1",
+          "03-la-punta-helada-b2",
+          "03-la-punta-helada-b3",
+          "03-la-punta-helada-b4",
+          "03-la-punta-helada-b5"
+        ]
+      },
+      {
+        "id": "04-el-tocon",
+        "illustration": "tupi:ilustracion:bufanda-04-el-tocon",
+        "blocks": [
+          "04-el-tocon-b1",
+          "04-el-tocon-b2",
+          "04-el-tocon-b3"
+        ]
+      },
+      {
+        "id": "05-las-dos-salidas",
+        "illustration": "tupi:ilustracion:bufanda-05-las-dos-salidas",
+        "blocks": [
+          "05-las-dos-salidas-b1",
+          "05-las-dos-salidas-b2",
+          "05-las-dos-salidas-b3"
+        ]
+      },
+      {
+        "id": "06-la-placa-suelta",
+        "illustration": "tupi:ilustracion:bufanda-06-la-placa-suelta",
+        "blocks": [
+          "06-la-placa-suelta-b1",
+          "06-la-placa-suelta-b2"
+        ],
+        "route": "con-cuna"
+      },
+      {
+        "id": "07-la-bufanda-entera",
+        "illustration": "tupi:ilustracion:bufanda-07-la-bufanda-entera",
+        "blocks": [
+          "07-la-bufanda-entera-b1",
+          "07-la-bufanda-entera-b2",
+          "07-la-bufanda-entera-b3",
+          "07-la-bufanda-entera-b4",
+          "07-la-bufanda-entera-b5"
+        ],
+        "route": "con-cuna"
+      },
+      {
+        "id": "08-un-corte",
+        "illustration": "tupi:ilustracion:bufanda-08-un-corte",
+        "blocks": [
+          "08-un-corte-b1",
+          "08-un-corte-b2",
+          "08-un-corte-b3",
+          "08-un-corte-b4",
+          "08-un-corte-b5"
+        ],
+        "route": "sin-cuna"
+      },
+      {
+        "id": "09-la-bufanda-corta",
+        "illustration": "tupi:ilustracion:bufanda-09-la-bufanda-corta",
+        "blocks": [
+          "09-la-bufanda-corta-b1",
+          "09-la-bufanda-corta-b2",
+          "09-la-bufanda-corta-b3",
+          "09-la-bufanda-corta-b4",
+          "09-la-bufanda-corta-b5"
+        ],
+        "route": "sin-cuna"
+      }
+    ],
+    "adventure": {
+      "items": [
+        {
+          "id": "tupi:objeto:cuna-de-fresno",
+          "title": "Cuña de fresno",
+          "description": "Una cuña de madera con dos muescas. La punta cabe entre el hielo y la roca.",
+          "image": "/objetos/cuna-de-fresno.webp",
+          "pickupSceneImage": "/objetos/cuna-de-fresno-en-tocon.webp",
+          "foundOn": "04-el-tocon",
+          "giveOn": "05-las-dos-salidas",
+          "recipient": "tupi:personaje:sombrero",
+          "highlight": true,
+          "position": {
+            "x": 0.715,
+            "y": 0.677,
+            "width": 0.276,
+            "height": 0.198
+          },
+          "request": {
+            "message": "—Si meto la punta bajo el hielo, podremos levantar la placa.",
+            "received": "—Sujeta el hielo cuando se levante. Yo me ocupo de la cuña.",
+            "position": {
+              "x": 0.55,
+              "y": 0.766,
+              "width": 0.23,
+              "height": 0.13,
+              "rotation": -11
+            }
+          }
+        }
+      ],
+      "fork": {
+        "spread": "05-las-dos-salidas",
+        "item": "tupi:objeto:cuna-de-fresno",
+        "whenGiven": "con-cuna",
+        "otherwise": "sin-cuna"
+      },
+      "routes": [
+        {
+          "id": "con-cuna",
+          "ending": "07-la-bufanda-entera",
+          "resolution": "La cuña separa el hielo de la roca. Los dos ponen la bufanda a secar entera."
+        },
+        {
+          "id": "sin-cuna",
+          "ending": "09-la-bufanda-corta",
+          "resolution": "Tupi corta la lana y libera al sombrero. Conserva una bufanda corta con una raya."
+        }
+      ],
+      "fallbackText": "Tupi sacó del bolsillo la cuña del tocón y se la acercó al sombrero."
+    }
+  },
+  "closure": {
+    "type": "conclusivo",
+    "resolution": "El sombrero queda libre y los dos vuelven a tomar té. La bufanda conserva las dos rayas si entregas la cuña y una si Tupi la corta.",
+    "sequelRequired": false
+  }
+}

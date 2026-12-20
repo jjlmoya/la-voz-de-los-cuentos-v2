@@ -66,7 +66,7 @@ const appearances = [...storyIds].map(id => catalog.get(id));
         <header>
           <p class="bestiary-kind" data-category={specimen.category}>{category.title}</p>
           <h1 id="bestiary-species-name">{specimen.title}</h1>
-          {specimen.status === 'propuesta' && specimen.preview && <p class="bestiary-kind">Propuesta · lámina en maqueta</p>}
+          {specimen.status === 'propuesta' && specimen.preview && <p class="bestiary-kind">Propuesta editorial</p>}
         </header>
         <p class="bestiary-observation">{specimen.observation}</p>
         <section class="bestiary-trait">

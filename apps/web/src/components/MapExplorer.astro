@@ -20,8 +20,21 @@ const data = JSON.stringify({ maps, root, gates }).replaceAll('<', '\u003c');
   <nav class="sr-only" data-atlas-destinations aria-label="Lugares con historias"></nav>
   <p class="sr-only" role="status" data-atlas-status></p>
   <p class="atlas-error" data-atlas-error hidden>El mapa se nos ha escondido. <button data-atlas-retry type="button">Volver a buscarlo</button></p>
+  <section class="atlas-story-picker" data-atlas-story-picker aria-labelledby="atlas-story-picker-title" hidden>
+    <h2 id="atlas-story-picker-title"></h2>
+    <button type="button" aria-label="Cerrar historias del lugar" data-atlas-story-close><Icon name="close" size={20}/></button>
+    <ul></ul>
+  </section>
   <script type="application/json" data-atlas-config set:html={data}/>
-  <noscript><img src={registry.get(root).image.src} alt={registry.get(root).image.alt}/>{registry.get(root).spots.filter(spot => spot.target?.kind === 'story').map(spot => <a href={spot.target.href}>{spot.label}</a>)}</noscript>
+  <noscript>
+    <img src={registry.get(root).image.src} alt={registry.get(root).image.alt}/>
+    {registry.get(root).spots.map(({ label, target }) => {
+      if (target?.kind === 'story') return <a href={target.href}>{target.title ?? label}</a>;
+      if (target?.kind === 'stories') return <section><h2>{label}</h2><ul>
+        {target.stories.map(story => <li><a href={story.href}>{story.title ?? label}</a></li>)}
+      </ul></section>;
+    })}
+  </noscript>
 </section>
 <script src="../scripts/map-explorer.ts"></script>
 <style>

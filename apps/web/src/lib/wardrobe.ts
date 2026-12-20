@@ -7,6 +7,21 @@ export const wardrobe = [
   {slot:'hat', value:'sombrero-carlota', thumbnail:'sombrero-carlota-miniatura', title:'Sombrero de Carlota', source:'Carlota y el tremendo tac', storyId:'carlota-cucaracha:cuento:carlota-y-el-tremendo-tac', missionId:'carlota-cucaracha:cuento:carlota-y-el-tremendo-tac:hallar-sombrero', missionTitle:'Encuentra el sombrero de Carlota', missionDescription:'Toca el sombrero de flores durante la primera reverencia.', dropId:'carlota-sombrero', foundOn:'c02', position:{x:39,y:44}, condition:'mission'},
   {slot:'coat', value:'capa-carlota', thumbnail:'capa-carlota-miniatura', title:'Vestido de hojas de Carlota', source:'Carlota y el tremendo tac', storyId:'carlota-cucaracha:cuento:carlota-y-el-tremendo-tac', missionId:'carlota-cucaracha:cuento:carlota-y-el-tremendo-tac:hallar-capa', missionTitle:'Encuentra el vestido de hojas', missionDescription:'Toca las hojas verdes del cuello de Carlota cuando escucha a sus vecinos.', dropId:'carlota-capa', foundOn:'c04', position:{x:20,y:53}, condition:'mission'},
   {slot:'accessory', value:'pala-corteza', thumbnail:'pala-corteza-miniatura', title:'Pala de corteza', source:'Carlota y el tremendo tac', storyId:'carlota-cucaracha:cuento:carlota-y-el-tremendo-tac', missionId:'carlota-cucaracha:cuento:carlota-y-el-tremendo-tac:hallar-pala', missionTitle:'Encuentra la pala de corteza', missionDescription:'Toca la corteza mientras Carlota aparta el barro de su bota.', dropId:'carlota-pala', foundOn:'r_pala01', position:{x:52,y:84}, condition:'mission'},
+  {
+    slot: 'coat',
+    value: 'chaleco-tupi',
+    thumbnail: 'chaleco-tupi-miniatura',
+    title: 'Chaleco de Tupi',
+    source: 'Tupi y la bufanda de hielo',
+    storyId: 'tupi:cuento:tupi-y-la-bufanda-de-hielo',
+    missionId: 'tupi:cuento:tupi-y-la-bufanda-de-hielo:hallar-chaleco',
+    missionTitle: 'Encuentra el chaleco de Tupi',
+    missionDescription: 'Busca el chaleco gris colgado junto a la puerta de la cabaña.',
+    dropId: 'tupi-chaleco',
+    foundOn: '02-la-bufanda',
+    position: { x: 8.9, y: 42.5 },
+    condition: 'mission',
+  },
 ] as const;
 
 /** Optional illustration placement for discoveries declared in the wardrobe catalog. */

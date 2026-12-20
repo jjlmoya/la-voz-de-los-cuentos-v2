@@ -1,0 +1,45 @@
+{
+  "id": "tupi:ilustracion:bufanda-03-la-punta-helada",
+  "kind": "ilustracion",
+  "title": "La punta helada",
+  "status": "propuesta",
+  "version": 1,
+  "language": "es-ES",
+  "references": [
+    {
+      "relation": "saga",
+      "id": "tupi:saga"
+    },
+    {
+      "relation": "estilo",
+      "id": "tupi:estilo:principal"
+    },
+    {
+      "relation": "cuento",
+      "id": "tupi:cuento:tupi-y-la-bufanda-de-hielo"
+    },
+    {
+      "relation": "lugar",
+      "id": "tupi:lugar:bosque-de-los-susurros"
+    }
+  ],
+  "file": "metadata/tupi/cuentos/tupi-y-la-bufanda-de-hielo/imagenes/03-la-punta-helada.webp",
+  "alt": "Las manos de Tupi tiran de la bufanda. La escarcha aprisiona los flecos contra la roca.",
+  "layers": [
+    {
+      "type": "atmosphere",
+      "style": "graphite",
+      "intensity": "soft",
+      "duration": 18,
+      "travel": 0.005
+    }
+  ],
+  "promptBrief": "Ilustración vertical 1122 × 1402. Grafito y cera gris con la referencia visual de Tupi. Las manos de Tupi tiran de la bufanda. La escarcha aprisiona los flecos contra la roca.",
+  "usedByBlocks": [
+    "03-la-punta-helada-b1",
+    "03-la-punta-helada-b2",
+    "03-la-punta-helada-b3",
+    "03-la-punta-helada-b4",
+    "03-la-punta-helada-b5"
+  ]
+}

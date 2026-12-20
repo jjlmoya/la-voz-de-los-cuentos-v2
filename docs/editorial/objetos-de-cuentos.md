@@ -23,3 +23,9 @@ La Trenza del Rey se incorpora directamente con un uso definido en *Los pantalon
 | Objeto | Procedencia | Uso |
 | --- | --- | --- |
 | `vastoria:objeto:ramita-de-dibujo` | Ramita lisa sobre la raíz en c10. | Al entregarla a Carlota en c11, la función continúa con el baile de huellas. |
+
+## Tupi y la bufanda de hielo
+
+| Objeto | Procedencia | Uso |
+| --- | --- | --- |
+| `tupi:objeto:cuna-de-fresno` | Cuña de fresno con dos muescas sobre el tocón del leñero, en [El tocón](../../metadata/tupi/cuentos/tupi-y-la-bufanda-de-hielo/cuento.json). | Se entrega al sombrero junto a la roca. La cuña separa la placa de hielo de la piedra y permite recuperar la bufanda entera. |
