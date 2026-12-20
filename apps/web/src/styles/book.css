@@ -67,10 +67,20 @@ button, a { touch-action: manipulation; }
 .save-button { display: flex; align-items: center; gap: 8px; padding: 10px 15px; color: var(--header-ink); border: 1px solid var(--header-border); border-radius: 22px; font-size: .85rem; }
 [data-save][aria-pressed='true'] { color: var(--header-accent); }
 
-.story-opening { position: relative; overflow: hidden; padding: 22px 20px 20px; color: var(--site-ink); text-align: center; }
-.story-opening::before, .story-opening::after { position: absolute; content: '✧'; color: var(--highlight); }
-.story-opening::before { top: 48px; left: calc(50% - 315px); font-size: 3.2rem; transform: rotate(-15deg); }
-.story-opening::after { top: 64px; left: calc(50% + 290px); color: #ce7855; font-size: 1.8rem; transform: rotate(15deg); }
+.story-opening { padding: 22px 20px 20px; color: var(--site-ink); text-align: center; }
+.story-title-line {
+  display: grid;
+  grid-template-columns: clamp(24px, 3.5vw, 48px) minmax(0, 1fr) clamp(24px, 3.5vw, 48px);
+  align-items: center;
+  gap: clamp(8px, 1vw, 16px);
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+}
+.story-title-line h1 { min-width: 0; overflow-wrap: anywhere; }
+.story-title-star { justify-self: center; color: var(--highlight); line-height: 1; pointer-events: none; }
+.story-title-star--first { font-size: clamp(1.5rem, 3vw, 2.8rem); transform: rotate(-15deg); }
+.story-title-star--last { color: #ce7855; font-size: clamp(1.1rem, 1.8vw, 1.8rem); transform: rotate(15deg); }
 .breadcrumb { display: flex; justify-content: center; gap: 10px; margin-bottom: 9px; color: var(--muted); font-size: .75rem; }
 .breadcrumb a { color: var(--accent); font-weight: 700; }
 .eyebrow { color: var(--accent); font-size: .65rem; font-weight: 700; letter-spacing: .13em; line-height: 1.7; }
@@ -451,8 +461,14 @@ body.focus-mode .reader-tools { visibility:hidden; }
   .site-header { padding-right: 24px; padding-left: 24px; }
   .book-copy { padding: 30px 24px 74px; }
   .page-text p.story-line { font-size: calc(var(--reading-size) * .95); }
-  .story-opening::before { left: 8%; font-size: 2rem; }
-  .story-opening::after { left: 85%; font-size: 1.4rem; }
+  .story-opening { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, auto) minmax(0, 1fr); column-gap: 6px; align-items: center; }
+  .story-title-line { display: contents; }
+  .story-opening .breadcrumb { grid-column: 2; grid-row: 1; }
+  .story-title-line h1 { grid-column: 1 / -1; grid-row: 2; min-width: 0; overflow-wrap: anywhere; }
+  .story-opening .story-title-star { grid-row: 1; align-self: center; max-width: 100%; margin-bottom: 9px; overflow: hidden; font-size: 1rem; }
+  .story-title-star--first { grid-column: 1; justify-self: end; }
+  .story-title-star--last { grid-column: 3; justify-self: start; }
+  .story-opening .story-subtitle { grid-column: 1 / -1; grid-row: 3; }
   .story-subtitle { font-size: 1.05rem; }
   .character-sheet, .character-stories { width: calc(100% - 44px); }
   .character-sheet { grid-template-columns: 240px minmax(0,1fr); gap: 25px; padding: 28px; }
@@ -471,8 +487,6 @@ body.focus-mode .reader-tools { visibility:hidden; }
   .breadcrumb { font-size: .7rem; }
   .story-opening h1 { font-size: 2.8rem; }
   .story-subtitle { max-width: 265px; margin: 9px auto 0; font-size: 1rem; line-height: 1.5; }
-  .story-opening::before { top: 60px; left: 6%; font-size: 1.8rem; }
-  .story-opening::after { top: 52px; left: 87%; font-size: 1.1rem; }
   .book-completion { grid-template-columns: 70px minmax(0,1fr); align-items: center; gap: 10px 12px; margin-top: 25px; padding: 18px 15px; border-radius: 24px 14px; }
   .completion-medal { width: 70px; height: 70px; }
   .completion-medal::before { inset: 3px; }
