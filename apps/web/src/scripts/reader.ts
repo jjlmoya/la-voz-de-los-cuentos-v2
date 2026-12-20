@@ -61,6 +61,7 @@ function announceEnding() {
 }
 const allSpreads = all<HTMLElement>('[data-spread]');
 const book = query('[data-book]');
+all('[data-print-story]').forEach(button => button.addEventListener('click', () => window.print()));
 const adventure: StoryAdventure | undefined = book.dataset.adventure ? JSON.parse(book.dataset.adventure) : undefined;
 const startMarker = query<HTMLElement>('[data-marker="start"]');
 const forkMarker = document.querySelector<HTMLElement>('[data-marker="fork"]');

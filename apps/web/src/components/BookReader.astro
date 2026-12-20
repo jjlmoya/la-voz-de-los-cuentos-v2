@@ -10,6 +10,7 @@ import SpeciesDiscovery from './SpeciesDiscovery.astro';
 import StoryObjects from './StoryObjects.astro';
 import StoryObjectSpeech from './StoryObjectSpeech.astro';
 import WardrobeDrop from './WardrobeDrop.astro';
+import PrintStoryEdition from './PrintStoryEdition.astro';
 import { speciesTargetsBySpread } from '../lib/bestiary';
 import { storyWardrobeMissions, storyWardrobeDrops } from '../lib/wardrobe';
 import '../styles/story-adventure.css';
@@ -29,7 +30,7 @@ const endings = new Set(adventure ? adventure.routes.map(route => route.ending) 
 <section class="reading-area" id="lectura" aria-label="Libro ilustrado">
   <div class="reader-column">
     <div class="reader-tools">
-      <div class="tools-right"><button class="quiet-button" data-focus aria-pressed="false" aria-label="Ver solo el libro"><Icon name="focus" size={18} /></button><button class="quiet-button" data-settings aria-haspopup="dialog" aria-label="Ajustar letra y luz"><span class="type-icon">Aa</span></button></div>
+      <div class="tools-right"><button class="quiet-button print-story-button" type="button" data-print-story aria-label="Imprimir o guardar el cuento como PDF" title="Imprimir o guardar como PDF"><Icon name="printer" size={18} /><span>Imprimir</span></button><button class="quiet-button" data-focus aria-pressed="false" aria-label="Ver solo el libro"><Icon name="focus" size={18} /></button><button class="quiet-button" data-settings aria-haspopup="dialog" aria-label="Ajustar letra y luz"><span class="type-icon">Aa</span></button></div>
     </div>
     <div class="storybook" data-book data-adventure={adventure ? JSON.stringify(adventure) : undefined} data-missions={JSON.stringify(missions)} data-story-id={story.id} data-story-title={story.title} data-world-title={catalog.get(story.world).title} tabindex="0" aria-label={`${story.title}, libro ilustrado`}>
       {spreads.map((spread, index) => {
@@ -96,6 +97,7 @@ const endings = new Set(adventure ? adventure.routes.map(route => route.ending) 
     {adventure && <noscript><style>.storybook > .book-spread[data-fallback-hidden]{display:none!important}</style></noscript>}
   </div>
 </section>
+<PrintStoryEdition story={story} />
 
 <style>
 .wardrobe-drop-plane{position:absolute;z-index:8;left:50%;top:50%;width:max(100cqw,calc(100cqh * var(--drop-art-ratio)));height:max(100cqh,calc(100cqw / var(--drop-art-ratio)));transform:translate(-50%,-50%);pointer-events:none}

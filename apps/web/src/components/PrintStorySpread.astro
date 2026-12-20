@@ -1,0 +1,29 @@
+---
+import { Image } from 'astro:assets';
+import { illustration } from '../lib/catalog';
+
+const { story, spread, givenItems = [], pageNumber, showStoryTitle = false, routeHeading, splitPaths, isEnding = false } = Astro.props;
+const art = illustration(spread.illustration);
+const scene = story.scenes?.find(candidate => candidate.id === spread.id);
+---
+
+<article class:list={['print-spread', pageNumber % 2 === 1 ? 'print-spread--image-right' : 'print-spread--image-left']}>
+  <figure class="print-spread-art">
+    <Image src={art.image} alt={art.entity.alt} widths={[720, 960, 1200]} sizes="50vw" format="webp" quality={88} loading="eager" />
+  </figure>
+  <div class="print-spread-copy">
+    {showStoryTitle && <header class="print-story-title"><p>CUENTO ILUSTRADO</p><h1>{story.title}</h1><span>{story.subtitle}</span></header>}
+    {routeHeading && <header class="print-route-heading"><p>CAMINO {routeHeading.number} DE {routeHeading.total}</p><h2>{routeHeading.title}</h2></header>}
+    {scene?.title && <h3 class="print-scene-title">{scene.title}</h3>}
+    <div class="print-prose">
+      {spread.blocks.map(block => <p class:list={['print-story-line', { 'print-dialogue': block.kind === 'dialogue' }]}>{block.alternateText && givenItems.includes(block.alternateText.itemGiven) ? block.alternateText.text : block.text}</p>)}
+    </div>
+    {splitPaths?.length > 0 && <aside class="print-split-note">
+      <h3>Aquí se abren {splitPaths.length} caminos</h3>
+      <ol>{splitPaths.map(path => <li><strong>Camino {path.number}:</strong> {path.title}</li>)}</ol>
+      <p>Elige uno. Cada camino continúa en una sección distinta.</p>
+    </aside>}
+    {isEnding && <p class="print-ending">Fin</p>}
+    <span class="print-page-number">Páginas {pageNumber * 2 - 1}–{pageNumber * 2}</span>
+  </div>
+</article>

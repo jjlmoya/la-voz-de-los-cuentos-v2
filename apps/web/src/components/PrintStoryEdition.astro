@@ -1,0 +1,99 @@
+---
+import { paginateStory } from '@cuentos/content';
+import { storyPath } from '@cuentos/content/adventure';
+import PrintStorySpread from './PrintStorySpread.astro';
+import '../styles/print-story.css';
+
+const { story } = Astro.props;
+const spreads = paginateStory(story);
+const adventure = story.book.adventure;
+
+function stateForEnding(ending) {
+  const nodes = new Map(adventure.graph.nodes.map(node => [node.spread, node]));
+  function findPath(id, state, visited) {
+    if (visited.has(id)) return undefined;
+    const node = nodes.get(id);
+    if (!node) return undefined;
+    if (id === ending) return state;
+    const nextVisited = new Set(visited).add(id);
+    for (const choice of node.choices ?? []) {
+      const nextState = {
+        choices: { ...state.choices, [id]: choice.id },
+        givenItems: choice.item ? [...state.givenItems, choice.item] : state.givenItems,
+        printChoices: [...state.printChoices, choice.label],
+      };
+      const found = findPath(choice.next, nextState, nextVisited);
+      if (found) return found;
+    }
+    if (node.next) return findPath(node.next, state, nextVisited);
+    return undefined;
+  }
+  return findPath(adventure.graph.start, { choices: {}, givenItems: [], printChoices: [] }, new Set()) ?? { choices: {}, givenItems: [], printChoices: [] };
+}
+
+function readableRouteName(id) {
+  return id.replaceAll('-', ' ').replaceAll('_', ' ').replace(/^\p{L}/u, letter => letter.toLocaleUpperCase('es-ES'));
+}
+
+const printRoutes = adventure?.routes?.length
+  ? adventure.routes.map(route => {
+    const state = adventure.graph
+      ? stateForEnding(route.ending)
+      : route.id === adventure.fork?.whenGiven
+        ? { givenItems: [adventure.fork.item] }
+        : { route: route.id, givenItems: [] };
+    const routeSpreads = storyPath(spreads, adventure, state);
+    return {
+      route,
+      spreads: routeSpreads,
+      givenItems: state.givenItems ?? [],
+      title: state.printChoices?.[0] ?? readableRouteName(route.id),
+    };
+  })
+  : [{ route: undefined, spreads, givenItems: [], title: '' }];
+
+let commonLength = 0;
+if (printRoutes.length > 1) {
+  const shortestPath = Math.min(...printRoutes.map(path => path.spreads.length));
+  while (commonLength < shortestPath && printRoutes.every(path => path.spreads[commonLength]?.id === printRoutes[0].spreads[commonLength]?.id)) {
+    const spread = printRoutes[0].spreads[commonLength];
+    const textByRoute = printRoutes.map(path => spread.blocks.map(block => block.alternateText && path.givenItems.includes(block.alternateText.itemGiven) ? block.alternateText.text : block.text).join('\n'));
+    if (!textByRoute.every(text => text === textByRoute[0])) break;
+    commonLength++;
+  }
+}
+const commonSpreads = printRoutes.length > 1 ? printRoutes[0].spreads.slice(0, commonLength) : [];
+const branchRoutes = printRoutes.length > 1
+  ? printRoutes.map((path, index) => ({ ...path, number: index + 1, spreads: path.spreads.slice(commonLength) }))
+  : [];
+const splitPaths = branchRoutes.map(path => ({ number: path.number, title: path.title }));
+const linearSpreads = printRoutes.length === 1 ? printRoutes[0].spreads : [];
+---
+
+<section class="print-edition" aria-hidden="true">
+  {linearSpreads.map((spread, index) => <PrintStorySpread
+    story={story}
+    spread={spread}
+    givenItems={printRoutes[0].givenItems}
+    pageNumber={index + 1}
+    showStoryTitle={index === 0}
+    isEnding={index === linearSpreads.length - 1}
+  />)}
+  {commonSpreads.map((spread, index) => <PrintStorySpread
+    story={story}
+    spread={spread}
+    givenItems={[]}
+    pageNumber={index + 1}
+    showStoryTitle={index === 0}
+    splitPaths={index === commonSpreads.length - 1 ? splitPaths : undefined}
+  />)}
+  {branchRoutes.map(path => path.spreads.map((spread, index) => <PrintStorySpread
+    story={story}
+    spread={spread}
+    givenItems={path.givenItems}
+    pageNumber={commonLength + index + 1}
+    routeHeading={index === 0 ? { number: path.number, total: branchRoutes.length, title: path.title } : undefined}
+    showStoryTitle={commonLength === 0 && path.number === 1 && index === 0}
+    isEnding={index === path.spreads.length - 1}
+  />))}
+</section>
