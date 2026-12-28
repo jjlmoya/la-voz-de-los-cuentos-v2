@@ -32,6 +32,21 @@ try {
   await send('Page.enable'); await send('Runtime.enable');
   for(const width of [390,1280]){
     await send('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<600});
+    await go('/taller-de-corcho/ropa/pieza-nora-violin/');
+    const dimensions = await ev(`(() => {
+      const field=document.querySelector('[data-guide-form] [name=pieceWidth]');
+      field.value='12.5';
+      field.dispatchEvent(new Event('input',{bubbles:true}));
+      const path=document.querySelector('[data-guide-path]');
+      const before=path.getAttribute('d');
+      field.closest('.pattern-field').querySelector('[data-adjust="1"]').click();
+      return [field.value,document.querySelector('.pattern-dimensions b').textContent,path.getAttribute('d')!==before];
+    })()`);
+    assert.deepEqual(dimensions,['13.5','13.5',true]);
+    await go('/taller-de-corcho/ropa/pieza-nora-violin/');
+    assert.equal(await ev('document.querySelector("[data-guide-form] [name=pieceWidth]").value'),'13.5');
+    await ev('document.querySelector("[data-guide-reset]").click()');
+    assert.equal(await ev('document.querySelector("[data-guide-form] [name=pieceWidth]").value'),'11');
     const route='/taller-de-corcho/ropa/pieza-mago/';
     await go(route);
     assert.equal(await ev('document.querySelectorAll(".step-thumbnail use").length === document.querySelectorAll("[data-step-index]").length'),true,'each step has a drawing');

@@ -179,7 +179,7 @@ if (measureForm) {
     const error = section.querySelector<HTMLElement>('[data-guide-error]')!;
     const name = workshopGuides.find(guide => guide.id === id)!.title;
     const pendingFit = mountFitReview(section.querySelector('[data-fit-review]'), saved, id, () => persist(state));
-    if (pendingFit) section.querySelectorAll<HTMLInputElement | HTMLButtonElement>('[data-guide-form] input, [data-guide-print], [data-guide-reset], [data-extra-print], [data-brace-print]').forEach(control => { control.disabled = true; });
+    if (pendingFit) section.querySelectorAll<HTMLInputElement | HTMLButtonElement>('[data-guide-form] input, [data-adjust], [data-guide-print], [data-guide-reset], [data-extra-print], [data-brace-print]').forEach(control => { control.disabled = true; });
 
     function syncFields() {
       const suggested = defaultsForMeasures();
@@ -334,6 +334,15 @@ if (measureForm) {
       return false;
     }
 
+    form.addEventListener('click', event => {
+      const button = (event.target as Element).closest<HTMLButtonElement>('[data-adjust]');
+      if (!button || pendingFit) return;
+      const field = button.closest('.pattern-field')!.querySelector('input')!;
+      if (field.disabled) return;
+      const value = Number.isFinite(field.valueAsNumber) ? field.valueAsNumber + Number(button.dataset.adjust) : Number(field.min);
+      field.value = String(Math.max(Number(field.min), Math.min(Number(field.max), Math.round(value * 10) / 10)));
+      field.dispatchEvent(new Event('input', {bubbles:true}));
+    });
     form.addEventListener('submit', event => event.preventDefault());
     form.addEventListener('input', event => {
       const field = event.target as HTMLInputElement;
@@ -546,8 +555,8 @@ for (const section of document.querySelectorAll<HTMLElement>('.guide-steps')) {
     });
     previous.disabled = index === 0;
     next.hidden = index === steps.length-1 && done;
-    next.textContent = journey.completed.includes(index) ? 'Siguiente' :
-      journey.completed.length === steps.length-1 ? 'Terminar' : 'Hecho y seguir';
+    next.querySelector('span')!.textContent = journey.completed.includes(index) ? 'Siguiente' :
+      journey.completed.length === steps.length-1 ? 'Terminar' : 'Hecho';
     finish.hidden = !(index === steps.length-1 && done);
     status.textContent = 'Paso ' + (index + 1) + ' de ' + steps.length + ' · ' + journey.completed.length + (journey.completed.length === 1 ? ' hecho' : ' hechos') + (canSave ? '' : ' · Sin guardar');
     progressBar.setAttribute('aria-valuenow', String(journey.completed.length));
@@ -559,7 +568,7 @@ for (const section of document.querySelectorAll<HTMLElement>('.guide-steps')) {
     if (!showAll) revealStepThumbnail();
     if (start?.hasAttribute('data-guide-resume')) {
       const started = journey.completed.length > 0 || journey.current > 0;
-      start.textContent = started ? (done ? 'Ver montaje' : 'Continuar montaje') : 'Preparar materiales';
+      start.textContent = started ? (done ? 'Montaje' : 'Continuar') : 'Materiales';
       start.href = started ? '#pasos' : '#materiales';
     } else if (start) start.textContent = journey.completed.length ? 'Continuar paso a paso' : 'Ir a los pasos';
   }

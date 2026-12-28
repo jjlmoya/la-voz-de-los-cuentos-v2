@@ -1,0 +1,21 @@
+---
+const { field, initial, id } = Astro.props;
+const [key,label,min,max] = field;
+const inputId = id + '-' + key;
+const short = label.replace(/^(Ancho|Largo|Alto) (del violín|de la pala|de la pieza|del zapato|de la bota|del lazo)$/, '$1');
+const vertical = /^(Alto|Largo del violín|Largo de la pala)/.test(label);
+---
+<div class="pattern-field" data-axis={vertical ? 'y' : 'x'}>
+  <label for={inputId}>
+    <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      {label.startsWith('Contorno') ? <><ellipse cx="16" cy="16" rx="13" ry="8" fill="#fff1ce"/><path d="M7 16h18" stroke-dasharray="2 4"/></> :
+      <g transform={vertical ? 'rotate(90 16 16)' : undefined}><rect x="3" y="10" width="26" height="12" rx="3" fill="var(--tint)"/><path d="M8 10v6m5-6v3m6-3v6m5-6v3"/></g>}
+    </svg>
+    {short}
+  </label>
+  <div class="pattern-dial">
+    <button type="button" data-adjust="-1" aria-label={'Reducir ' + label.toLowerCase()}>−</button>
+    <div><input id={inputId} type="number" inputmode="decimal" name={key} min={min} max={max} step="0.1" value={initial[key]} aria-label={label + ' en milímetros'} required/><small aria-hidden="true">mm</small></div>
+    <button type="button" data-adjust="1" aria-label={'Aumentar ' + label.toLowerCase()}>+</button>
+  </div>
+</div>

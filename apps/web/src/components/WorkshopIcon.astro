@@ -1,0 +1,17 @@
+---
+const { name } = Astro.props;
+---
+<svg class="workshop-icon" width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  {name === 'print' && <>
+    <path d="M8 12V4h16v8" fill="#fffdf3"/>
+    <rect x="3" y="10" width="26" height="13" rx="4" fill="#86d5c1"/>
+    <path d="M8 18h16v10H8z" fill="#fffdf3"/><path d="M12 22h8m-8 3h5"/><circle cx="24" cy="14" r="1" fill="#f3b64c"/>
+  </>}
+  {name === 'reset' && <g transform="rotate(-35 16 16)">
+    <rect x="5" y="8" width="22" height="16" rx="4" fill="#ffa78f"/><path d="M15 8h8q4 0 4 4v8q0 4-4 4h-8Z" fill="#ffefc9"/><path d="M15 8v16"/>
+  </g>}
+  {name === 'ruler' && <g transform="rotate(-30 16 16)"><rect x="2" y="10" width="28" height="12" rx="2" fill="#ffd376"/><path d="M7 10v6m4-6v3m5-3v6m4-6v3m5-3v6"/></g>}
+  {name === 'paper' && <><path d="M5 8h17v20H5z" fill="#94d5bf"/><path d="M10 4h12l5 5v15H10z" fill="#fffbec"/><path d="M21 4v6h6M14 15h9m-9 4h6"/></>}
+  {name === 'sew' && <><path d="M5 25C-1 15 18 30 16 18S24 9 24 9" stroke="#bc5346"/><path d="M8 22 22 5q6-5 5 2Z" fill="#fff"/><path d="m22 10 2-2"/></>}
+  {name === 'check' && <path d="m6 16 7 7L26 9" stroke-width="4"/>}
+</svg>

@@ -1,4 +1,7 @@
 ---
+import WorkshopIcon from './WorkshopIcon.astro';
+import PatternField from './PatternField.astro';
+import '../styles/pattern-board.css';
 import { crownMaterialList } from '../lib/cork-patterns.mjs';
 import { workshopHomeHref } from '../lib/workshop-catalog.mjs';
 import PrintPreviewControls from './PrintPreviewControls.astro';
@@ -38,22 +41,23 @@ const materials = guide.template === 'wearable' ? wearableMaterialList(guide, {.
     <h2>Materiales</h2>
     <ul>{materials.map(([material, label], index) => <li>{guide.template === 'wearable' && material === 'felt' ? <FeltSwatchesArt uid={`mat-${id}-felt-${index}`} colors={wearableFeltColors(guide, index)} label={label}/> : material === 'paint' ? <TextilePaintArt uid={`mat-${id}-paint`}/> : <CorkArt guide={guide.art} scene="material" material={material} uid={`mat-${id}-${material}-${index}`}/>}<span data-material-label={index}>{label}</span></li>)}</ul>
     {materials.some(([material]) => material === 'felt') && <div class="guide-material-links">
-      <a class="felt-help-link" href="/taller-de-corcho/materiales/#coser">Ver cómo coser y unir el fieltro</a>
-      {['dress','jacket','vest'].includes(guide.patternKind) && <a class="felt-help-link" href="/taller-de-corcho/materiales/#sobrehilado">Ver puntada de sobrehilado</a>}
+      <a class="felt-help-link" href="/taller-de-corcho/materiales/#coser"><WorkshopIcon name="sew"/>Coser</a>
+      {['dress','jacket','vest'].includes(guide.patternKind) && <a class="felt-help-link" href="/taller-de-corcho/materiales/#sobrehilado">Sobrehilado</a>}
     </div>}
-    {guide.digital && <a class="workshop-guide-next" href="#plantilla">Ajustar plantilla</a>}
+    {guide.digital && <a class="workshop-guide-next" href="#plantilla">Plantilla</a>}
   </div>
   <FitReview/>
   <div class="guide-pattern" id="plantilla">
     <div class="guide-pattern-controls">
-      <p class="guide-eyebrow">{guide.template === 'face' ? 'Guía de dibujo' : 'Plantilla a escala'}</p>
-      <h2>Medidas de la pieza</h2>
-      <p>{['crown','skirt','pinafore','cape'].includes(guide.template) ? 'El ancho incluye el solape para la costura.' : guide.template === 'wearable' ? 'Ajusta el patrón al corcho activo. Comprueba el encaje con papel antes de cortar.' : guide.template === 'face' ? 'Esta guía sirve para practicar las proporciones. Dibuja y pinta directamente sobre el corcho.' : guide.template === 'base' ? 'Mide el contorno inferior para ajustar el aro. La ficha comprueba el espacio de la plataforma y los refuerzos con una huella circular aproximada.' : 'La plantilla incluye dos manos en espejo y la banda. Corta dos capas de cada mano. Ajusta la banda al contorno del corcho.'}</p>
+      <h2><WorkshopIcon name="ruler"/> Plantilla</h2>
       <form data-guide-form aria-label={`Medidas de ${guide.title}`}>
-        <div class="guide-fields">{fields.map(([key, label, min, max]) => <label>{label} <span>mm</span><input type="number" name={key} min={min} max={max} step="0.1" value={initial[key as keyof typeof initial]} required/></label>)}</div>
-        <div class="guide-actions"><button type="button" class="guide-print" data-guide-print>{guide.print}</button><button type="button" class="guide-reset" data-guide-reset>Restablecer medidas</button></div>
+        <div class="guide-fields">{fields.map(field => <PatternField field={field} initial={initial} id={id}/>)}</div>
+        <div class="guide-actions">
+          <button type="button" class="guide-print" data-guide-print aria-label={guide.print}><WorkshopIcon name="print"/>Imprimir</button>
+          <button type="button" class="guide-reset" data-guide-reset aria-label="Restablecer medidas" title="Restablecer medidas"><WorkshopIcon name="reset"/>Restablecer</button>
+        </div>
         {(guide.template === 'base' || ['bow','glasses','pinafore','top-hat','feather-hat'].includes(guide.patternKind)) && <div class="guide-extra-print">
-          <button type="button" class="guide-reset" data-extra-print>{guide.template === 'base' ? 'Imprimir aro con pestañas' : guide.template === 'hand' ? 'Imprimir banda de los brazos' : guide.patternKind === 'pinafore' ? 'Imprimir solo los tirantes' : guide.patternKind === 'glasses' ? 'Imprimir banda y patillas' : 'Imprimir piezas adicionales'}</button>
+          <button type="button" class="guide-reset" data-extra-print><WorkshopIcon name="paper"/>{guide.patternKind === 'glasses' ? 'Banda y patillas' : 'Otras piezas'}</button>
         </div>}
         {guide.template === 'base' && <button type="button" class="guide-reset" data-brace-print>Imprimir dos refuerzos</button>}
         <p data-guide-error class="guide-error" role="status" tabindex="-1"></p>
@@ -61,13 +65,17 @@ const materials = guide.template === 'wearable' ? wearableMaterialList(guide, {.
       </form>
     </div>
     <div class="guide-pattern-preview">
+      <div class="pattern-paper">
       <svg data-guide-preview viewBox={`0 0 ${pattern.width} ${pattern.canvasHeight}`} role="img" aria-label={`Vista previa de ${guide.title}`}>
         <path data-guide-path d={pattern.path} fill="#e1c897" fill-rule="evenodd" stroke="#745c36" stroke-width=".6" stroke-linejoin="round"/>
         <g data-guide-labels>{(pattern.labels ?? []).map(label => <text x={label.x} y={label.y} font-size="2.7" text-anchor="middle" fill="#745c36">{label.text}</text>)}</g>
         <path data-guide-decoration d={pattern.decoration ?? ''} fill="none" stroke="#a04436" stroke-width=".45" stroke-dasharray=".7 .7"/>
         <path data-guide-line d={'guide' in pattern ? pattern.guide : ''} fill="none" stroke="#745c36" stroke-width=".4" stroke-dasharray={guide.patternKind === 'shorts' ? 'none' : '1.5 1.5'}/>
       </svg>
-      <p>Vista previa de la plantilla</p>
+      {['violin','shovel'].includes(guide.patternKind) && <div class="pattern-dimensions" aria-hidden="true">
+        <b data-step-value="pieceWidth"></b><b data-step-value="garmentHeight"></b>
+      </div>}
+      </div>
       {guide.template === 'hand' && <p class="pattern-key">A Mano izquierda ×2 · B Mano derecha ×2 · C Banda ×1</p>}
       {guide.patternKind === 'glasses' && <p class="pattern-key">Marco ×1 · Banda trasera y dos patillas en las piezas adicionales</p>}
       {guide.patternKind === 'dress' && <p class="pattern-key">A Delantero · B y C Espalda · Líneas discontinuas para bordado y cierre</p>}
@@ -80,7 +88,7 @@ const materials = guide.template === 'wearable' ? wearableMaterialList(guide, {.
       {guide.patternKind === 'pinafore' && <p class="pattern-key">A Cuerpo · B Peto · C Bolsillo · D Tirantes</p>}
     </div>
   </div>
-  {guide.digital && <a class="workshop-guide-next" href="#pasos">Ir al montaje</a>}
+  {guide.digital && <a class="workshop-guide-next" href="#pasos">Montaje</a>}
   {guide.template === 'face' && <FaceOptions/>}
   <div class="guide-steps" id="pasos">
     <div class="steps-heading"><div><h2>Montaje</h2><span class="step-progress-label" data-step-status role="status" aria-live="polite"></span></div>
@@ -101,7 +109,7 @@ const materials = guide.template === 'wearable' ? wearableMaterialList(guide, {.
     </li>)}</ol>
     <div class="step-controls" data-step-controls hidden>
       <button type="button" class="guide-reset" data-step-prev>Anterior</button>
-      <button type="button" class="guide-print" data-step-next>Siguiente</button>
+      <button type="button" class="guide-print" data-step-next><WorkshopIcon name="check"/><span>Siguiente</span></button>
       <a class="guide-start" data-step-finish href={workshopHomeHref(guide.categoryId)} hidden>Volver al taller</a>
     </div>
   </div>
@@ -109,12 +117,12 @@ const materials = guide.template === 'wearable' ? wearableMaterialList(guide, {.
   <dialog class="print-dialog" data-print-dialog aria-labelledby="print-dialog-title">
     <div class="print-dialog-heading">
       <div><p class="guide-eyebrow">Antes de imprimir</p><h2 id="print-dialog-title">Vista de las hojas</h2></div>
-      <button type="button" class="guide-reset" data-print-close>Volver a la guía</button>
+      <button type="button" class="guide-reset" data-print-close>Cerrar</button>
     </div>
     <p>Imprime en A4 al 100 %. Comprueba con una regla que la línea de control mide 20 mm. Si hay varias hojas, alinea las cruces antes de calcar.</p>
     <p class="print-sheet-count" data-print-count role="status"></p>
     <PrintPreviewControls/>
     <div class="print-dialog-pages" data-print-preview></div>
-    <div class="print-dialog-actions"><button type="button" class="guide-print" data-print-confirm>Imprimir hojas</button></div>
+    <div class="print-dialog-actions"><button type="button" class="guide-print" data-print-confirm>Imprimir</button></div>
   </dialog>
 </section>
