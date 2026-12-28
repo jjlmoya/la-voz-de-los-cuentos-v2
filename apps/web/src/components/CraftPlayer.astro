@@ -1,5 +1,6 @@
 ---
 import { projectImage, projectImageSrcset } from '../lib/craft-projects.mjs';
+import CraftPhotoZoom from './CraftPhotoZoom.astro';
 import '../styles/cork-workshop.css';
 const {project} = Astro.props;
 const materialsImage = project.id === 'peto' ? 'peto-1' : project.id + '-1';
@@ -20,7 +21,7 @@ const materialsImage = project.id === 'peto' ? 'peto-1' : project.id + '-1';
     <button class="craft-show-steps" type="button" data-show-steps aria-controls="craft-step-list" aria-expanded="false">Ver todos los pasos</button>
   </div>
   <div class="craft-stage" data-stage="materials">
-    <div class="craft-stage-image"><img src={projectImage(materialsImage,480)} srcset={projectImageSrcset(materialsImage)} sizes="(max-width:640px) 100vw, (max-width:900px) 48vw, 610px" alt={`Materiales para ${project.title}`} width="750" height="500" fetchpriority="high"/></div>
+    <div class="craft-stage-image"><img src={projectImage(materialsImage,480)} srcset={projectImageSrcset(materialsImage)} sizes="(max-width:640px) 100vw, (max-width:900px) 48vw, 610px" alt={`Materiales para ${project.title}`} width="750" height="500" fetchpriority="high"/><CraftPhotoZoom art={materialsImage} title="Materiales"/></div>
     <div class="craft-stage-copy">
       <p class="craft-eyebrow">Antes de empezar</p>
       <h2 tabindex="-1" data-stage-heading>Prepara tus materiales</h2>
@@ -40,6 +41,7 @@ const materialsImage = project.id === 'peto' ? 'peto-1' : project.id + '-1';
         <img src={projectImage('cara-lienzo',480)} srcset={projectImageSrcset('cara-lienzo')} sizes="(max-width:640px) 100vw, 610px" alt="Referencia de la cara pintada sobre el corcho" width="900" height="600"/>
         <svg viewBox="0 0 900 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" data-face-overlay></svg>
       </div>}
+      <CraftPhotoZoom art={art} title={title}/>
     </div>
     <div class="craft-stage-copy">
       <p class="craft-eyebrow">Paso {index+1} de {project.steps.length}</p>
@@ -68,7 +70,7 @@ const materialsImage = project.id === 'peto' ? 'peto-1' : project.id + '-1';
     </div>
   </div>)}
   <div class="craft-stage" data-stage="done" hidden>
-    <div class="craft-stage-image"><img src={projectImage(project.cover,480)} srcset={projectImageSrcset(project.cover)} sizes="(max-width:640px) 100vw, 610px" alt={`${project.title} terminado`} width="750" height="500"/></div>
+    <div class="craft-stage-image"><img src={projectImage(project.cover,480)} srcset={projectImageSrcset(project.cover)} sizes="(max-width:640px) 100vw, 610px" alt={`${project.title} terminado`} width="750" height="500"/><CraftPhotoZoom art={project.cover} title="Resultado"/></div>
     <div class="craft-stage-copy">
       <p class="craft-eyebrow"> Proyecto terminado</p>
       <h2 tabindex="-1" data-stage-heading>¡Lo has conseguido!</h2>
@@ -79,6 +81,10 @@ const materialsImage = project.id === 'peto' ? 'peto-1' : project.id + '-1';
     </div>
   </div>
   <p class="craft-save-note" role="status" data-save-status>Tu progreso se guarda en este dispositivo.</p>
+  <dialog class="craft-photo-dialog" data-photo-dialog aria-labelledby="craft-photo-title">
+    <header><h2 id="craft-photo-title" data-photo-title>Foto ampliada</h2><button type="button" class="craft-secondary" data-photo-close>Cerrar</button></header>
+    <div class="craft-photo-content" data-photo-content></div>
+  </dialog>
   <noscript><p>Activa JavaScript para avanzar y guardar los pasos.</p></noscript>
   {<dialog class="print-dialog craft-print-dialog" data-pattern-picker aria-labelledby="pattern-picker-title">
     <div class="print-dialog-heading"><h2 id="pattern-picker-title">{project.id === 'cara' ? 'Guía de dibujo' : 'Plantilla a medida'}</h2><button class="guide-reset" type="button" data-picker-close>Cerrar</button></div>

@@ -1,0 +1,10 @@
+---
+import { projectImage } from '../lib/craft-projects.mjs';
+const { art, title } = Astro.props;
+---
+<button type="button" class="craft-photo-zoom" data-zoom-photo data-zoom-src={projectImage(art)} data-zoom-title={title} aria-label={`Ampliar foto · ${title}`}>
+  <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+    <circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M7.5 10.5h6M10.5 7.5v6"/>
+  </svg>
+  <span>Ampliar</span>
+</button>

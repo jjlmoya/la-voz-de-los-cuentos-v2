@@ -146,6 +146,8 @@ La prueba `node scripts/verify-legacy-journey.mjs` comprueba la recuperación, e
 
 En los cuatro proyectos destacados, la tira de miniaturas señala el paso actual y marca con una tilde los terminados. «Ver todos los pasos» abre la lista ilustrada. Solo se puede volver a los pasos realizados o abrir el siguiente. Al avanzar, la lista se repliega y el paso actual queda visible. La prueba `node scripts/verify-craft-journey.mjs` comprueba estos controles, el avance guardado y la recuperación en móvil y escritorio.
 
+«Ampliar» abre la foto del paso en un diálogo. El detalle se carga al abrirlo y conserva la cara personalizada cuando corresponde. Al cerrar se recupera el foco del botón y se mantiene el paso actual.
+
 Los pasos de corte enlazan a las plantillas. El paso de pintura del peto abre la guía del girasol a tamaño real. Su contorno discontinuo coincide con el bolsillo y permite alinear el dibujo. La prueba del recorrido comprueba que la flor queda dentro del contorno.
 
 ### Foto del recorte del peto

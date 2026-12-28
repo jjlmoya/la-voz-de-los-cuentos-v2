@@ -1,4 +1,4 @@
-import { craftProjects, craftStorageKey, normalizeJourney, finishAction, upgradeCraftJourneys } from '../lib/craft-projects.mjs';
+import { craftProjects, craftStorageKey, normalizeJourney, finishAction, upgradeCraftJourneys, projectImage } from '../lib/craft-projects.mjs';
 import { progress } from '../lib/progress';
 import { workshopStorageKey, legacyWorkshopKey, normalizeWorkshop, activeCork } from '../lib/workshop-profiles.mjs';
 import { workshopMeasurements, selectedGuidePattern, makeWorkshopStrip } from '../lib/cork-guides.mjs';
@@ -48,6 +48,33 @@ if (player) {
   const bar = player.querySelector<HTMLElement>('[data-journey-bar]')!;
   const stepList = player.querySelector<HTMLElement>('.craft-steps')!;
   const showSteps = player.querySelector<HTMLButtonElement>('[data-show-steps]')!;
+  const photoDialog = player.querySelector<HTMLDialogElement>('[data-photo-dialog]')!;
+  const photoContent = photoDialog.querySelector<HTMLElement>('[data-photo-content]')!;
+  let photoTrigger: HTMLButtonElement | null = null;
+  player.querySelectorAll<HTMLButtonElement>('[data-zoom-photo]').forEach(button => button.addEventListener('click', () => {
+    const holder = button.closest('.craft-stage-image')!;
+    const composite = holder.querySelector<HTMLElement>('[data-face-composite]:not([hidden])');
+    const original = composite || holder.querySelector('img:not([hidden])');
+    if (!original) return;
+    const copy = original.cloneNode(true) as HTMLElement;
+    const image = copy instanceof HTMLImageElement ? copy : copy.querySelector('img')!;
+    image.removeAttribute('srcset');
+    image.removeAttribute('sizes');
+    image.removeAttribute('loading');
+    image.removeAttribute('fetchpriority');
+    image.src = composite ? projectImage('cara-lienzo') : button.dataset.zoomSrc!;
+    photoContent.replaceChildren(copy);
+    photoDialog.querySelector<HTMLElement>('[data-photo-title]')!.textContent = button.dataset.zoomTitle || 'Foto ampliada';
+    photoTrigger = button;
+    photoDialog.showModal();
+  }));
+  photoDialog.querySelector('[data-photo-close]')?.addEventListener('click', () => photoDialog.close());
+  photoDialog.addEventListener('click', event => { if (event.target === photoDialog) photoDialog.close(); });
+  photoDialog.addEventListener('close', () => {
+    photoContent.replaceChildren();
+    photoTrigger?.focus();
+    photoTrigger = null;
+  });
   const status = player.querySelector<HTMLElement>('[data-save-status]')!;
   const total = project.steps.length;
   function revealCurrentStep() {

@@ -42,6 +42,12 @@ try {
       const overflow=await ev('document.documentElement.scrollWidth > innerWidth + 1');
       assert.equal(overflow,false,route+' overflow');
       assert.equal(await ev('document.querySelectorAll("[data-stage]:not([hidden])").length'),1);
+      await ev('document.querySelector("[data-stage=materials] [data-zoom-photo]").click()');
+      assert.equal(await ev('document.querySelector("[data-photo-dialog]").open && !!document.querySelector("[data-photo-content] img")'),true,'photo zoom');
+      assert.equal(await ev('document.documentElement.scrollWidth <= innerWidth + 1'),true,'zoom fits viewport');
+      await ev('document.querySelector("[data-photo-close]").click()');
+      assert.equal(await ev('!document.querySelector("[data-photo-dialog]").open'),true,'close photo zoom');
+      assert.equal(await ev('new Promise(resolve=>requestAnimationFrame(()=>resolve(document.activeElement.matches("[data-zoom-photo]"))))'),true,'zoom restores focus');
       assert.equal(await ev('document.querySelector("[role=progressbar]").getAttribute("aria-valuenow")'),'0');
       await ev('document.querySelector("[data-show-steps]").click()');
       assert.equal(await ev('document.querySelector("[data-show-steps]").getAttribute("aria-expanded")'),'true');
@@ -118,6 +124,9 @@ try {
     await go('/taller-de-corcho/caras/cara-pintada/?ojos=esmalte&color=azul&expresion=sorpresa');
     assert.equal(await ev('document.querySelector("h1").textContent'), 'Cara sorpresa');
     assert.equal(await ev('document.querySelectorAll("[data-face-composite]")[2].hidden === false'),true);
+    await ev(`(()=>{document.querySelector('[data-stage=materials] [data-next]').click();for(let i=0;i<2;i++)document.querySelector('[data-stage]:not([hidden]) [data-next]').click();document.querySelector('[data-stage]:not([hidden]) [data-zoom-photo]').click()})()`);
+    assert.equal(await ev('!!document.querySelector("[data-photo-content] [data-face-overlay] path")'),true,'custom face zoom');
+    await ev('document.querySelector("[data-photo-close]").click()');
     await ev('document.querySelector("[data-open-pattern]").click();document.querySelector("[data-print-part=main]").click()');
     assert.equal(await ev('document.querySelector("[data-print-dialog]").open && !!document.querySelector("[data-print-preview] .pattern-sheet")'),true);
     await go('/taller-de-corcho/caras/cara-pintada/');
