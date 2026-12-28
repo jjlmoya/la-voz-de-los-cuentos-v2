@@ -1,11 +1,15 @@
 ---
 import CraftLayout from '../../components/CraftLayout.astro';
+import WorkshopCategoryArt from '../../components/WorkshopCategoryArt.astro';
 import Cork from '../../components/Cork.astro';
 import WorkshopHomeTile from '../../components/WorkshopHomeTile.astro';
 import { craftProjects, projectImage } from '../../lib/craft-projects.mjs';
 import { workshopGuides } from '../../lib/cork-guides.mjs';
 import { workshopCategories } from '../../lib/workshop-catalog.mjs';
 import '../../styles/workshop-home.css';
+const sections = workshopCategories.map(category => ({
+  ...category, title:category.id === 'extremidades' ? 'Brazos' : category.title,
+}));
 const clothingProject = craftProjects.find(project => project.categoryId === 'ropa');
 const otherProjects = craftProjects.filter(project => project.categoryId !== 'ropa');
 const clothes = workshopGuides.filter(guide => guide.categoryId === 'ropa' && guide.id !== clothingProject?.guideId);
@@ -26,7 +30,13 @@ const otherGuides = workshopGuides.filter(guide => guide.categoryId !== 'ropa' &
         </a>
       </nav>
     </header>
-    <section class="workshop-home-section" id="ropa" aria-labelledby="ropa-title">
+    <nav class="workshop-shortcuts" aria-label="Secciones del taller">
+      {sections.map(category => <a href={'#' + category.id} data-shortcut={category.id}>
+        <WorkshopCategoryArt category={category.id}/>
+        <span>{category.title}</span>
+      </a>)}
+    </nav>
+    <section tabindex="-1" class="workshop-home-section" id="ropa" aria-labelledby="ropa-title">
       <h2 id="ropa-title">Ropa</h2>
       <div class="workshop-categories">
         {clothingProject && <WorkshopHomeTile project={clothingProject} eager/>}
@@ -34,10 +44,10 @@ const otherGuides = workshopGuides.filter(guide => guide.categoryId !== 'ropa' &
       </div>
     </section>
     <div class="workshop-project-sections" id="proyectos">
-      {workshopCategories.filter(category => category.id !== 'ropa').map(category => {
+      {sections.filter(category => category.id !== 'ropa').map(category => {
         const projects = otherProjects.filter(project => project.categoryId === category.id);
         const guides = otherGuides.filter(guide => guide.categoryId === category.id);
-        return (projects.length > 0 || guides.length > 0) && <section class="workshop-project-section" id={category.id} aria-labelledby={`${category.id}-title`}>
+        return (projects.length > 0 || guides.length > 0) && <section tabindex="-1" class="workshop-project-section" id={category.id} aria-labelledby={`${category.id}-title`}>
           <h2 id={`${category.id}-title`}>{category.title}</h2>
           <div class="workshop-categories">{projects.map(project => <WorkshopHomeTile project={project}/>)}
             {guides.map(guide => <WorkshopHomeTile guide={guide}/>)}

@@ -1,0 +1,37 @@
+---
+const { category } = Astro.props;
+---
+<svg aria-hidden="true" focusable="false" width="56" height="52" viewBox="0 0 64 60" fill="none" stroke="#483630" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+  <ellipse cx="32" cy="54" rx="22" ry="3" fill="#62402d" opacity=".14" stroke="none"/>
+  {category === 'ropa' && <g transform="rotate(-6 32 30)">
+    <path d="M16 21 13 7q4-3 9-1l4 15m12 0 4-15q5-1 9 1l-3 14" fill="#558ac0"/>
+    <path d="M16 17h32l1 14 6 18-20 4-3-10-3 10-20-4 6-18Z" fill="#336499"/>
+    <path d="m13 45 12 3m14 0 12-3M16 32h32" stroke="#ffe0a6" stroke-dasharray="2 4" stroke-width="1.7"/>
+    <circle cx="20" cy="19" r="4" fill="#ffbe47"/><circle cx="44" cy="19" r="4" fill="#ffbe47"/>
+    <path d="M26 23h12v5l-6 3-6-3Z" fill="#8fc8eb"/>
+  </g>}
+  {category === 'caras' && <g transform="rotate(7 32 30)">
+    <path d="M12 14c0-10 40-10 40 0v30c0 11-40 11-40 0Z" fill="#eab377"/>
+    <path d="M16 17v26q1 4 7 4" stroke="#f8d59b" stroke-width="4"/>
+    <ellipse cx="32" cy="14" rx="20" ry="7" fill="#ffdaa3"/>
+    <path d="m24 13 2 1m11-2 2 1m-20 10 2 1m24 18 2-1m-28 3 2 1" stroke="#b37c48"/>
+    <g fill="#f8856f" stroke="none"><ellipse cx="21" cy="37" rx="5" ry="3"/><ellipse cx="43" cy="37" rx="5" ry="3"/></g>
+    <path d="M23 32q2-6 5 0m8 0q2-6 5 0M28 37q4 6 8 0" stroke-width="3"/>
+  </g>}
+  {category === 'extremidades' && <g transform="rotate(13 32 30)">
+    <path d="M29 36q2 15-12 17" stroke-width="10"/><path d="M29 36q2 15-12 17" stroke="#278782" stroke-width="6"/>
+    <path d="M23 39 11 28c-6-7 0-13 6-8l5 4-2-9C18 1 43-1 48 13q6 17-5 26Z" fill="#ed745d"/>
+    <path d="M22 30 14 23m12 0c-5-17 16-18 17-6q3 10-3 16" stroke="#ffe5bf" stroke-dasharray="2 4" stroke-width="2"/>
+    <rect x="21" y="34" width="24" height="10" rx="4" fill="#ffbd5b"/>
+    <path d="m53 19 6-4m-5 11 6 1M9 13 5 9" stroke="#9e5537"/>
+  </g>}
+  {category === 'bases' && <g>
+    <path d="m5 38 22-12 32 9v9L37 56 5 47Z" fill="#ba773c"/>
+    <path d="m5 38 22-12 32 9-22 12Z" fill="#ffda91"/><path d="M37 47v9"/>
+    <path d="M18 13c0-9 28-9 28 0v21c0 9-28 9-28 0Z" fill="#f0b575"/>
+    <ellipse cx="32" cy="13" rx="14" ry="6" fill="#ffdaa3"/>
+    <path d="m23 22 2 1m7-2 2 1m6 2 2-1" stroke="#b37c48"/>
+    <path d="M16 25c3 7 29 7 32 0v10c-3 9-29 9-32 0Z" fill="#61b2a1"/>
+    <path d="M22 34q10 3 20 0" stroke="#ffedbc" stroke-dasharray="2 4" stroke-width="1.7"/>
+  </g>}
+</svg>

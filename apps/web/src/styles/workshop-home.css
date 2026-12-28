@@ -54,3 +54,31 @@
 @media (prefers-reduced-motion:reduce) {
   .workshop-category-picture img { transition:none; }
 }
+
+.workshop-shortcuts {
+  display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin:0 0 24px;
+}
+.workshop-shortcuts a {
+  --paper:#dcecff; --edge:#97b7d3;
+  display:flex; align-items:center; justify-content:center; gap:10px; padding:6px;
+  background:var(--paper); color:var(--ink); text-decoration:none; font:850 1.15rem/1.2 var(--font-ui,system-ui);
+  border:1px solid var(--edge); border-radius:20px; box-shadow:inset 0 3px #ffffff90,0 4px var(--edge);
+}
+.workshop-shortcuts [data-shortcut=caras] { --paper:#ffedb9; --edge:#dbb467 }
+.workshop-shortcuts [data-shortcut=extremidades] { --paper:#ffe0dc; --edge:#dba092 }
+.workshop-shortcuts [data-shortcut=bases] { --paper:#ccf0de; --edge:#80b6a2 }
+.workshop-shortcuts a:active { transform:translateY(3px); box-shadow:inset 0 2px #ffffff90,0 1px var(--edge) }
+.workshop-shortcuts a:focus-visible { outline:3px solid #91411b; outline-offset:4px }
+.workshop-home section:target > h2 { text-decoration:underline #edb149 5px; text-underline-offset:4px }
+.workshop-home section:focus { outline:none }
+.workshop-home .workshop-tool { min-height:46px; }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .workshop-shortcuts svg { transition:transform .18s ease }
+  .workshop-shortcuts a:hover svg { transform:rotate(-6deg) scale(1.08) }
+}
+@media (max-width:640px) {
+  .workshop-shortcuts { gap:8px; margin-bottom:20px }
+  .workshop-shortcuts a { flex-direction:column; gap:2px; padding:4px 1px 8px; font-size:clamp(.8rem,3.8vw,1rem); border-radius:16px }
+  .workshop-shortcuts svg { width:48px; height:45px }
+  .workshop-home-header { align-items:center }
+}

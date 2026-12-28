@@ -85,6 +85,21 @@ try {
       const response=await fetch(origin+'/taller-de-corcho/'+category+'/',{redirect:'manual'});
       assert.equal(response.headers.get('location'),'/taller-de-corcho/#'+category,'category returns to its section');
     }
+    for (const id of ['caras','extremidades','bases','ropa']) {
+      const shortcut = await ev(`(() => {
+        const link = document.querySelector('[data-shortcut="${id}"]');
+        const rect = link.getBoundingClientRect();
+        link.click();
+        return [rect.width >= 44 && rect.height >= 44, !!link.querySelector('svg'), location.hash,
+          document.querySelector(':target h2')?.textContent === link.textContent.trim()];
+      })()`);
+      assert.deepEqual(shortcut,[true,true,'#'+id,true],'illustrated shortcut to '+id);
+      await sleep(80);
+      assert.equal(await ev(`(() => {
+        const rect=document.querySelector('#${id} .workshop-category-link').getBoundingClientRect();
+        return rect.top >= 0 && rect.bottom <= innerHeight;
+      })()`),true,'first project in view for '+id);
+    }
     assert.equal(await ev('Array.from(document.querySelectorAll(".workshop-category-tile")).every(e=>e.getBoundingClientRect().width>0 && e.getBoundingClientRect().height>0)'),true,'all cards visible');
     assert.equal(await ev('Array.from(document.querySelectorAll(".workshop-category-picture")).every(e=>{const r=e.getBoundingClientRect();return Math.abs(r.width/r.height-1.5)<0.02})'),true,'uniform image ratio');
     assert.equal(await ev('document.querySelectorAll(".workshop-home .workshop-more, .workshop-home [href*=mas-guias], .workshop-home .step-number").length'),0,'no intermediate catalogs or step labels');
