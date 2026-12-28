@@ -123,3 +123,11 @@ test('splitting old tool groups keeps the ticks once and allows independent chan
   saved.brazos.materials = [4];
   assert.deepEqual(upgradeCraftJourneys(saved),saved);
 });
+
+test('existing face paint checks migrate once, without rechecking individual pots', async () => {
+  const {upgradeCraftJourneys} = await import('../apps/web/src/lib/craft-projects.mjs');
+  const saved = upgradeCraftJourneys({cara:{materials:[1,2],materialRevision:2}});
+  assert.deepEqual(saved.cara.materials,[1,2,5,6]);
+  saved.cara.materials = [1,2];
+  assert.deepEqual(upgradeCraftJourneys(saved),saved);
+});

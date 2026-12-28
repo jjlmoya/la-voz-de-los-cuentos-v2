@@ -348,6 +348,13 @@ try {
     }
     await go('/taller-de-corcho/caras/cara-pintada/?ojos=esmalte&color=azul&expresion=sorpresa');
     assert.equal(await ev('document.querySelector("h1").textContent'), 'Cara sorpresa');
+    const paints = () => ev(`Array.from(document.querySelectorAll('[data-paint]:not([hidden])'), pot =>
+      [pot.textContent.trim().toLowerCase(),pot.querySelector('input').checked])`);
+    assert.deepEqual(await paints(),[['azul',false],['rosa',false],['blanco',false]],'three requested paints');
+    assert.equal(await ev(`getComputedStyle(document.querySelector('[data-paint="2"] svg g')).fill`),'rgb(52, 93, 155)','blue paint pot');
+    assert.equal(await ev(`getComputedStyle(document.querySelector('[data-face-chip] [data-face-part=surprise-mouth] ellipse')).stroke`),'rgb(52, 93, 155)','mouth uses the same paint');
+    await ev(`document.querySelectorAll('[data-paint] input').forEach(input=>input.click())`);
+    assert.equal(await ev('document.querySelector("[data-material-count]").textContent'),'3 de 7');
     assert.equal(await ev('document.querySelectorAll("[data-face-composite]")[2].hidden === false'),true);
     assert.equal(await ev('document.querySelectorAll("[data-face-thumb]").length'),4,'custom thumbnails match the painted face');
     assert.equal(await ev('Array.from(document.querySelectorAll("[data-step-marks]")).every(e=>e.hasAttribute("hidden"))'),true,'custom face uses its own geometry');
@@ -358,6 +365,10 @@ try {
     assert.equal(await ev('document.querySelector("[data-print-dialog]").open && !!document.querySelector("[data-print-preview] .pattern-sheet")'),true);
     await go('/taller-de-corcho/caras/cara-pintada/');
     assert.equal(await ev('document.querySelector("h1").textContent'), 'Cara sorpresa');
+    assert.deepEqual(await paints(),[['azul',true],['rosa',true],['blanco',true]],'individual paint checks survive reload');
+    await ev(`document.querySelector('[name=face-expression][value=dormida]').click()`);
+    assert.deepEqual(await paints(),[['azul',true],['rosa',true]],'sleeping eyes require no highlights');
+    assert.equal(await ev('document.querySelector("[data-material-count]").textContent'),'2 de 6');
     await ev(`document.querySelector('[data-stage=materials] [data-next]').click();
       document.querySelector('[data-stage="0"] [data-next]').click();
       document.querySelector('[data-jump="-1"]').click();
@@ -365,6 +376,7 @@ try {
       document.querySelector('[data-face-options] input[name=face-tone][value=natural]').click();
       document.querySelector('[data-face-options] input[name=face-expression][value=alegre]').click();`);
     assert.equal(await ev('document.querySelector("h1").textContent'), 'Sonrisa pintada');
+    assert.deepEqual(await paints(),[['marrón',false],['rosa',true]],'switching ink only clears changed supplies');
     assert.equal(await ev('document.querySelectorAll("[data-face-thumb]").length'),0,'standard thumbnails restored');
     assert.equal(await ev('Array.from(document.querySelectorAll("[data-face-composite]")).every(e=>e.hidden && !e.parentElement.querySelector("img").hidden)'),true,'standard photos restored');
     assert.equal(await ev('document.querySelector("[data-journey-count]").textContent.startsWith("0 de")'),true,'changed design resets progress');

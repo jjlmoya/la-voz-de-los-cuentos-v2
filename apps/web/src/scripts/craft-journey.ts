@@ -179,7 +179,7 @@ if (player) {
     setStepsExpanded(showSteps.getAttribute('aria-expanded') !== 'true');
   });
   function persist() {
-    stored = {...stored, [project.id]:{...state, materialRevision:2, fitRevision:cork.fitRevision, ...(project.id === 'peto' ? {revision:4} : project.id === 'brazos' ? {revision:3, ...(previousArms ? {previousArms} : {})} : project.id === 'base' ? {revision:2, baseChecks} : {})}};
+    stored = {...stored, [project.id]:{...state, materialRevision:project.id === 'cara' ? 3 : 2, fitRevision:cork.fitRevision, ...(project.id === 'peto' ? {revision:4} : project.id === 'brazos' ? {revision:3, ...(previousArms ? {previousArms} : {})} : project.id === 'base' ? {revision:2, baseChecks} : {})}};
     save();
   }
   const selectStep = bindWorkshopSteps(player, index => {
@@ -209,7 +209,7 @@ if (player) {
       input.checked = state.materials.includes(Number(input.dataset.material));
     });
     const visibleMaterials = [...player.querySelectorAll<HTMLInputElement>('[data-material]')]
-      .filter(input => !input.closest('li')?.hidden);
+      .filter(input => !input.closest('li')?.hidden && !input.closest('label')?.hidden);
     const readyMaterials = visibleMaterials.filter(input => input.checked).length;
     player.querySelector<HTMLElement>('[data-material-count]')!.textContent =
       readyMaterials + ' de ' + visibleMaterials.length;
@@ -305,10 +305,14 @@ if (player) {
   }
   let faceDesign = normalizeFaceDesign(cork.faceDesign);
   if (project.id === 'cara') {
-    function resetFaceJourney() {
+    function resetFaceJourney(previous: typeof faceDesign) {
       state.completed = [];
       state.current = -1;
-      state.materials = state.materials.filter((index:number) => index !== 2);
+      const matte = (shape:string) => shape === 'mate' || shape === 'mate-star';
+      const changedInk = previous.tone !== faceDesign.tone || matte(previous.shape) !== matte(faceDesign.shape);
+      const usesWhite = (design:typeof faceDesign) => faceShapes[design.shape].gloss && design.expression !== 'dormida';
+      state.materials = state.materials.filter((index:number) =>
+        !(index === 2 && changedInk) && !(index === 6 && (!usesWhite(previous) || !usesWhite(faceDesign))));
       persist();
     }
     const previousDesign = faceDesign;
@@ -316,7 +320,7 @@ if (player) {
     if (['ojos','color','expresion'].some(key => new URLSearchParams(location.search).has(key))) {
       cork.faceDesign = faceDesign;
       saveWorkshop();
-      if (JSON.stringify(previousDesign) !== JSON.stringify(faceDesign)) resetFaceJourney();
+      if (JSON.stringify(previousDesign) !== JSON.stringify(faceDesign)) resetFaceJourney(previousDesign);
     }
     function renderFace() {
       const geometry = facePaintGeometry(values.faceWidth, values.faceHeight, faceDesign);
@@ -339,8 +343,11 @@ if (player) {
         copy[1].textContent = 'Marca dos ' + (faceShapes[faceDesign.shape].star ? 'estrellas' : 'ojos') + ' a la misma altura y ' + (faceDesign.expression === 'sorpresa' ? 'una boca ovalada.' : 'una sonrisa pequeña.');
         copy[2].textContent = 'Pinta los ojos y la boca con ' + tone + '.' + (gloss ? ' Cuando seque, añade un toque blanco en cada ojo.' : '');
       }
-      const materials = player.querySelectorAll<HTMLElement>('[data-material-text]');
-      materials[2].textContent = (gloss ? '3 pinturas' : '2 pinturas') + ' al agua no tóxicas, ' + paintTone + ', rosa' + (gloss ? ' y blanco' : '');
+      player.querySelector<HTMLElement>('[data-paint-count]')!.textContent = (gloss ? '3' : '2') + ' pinturas al agua no tóxicas';
+      const paint = player.querySelector<HTMLElement>('[data-paint="2"]')!;
+      paint.style.setProperty('--paint', ink);
+      paint.querySelector('[data-material-text]')!.textContent = paintTone;
+      player.querySelector<HTMLElement>('[data-paint="6"]')!.hidden = !gloss;
       const standard = faceDesign.shape === 'round' && faceDesign.tone === 'natural' && faceDesign.expression === 'alegre';
       player.querySelectorAll<HTMLElement>('[data-step-marks], [data-mark-toggle], [data-mark-legend]').forEach(element => { element.hidden = false; });
       player.querySelectorAll('[data-face-done-composite], [data-face-thumb]').forEach(element => element.remove());
@@ -402,7 +409,7 @@ if (player) {
       }
       const ink = faceTones[faceDesign.tone].ink;
       options.style.setProperty('--face-option-ink', ink);
-      options.querySelectorAll<SVGSVGElement>('[data-face-preview]').forEach(preview => {
+      player.querySelectorAll<SVGSVGElement>('[data-face-preview], [data-face-chip]').forEach(preview => {
         preview.dataset.faceShape = faceDesign.shape;
         preview.dataset.faceExpression = preview.dataset.faceFixedExpression ?? faceDesign.expression;
         preview.style.setProperty('--face-ink', ink);
@@ -412,11 +419,12 @@ if (player) {
       const selected = (key:string) => options.querySelector<HTMLInputElement>('input[name="face-' + key + '"]:checked')?.value;
       const next = normalizeFaceDesign({shape:selected('shape'),tone:selected('tone'),expression:selected('expression')});
       if (JSON.stringify(next) === JSON.stringify(faceDesign)) return;
+      const previous = faceDesign;
       faceDesign = next;
       syncFaceOptions();
       cork.faceDesign = next;
       saveWorkshop();
-      resetFaceJourney();
+      resetFaceJourney(previous);
       const url = new URL(location.href);
       if (['ojos','color','expresion'].some(key => url.searchParams.has(key))) {
         url.searchParams.set('ojos', next.shape);

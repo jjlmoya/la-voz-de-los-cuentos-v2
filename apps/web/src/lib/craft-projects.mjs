@@ -2,7 +2,7 @@ import {craftImageManifest} from './craft-image-manifest.mjs';
 import {wardrobeThumbnail} from './wardrobe-pieces.mjs';
 export const craftMaterialIcons = {
   peto:['cork','felt-blue','markers','thread','needle','scissors','pattern','paper','buttons','ruler','pencil'],
-  cara:['cork','pencil','paint','brush','cloth'],
+  cara:['cork','pencil','paint','brush','cloth','paint','paint'],
   brazos:['felt-coral','felt-teal','cord','thread','scissors','needle','ruler','pencil','pattern','paper'],
   base:['card','card-flex','tape','ruler','pattern','scissors','paper','pencil'],
 };
@@ -31,7 +31,7 @@ export const craftProjects = [
   {
     id:'cara', categoryId:'caras', category:'Cara', title:'Sonrisa pintada', href:'/taller-de-corcho/caras/cara-pintada/',
     cover:'cara-4', guideId:'face', template:'face',
-    materials:['1 corcho limpio','1 lápiz suave','2 pinturas al agua no tóxicas, marrón oscuro y rosa','1 pincel fino','1 paño seco'],
+    materials:['1 corcho limpio','1 lápiz suave','Marrón','1 pincel fino','1 paño seco','Rosa','Blanco'],
     steps:[
       ['cara-limpia-v2','Limpia el corcho','Pasa el paño seco por la zona más lisa. Ese será el frente.'],
       ['cara-2','Dibuja la sonrisa','Marca dos ojos a la misma altura y una curva pequeña debajo. Hazlo suave con el lápiz.'],
@@ -161,6 +161,10 @@ export function upgradeCraftJourneys(raw) {
     result.peto = {...peto, revision:4,
       completed:completed.flatMap(n => n === 9 ? [9,10,11] : n === 10 ? [12] : [n]),
       current:Number.isInteger(peto.current) && peto.current > 9 ? peto.current+2 : peto.current};
+  }
+  // The old paint checkbox represented every pot needed for the saved face.
+  if (Array.isArray(result.cara?.materials) && result.cara.materials.includes(2) && result.cara.materialRevision !== 3) {
+    result.cara = {...result.cara, materialRevision:3, materials:[...new Set([...result.cara.materials,5,6])]};
   }
   // Previously one tick covered several tools. Keep their old indices and append the new ones.
   for (const [id, groups] of Object.entries({

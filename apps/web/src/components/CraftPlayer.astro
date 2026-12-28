@@ -14,10 +14,11 @@ import CraftMarkLegend from './CraftMarkLegend.astro';
 import FeltSewingHelp from './FeltSewingHelp.astro';
 import PrintPreviewControls from './PrintPreviewControls.astro';
 import SupportPlacementArt from './SupportPlacementArt.astro';
+import PaintedFaceFeatures from './PaintedFaceFeatures.astro';
 import FaceOptions from './FaceOptions.astro';
 import '../styles/cork-workshop.css';
 const {project} = Astro.props;
-const compactTools = {peto:[3,4,5,6,9,10], brazos:[3,4,5,6,7,8], base:[3,4]};
+const compactTools = {cara:[0,1,3,4], peto:[3,4,5,6,9,10], brazos:[3,4,5,6,7,8], base:[3,4]};
 const materialsImage = project.id === 'peto' ? 'peto-1' : project.id + '-1';
 ---
 <article class="craft-player" data-craft-player data-project-id={project.id}>
@@ -38,16 +39,31 @@ const materialsImage = project.id === 'peto' ? 'peto-1' : project.id + '-1';
     <div class="craft-stage-copy">
       <div class="craft-material-title">
         <h2 tabindex="-1" data-stage-heading>Materiales</h2>
-        <span data-material-count role="status" aria-live="polite"></span>
         <WorkshopAction icon="paper" label={project.id === 'cara' ? 'Dibujo' : 'Plantilla'} data-open-pattern/>
+        <span data-material-count role="status" aria-live="polite"></span>
       </div>
-      {project.id === 'cara' && <details class="craft-face-options"><summary>Cambiar cara</summary><FaceOptions compact/></details>}
+      {project.id === 'cara' && <details class="craft-face-options"><summary>
+        <svg data-face-chip viewBox="0 0 100 104" width="46" height="48" aria-hidden="true">
+          <path d="M9 17h82v67Q50 106 9 84Z" fill="#eab377" stroke="#8a572d" stroke-width="3"/>
+          <ellipse cx="50" cy="17" rx="41" ry="12" fill="#ffda9d" stroke="#8a572d" stroke-width="3"/>
+          <PaintedFaceFeatures x={-2} y={-9}/>
+        </svg>
+        Cambiar cara</summary><FaceOptions compact/></details>}
       <div class="craft-material-progress">
         <span class="craft-progress-track" aria-hidden="true"><i data-material-bar></i></span>
       </div>
       {project.digital && <details class="craft-digital"><summary>Modelo digital</summary><img {...wardrobeImage(project.digital, 100)} alt={`${project.title} del armario digital`} width="100" height="100" decoding="async"/></details>}
       <ul class="craft-material-list">
-        {project.materials.map((material,index) => <li class:list={[{ 'compact-tool':compactTools[project.id]?.includes(index) }]}><label>
+        {project.materials.map((material,index) => project.id === 'cara' && index === 2 ?
+          <li><fieldset class="craft-paints">
+            <legend data-paint-count>2 pinturas al agua no tóxicas</legend>
+            <div>{[2,5,6].map(n => <label data-paint={n} hidden={n === 6}>
+              <CraftMaterialArt kind="paint" uid={'paint-' + n}/>
+              <span data-material-text={n}>{project.materials[n]}</span>
+              <input type="checkbox" data-material={n}/>
+            </label>)}</div>
+          </fieldset></li> :
+          project.id === 'cara' && index > 4 ? null : <li class:list={[{ 'compact-tool':compactTools[project.id]?.includes(index) }]}><label>
           <CraftMaterialArt project={project.id} kind={craftMaterialIcons[project.id][index]} uid={project.id + '-' + index}/>
           <span data-material-text={index}>{material}</span>
           <input type="checkbox" data-material={index}/>
