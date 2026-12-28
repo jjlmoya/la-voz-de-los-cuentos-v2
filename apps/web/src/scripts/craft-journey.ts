@@ -11,6 +11,7 @@ import { pinaforeParts, pinaforePlacement, maxPinaforeStrapWidth } from '../lib/
 import { armBandLength, armFit } from '../lib/arm-pattern.mjs';
 import { printCorkPattern } from './cork-print';
 import { mountFitReview } from './fit-review';
+import { saveWorkshopState } from './workshop-storage';
 
 function readJson(key:string) {
   try { return JSON.parse(progress.getItem(key) || 'null'); } catch { return null; }
@@ -29,6 +30,11 @@ let storageAvailable = true;
 function save() {
   try { progress.setItem(key, JSON.stringify(stored)); storageAvailable = true; }
   catch { storageAvailable = false; }
+}
+function saveWorkshop() {
+  const saved = saveWorkshopState(workshop);
+  if (!saved) storageAvailable = false;
+  return saved;
 }
 function updateCards() {
   const latestCork = activeCork(loadWorkshop());
@@ -56,9 +62,7 @@ window.addEventListener('storage', updateCards);
 const player = document.querySelector<HTMLElement>('[data-craft-player]');
 if (player) {
   const project = craftProjects.find(p => p.id === player.dataset.projectId)!;
-  const pendingFit = mountFitReview(player.querySelector('[data-fit-review]'), cork, project.guideId, () => {
-    try { progress.setItem(workshopStorageKey, JSON.stringify(workshop)); } catch { storageAvailable = false; }
-  });
+  const pendingFit = mountFitReview(player.querySelector('[data-fit-review]'), cork, project.guideId, saveWorkshop);
   let state = journeyForFit(stored[project.id], project, cork.fitRevision);
   let previousArms = project.id === 'brazos' && !journeyNeedsFitReview(stored.brazos, cork.fitRevision) ? stored.brazos?.previousArms : null;
   let baseChecks: string[] = journeyNeedsFitReview(stored.base, cork.fitRevision) ? [] : normalizeBaseChecks(stored.base?.baseChecks);
@@ -294,7 +298,7 @@ if (player) {
     faceDesign = faceDesignFromQuery(location.search, faceDesign);
     if (['ojos','color','expresion'].some(key => new URLSearchParams(location.search).has(key))) {
       cork.faceDesign = faceDesign;
-      try { progress.setItem(workshopStorageKey, JSON.stringify(workshop)); } catch { storageAvailable = false; }
+      saveWorkshop();
     }
     const geometry = facePaintGeometry(values.faceWidth, values.faceHeight, faceDesign);
     const spacing = player.querySelector<HTMLElement>('[data-face-spacing]');
@@ -429,9 +433,6 @@ if (player) {
       baseChecks = [];
       persist();
     }
-    function saveWorkshop() {
-      try { progress.setItem(workshopStorageKey, JSON.stringify(workshop)); } catch { storageAvailable = false; }
-    }
     function clearMeasurement(key: 'strapLength' | 'baseCircumference' | 'armBandCircumference') {
       const saved = cork.overrides[project.guideId];
       if (!saved || saved[key] === undefined) return;
@@ -538,7 +539,8 @@ if (player) {
       const sizes = {handWidth:defaults.handWidth, handHeight:defaults.handHeight, bandHeight:defaults.bandHeight, bandWidth:armBandLength(circumference)};
       Object.assign(values,sizes);
       cork.overrides[project.guideId] = {...cork.overrides[project.guideId], ...sizes};
-      previousArms = null; invalidateCutting(); saveWorkshop(); updatePrintAccess(); location.reload();
+      previousArms = null; invalidateCutting(); updatePrintAccess();
+      if (saveWorkshop()) location.reload();
     });
     const baseWidth = player.querySelector<HTMLInputElement>('[data-base-width]');
     const baseDepth = player.querySelector<HTMLInputElement>('[data-base-depth]');
@@ -577,7 +579,7 @@ if (player) {
       values.baseWidth = baseWidth.valueAsNumber;
       values.baseDepth = baseDepth.valueAsNumber;
       cork.overrides[project.guideId] = {...cork.overrides[project.guideId], baseWidth:values.baseWidth, baseDepth:values.baseDepth};
-      try { progress.setItem(workshopStorageKey, JSON.stringify(workshop)); } catch { storageAvailable = false; }
+      saveWorkshop();
       persist(); updateBaseSize();
     }
     baseWidth?.addEventListener('input', onBaseSizeInput);
@@ -601,7 +603,7 @@ if (player) {
       updateBaseSize();
       materials[0].textContent = '1 cartón rígido marrón de al menos ' + Math.ceil((values.baseWidth * 2 + 10) / 10) + ' × ' + Math.ceil((values.baseDepth + 40) / 10) + ' cm';
       materials[1].textContent = '1 tira de cartón flexible marrón de al menos ' + Math.ceil((values.collarWidth + 10) / 10) + ' × ' + Math.ceil((values.collarHeight + 10) / 10) + ' cm';
-      try { progress.setItem(workshopStorageKey, JSON.stringify(workshop)); } catch { storageAvailable = false; }
+      saveWorkshop();
     });
     picker.querySelector('[data-picker-close]')?.addEventListener('click', () => picker.close());
     picker.querySelectorAll<HTMLButtonElement>('[data-print-part]').forEach(button => button.addEventListener('click', () => {

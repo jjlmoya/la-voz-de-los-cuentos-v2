@@ -6,6 +6,7 @@
     <form data-fit-review-form>
       <div class="fit-review-fields" data-fit-review-fields></div>
       <button type="submit">Guardar y confirmar medidas</button>
+      <p data-fit-review-error role="alert" hidden>No se pudieron guardar los ajustes. Inténtalo de nuevo.</p>
     </form>
   </details>
 </section>
@@ -13,9 +14,10 @@
   .fit-review { margin:12px 0; padding:12px 15px; border:1px solid #d5b875; border-radius:12px; background:#fff1cf; color:#68451e; }
   .fit-review[hidden] { display:none !important; }
   .fit-review summary { cursor:pointer; font-weight:800; min-height:36px; display:flex; align-items:center; }
-  .fit-review summary::before { content:''; width:0; height:0; border-top:5px solid transparent; border-bottom:5px solid transparent; border-left:7px solid currentColor; margin-right:9px; }
-  .fit-review details[open] summary::before { transform:rotate(90deg); }
+  .fit-review summary::after { content:'+'; display:grid; place-items:center; width:27px; height:27px; margin-left:auto; border-radius:50%; background:#f6dfa9; font-size:1.1rem; }
+  .fit-review details[open] summary::after { content:'−'; }
   .fit-review p { margin:4px 0 12px; line-height:1.4; }
+  .fit-review [data-fit-review-error] { margin:10px 0 0; color:#883b2a; font-weight:750; }
   .fit-review-fields { display:grid; gap:7px; }
   .fit-review-fields :global(label) { display:flex; justify-content:space-between; align-items:center; gap:8px; }
   .fit-review-fields :global(input) { width:90px; min-height:40px; border:1px solid #b69a64; border-radius:7px; padding:6px; background:#fffaf0; color:#342b1e; font:inherit; }

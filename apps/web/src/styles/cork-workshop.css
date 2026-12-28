@@ -522,3 +522,7 @@ svg[data-face-expression="dormida"] [data-eye-shape] { display:none; }
   .craft-category-feature .craft-card { display:flex; }
   .craft-category-feature .craft-card-body { padding:15px; }
 }
+.workshop-storage-warning {
+  margin:12px 0; padding:12px 15px; border:1px solid #b9664c; border-radius:12px;
+  background:#fff0df; color:#783c29; font:750 .95rem/1.4 var(--font-ui,system-ui,sans-serif);
+}

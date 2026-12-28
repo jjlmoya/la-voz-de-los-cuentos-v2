@@ -356,7 +356,12 @@ try {
       cara:{fitRevision:0,completed:[0],current:1,materials:[0]}
     }));`);
     await go('/taller-de-corcho/medidas/');
+    await ev(`window.__originalSetItem=Storage.prototype.setItem; Storage.prototype.setItem=function(){throw new DOMException('Full','QuotaExceededError')};
+      (()=>{const input=document.querySelector('[name=circumference]');input.value='89';input.dispatchEvent(new Event('input',{bubbles:true}));})()`);
+    assert.equal(await ev('!!document.querySelector("[data-workshop-storage-warning]") && document.querySelector("[data-cork-status]").textContent.includes("Sin guardar")'),true,'failed save is visible');
+    await ev('Storage.prototype.setItem=window.__originalSetItem;');
     await ev(`(()=>{const input=document.querySelector('[name=circumference]');input.value='90';input.dispatchEvent(new Event('input',{bubbles:true}));})()`);
+    assert.equal(await ev('!document.querySelector("[data-workshop-storage-warning]")'),true,'successful retry clears warning');
     await go('/taller-de-corcho/caras/cara-pintada/');
     assert.equal(await ev('!document.querySelector("[data-fit-notice]").hidden && !document.querySelector("[data-stage=materials] [data-next]").disabled'),true,'restarted journey without manual fit');
     await go('/taller-de-corcho/ropa/pieza-jardin/');
@@ -367,7 +372,17 @@ try {
     await ev('document.querySelector("[data-picker-close]").click()');
     await go('/taller-de-corcho/ropa/corona/');
     assert.equal(await ev('!document.querySelector("[data-fit-review]").hidden && document.querySelector("[data-guide-print]").disabled'),true,'legacy fit review');
+    await ev(`window.__originalSetItem=Storage.prototype.setItem;Storage.prototype.setItem=function(){throw new DOMException('Full','QuotaExceededError')};
+      document.querySelector('[data-fit-review-form]').requestSubmit();`);
+    await sleep(200);
+    assert.equal(await ev('!document.querySelector("[data-fit-review-error]").hidden && document.querySelector("[data-guide-print]").disabled'),true,'failed review remains locked');
+    await ev('Storage.prototype.setItem=window.__originalSetItem;');
     await go('/taller-de-corcho/ropa/pieza-jardin/');
+    await ev(`window.__originalSetItem=Storage.prototype.setItem;Storage.prototype.setItem=function(){throw new DOMException('Full','QuotaExceededError')};
+      document.querySelector('[data-fit-review-form]').requestSubmit();`);
+    await sleep(200);
+    assert.equal(await ev('!document.querySelector("[data-fit-review-error]").hidden && document.querySelector("[data-stage=materials] [data-next]").disabled'),true,'failed project review remains locked');
+    await ev('Storage.prototype.setItem=window.__originalSetItem;');
     await ev(`(()=>{const form=document.querySelector('[data-fit-review-form]');form.querySelector('input').value='80';form.requestSubmit();})()`);
     await sleep(500);
     await go('/taller-de-corcho/ropa/pieza-jardin/');

@@ -2,7 +2,7 @@ import { workshopGuides, guideFields } from '../lib/cork-guides.mjs';
 import { wearableFields } from '../lib/wearable-patterns.mjs';
 import { needsCorkFitReview, reviewCorkFit } from '../lib/workshop-profiles.mjs';
 
-export function mountFitReview(root: HTMLElement | null, profile: any, guideId: string, save: () => void) {
+export function mountFitReview(root: HTMLElement | null, profile: any, guideId: string, save: () => boolean) {
   if (!root || !needsCorkFitReview(profile,guideId)) return false;
   const guide=workshopGuides.find(item => item.id === guideId);
   const fields=guide?.template === 'wearable' ? wearableFields(guide.patternKind) : guideFields[guide?.fieldSet];
@@ -24,9 +24,17 @@ export function mountFitReview(root: HTMLElement | null, profile: any, guideId: 
   form.addEventListener('submit', event => {
     event.preventDefault();
     if (!form.reportValidity()) return;
+    const previous = {...overrides};
+    const pending = [...profile.pendingFits];
     for (const input of form.querySelectorAll<HTMLInputElement>('input')) overrides[input.name]=input.valueAsNumber;
     reviewCorkFit(profile,guideId);
-    save();
+    if (!save()) {
+      for (const key of Object.keys(overrides)) delete overrides[key];
+      Object.assign(overrides, previous);
+      profile.pendingFits = pending;
+      root.querySelector<HTMLElement>('[data-fit-review-error]')!.hidden = false;
+      return;
+    }
     location.reload();
   });
   return true;

@@ -22,6 +22,7 @@ import { progress } from '../lib/progress';
 import { readGuideJourney, readStoredGuideJourney, completeGuideStep, guideJourneyKey } from '../lib/legacy-journey.mjs';
 import { workshopStorageKey, legacyWorkshopKey, normalizeWorkshop, activeCork, newCorkProfile, updateCorkDimensions } from '../lib/workshop-profiles.mjs';
 import { mountFitReview } from './fit-review';
+import { saveWorkshopState } from './workshop-storage';
 import { corkMeasureVisual } from '../lib/cork-measure-visual.mjs';
 type GuideId = string;
 type Values = ReturnType<typeof workshopMeasurements> & { circumference: number; bodyHeight: number };
@@ -32,7 +33,7 @@ function load() {
   } catch { return normalizeWorkshop(null, null); }
 }
 function persist(state: ReturnType<typeof load>) {
-  try { progress.setItem(workshopStorageKey, JSON.stringify(state)); } catch {}
+  return saveWorkshopState(state);
 }
 
 const measureForm = document.querySelector<HTMLFormElement>('[data-measure-form]');
@@ -102,11 +103,14 @@ if (measureForm) {
     saved = activeCork(state);
     persist(state);
     showSaved();
-    status.textContent = 'Corcho activo actualizado.';
+    setCorkStatus('Corcho activo actualizado.');
     cards.querySelector<HTMLButtonElement>('[aria-pressed=true]')?.focus();
   });
   const nameInput = measureForm.elements.namedItem('name') as HTMLInputElement;
   const status = document.querySelector<HTMLElement>('[data-cork-status]')!;
+  function setCorkStatus(message: string) {
+    status.textContent = document.querySelector('[data-workshop-storage-warning]') ? 'Sin guardar en este dispositivo.' : message;
+  }
   const deleteButton = document.querySelector<HTMLButtonElement>('[data-cork-delete]')!;
   const confirmDelete = document.querySelector<HTMLElement>('[data-delete-confirm]')!;
   const circumference = measureForm.elements.namedItem('circumference') as HTMLInputElement;
@@ -428,7 +432,7 @@ if (measureForm) {
     document.querySelectorAll<HTMLElement>('[data-measure-summary]').forEach(element => {
       element.textContent = saved.name + ' · ' + saved.circumference + ' × ' + saved.bodyHeight + ' mm';
     });
-    status.textContent = changed && saved.pendingFits.length ? 'Guardado. Revisa las piezas ajustadas al cambiar de medida.' : 'Guardado en este dispositivo.';
+    setCorkStatus(changed && saved.pendingFits.length ? 'Guardado. Revisa las piezas ajustadas al cambiar de medida.' : 'Guardado en este dispositivo.');
     sections.forEach(section => { section.syncFields(); section.render(); });
   });
   deleteButton.addEventListener('click', () => {
@@ -446,18 +450,18 @@ if (measureForm) {
     saved = activeCork(state);
     persist(state);
     showSaved();
-    status.textContent = 'Corcho eliminado.';
+    setCorkStatus('Corcho eliminado.');
     cards.querySelector<HTMLButtonElement>('[aria-pressed=true]')?.focus();
   });
   document.querySelector('[data-cork-add]')?.addEventListener('click', () => {
-    if (state.profiles.length >= 100) { status.textContent = 'La colección admite hasta 100 corchos.'; return; }
+    if (state.profiles.length >= 100) { setCorkStatus('La colección admite hasta 100 corchos.'); return; }
     const id = crypto.randomUUID();
     state.profiles.push(newCorkProfile(id, 'Corcho ' + (state.profiles.length + 1)));
     state.activeId = id;
     saved = activeCork(state);
     persist(state);
     showSaved();
-    status.textContent = 'Corcho añadido. Escribe su nombre y sus medidas.';
+    setCorkStatus('Corcho añadido. Escribe su nombre y sus medidas.');
     nameInput.focus();
     nameInput.select();
   });
