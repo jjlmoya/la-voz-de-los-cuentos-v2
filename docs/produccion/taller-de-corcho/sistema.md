@@ -24,6 +24,8 @@ El catálogo completo está en `/taller-de-corcho/catalogo/`. Busca por nombre, 
 
 La comprobación aproxima la huella del corcho a un círculo. Impide imprimir si el óvalo es demasiado pequeño para el aro y los refuerzos. Para corchos altos muestra una advertencia de proporciones. Comprueba el encaje con papel y la estabilidad del montaje real antes de usarlo.
 
+En el paso de medición se pueden ajustar el ancho y el fondo de la plataforma. Los cambios se guardan por corcho y actualizan la plantilla y la cantidad de cartón. Al terminar, el lector comprueba el apoyo, la sujeción y la estabilidad. Revisar las medidas borra esas comprobaciones para repetirlas después del ajuste.
+
 Las ilustraciones de soportes están en `SupportArt.astro`. Las prendas muestran la vista final y el montaje con piezas separadas en `WearableArt.astro`.
 
 ## Peto de jardín

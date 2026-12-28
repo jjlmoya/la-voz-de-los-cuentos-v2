@@ -125,6 +125,16 @@ try {
       await ev(selector('[data-stage=materials] [data-next]') + '.click()');
       for(let i=first+1;i<total;i++){
         if((route.startsWith('ropa/') || route.startsWith('bases/')) && i === 1) await ev('(()=>{const e=document.querySelector("[data-strap-measure], [data-base-measure]");e.value="67";e.dispatchEvent(new Event("input",{bubbles:true}));})()');
+        if(route.startsWith('bases/') && i === 1) {
+          await ev('document.querySelector("[data-base-size-controls]").open=true');
+          await ev('(()=>{const e=document.querySelector("[data-base-width]");e.value="5";e.dispatchEvent(new Event("input",{bubbles:true}));})()');
+          assert.equal(await ev(selector(stage(i) + ' [data-next]') + '.disabled'),true,'small platform blocked');
+          await ev('(()=>{const e=document.querySelector("[data-base-width]");e.value="80";e.dispatchEvent(new Event("input",{bubbles:true}));})()');
+          assert.equal(await ev(selector(stage(i) + ' [data-next]') + '.disabled'),false,'adjusted platform fits');
+          await go('/taller-de-corcho/'+route);
+          assert.equal(await ev('document.querySelector("[data-base-width]").value'),'80','platform width persists');
+          assert.equal(await ev('!' + selector(stage(i)) + '.hidden'),true,'resume sizing');
+        }
         if((route.startsWith('ropa/') || route.startsWith('bases/')) && i === 2) {
           await ev(selector(stage(i) + ' [data-open-pattern]') + '.click()');
           assert.equal(await ev('document.querySelector("[data-pattern-picker]").open && !document.querySelector("[data-print-part=main]").disabled'),true,'cutting template '+route);
@@ -141,6 +151,19 @@ try {
             return length>0;
           })()`),true,'flower stays within pocket');
           await ev('document.querySelector("[data-print-close]").click()');
+        }
+        if (route.startsWith('bases/') && i === total - 1) {
+          assert.equal(await ev(selector(stage(i) + ' [data-next]') + '.disabled'), true, 'base requires checks');
+          await ev('document.querySelectorAll("[data-base-check]")[0].click()');
+          await go('/taller-de-corcho/'+route);
+          assert.equal(await ev('document.querySelectorAll("[data-base-check]")[0].checked'), true, 'base check persists');
+          await ev('document.querySelectorAll("[data-base-check]")[1].click();document.querySelectorAll("[data-base-check]")[2].click()');
+          assert.equal(await ev(selector(stage(i) + ' [data-next]') + '.disabled'), false, 'base checks complete');
+          await ev('document.querySelector("[data-base-adjust]").click()');
+          assert.equal(await ev('document.querySelector("[data-base-size-controls]").open'),true,'adjustment opens sizing');
+          await ev('document.querySelector("[data-jump=\\"' + i + '\\"]").click()');
+          assert.equal(await ev('document.querySelectorAll("[data-base-check]:checked").length'),0,'adjustment resets checks');
+          await ev('document.querySelectorAll("[data-base-check]").forEach(e=>e.click())');
         }
         await ev(selector(stage(i) + ' [data-next]') + '.click()');
       }

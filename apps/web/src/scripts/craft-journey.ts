@@ -1,4 +1,4 @@
-import { craftProjects, craftStorageKey, normalizeJourney, finishAction, upgradeCraftJourneys, projectImage } from '../lib/craft-projects.mjs';
+import { craftProjects, craftStorageKey, normalizeBaseChecks, baseReady, normalizeJourney, finishAction, upgradeCraftJourneys, projectImage } from '../lib/craft-projects.mjs';
 import { progress } from '../lib/progress';
 import { workshopStorageKey, legacyWorkshopKey, normalizeWorkshop, activeCork } from '../lib/workshop-profiles.mjs';
 import { workshopMeasurements, selectedGuidePattern, makeWorkshopStrip } from '../lib/cork-guides.mjs';
@@ -47,6 +47,7 @@ const player = document.querySelector<HTMLElement>('[data-craft-player]');
 if (player) {
   const project = craftProjects.find(p => p.id === player.dataset.projectId)!;
   let state = normalizeJourney(stored[project.id], project);
+  let baseChecks: string[] = normalizeBaseChecks(stored.base?.baseChecks);
   const stages = [...player.querySelectorAll<HTMLElement>('[data-stage]')];
   const jumps = [...player.querySelectorAll<HTMLButtonElement>('[data-jump]')];
   const count = player.querySelector<HTMLElement>('[data-journey-count]')!;
@@ -102,7 +103,7 @@ if (player) {
     setStepsExpanded(showSteps.getAttribute('aria-expanded') !== 'true');
   });
   function persist() {
-    stored = {...stored, [project.id]:{...state, ...(project.id === 'peto' ? {revision:3} : ['base','brazos'].includes(project.id) ? {revision:2} : {})}};
+    stored = {...stored, [project.id]:{...state, ...(project.id === 'peto' ? {revision:3} : ['base','brazos'].includes(project.id) ? {revision:2, ...(project.id === 'base' ? {baseChecks} : {})} : {})}};
     save();
   }
   function render(focus = false) {
@@ -124,6 +125,12 @@ if (player) {
     player.querySelectorAll<HTMLInputElement>('[data-material]').forEach(input => {
       input.checked = state.materials.includes(Number(input.dataset.material));
     });
+    if (project.id === 'base') {
+      player.querySelectorAll<HTMLInputElement>('[data-base-check]').forEach(input => {
+        input.checked = baseChecks.includes(input.dataset.baseCheck!);
+      });
+      player.querySelector<HTMLButtonElement>('[data-stage="' + (total - 1) + '"] [data-next]')!.disabled = !baseReady(baseChecks);
+    }
     const start = player.querySelector<HTMLButtonElement>('[data-stage="materials"] [data-next]')!;
     start.innerHTML = (state.completed.length ? 'Continuar' : 'Empezar') + ' ';
     status.textContent = storageAvailable ? 'Progreso guardado en este dispositivo.' : 'No se pudo guardar el progreso en este dispositivo.';
@@ -134,6 +141,20 @@ if (player) {
       player.querySelector('.craft-journey')?.scrollIntoView({block:'start', behavior:'instant'});
     }
   }
+  player.querySelectorAll<HTMLInputElement>('[data-base-check]').forEach(input => input.addEventListener('change', () => {
+    const id = input.dataset.baseCheck!;
+    baseChecks = normalizeBaseChecks(input.checked ? [...baseChecks, id] : baseChecks.filter(item => item !== id));
+    persist(); render();
+  }));
+  player.querySelector('[data-base-adjust]')?.addEventListener('click', () => {
+    baseChecks = []; state.current = 1; persist(); render(true);
+    const controls = player.querySelector<HTMLDetailsElement>('[data-base-size-controls]');
+    if (controls) controls.open = true;
+  });
+  player.querySelector('[data-base-recheck]')?.addEventListener('click', () => {
+    baseChecks = []; persist(); render();
+    player.querySelector<HTMLInputElement>('[data-base-check]')?.focus();
+  });
   player.querySelectorAll<HTMLInputElement>('[data-material]').forEach(input => input.addEventListener('change', () => {
     const n = Number(input.dataset.material);
     state.materials = input.checked ? [...new Set([...state.materials, n])] : state.materials.filter((i:number) => i !== n);
@@ -156,7 +177,7 @@ if (player) {
   player.querySelector('[data-restart]')?.addEventListener('click', () => { confirm.hidden = false; });
   player.querySelector('[data-restart-no]')?.addEventListener('click', () => { confirm.hidden = true; });
   player.querySelector('[data-restart-yes]')?.addEventListener('click', () => {
-    state = normalizeJourney(null, project); confirm.hidden = true; persist(); render(true);
+    state = normalizeJourney(null, project); baseChecks = []; confirm.hidden = true; persist(); render(true);
   });
   const corkLink = player.querySelector<HTMLElement>('[data-active-cork]');
   if (corkLink) corkLink.textContent = cork.name + ' · ' + cork.circumference + ' × ' + cork.bodyHeight + ' mm ';
@@ -166,8 +187,8 @@ if (player) {
   if (project.template === 'base') {
     const suggested = supportSuggestions(baseValues.baseCircumference, cork.bodyHeight);
     Object.assign(baseValues, {
-      baseWidth:Math.max(baseValues.baseWidth, suggested.baseWidth),
-      baseDepth:Math.max(baseValues.baseDepth, suggested.baseDepth),
+      baseWidth:cork.overrides[project.guideId]?.baseWidth ?? suggested.baseWidth,
+      baseDepth:cork.overrides[project.guideId]?.baseDepth ?? suggested.baseDepth,
       collarWidth:collarLength(baseValues.baseCircumference),
     });
   }
@@ -310,12 +331,44 @@ if (player) {
       materials[1].textContent = '1 pieza de fieltro azul vaquero de al menos ' + size(updated.width) + ' × ' + size(updated.canvasHeight) + ' cm';
       try { progress.setItem(workshopStorageKey, JSON.stringify(workshop)); } catch { storageAvailable = false; }
     });
+    const baseWidth = player.querySelector<HTMLInputElement>('[data-base-width]');
+    const baseDepth = player.querySelector<HTMLInputElement>('[data-base-depth]');
+    const baseError = player.querySelector<HTMLElement>('[data-base-size-error]');
+    function updateBaseSize() {
+      if (!baseWidth || !baseDepth || !baseError) return;
+      baseWidth.value = String(values.baseWidth);
+      baseDepth.value = String(values.baseDepth);
+      const fit = supportFit(values);
+      baseError.textContent = [...fit.errors, ...fit.warnings].join(' ');
+      player.querySelector<HTMLButtonElement>('[data-stage="1"] [data-next]')!.disabled = fit.errors.length > 0;
+      updatePrintAccess();
+      if (fit.errors.length) picker!.querySelectorAll<HTMLButtonElement>('[data-print-part]').forEach(button => { button.disabled = true; });
+      materials[0].textContent = '1 cartón rígido marrón de al menos ' + Math.ceil((values.baseWidth * 2 + 10) / 10) + ' × ' + Math.ceil((values.baseDepth + 40) / 10) + ' cm';
+    }
+    function onBaseSizeInput() {
+      if (!baseWidth || !baseDepth || !baseWidth.validity.valid || !baseDepth.validity.valid) {
+        if (baseError) baseError.textContent = 'Revisa el ancho y el fondo de la plataforma.';
+        player.querySelector<HTMLButtonElement>('[data-stage="1"] [data-next]')!.disabled = true;
+        picker!.querySelectorAll<HTMLButtonElement>('[data-print-part]').forEach(button => { button.disabled = true; });
+        return;
+      }
+      values.baseWidth = baseWidth.valueAsNumber;
+      values.baseDepth = baseDepth.valueAsNumber;
+      baseChecks = [];
+      cork.overrides[project.guideId] = {...cork.overrides[project.guideId], baseWidth:values.baseWidth, baseDepth:values.baseDepth};
+      try { progress.setItem(workshopStorageKey, JSON.stringify(workshop)); } catch { storageAvailable = false; }
+      persist(); updateBaseSize();
+    }
+    baseWidth?.addEventListener('input', onBaseSizeInput);
+    baseDepth?.addEventListener('input', onBaseSizeInput);
+    if (project.id === 'base') updateBaseSize();
     const baseMeasure = player.querySelector<HTMLInputElement>('[data-base-measure]');
     const savedBase = cork.overrides[project.guideId]?.baseCircumference;
     if (baseMeasure && savedBase) baseMeasure.value = String(savedBase);
     baseMeasure?.addEventListener('input', () => {
       if (!baseMeasure.validity.valid || !Number.isFinite(baseMeasure.valueAsNumber)) return;
       const circumference = baseMeasure.valueAsNumber;
+      if (baseChecks.length) { baseChecks = []; persist(); }
       const suggested = supportSuggestions(circumference, cork.bodyHeight);
       const old = cork.overrides[project.guideId] ?? {};
       cork.overrides[project.guideId] = {...old, baseCircumference:circumference};
@@ -327,6 +380,7 @@ if (player) {
       const fit = supportFit(values);
       updatePrintAccess();
       if (fit.errors.length) mainButton.disabled = true;
+      updateBaseSize();
       materials[0].textContent = '1 cartón rígido marrón de al menos ' + Math.ceil((values.baseWidth * 2 + 10) / 10) + ' × ' + Math.ceil((values.baseDepth + 40) / 10) + ' cm';
       materials[1].textContent = '1 tira de cartón flexible marrón de al menos ' + Math.ceil((values.collarWidth + 10) / 10) + ' × ' + Math.ceil((values.collarHeight + 10) / 10) + ' cm';
       try { progress.setItem(workshopStorageKey, JSON.stringify(workshop)); } catch { storageAvailable = false; }
@@ -354,6 +408,7 @@ if (player) {
     if (JSON.stringify(loadWorkshop()) !== JSON.stringify(workshop)) { location.reload(); return; }
     stored = upgradeCraftJourneys(readJson(key));
     state = normalizeJourney(stored[project.id], project);
+    baseChecks = normalizeBaseChecks(stored.base?.baseChecks);
     render();
   });
 }

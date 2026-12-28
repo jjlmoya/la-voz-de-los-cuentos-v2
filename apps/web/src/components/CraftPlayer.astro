@@ -63,7 +63,25 @@ const materialsImage = project.id === 'peto' ? 'peto-1' : project.id + '-1';
         <label>Contorno de la base en mm <input type="number" min="20" max="400" step="0.1" data-base-measure required placeholder="Escribe la medida"/></label>
         <small>La plantilla ajustará el collar y la plataforma.</small>
         <button type="button" class="craft-print-link" data-open-pattern>Ver plantillas</button>
+        <details class="base-size-controls" data-base-size-controls>
+          <summary>Ajustar tamaño de la plataforma</summary>
+          <label>Ancho en mm <input type="number" min="5" max="700" step="0.1" data-base-width required/></label>
+          <label>Fondo en mm <input type="number" min="5" max="300" step="0.1" data-base-depth required/></label>
+          <p>Amplía la plataforma si el corcho se vuelca. Deja espacio detrás para los refuerzos.</p>
+        </details>
+        <p class="craft-hint" data-base-size-error role="status"></p>
       </div>}
+      {project.id === 'base' && index === project.steps.length - 1 && <fieldset class="base-checks">
+        <legend>Comprueba la base</legend>
+        <label><input type="checkbox" data-base-check="apoya"/> El corcho toca la plataforma</label>
+        <label><input type="checkbox" data-base-check="sujeta"/> El aro sujeta el corcho sin apretar</label>
+        <label><input type="checkbox" data-base-check="estable"/> No se vuelca con un toque suave</label>
+        <details><summary>Necesita un ajuste</summary>
+          <p>Si se mueve dentro del aro, vuelve a medir y ajusta el solape. Si se vuelca, amplía la plataforma y revisa los refuerzos con una persona adulta. Repite las tres comprobaciones.</p>
+          <button type="button" class="craft-secondary" data-base-adjust>Revisar medidas</button>
+          <button type="button" class="craft-secondary" data-base-recheck>Repetir comprobaciones</button>
+        </details>
+      </fieldset>}
       <div class="craft-step-actions">
         <button type="button" class="craft-secondary" data-back><span aria-hidden="true">‹</span> Atrás</button>
         <button type="button" class="craft-primary" data-next>{index === project.steps.length-1 ? 'Terminar' : 'Hecho, siguiente'} <span aria-hidden="true">›</span></button>

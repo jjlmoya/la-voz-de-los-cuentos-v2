@@ -69,6 +69,13 @@ export function projectImageSrcset(name) {
   return [[160,image.w160],[480,image.w480],['full',image.width]]
     .map(([variant,width]) => projectImage(name,variant) + ' ' + width + 'w').join(', ');
 }
+export const baseCheckIds = ['apoya','sujeta','estable'];
+export function normalizeBaseChecks(raw) {
+  return baseCheckIds.filter(id => Array.isArray(raw) && raw.includes(id));
+}
+export function baseReady(raw) {
+  return normalizeBaseChecks(raw).length === baseCheckIds.length;
+}
 export const craftStorageKey = 'taller:recorridos:v1';
 export function normalizeJourney(raw, project) {
   const count = project.steps.length;

@@ -63,3 +63,11 @@ test('older arm journeys preserve cutting, sewing and assembly progress', async 
   assert.equal(done.brazos.current,7);
   assert.equal(done.brazos.completed.length,7);
 });
+
+test('base checks accept only the three distinct observations', async () => {
+  const {normalizeBaseChecks, baseReady} = await import('../apps/web/src/lib/craft-projects.mjs');
+  assert.deepEqual(normalizeBaseChecks(['apoya','apoya','unknown','estable']), ['apoya','estable']);
+  assert.equal(baseReady(['apoya','estable']), false);
+  assert.equal(baseReady(['estable','sujeta','apoya']), true);
+  assert.equal(baseReady(null), false);
+});
