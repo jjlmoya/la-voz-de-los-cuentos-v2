@@ -162,8 +162,11 @@ try {
   for (let i=0;i<routes.length;i+=4) {
     await Promise.all(routes.slice(i,i+4).map(async route=>{
       assert.ok(route,'Missing physical guide');
-      const response=await fetch(new URL(route,origin),{method:'HEAD'});
+      const response=await fetch(new URL(route,origin));
       assert.equal(response.status,200,route);
+      const html=await response.text();
+      assert.ok(html.includes('</html>') && (html.includes('data-guide=') || html.includes('data-craft-player')),
+        route + ' · página renderizada completa');
     }));
   }
   console.log(routes.length+' rutas físicas disponibles');

@@ -4,7 +4,7 @@
 
 Las piezas básicas del armario se definen en `apps/web/src/lib/wardrobe-pieces.mjs`. Las fichas físicas se vinculan por categoría y valor digital en `workshop-wearables.mjs`. El valor de la pieza conserva su identidad al guardar el armario. Las miniaturas reutilizan los archivos de `public/armario`.
 
-Para añadir una pieza, registra su categoría, valor, archivo, nombre, tipo de patrón y las indicaciones de preparación y montaje. Añade el tipo de patrón en `wearable-patterns.mjs` si la pieza necesita una silueta nueva. Revisa las piezas adicionales y la ilustración en `WearableArt.astro`. Las fichas se publican desde el catálogo de rutas de Astro.
+Para añadir una pieza, registra su categoría, valor, archivo, nombre, tipo de patrón y las indicaciones de preparación y montaje. Añade el tipo de patrón en `wearable-patterns.mjs` si la pieza necesita una silueta nueva. Registra la ilustración en `WorkshopPieceArt.astro` y revisa las piezas adicionales del patrón. Las fichas se publican desde el catálogo de rutas de Astro.
 
 Los fondos del armario son escenarios digitales y quedan fuera de las prendas físicas. Los ojos enlazan a la guía de pintura sobre corcho. Las recompensas del armario conservan sus condiciones de desbloqueo.
 
@@ -36,7 +36,7 @@ La plantilla de plataforma incluye el círculo del aro y dos líneas traseras de
 
 En el paso de medición se pueden ajustar el ancho y el fondo de la plataforma. Los cambios se guardan por corcho y actualizan la plantilla y la cantidad de cartón. Al terminar, el lector comprueba el apoyo, la sujeción y la estabilidad. Revisar las medidas borra esas comprobaciones para repetirlas después del ajuste.
 
-Las ilustraciones de soportes están en `SupportArt.astro`. Las prendas muestran la vista final y el montaje con piezas separadas en `WearableArt.astro`.
+Las ilustraciones de soportes están en `SupportArt.astro`. `WorkshopPieceArt.astro` selecciona la ilustración de cada prenda. Cada componente muestra la vista final y los pasos de su montaje.
 
 ## Peto de jardín
 

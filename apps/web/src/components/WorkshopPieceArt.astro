@@ -1,0 +1,35 @@
+---
+import ArmsArt from './ArmsArt.astro';
+import BowArt from './BowArt.astro';
+import CorkArt from './CorkArt.astro';
+import DressArt from './DressArt.astro';
+import FootwearArt from './FootwearArt.astro';
+import GlassesArt from './GlassesArt.astro';
+import HandAccessoryArt from './HandAccessoryArt.astro';
+import JacketArt from './JacketArt.astro';
+import LeafCapeArt from './LeafCapeArt.astro';
+import PaintedFaceArt from './PaintedFaceArt.astro';
+import PinaforeArt from './PinaforeArt.astro';
+import ScarfArt from './ScarfArt.astro';
+import ShortsArt from './ShortsArt.astro';
+import StrawHatArt from './StrawHatArt.astro';
+import StructuredHatArt from './StructuredHatArt.astro';
+import VestArt from './VestArt.astro';
+import WizardHatArt from './WizardHatArt.astro';
+
+const { guide, scene, uid } = Astro.props;
+const byKind = {
+  bow:BowArt, 'top-hat':StructuredHatArt, 'feather-hat':StructuredHatArt, brim:StrawHatArt,
+  shoe:FootwearArt, boots:FootwearArt, violin:HandAccessoryArt, shovel:HandAccessoryArt,
+  glasses:GlassesArt, dress:DressArt, jacket:JacketArt, cone:WizardHatArt, scarf:ScarfArt,
+  shorts:ShortsArt, vest:VestArt, cape:LeafCapeArt, pinafore:PinaforeArt,
+};
+const kind = guide.patternKind as keyof typeof byKind;
+if (guide.template === 'wearable' && !byKind[kind]) {
+  throw new Error('Falta la ilustración del patrón ' + guide.patternKind);
+}
+const Art = byKind[kind] ?? (guide.template === 'hand' ? ArmsArt :
+  guide.template === 'face' && scene === 'result' ? PaintedFaceArt : CorkArt);
+---
+<Art scene={scene} uid={uid} kind={guide.patternKind} guide={guide.art} color={guide.color}
+  motif={guide.dressMotif} hatStyle={guide.hatStyle} live={scene === 'result'}/>
