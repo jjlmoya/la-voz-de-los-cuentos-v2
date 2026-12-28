@@ -28,7 +28,7 @@ try {
   }
   await send('Page.enable');await send('Runtime.enable');
   const projects=[['ropa/pieza-jardin/',11],['caras/cara-pintada/',4],['extremidades/brazos-con-manos/',7],['bases/base-de-carton/',9]];
-  for(const width of [390,1280]){
+  for(const width of [320,390,1280]){
     await send('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<600});
     await go('/taller-de-corcho/medidas/');
     const originalShape=await ev('document.querySelector("[data-cork-side]").getAttribute("d")');
@@ -154,6 +154,16 @@ try {
         await ev('document.querySelector("[data-picker-close]").click()');
       }
       await ev(selector(stage(first) + ' [data-next]') + '.click()');
+      assert.equal(await ev('document.querySelector(".craft-journey").classList.contains("is-compact")'),true,'compact step navigation');
+      assert.equal(await ev('document.activeElement.matches("[data-stage-heading]")'),true,'focus moves to the action');
+      if (width <= 640) {
+        assert.equal(await ev(`(()=>{const label=document.querySelector('[data-journey-label]').getBoundingClientRect();
+          const button=document.querySelector('[data-show-steps]').getBoundingClientRect();
+          return button.left >= label.right && Math.abs(button.top-label.top)<20;})()`),true,'mobile controls share a row');
+      }
+      await ev('document.querySelector("[data-show-steps]").click()');
+      assert.equal(await ev('document.querySelector(".craft-steps").classList.contains("is-expanded")'),true,'expand steps');
+      await ev('document.querySelector("[data-show-steps]").click()');
       assert.equal(await ev('document.querySelector("[data-show-steps]").getAttribute("aria-expanded")'),'false');
       await go('/taller-de-corcho/'+route);
       assert.equal(await ev('!' + selector(stage(first+1)) + '.hidden'),true,'resume '+route);

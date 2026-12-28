@@ -155,6 +155,7 @@ if (player) {
     const fitNotice = player.querySelector<HTMLElement>('[data-fit-notice]')!;
     fitNotice.hidden = pendingFit || !journeyNeedsFitReview(stored[project.id], cork.fitRevision);
     const stage = state.current < 0 ? 'materials' : state.current >= total ? 'done' : String(state.current);
+    player.querySelector('.craft-journey')?.classList.toggle('is-compact', stage !== 'materials');
     for (const el of stages) {
       el.hidden = el.dataset.stage !== stage;
       if (!el.hidden) loadStageImages(el);
@@ -195,6 +196,9 @@ if (player) {
     if (focus) {
       setStepsExpanded(false);
       const heading = stages.find(el => el.dataset.stage === stage)?.querySelector<HTMLElement>('[data-stage-heading]');
+      if (heading && stage !== 'materials' && stage !== 'done') {
+        heading.setAttribute('aria-label', 'Paso ' + (state.current + 1) + ' de ' + total + ' · ' + heading.textContent);
+      }
       heading?.focus({preventScroll:true});
       player.querySelector('.craft-journey')?.scrollIntoView({block:'start', behavior:'instant'});
     }
