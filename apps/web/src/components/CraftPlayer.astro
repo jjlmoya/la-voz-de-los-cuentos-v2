@@ -1,4 +1,5 @@
 ---
+import WorkshopSteps from './WorkshopSteps.astro';
 import { projectImage, projectImageSrcset, craftMaterialIcons } from '../lib/craft-projects.mjs';
 import { wardrobeImage } from '../lib/wardrobe-images.mjs';
 import PatternField from './PatternField.astro';
@@ -27,10 +28,7 @@ const materialsImage = project.id === 'peto' ? 'peto-1' : project.id + '-1';
   <div class="craft-journey" aria-label="Tu recorrido">
     <div class="craft-journey-label"><strong data-journey-label>Tu progreso</strong><span data-journey-count>0 de {project.steps.length} pasos</span></div>
     <div class="craft-journey-track" role="progressbar" aria-label="Pasos completados" aria-valuemin="0" aria-valuemax={project.steps.length} aria-valuenow="0"><i data-journey-bar></i></div>
-    <nav class="craft-steps" id="craft-step-list" aria-label="Pasos del proyecto">
-      <button type="button" data-jump="-1" aria-label="Materiales" aria-current="step"><img src={projectImage(materialsImage,160)} alt="" width="160" height="106"/><span class="craft-step-number" aria-hidden="true">M</span><span class="craft-step-name">Materiales</span></button>
-      {project.steps.map(([art,title], index) => <button type="button" data-jump={index} aria-label={`Paso ${index+1} · ${title}`} disabled><img data-thumb-src={projectImage(art,160)} alt="" width="160" height="106" decoding="async"/><span class="craft-step-number" aria-hidden="true">{index+1}</span><span class="craft-step-name">{title}</span></button>)}
-    </nav>
+    <WorkshopSteps mode="project" materials={projectImage(materialsImage,160)} steps={project.steps.map(([art,title])=>({title,image:projectImage(art,160)}))}/>
     <button class="craft-show-steps" type="button" data-show-steps aria-controls="craft-step-list" aria-expanded="false" aria-label="Todos los pasos"><WorkshopIcon name="grid"/><span>Pasos</span></button>
   </div>
   <p class="craft-fit-notice" data-fit-notice role="status" hidden>Las medidas del corcho cambiaron. Revisa el ajuste y repite los pasos de esta pieza.</p>
@@ -134,8 +132,8 @@ const materialsImage = project.id === 'peto' ? 'peto-1' : project.id + '-1';
         </details>
       </fieldset>}
       <div class="craft-step-actions">
-        <button type="button" class="craft-secondary" data-back>Atrás</button>
-        <button type="button" class="craft-primary" data-next><WorkshopIcon name="check"/>{index === project.steps.length-1 ? 'Terminar' : 'Hecho'}</button>
+        <button type="button" class="craft-secondary" data-back>Anterior</button>
+        <button type="button" class="craft-primary" data-next>{index === project.steps.length-1 ? 'Terminar' : 'Siguiente'}</button>
       </div>
     </div>
   </div>)}

@@ -94,7 +94,7 @@ export function normalizeJourney(raw, project) {
   const input = Array.isArray(raw?.completed) ? raw.completed : [];
   while (completed.length < count && input.includes(completed.length)) completed.push(completed.length);
   const materials = Array.isArray(raw?.materials) ? [...new Set(raw.materials.filter(n => Number.isInteger(n) && n >= 0 && n < project.materials.length))] : [];
-  const current = Number.isInteger(raw?.current) && raw.current >= -1 && raw.current <= completed.length ? raw.current : -1;
+  const current = Number.isInteger(raw?.current) && raw.current >= -1 && (raw.current < count || raw.current === count && completed.length === count) ? raw.current : -1;
   return {completed, materials, current};
 }
 export function journeyForFit(raw, project, fitRevision = 0) {
@@ -110,8 +110,9 @@ export function finishAction(raw, project) {
   const state = normalizeJourney(raw, project);
   if (state.current < 0) return {...state, current:state.completed.length};
   if (state.current >= project.steps.length) return state;
-  const completed = [...state.completed];
-  if (!completed.includes(state.current)) completed.push(state.current);
+  const completed = state.current === project.steps.length - 1
+    ? project.steps.map((_, index) => index)
+    : state.current === state.completed.length ? [...state.completed, state.current] : state.completed;
   return {...state, completed, current:state.current + 1};
 }
 

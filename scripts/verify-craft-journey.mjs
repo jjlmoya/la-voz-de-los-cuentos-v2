@@ -172,7 +172,7 @@ try {
     for(const [route,total] of projects){
       await go('/taller-de-corcho/'+route);
       assert.equal(await ev('document.querySelectorAll("[data-stage][hidden] img[src], [data-stage][hidden] img[srcset]").length'),0,'inactive stage images stay unloaded');
-      if (width < 600 && route.startsWith('ropa/')) assert.ok(await ev('document.querySelectorAll("[data-thumb-src]").length > 0'),'offscreen thumbnails stay unloaded');
+      if (width < 600 && route.startsWith('ropa/')) assert.ok(await ev('Array.from(document.querySelectorAll(".workshop-steps button")).every(b=>b.getBoundingClientRect().right<=innerWidth && !b.disabled)'),'all thumbnails fit and are accessible');
       if (route.startsWith('ropa/')) {
         await ev(`localStorage.setItem('lvc:v1:guest:taller:recorridos:v1:primer-corcho',
           JSON.stringify({peto:{revision:3,completed:[0,1],current:2}}));
@@ -197,7 +197,7 @@ try {
       assert.equal(await ev('document.querySelector("[role=progressbar]").getAttribute("aria-valuenow")'),'0');
       await ev('document.querySelector("[data-show-steps]").click()');
       assert.equal(await ev('document.querySelector("[data-show-steps]").getAttribute("aria-expanded")'),'true');
-      assert.equal(await ev('document.querySelector("[data-jump=\\"1\\"]").disabled'),true);
+      assert.equal(await ev('document.querySelector("[data-jump=\\"1\\"]").disabled'),false);
       await ev('document.querySelector("[data-material]").click()');
       if(await ev('!!document.querySelector("[data-open-pattern]")')){
         await ev('document.querySelector("[data-open-pattern]").click()');

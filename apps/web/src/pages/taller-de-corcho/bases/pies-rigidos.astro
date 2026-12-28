@@ -1,4 +1,5 @@
 ---
+import WorkshopSteps from '../../../components/WorkshopSteps.astro';
 import CraftLayout from '../../../components/CraftLayout.astro';
 const imageBase = '/taller-corcho/pies/rigidos/';
 const steps = [
@@ -25,10 +26,10 @@ const steps = [
       <button type="button" data-open="template"><span class="template-icon" aria-hidden="true"><i></i><i></i></span>Plantilla</button>
       <button type="button" data-open="measure"><img src={imageBase+'resultado-300.webp'} width="42" height="32" alt=""/>Mi corcho</button>
     </div>
-    <nav class="step-nav" aria-label="Pasos del montaje">
-      <div class="step-label" aria-live="polite" data-count>Paso 1 de 6</div>
-      <div class="step-dots" data-dots></div>
-    </nav>
+    <div class="step-nav" aria-label="Pasos del montaje">
+      <div class="step-label" aria-live="polite" data-count>Paso 1 de {steps.length}</div>
+      <WorkshopSteps steps={steps.map(({title,image})=>({title,image:imageBase+image+'.webp'}))}/>
+    </div>
     <div class="stage-stack">
       {steps.map((step, index) => <section class="stage-card" data-stage={index} hidden={index !== 0}>
         <img class="stage-photo" src={imageBase+step.image+'.webp'} width="900" height="600" loading={index ? 'lazy' : 'eager'} alt={step.alt}/>
@@ -49,7 +50,7 @@ const steps = [
     <p class="size-warning" data-warning hidden>Estas medidas están fuera del rango de la guía. Revisa el tamaño con una persona adulta antes de empezar.</p>
     <div class="stage-controls">
       <button class="secondary" type="button" data-prev>Anterior</button>
-      <button class="primary" type="button" data-next>Hecho</button>
+      <button class="primary" type="button" data-next>Siguiente</button>
       <button class="primary" type="button" data-restart hidden>Repetir</button>
     </div>
 
@@ -111,23 +112,23 @@ const steps = [
   try { state = normalizeWorkshop(JSON.parse(progress.getItem(workshopStorageKey) || 'null'),null); } catch {}
   let profile = activeCork(state);
   const stages = [...root.querySelectorAll<HTMLElement>('[data-stage]')];
-  let step = 0, furthest = 0;
+  let step = 0;
   let size = rigidFeetSize(profile.circumference,profile.bodyHeight);
   const key = () => 'taller:rigidos:v3:' + profile.id;
   const sizeKey = () => profile.circumference + ':' + profile.bodyHeight;
   function restore() {
     try {
       const saved = JSON.parse(progress.getItem(key()) || 'null');
-      if (saved?.size !== sizeKey()) {step=0;furthest=0;return;}
-      step = Number.isInteger(saved?.step) ? Math.max(0,Math.min(6,saved.step)) : 0;
-      furthest = Number.isInteger(saved?.furthest) ? Math.max(step,Math.min(6,saved.furthest)) : step;
-    } catch { step=0; furthest=0; }
+      if (saved?.size !== sizeKey()) {step=0;return;}
+      step = Number.isInteger(saved?.step) ? Math.max(0,Math.min(stages.length,saved.step)) : 0;
+    } catch { step=0;  }
   }
-  function save() { try {progress.setItem(key(),JSON.stringify({step,furthest,size:sizeKey()}));} catch {} }
+  function save() { try {progress.setItem(key(),JSON.stringify({step,size:sizeKey()}));} catch {} }
   function text(s:string,value:string) {find(s).textContent=value;}
   function dimensions() {
     size=rigidFeetSize(profile.circumference,profile.bodyHeight);
     find('[data-warning]').hidden=!!size;
+    root.querySelectorAll<HTMLElement>('.size-note').forEach(note=>note.hidden=!size);
     find<HTMLButtonElement>('[data-open=template]').disabled=!size;
     text('[data-profile]',profile.name);
     if (!size) {
@@ -145,42 +146,33 @@ const steps = [
     sheet.style.setProperty('--spacing',size.holeSpacing+'mm');
     sheet.style.setProperty('--diameter',(profile.circumference / Math.PI).toFixed(2)+'mm');
   }
-  const dots=find('[data-dots]');
+  import { bindWorkshopSteps } from '../../../scripts/workshop-steps';
+  const selectStep=bindWorkshopSteps(root,go);
   const next=find<HTMLButtonElement>('[data-next]');
   const prev=find<HTMLButtonElement>('[data-prev]');
   function render(move=false) {
     stages.forEach((s,i)=>s.hidden=i!==step);
-    find('[data-finished]').hidden=step!==6;
-    find('[data-restart]').hidden=step!==6;
-    next.hidden=step===6; next.disabled=!size;
-    next.textContent=step===5?'Terminar':'Hecho';
+    find('[data-finished]').hidden=step!==stages.length;
+    find('[data-restart]').hidden=step!==stages.length;
+    next.hidden=step===stages.length; next.disabled=!size;
+    next.textContent=step===stages.length-1?'Terminar':'Siguiente';
     prev.hidden=step===0;
-    text('[data-count]',step===6?'Montaje terminado':'Paso '+(step+1)+' de 6');
-    dots.replaceChildren();
-    stages.forEach((stage,i)=>{
-      const b=document.createElement('button');
-      b.type='button';
-      const source=stage.querySelector('img')!;
-      const photo=document.createElement('img');
-      photo.src=source.src; photo.alt=''; photo.width=64; photo.height=44;
-      const number=document.createElement('span'); number.textContent=String(i+1);
-      b.append(photo,number);
-      b.setAttribute('aria-label','Paso '+(i+1)+' · '+stage.querySelector('h2')!.textContent);
-      b.dataset.state=i===step?'current':i<furthest?'done':'next';
-      if(i===step)b.setAttribute('aria-current','step');
-      b.disabled=i>furthest || !size;
-      b.onclick=()=>go(i);
-      dots.append(b);
-    });
+    text('[data-count]',step===stages.length?'Montaje terminado':'Paso '+(step+1)+' de '+stages.length);
+    selectStep(step);
+    if(move) {
+      const current = step===stages.length ? find('[data-finished]') : stages[step];
+      current.querySelector('h2')?.focus({preventScroll:true});
+      find('.step-nav').scrollIntoView({block:'nearest'});
+    }
   }
-  function go(i:number) {step=Math.max(0,Math.min(6,i));furthest=Math.max(furthest,step);save();render(true);}
+  function go(i:number) {step=Math.max(0,Math.min(stages.length,i));save();render(true);}
   find('[data-print]').onclick=()=>{
     find<HTMLDialogElement>('[data-dialog=template]').close();
     window.print();
   };
   next.onclick=()=>{if(size)go(step+1);};
   prev.onclick=()=>go(step-1);
-  find('[data-restart]').onclick=()=>{furthest=0;go(0);};
+  find('[data-restart]').onclick=()=>{go(0);};
   root.querySelectorAll<HTMLButtonElement>('[data-open]').forEach(button=>{
     button.onclick=()=>{
       const dialog=find<HTMLDialogElement>('[data-dialog="'+button.dataset.open+'"]');
@@ -199,7 +191,7 @@ const steps = [
     const changed=updateCorkDimensions(profile,Number((f.elements.namedItem('circumference') as HTMLInputElement).value),Number((f.elements.namedItem('height') as HTMLInputElement).value));
     if(changed){
       try{progress.setItem(workshopStorageKey,JSON.stringify(state));}catch{}
-      step=0;furthest=0;save();
+      step=0;save();
     }
     dimensions();render();f.closest('dialog')?.close();
   };
@@ -223,12 +215,6 @@ const steps = [
   .result-button img {width:64px;height:48px;object-fit:cover;border-radius:10px}
   .step-nav {margin:12px 0;scroll-margin-top:12px}
   .step-label {font-weight:800;font-size:1rem;margin-bottom:6px}
-  .step-dots {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;max-width:620px}
-  .step-dots :global(button) {display:flex;align-items:center;gap:6px;min-width:0;padding:4px;border-radius:12px;border:1px solid #c6b488;background:#f5e6c6;font-size:1rem}
-  .step-dots :global(img) {width:clamp(28px,5vw,64px);height:44px;object-fit:cover;border-radius:8px}
-  .step-dots :global(button[data-state=current]) {background:var(--green);border-color:var(--green);color:white;box-shadow:0 0 0 2px #c4dfcc}
-  .step-dots :global(button[data-state=done]) {background:#c9e6d3;border-color:#76a78d}
-  .step-dots :global(button:disabled) {cursor:default}
   .stage-card {display:grid;grid-template-columns:1.35fr 1fr;border:1px solid #d6bd8b;border-radius:26px;overflow:hidden;background:var(--cream);box-shadow:0 5px 0 #e4d1aa}
   .stage-photo {width:100%;height:100%;min-height:0;aspect-ratio:3/2;object-fit:cover;display:block}
   .stage-content {padding:clamp(20px,3vw,34px);align-self:center}
@@ -270,9 +256,6 @@ const steps = [
     .quick-tools {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
     .quick-tools button {flex-direction:column;justify-content:center;gap:3px;padding:5px;font-size:.85rem}
     .quick-tools img,.template-icon {width:48px;height:32px}
-    .step-dots {gap:6px}
-    .step-dots :global(button) {display:grid;justify-items:center;gap:2px;padding:3px;font-size:.8rem}
-    .step-dots :global(img) {width:100%;height:auto;aspect-ratio:3/2}
     .stage-controls .primary {flex:1}
   }
   @media(prefers-reduced-motion:reduce) {.feet-workshop * {scroll-behavior:auto!important}}

@@ -1,3 +1,4 @@
+import { bindWorkshopSteps } from './workshop-steps';
 import { mountPatternDials } from './pattern-dial';
 import { wearableMaterialList } from '../lib/wearable-materials.mjs';
 import { workshopGuides, workshopMeasurements, selectedGuidePattern, makeWorkshopStrip } from '../lib/cork-guides.mjs';
@@ -546,7 +547,7 @@ for (const section of document.querySelectorAll<HTMLElement>('.guide-steps')) {
     preview.append(reference);
     button.prepend(preview);
   });
-  navigation.classList.add('has-step-thumbnails');
+
   function revealStepThumbnail() {
     const button = buttons[index];
     if (!button || !navigation.clientWidth) return;
@@ -556,6 +557,7 @@ for (const section of document.querySelectorAll<HTMLElement>('.guide-steps')) {
       navigation.scrollLeft = left + button.offsetWidth - navigation.clientWidth;
   }
   const start = section.closest('.guide-section')?.querySelector<HTMLAnchorElement>('.guide-start');
+  const selectStep = bindWorkshopSteps(section, i => moveTo(i));
   function saveJourney() {
     journey.current = index;
     try { progress.setItem(storageKey, JSON.stringify(['crown','ropa-accessory-gafas'].includes(guideId || '') ? {...journey, revision:2} : journey)); canSave = true; }
@@ -567,17 +569,15 @@ for (const section of document.querySelectorAll<HTMLElement>('.guide-steps')) {
     const done = journey.completed.length === steps.length;
     buttons.forEach((button, i) => {
       button.classList.toggle('step-done', journey.completed.includes(i));
-      button.querySelector('span')!.textContent = journey.completed.includes(i) ? '✓' : String(i+1);
+      button.querySelector('span')!.textContent = String(i+1);
       button.setAttribute('aria-label', 'Paso ' + (i+1) + (journey.completed.includes(i) ? ' · Hecho' : '') + ' · ' + (steps[i].querySelector('h3')?.textContent || ''));
-      if (i === index && !showAll) button.setAttribute('aria-current','step');
-      else button.removeAttribute('aria-current');
     });
+    selectStep(showAll ? -1 : index);
     previous.disabled = index === 0;
     next.hidden = index === steps.length-1 && done;
-    next.querySelector('span')!.textContent = journey.completed.includes(index) ? 'Siguiente' :
-      journey.completed.length === steps.length-1 ? 'Terminar' : 'Hecho';
+    next.querySelector('span')!.textContent = index === steps.length-1 ? 'Terminar' : 'Siguiente';
     finish.hidden = !(index === steps.length-1 && done);
-    status.textContent = 'Paso ' + (index + 1) + ' de ' + steps.length + ' · ' + journey.completed.length + (journey.completed.length === 1 ? ' hecho' : ' hechos') + (canSave ? '' : ' · Sin guardar');
+    status.textContent = 'Paso ' + (index + 1) + ' de ' + steps.length + (canSave ? '' : ' · Sin guardar');
     progressBar.setAttribute('aria-valuenow', String(journey.completed.length));
     progressBar.querySelector<HTMLElement>('span')!.style.width = (journey.completed.length / steps.length * 100) + '%';
     navigation.hidden = controls.hidden = showAll;
@@ -596,24 +596,16 @@ for (const section of document.querySelectorAll<HTMLElement>('.guide-steps')) {
     saveJourney(); update();
     if (focus) {
       steps[index].querySelector<HTMLElement>('h3')?.focus({preventScroll:true});
-      steps[index].scrollIntoView({block:'start', behavior:'instant'});
+      section.scrollIntoView({block:'start', behavior:'instant'});
     }
   }
   navigation.hidden = controls.hidden = all.hidden = false;
-  buttons.forEach((button, i) => button.addEventListener('click', () => moveTo(i)));
-  navigation.addEventListener('keydown', event => {
-    const target = event.target as HTMLElement;
-    if (!target.closest('[data-step-select]')) return;
-    const nextIndex = event.key === 'ArrowRight' ? (index+1)%steps.length :
-      event.key === 'ArrowLeft' ? (index+steps.length-1)%steps.length :
-      event.key === 'Home' ? 0 : event.key === 'End' ? steps.length-1 : -1;
-    if (nextIndex < 0) return;
-    event.preventDefault(); moveTo(nextIndex); buttons[index].focus();
-  });
   previous.addEventListener('click', () => moveTo(index-1, true));
   next.addEventListener('click', () => {
     journey.current = index;
-    journey = completeGuideStep(journey, steps.length);
+    journey = index === steps.length - 1
+      ? {current:index, completed:steps.map((_,i)=>i)}
+      : completeGuideStep(journey, steps.length);
     moveTo(journey.completed.length === steps.length ? steps.length - 1 : journey.current, true);
   });
   all.addEventListener('click', () => { showAll = !showAll; update(); });

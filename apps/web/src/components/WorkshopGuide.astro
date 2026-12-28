@@ -1,4 +1,5 @@
 ---
+import WorkshopSteps from './WorkshopSteps.astro';
 import WorkshopIcon from './WorkshopIcon.astro';
 import PatternField from './PatternField.astro';
 import '../styles/pattern-board.css';
@@ -96,9 +97,7 @@ const materials = guide.template === 'wearable' ? wearableMaterialList(guide, {.
       <button type="button" class="guide-reset" data-show-all-steps aria-pressed="false" hidden>Ver todos</button>
     </div>
     <div class="step-progress-track" data-step-progress role="progressbar" aria-label="Pasos completados" aria-valuemin="0" aria-valuemax={guide.steps.length} aria-valuenow="0"><span></span></div>
-    <nav class="step-navigation" data-step-navigation aria-label="Pasos del tutorial" hidden>
-      {guide.steps.map(([, title], index) => <button type="button" data-step-select={index} title={title} aria-label={`Paso ${index + 1} · ${title}`}><span>{index + 1}</span><small>{title}</small></button>)}
-    </nav>
+    <WorkshopSteps mode="pattern" steps={guide.steps.map(([,title])=>({title}))}/>
     <ol data-step-list>{guide.steps.map(([scene, title, copy], index) => <li class="guide-step" data-step-index={index}>
       <WorkshopPieceArt guide={guide} scene={scene} uid={`step-${id}-${index}`}/>
       <div class="guide-step-copy"><p class="step-number">Paso {index + 1}</p><h3 tabindex="-1">{title}</h3><p>{copy}</p>
@@ -110,7 +109,7 @@ const materials = guide.template === 'wearable' ? wearableMaterialList(guide, {.
     </li>)}</ol>
     <div class="step-controls" data-step-controls hidden>
       <button type="button" class="guide-reset" data-step-prev>Anterior</button>
-      <button type="button" class="guide-print" data-step-next><WorkshopIcon name="check"/><span>Siguiente</span></button>
+      <button type="button" class="guide-print" data-step-next><span>Siguiente</span></button>
       <a class="guide-start" data-step-finish href={workshopHomeHref(guide.categoryId)} hidden>Volver al taller</a>
     </div>
   </div>

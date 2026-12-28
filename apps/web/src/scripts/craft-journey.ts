@@ -1,3 +1,4 @@
+import { bindWorkshopSteps } from './workshop-steps';
 import { showCutLength, strapPaperLength, strapCutLength } from './cut-length';
 import { mountPatternDials } from './pattern-dial';
 import { craftProjects, craftStorageKey, normalizeBaseChecks, baseReady, normalizeJourney, journeyForFit, journeyNeedsFitReview, finishAction, upgradeCraftJourneys, projectImage, projectImageSrcset } from '../lib/craft-projects.mjs';
@@ -181,6 +182,9 @@ if (player) {
     stored = {...stored, [project.id]:{...state, materialRevision:2, fitRevision:cork.fitRevision, ...(project.id === 'peto' ? {revision:4} : project.id === 'brazos' ? {revision:3, ...(previousArms ? {previousArms} : {})} : project.id === 'base' ? {revision:2, baseChecks} : {})}};
     save();
   }
+  const selectStep = bindWorkshopSteps(player, index => {
+    state.current = index; persist(); render(true);
+  });
   function render(focus = false) {
     const fitNotice = player.querySelector<HTMLElement>('[data-fit-notice]')!;
     fitNotice.hidden = pendingFit || !journeyNeedsFitReview(stored[project.id], cork.fitRevision);
@@ -196,12 +200,10 @@ if (player) {
     bar.parentElement?.setAttribute('aria-valuenow', String(state.completed.length));
     for (const button of jumps) {
       const n = Number(button.dataset.jump);
-      button.disabled = n > state.completed.length || (pendingFit && n >= 0);
       button.classList.toggle('is-done', n >= 0 && state.completed.includes(n));
-      button.querySelector('.craft-step-number')!.textContent = n >= 0 && state.completed.includes(n) ? '✓' : n < 0 ? 'M' : String(n + 1);
-      if ((n === -1 && stage === 'materials') || (n >= 0 && stage === String(n))) button.setAttribute('aria-current','step');
-      else button.removeAttribute('aria-current');
+      button.querySelector('.craft-step-number')!.textContent = n < 0 ? 'M' : String(n + 1);
     }
+    selectStep(state.current);
     revealCurrentStep();
     player.querySelectorAll<HTMLInputElement>('[data-material]').forEach(input => {
       input.checked = state.materials.includes(Number(input.dataset.material));
@@ -268,11 +270,6 @@ if (player) {
   player.querySelectorAll<HTMLButtonElement>('[data-back]').forEach(button => button.addEventListener('click', () => {
     state.current = Math.max(-1, state.current - 1); persist(); render(true);
   }));
-  for (const button of jumps) button.addEventListener('click', () => {
-    const n = Number(button.dataset.jump);
-    if (n > state.completed.length) return;
-    state.current = n; persist(); render(true);
-  });
   const confirm = player.querySelector<HTMLElement>('[data-restart-confirm]')!;
   player.querySelector('[data-restart]')?.addEventListener('click', () => { confirm.hidden = false; });
   player.querySelector('[data-restart-no]')?.addEventListener('click', () => { confirm.hidden = true; });
