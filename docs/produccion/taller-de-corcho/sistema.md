@@ -184,6 +184,8 @@ Las marcas sobre las fotografías se definen en `craft-step-marks.mjs` en coorde
 
 La prueba `node scripts/verify-craft-journey.mjs` comprueba la sección activa, el proyecto destacado y la recuperación del progreso. La mochila del sitio queda fuera de las tarjetas y los controles del recorrido.
 
+En la medición del peto se puede abrir «Ajustar el ancho de los tirantes». El dibujo indica qué dimensión se modifica. El máximo depende del ancho del peto y se redondea hacia abajo a décimas de milímetro. Si el ancho supera el máximo, se bloquean la impresión y el avance desde la medición. Cambiar el ancho o el largo obliga a repetir el corte y los pasos siguientes.
+
 ## Materiales de las prendas del catálogo
 
 `wearable-materials.mjs` calcula el tamaño del fieltro y el número de hojas a partir del patrón. Las cantidades de colores y herramientas dependen del tipo de prenda. Al editar una medida, la ficha actualiza la lista. La búsqueda del catálogo incluye los materiales calculados.

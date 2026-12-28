@@ -183,6 +183,9 @@
 .craft-strap-field input { width:100%; min-height:44px; border:1px solid var(--line); border-radius:10px; padding:8px 12px; color:var(--ink); background:white }
 .craft-strap-field small { color:var(--muted) }
 .craft-strap-field .craft-print-link { margin:0 }
+.craft-strap-field summary { cursor:pointer; font-weight:750; padding:8px 0 }
+.craft-strap-width-art { display:block; width:180px; max-width:100%; margin:0 0 6px; background:#e9eee5; border-radius:8px }
+.craft-strap-field [data-strap-width-error] { margin:0; color:#843c20; font-weight:750 }
 .craft-placement { margin:0 0 16px; padding:11px 13px; border:1px solid var(--line); border-radius:12px; background:#edf2e8 }
 .craft-placement small { color:var(--muted) }
 .craft-placement > div { display:flex; flex-wrap:wrap; gap:8px; margin-top:5px }

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { pinaforeParts, pinaforePattern, pinaforeFit, pinaforePlacement } from '../apps/web/src/lib/pinafore-pattern.mjs';
+import { pinaforeParts, pinaforePattern, pinaforeFit, pinaforePlacement, maxPinaforeStrapWidth } from '../apps/web/src/lib/pinafore-pattern.mjs';
 import { wearableSuggestions, wearableExtraPattern } from '../apps/web/src/lib/wearable-patterns.mjs';
 import { corkPrintMarkup } from '../apps/web/src/lib/cork-print.mjs';
 import { normalizeWorkshop } from '../apps/web/src/lib/workshop-profiles.mjs';
@@ -31,6 +31,16 @@ test('rejects straps wider than the bib can accommodate and saves small widths',
   assert.equal(state.profiles[0].overrides.peto.strapWidth,2);
   const extra=wearableExtraPattern('pinafore',values);
   assert.ok(extra.guide && extra.width > values.strapWidth*2);
+});
+
+test('the maximum selectable strap width fits the bib at every cork size', () => {
+  for (const [circumference, height] of [[20,10],[75,45],[120,70],[400,250]]) {
+    const values=wearableSuggestions('pinafore',circumference,height);
+    const max=maxPinaforeStrapWidth(values);
+    assert.ok(max >= 2 && max <= 20);
+    assert.deepEqual(pinaforeFit({...values,strapWidth:max}),[]);
+    if (max < 20) assert.equal(pinaforeFit({...values,strapWidth:max+.1}).length,1);
+  }
 });
 
 test('placement gives front and back heights from the base and detects short corks', () => {

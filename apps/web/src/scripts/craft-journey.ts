@@ -6,7 +6,7 @@ import { wearableSuggestions } from '../lib/wearable-patterns.mjs';
 import { braceDimensions, collarLength, supportSuggestions, supportFit } from '../lib/support-geometry.mjs';
 import { faceDesignFromQuery, normalizeFaceDesign, facePaintGeometry, faceTones, faceShapes } from '../lib/face-designs.mjs';
 import { petoDecoration } from '../lib/peto-decoration.mjs';
-import { pinaforeParts, pinaforePlacement } from '../lib/pinafore-pattern.mjs';
+import { pinaforeParts, pinaforePlacement, maxPinaforeStrapWidth } from '../lib/pinafore-pattern.mjs';
 import { printCorkPattern } from './cork-print';
 import { mountFitReview } from './fit-review';
 
@@ -325,6 +325,7 @@ if (player) {
   }
   const picker = player.querySelector<HTMLDialogElement>('[data-pattern-picker]');
   let fitsPeto = true;
+  let fitsStraps = true;
   player.querySelector('[data-flower-guide]')?.addEventListener('click', () => {
     if (pendingFit) return;
     printCorkPattern(petoDecoration(values), 'Guía de dibujo del girasol');
@@ -387,26 +388,69 @@ if (player) {
     const savedLength = cork.overrides[project.guideId]?.strapLength;
     const prompt = picker.querySelector<HTMLElement>('[data-measure-prompt]');
     const mainButton = picker.querySelector<HTMLButtonElement>('[data-print-part=main]')!;
+    const strapWidth = player.querySelector<HTMLInputElement>('[data-strap-width]');
+    const strapWidthError = player.querySelector<HTMLElement>('[data-strap-width-error]');
+    if (strapWidth && strapWidthError) {
+      const max = maxPinaforeStrapWidth(values);
+      strapWidth.max = String(max);
+      strapWidth.value = String(values.strapWidth);
+      player.querySelector<HTMLElement>('[data-strap-width-limit]')!.textContent =
+        'Entre 2 y ' + max + ' mm para que quepan sobre el peto.';
+      function checkWidth() {
+        fitsStraps = strapWidth!.validity.valid && Number.isFinite(strapWidth!.valueAsNumber);
+        const thickness = Math.max(4, Math.min(36, 36 * (Number(strapWidth!.value) || 2) / max));
+        const top = 28 - thickness / 2, bottom = 28 + thickness / 2;
+        const shape = player!.querySelector<SVGRectElement>('[data-strap-width-shape]')!;
+        shape.setAttribute('y',String(top)); shape.setAttribute('height',String(thickness));
+        player!.querySelector('[data-strap-width-arrow]')!.setAttribute('d',
+          'M146 '+top+'V'+bottom+' M141 '+top+'H151 M141 '+bottom+'H151');
+        strapWidthError!.hidden = fitsStraps;
+        strapWidthError!.textContent = fitsStraps ? '' : 'Ajusta el ancho entre 2 y ' + max + ' mm antes de imprimir.';
+        if (!fitsStraps) player!.querySelector<HTMLDetailsElement>('[data-strap-width-details]')!.open = true;
+        player!.querySelector<HTMLButtonElement>('[data-stage="1"] [data-next]')!.disabled = pendingFit || !fitsStraps;
+      }
+      checkWidth();
+      strapWidth.addEventListener('input', () => {
+        checkWidth();
+        if (fitsStraps && values.strapWidth !== strapWidth.valueAsNumber) {
+          values.strapWidth = strapWidth.valueAsNumber;
+          cork.overrides[project.guideId] = {...cork.overrides[project.guideId], strapWidth:values.strapWidth};
+          state.completed = state.completed.filter((n:number) => n < 2);
+          try { progress.setItem(workshopStorageKey, JSON.stringify(workshop)); } catch { storageAvailable = false; }
+          persist(); render();
+        }
+        updatePrintAccess();
+      });
+    }
     function updatePrintAccess() {
       const ready = !pendingFit && !!(project.id === 'base' ? cork.overrides[project.guideId]?.baseCircumference : cork.overrides[project.guideId]?.strapLength);
       if (prompt) {
-        prompt.querySelector('p')!.textContent = !fitsPeto ? 'Este peto necesita un corcho más alto.' : ready ? 'Puedes revisar la medida antes de imprimir.' : project.id === 'base' ? 'Mide primero el contorno inferior del corcho.' : 'Mide primero el papel para ajustar los tirantes.';
-        prompt.querySelector('button')!.textContent = !fitsPeto ? 'Elegir otro corcho' : ready ? 'Revisar medida' : project.id === 'base' ? 'Medir la base' : 'Medir tirantes';
-        mainButton.disabled = !ready || !fitsPeto;
+        prompt.querySelector('p')!.textContent = !fitsPeto ? 'Este peto necesita un corcho más alto.' : !fitsStraps ? 'Ajusta el ancho de los tirantes antes de imprimir.' : ready ? 'Puedes revisar la medida antes de imprimir.' : project.id === 'base' ? 'Mide primero el contorno inferior del corcho.' : 'Mide primero el papel para ajustar los tirantes.';
+        prompt.querySelector('button')!.textContent = !fitsPeto ? 'Elegir otro corcho' : !fitsStraps ? 'Ajustar ancho' : ready ? 'Revisar medida' : project.id === 'base' ? 'Medir la base' : 'Medir tirantes';
+        mainButton.disabled = !ready || !fitsPeto || !fitsStraps;
         if (project.id === 'base') picker.querySelectorAll<HTMLButtonElement>('[data-print-part]').forEach(button => { button.disabled = !ready; });
-        if (!fitsPeto) picker.querySelectorAll<HTMLButtonElement>('[data-print-part]').forEach(button => { button.disabled = true; });
+        if (project.id === 'peto') picker.querySelectorAll<HTMLButtonElement>('[data-print-part]').forEach(button => { button.disabled = !fitsPeto || !fitsStraps || (button === mainButton && !ready); });
       if (pendingFit) picker.querySelectorAll<HTMLButtonElement>('[data-print-part]').forEach(button => { button.disabled = true; });
       }
     }
     updatePrintAccess();
     picker.querySelector('[data-measure-go]')?.addEventListener('click', () => {
       if (!fitsPeto) { location.href = '/taller-de-corcho/medidas/'; return; }
-      picker.close(); state.current = 0; persist(); render(true);
+      picker.close(); state.current = !fitsStraps && state.completed.includes(0) ? 1 : 0; persist(); render(true);
+      if (!fitsStraps) {
+        const details = player.querySelector<HTMLDetailsElement>('[data-strap-width-details]')!;
+        details.open = true;
+        if (state.current === 1) strapWidth?.focus();
+      }
     });
     if (measure && savedLength) measure.value = String(Math.round((savedLength - 6) * 10) / 10);
     measure?.addEventListener('input', () => {
       if (!measure.validity.valid || !Number.isFinite(measure.valueAsNumber)) return;
       const length = Math.round((measure.valueAsNumber + 6) * 10) / 10;
+      if (values.strapLength !== length) {
+        state.completed = state.completed.filter((n:number) => n < 2);
+        persist();
+      }
       cork.overrides[project.guideId] = {...cork.overrides[project.guideId], strapLength:length};
       Object.assign(values, {strapLength:length});
       updatePrintAccess();

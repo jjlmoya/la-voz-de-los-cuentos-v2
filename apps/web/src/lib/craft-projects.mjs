@@ -11,7 +11,7 @@ export const craftProjects = [
   {
     id:'peto', categoryId:'ropa', category:'Ropa', title:'Peto de jardín', href:'/taller-de-corcho/ropa/pieza-jardin/',
     cover:'peto-union-4', digital:wardrobeThumbnail('coat','peto'), guideId:'ropa-coat-jardin', template:'wearable', kind:'pinafore',
-    materials:['1 corcho medido','1 pieza de fieltro azul vaquero de 15 × 15 cm','3 rotuladores textiles finos no tóxicos, amarillo, marrón y verde','1 m de hilo crema y 30 cm de hilo amarillo','1 aguja de coser','1 tijera y 1 regla','1 plantilla a medida','1 tira de papel y 1 lápiz','2 botones de madera natural de 5 mm con agujeros'],
+    materials:['1 corcho medido','1 pieza de fieltro azul vaquero de 15 × 15 cm','3 rotuladores textiles finos no tóxicos, amarillo, marrón y verde','1 m de hilo crema','1 aguja de coser','1 tijera y 1 regla','1 plantilla a medida','1 tira de papel y 1 lápiz','2 botones de madera natural de 5 mm con agujeros'],
     steps:[
       ['peto-tirante-papel-v2','Marca el tirante en papel',"Pon un extremo del papel donde irá la parte alta del peto. Pásalo sobre el corcho hasta la cintura de atrás y marca los dos extremos."],
       ['peto-tirante-regla','Mide el papel',"Estira el papel y mide entre las marcas. Escribe los milímetros. La plantilla añade 3 mm en cada extremo para coser."],

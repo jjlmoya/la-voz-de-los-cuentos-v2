@@ -74,8 +74,15 @@ function translatePinaforePath(path, dx, dy) {
 }
 
 export function pinaforeFit(values) {
-  const [,bib,,strap] = pinaforeParts(values);
-  return strap.width > bib.width * .4
-    ? ['Reduce el ancho de los tirantes a ' + round(bib.width * .4) + ' mm o amplía la cintura del patrón.']
+  const [,,,strap] = pinaforeParts(values);
+  const max = maxPinaforeStrapWidth(values);
+  return strap.width > max
+    ? ['Reduce el ancho de los tirantes a ' + max + ' mm o amplía la cintura del patrón.']
     : [];
+}
+
+// Round down so the largest selectable width always fits the bib.
+export function maxPinaforeStrapWidth(values) {
+  const [,bib] = pinaforeParts(values);
+  return Math.min(20, Math.floor(bib.width * .4 * 10) / 10);
 }

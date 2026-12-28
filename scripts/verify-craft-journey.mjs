@@ -88,6 +88,27 @@ try {
       assert.equal(await ev('document.querySelector("[data-project-card]").dataset.projectCard'), project, 'featured project');
       assert.equal(await ev('document.documentElement.scrollWidth > innerWidth + 1'), false, 'category overflow');
     }
+    if (width === 390) {
+      await ev(`localStorage.setItem('lvc:v1:guest:taller:corchos:v2',JSON.stringify({
+        activeId:'primer-corcho',profiles:[{id:'primer-corcho',name:'Prueba',circumference:75,bodyHeight:45,
+          overrides:{'ropa-coat-jardin':{strapWidth:20}}}]}));
+        localStorage.setItem('lvc:v1:guest:taller:recorridos:v1:primer-corcho',JSON.stringify({
+          peto:{revision:4,fitRevision:0,completed:[0,1,2,3],current:1,materials:[]}}));`);
+      await go('/taller-de-corcho/ropa/pieza-jardin/?qa=strap-fit');
+      assert.equal(await ev(`document.querySelector('[data-stage="1"] [data-next]').disabled`),true,'wide straps block progress');
+      assert.equal(await ev('document.querySelector("[data-strap-width-details]").open'),true,'width correction visible');
+      await ev('document.querySelector("[data-open-pattern]:not([disabled])").click()');
+      assert.equal(await ev('document.querySelector("[data-print-part=main]").disabled'),true,'wide straps block printing');
+      await ev('document.querySelector("[data-picker-close]").click();(()=>{const e=document.querySelector("[data-strap-width]");e.value="3";e.dispatchEvent(new Event("input",{bubbles:true}));})()');
+      assert.equal(await ev(`document.querySelector('[data-stage="1"] [data-next]').disabled`),false,'corrected width fits');
+      assert.equal(await ev('JSON.parse(localStorage.getItem("lvc:v1:guest:taller:recorridos:v1:primer-corcho")).peto.completed.length'),2,'cutting must be repeated after width change');
+      await ev('(()=>{const e=document.querySelector("[data-strap-measure]");e.value="67";e.dispatchEvent(new Event("input",{bubbles:true}));})()');
+      await ev(`document.querySelector('[data-stage="1"] [data-open-pattern]').click()`);
+      assert.equal(await ev('document.querySelector("[data-print-part=main]").disabled'),false,'corrected pattern can print');
+      await ev('document.querySelector("[data-print-part=main]").click()');
+      assert.equal(await ev('document.querySelector("[data-print-dialog]").open'),true,'corrected template preview');
+      await ev('document.querySelector("[data-print-close]").click();localStorage.clear()');
+    }
     for(const [route,total] of projects){
       await go('/taller-de-corcho/'+route);
       assert.equal(await ev('document.querySelectorAll("[data-stage][hidden] img[src], [data-stage][hidden] img[srcset]").length'),0,'inactive stage images stay unloaded');
