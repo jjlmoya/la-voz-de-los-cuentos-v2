@@ -1,0 +1,53 @@
+---
+const { preview = false } = Astro.props;
+---
+<div class:list={['rigid-template', { 'rigid-template-preview': preview }]}>
+  <div class="template-part">
+    <strong>Zapatos</strong>
+    <div class="template-shoes" aria-label="Dos óvalos con el punto del talón">
+      <div class="template-shoe"><i></i></div>
+      <div class="template-shoe"><i></i></div>
+    </div>
+    <small>Los círculos marcan los talones.</small>
+  </div>
+  <div class="template-part">
+    <strong>Base del corcho</strong>
+    <div class="template-cork" aria-label="Base circular con dos centros de perforación">
+      <div class="template-holes"><i></i><i></i></div>
+    </div>
+    <small>Marca los dos centros.</small>
+  </div>
+</div>
+<style is:global>
+  .rigid-template {
+    --shoe-w:var(--shoe-width, 10mm);--shoe-l:var(--shoe-length, 21mm);
+    --cork-d:var(--diameter, 24mm);--hole-s:var(--spacing, 11mm);--hole-d:3mm;
+    display:flex;flex-wrap:wrap;gap:8mm;align-items:flex-start;
+  }
+  .rigid-template .template-part {display:grid;justify-items:start;gap:3mm}
+  .rigid-template .template-shoes,.rigid-template .template-holes {display:flex;gap:1mm}
+  .rigid-template .template-shoe {
+    box-sizing:border-box;position:relative;width:var(--shoe-w);height:var(--shoe-l);
+    border:.3mm solid currentColor;border-radius:48% 48% 38% 38%;
+  }
+  .rigid-template .template-shoe i,.rigid-template .template-holes i {
+    box-sizing:border-box;display:block;width:var(--hole-d);height:var(--hole-d);
+    border:.3mm solid currentColor;border-radius:50%;
+  }
+  .rigid-template .template-shoe i {position:absolute;left:50%;top:65%;transform:translate(-50%,-50%)}
+  .rigid-template .template-cork {
+    box-sizing:border-box;position:relative;width:var(--cork-d);height:var(--cork-d);
+    border:.3mm solid currentColor;border-radius:50%;
+  }
+  .rigid-template .template-holes {position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);gap:calc(var(--hole-s) - var(--hole-d))}
+  .rigid-template-preview {
+    --shoe-w:calc(var(--shoe-width, 10mm) * 1.5);--shoe-l:calc(var(--shoe-length, 21mm) * 1.5);
+    --cork-d:calc(var(--diameter, 24mm) * 1.5);--hole-s:calc(var(--spacing, 11mm) * 1.5);--hole-d:4.5mm;
+    color:#31594e;background:#f6edda;border-radius:16px;padding:14px;gap:10px;
+  }
+  .rigid-template-preview .template-part {flex:1 1 105px;gap:7px}
+  .rigid-template-preview small {color:#465f54;font-size:.8rem}
+  .rigid-template-preview :is(.template-shoe,.template-cork,.template-shoe i,.template-holes i) {border-width:2px;background:#fff9ed}
+  .rigid-template-preview :is(.template-shoe i,.template-holes i) {background:#d3e6d9}
+  .rigid-template-preview .template-shoes {gap:calc(1mm * 1.5)}
+</style>

@@ -26,12 +26,26 @@ try {
     assert.equal(await ev('document.querySelectorAll(".step-dots button img").length'),7);
     await ev('document.querySelector("[data-open=template]").click()');
     assert.equal(await ev('document.querySelector("[data-dialog=template]").open'),true);
+    assert.equal(await ev('document.querySelectorAll("[data-dialog=template] .template-shoe").length'),2);
+    await send('Emulation.setEmulatedMedia',{media:'print'});
+    const printed=await ev('(()=>{const q=s=>document.querySelector(s).getBoundingClientRect();return {square:q(".print-square").width,cork:q(".feet-print .template-cork").width,shoe:q(".feet-print .template-shoe").height}})()');
+    assert.ok(Math.abs(printed.square-20*96/25.4)<1,'20 mm calibration square');
+    assert.ok(Math.abs(printed.cork-75/Math.PI*96/25.4)<1,'cork print diameter');
+    assert.ok(Math.abs(printed.shoe-21*96/25.4)<1,'shoe print length');
+    await send('Emulation.setEmulatedMedia',{media:''});
+
     await ev('document.querySelector("[data-dialog=template] [data-close]").click()');
     await ev('document.querySelector("[data-open=kit]").click()');
     assert.equal(await ev('document.querySelector("[data-dialog=kit]").open'),true);
     await ev('document.querySelector("[data-dialog=kit] [data-close]").click();document.querySelector("[data-open=measure]").click()');
     await ev('document.querySelector("[name=circumference]").value="90";document.querySelector("[data-form]").requestSubmit()');
     assert.equal(await ev('document.querySelector("[data-shoe]").textContent'),'25 × 12 × 8 mm');
+    await ev('document.querySelector("[data-open=template]").click()');
+    const template=await ev('(()=>{const q=s=>document.querySelector(s).getBoundingClientRect();return {width:q(".rigid-template-preview .template-shoe").width,spacing:(q(".rigid-template-preview .template-holes i:nth-child(2)").left-q(".rigid-template-preview .template-holes i:first-child").left)}})()');
+    assert.ok(Math.abs(template.width-12*96/25.4*1.5)<1,'preview follows cork width');
+    assert.ok(Math.abs(template.spacing-13*96/25.4*1.5)<1,'preview follows hole spacing');
+    await ev('document.querySelector("[data-dialog=template] [data-close]").click()');
+
     await ev('document.querySelector("[data-next]").click();document.querySelector("[data-next]").click()');
     assert.equal(await ev('document.querySelector("[data-count]").textContent'),'Paso 3 de 7');
     await load();assert.equal(await ev('document.querySelector("[data-count]").textContent'),'Paso 3 de 7','resume');
