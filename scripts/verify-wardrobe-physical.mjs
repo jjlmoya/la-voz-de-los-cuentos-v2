@@ -117,6 +117,14 @@ try {
       }
       await ev('document.querySelector("[data-guide-reset]").click()');
     }
+    for (const slug of ['paja','sombrero-carlota']) {
+      await go('/taller-de-corcho/ropa/pieza-' + slug + '/','[data-straw-art]');
+      assert.equal(await ev('Array.from(document.querySelectorAll("[data-straw-art]")).every(svg=>Array.from(svg.querySelectorAll("use")).some(use=>!use.closest("defs")))'),true,slug + ' · todas las escenas ilustradas');
+      const before=await ev('document.querySelector("[data-straw-outline=gore]").getAttribute("d")');
+      await ev('(()=>{const input=document.querySelector("[data-guide-form] [name=capHeight]");input.value=String(Number(input.value)+3);input.dispatchEvent(new Event("input",{bubbles:true}));})()');
+      assert.notEqual(await ev('document.querySelector("[data-straw-outline=gore]").getAttribute("d")'),before,slug + ' · copa adaptable');
+      await ev('document.querySelector("[data-guide-reset]").click()');
+    }
     for (const [slug,filter] of [
       ['calzado-azul','190deg'],['calzado-verde','115deg'],['calzado-rojo','-26deg'],['7452ad','95deg']
     ]) {

@@ -7,7 +7,7 @@ import { collarLength, braceDimensions, supportFit } from '../lib/support-geomet
 import { pinaforeFit } from '../lib/pinafore-pattern.mjs';
 import { armFit } from '../lib/arm-pattern.mjs';
 import { jacketFit } from '../lib/jacket-pattern.mjs';
-import { strawFit } from '../lib/straw-hat-pattern.mjs';
+import { strawFit, strawParts } from '../lib/straw-hat-pattern.mjs';
 import { wizardFit } from '../lib/wizard-hat-pattern.mjs';
 import { scarfFit } from '../lib/scarf-pattern.mjs';
 import { shortsFit } from '../lib/shorts-pattern.mjs';
@@ -239,6 +239,22 @@ if (measureForm) {
         });
       }
       const pattern = selectedGuidePattern(template, current, patternKind, faceDesign);
+      if (patternKind === 'brim') {
+        const parts = new Map(strawParts(current).map(part => [part.key, part]));
+        section.querySelectorAll<SVGSVGElement>('[data-straw-art]').forEach(art => {
+          art.querySelectorAll<SVGPathElement>('[data-straw-outline], [data-straw-guide]').forEach(path => {
+            const part = parts.get(path.dataset.strawOutline ?? path.dataset.strawGuide);
+            if (part) path.setAttribute('d', path.hasAttribute('data-straw-outline') ? part.path : part.guide);
+          });
+          art.querySelectorAll<SVGGElement>('[data-straw-place]').forEach(group => {
+            const part = parts.get(group.dataset.strawPlace);
+            if (!part) return;
+            const [x,y,w,h] = group.dataset.strawBox!.split(',').map(Number);
+            const scale = Math.min(w / part.width, h / part.height);
+            group.setAttribute('transform', `translate(${x + (w - part.width * scale) / 2} ${y + (h - part.height * scale) / 2}) scale(${scale})`);
+          });
+        });
+      }
       section.querySelectorAll<SVGSVGElement>('[data-accessory-art]').forEach(art => {
         art.querySelector('[data-accessory-outline]')?.setAttribute('d', pattern.path);
         art.querySelector('[data-footwear-detail]')?.setAttribute('d', pattern.guide ?? '');

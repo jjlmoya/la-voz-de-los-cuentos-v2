@@ -198,6 +198,8 @@ Los accesorios de mano de tipo violín y pala usan `HandAccessoryArt.astro`. Las
 
 Los zapatos y las botas usan `FootwearArt.astro`. El par se calca en espejo. Las pestañas cosidas fijan las piezas a la plataforma rígida. El corcho descansa sobre la plataforma. Los contornos y las marcas de bordado se actualizan con las medidas. Comprueba las recetas con `node --test scripts/footwear-pattern.test.mjs`.
 
+Los sombreros de paja y de Carlota usan `StrawHatArt.astro`. Cada escena tiene su dibujo de bordado, copa, ala, cinta o adornos. Las piezas planas proceden de `strawParts` y se actualizan al editar las medidas. La prueba de navegador recorre ambas guías y comprueba que cada escena contiene una ilustración.
+
 `wearable-materials.mjs` calcula el tamaño del fieltro y el número de hojas a partir del patrón. Las cantidades de colores y herramientas dependen del tipo de prenda. Al editar una medida, la ficha actualiza la lista. La búsqueda del catálogo incluye los materiales calculados.
 
 `node --test scripts/wearable-materials.test.mjs` comprueba la lista para dos tamaños de corcho. `node scripts/verify-legacy-journey.mjs` comprueba la actualización y el restablecimiento desde la interfaz.

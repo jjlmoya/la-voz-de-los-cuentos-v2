@@ -1,0 +1,177 @@
+---
+import { strawParts } from '../lib/straw-hat-pattern.mjs';
+import { wearableSuggestions } from '../lib/wearable-patterns.mjs';
+const { scene = 'result', uid, hatStyle = 'daisy' } = Astro.props;
+const parts = strawParts({...wearableSuggestions('brim',75,45),hatStyle});
+const byKey = Object.fromEntries(parts.map(part => [part.key,part]));
+const carlota = hatStyle === 'carlota';
+const id = (name:string) => uid + '-' + name;
+const ref = (name:string) => '#' + id(name);
+const fill = (name:string) => 'url(#' + id(name) + ')';
+const place = (key:string,x:number,y:number,w:number,h:number) => {
+  const part=byKey[key], scale=Math.min(w/part.width,h/part.height);
+  return 'translate('+(x+(w-part.width*scale)/2)+' '+(y+(h-part.height*scale)/2)+') scale('+scale+')';
+};
+const descriptions:Record<string,string> = {
+  measure:'Medir el contorno de la cabeza y el ancho del ala',
+  prepare:'Piezas de papel de la copa, el ala y los adornos',
+  cut:'Recortar los gajos, el ala y los adornos',
+  texture:'Bordar las líneas de la copa y del ala',
+  crown:'Unir los seis gajos con sobrehilado',
+  brim:'Cartón entre dos capas de fieltro del ala',
+  band:'Coser la copa al ala y colocar la cinta',
+  flowers:'Preparar flores, centros y hojas de fieltro',
+  bow:'Formar el lazo y coser las colas',
+  assemble:'Sombrero terminado sobre el corcho',
+  result:'Sombrero de fieltro con flores',
+};
+const flat=(key:string,x:number,y:number,w:number,h:number,detail=false)=>
+  ({key,box:[x,y,w,h].join(','),transform:place(key,x,y,w,h),detail});
+const drawPart=(key:string)=>ref('part-'+key);
+---
+<svg class="cork-art" viewBox="0 0 360 224" role="img" aria-label={descriptions[scene] ?? descriptions.result} data-straw-art>
+  <defs>
+    <linearGradient id={id('felt')} x2=".8" y2="1"><stop stop-color="#f0cd79"/><stop offset=".48" stop-color="#d0a04c"/><stop offset="1" stop-color="#a57730"/></linearGradient>
+    <linearGradient id={id('cork')}><stop stop-color="#a36a40"/><stop offset=".45" stop-color="#edbf83"/><stop offset="1" stop-color="#a46a42"/></linearGradient>
+    <pattern id={id('weave')} width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 5 5 0M3 6 6 3" stroke="#fff1cd" stroke-width=".8" opacity=".35"/></pattern>
+    <pattern id={id('dots')} width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#839c9a" opacity=".23"/></pattern>
+    {parts.map(part=><>
+      <path id={id('part-'+part.key)} data-straw-outline={part.key} d={part.path} fill-rule="evenodd"/>
+      <path id={id('guide-'+part.key)} data-straw-guide={part.key} d={part.guide}/>
+    </>)}
+    <symbol id={id('cork-body')} viewBox="0 0 100 140">
+      <path d="M12 17Q50 2 88 17v102q-38 17-76 0Z" fill={fill('cork')} stroke="#805332" stroke-width="2"/>
+      <ellipse cx="50" cy="17" rx="38" ry="12" fill="#eac08b" stroke="#805332" stroke-width="2"/>
+      <path d="m22 37 7 3m40-6 6 2m-42 33 8 2m22 13 7-2m-41 22 5 2" stroke="#855632" opacity=".4" stroke-width="2" stroke-linecap="round"/>
+      <g fill="#4a4937"><ellipse cx="35" cy="52" rx="4" ry="5"/><ellipse cx="69" cy="52" rx="4" ry="5"/></g>
+      <path d="M41 70q11 11 22 0" fill="none" stroke="#824b39" stroke-width="2.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id={id('flower')} viewBox="0 0 50 50">
+      {Array.from({length:carlota?5:7},(_,i)=><ellipse cx="25" cy="11" rx="6.5" ry="11" transform={'rotate('+(i*360/(carlota?5:7))+' 25 25)'} fill={carlota?'#d97862':'#efe0a5'} stroke="#956b3c" stroke-width="1"/>)}
+      <circle cx="25" cy="25" r="7" fill="#e4ab37" stroke="#9d722d" stroke-width="1.5"/>
+    </symbol>
+    <symbol id={id('leaf')} viewBox="0 0 20 34"><path d="M10 1Q23 15 10 33-3 15 10 1Z" fill="#64834c" stroke="#46603c" stroke-width="1.5"/><path d="M10 5v24" stroke="#a9bd7d" stroke-width="1.3"/></symbol>
+    <symbol id={id('pink-flower')} viewBox="0 0 50 50">
+      {Array.from({length:5},(_,i)=><ellipse cx="25" cy="11" rx="6.5" ry="11" transform={'rotate('+(i*72)+' 25 25)'} fill="#e8a4b4" stroke="#9a5d6b" stroke-width="1"/>)}
+      <circle cx="25" cy="25" r="7" fill="#e4ab37" stroke="#9d722d" stroke-width="1.5"/>
+    </symbol>
+    <symbol id={id('bow')} viewBox="0 0 70 53">
+      <path d="M32 17Q12 0 2 7v24q13 6 30-7M38 17Q58 0 68 7v24q-13 6-30-7" fill="#e8a4b4" stroke="#9a5d6b" stroke-width="1.5"/>
+      <path d="m29 23-11 27 9-5 5 6 6-27m1 0 12 26 5-6 8 4-17-28" fill="#e8a4b4" stroke="#9a5d6b" stroke-width="1.5"/>
+      <rect x="30" y="13" width="11" height="15" rx="3" fill="#d97894" stroke="#9a5d6b" stroke-width="1.5"/>
+    </symbol>
+    <symbol id={id('hat')} viewBox="0 0 170 112">
+      <ellipse cx="85" cy="87" rx="81" ry="22" fill={fill('felt')} stroke="#926b30" stroke-width="2"/>
+      {[.76,.86,.95].map(k=><ellipse cx="85" cy="87" rx={81*k} ry={22*k} fill="none" stroke="#f4d28b" stroke-width="1.4" stroke-dasharray="3 2"/>)}
+      <path d="M40 78Q43 24 85 17q42 7 45 61-44 17-90 0Z" fill={fill('felt')} stroke="#926b30" stroke-width="2"/>
+      <path d="M40 78Q43 24 85 17q42 7 45 61-44 17-90 0Z" fill={fill('weave')}/>
+      <path d="M85 17Q59 39 57 81m28-64Q73 45 73 85m12-68q12 28 12 68m-12-68q26 22 28 64" fill="none" stroke="#a97934" stroke-width="1.5"/>
+      {[.36,.52,.68].map(k=><path d={'M'+(85-43*k)+' '+(78-58*(1-k))+'q'+(43*k)+' 10 '+(86*k)+' 0'} fill="none" stroke="#f4d28b" stroke-width="1.1" stroke-dasharray="2 2"/>)}
+      <path d="M40 70q45 16 90 0v12q-45 18-90 0Z" fill={carlota?'#d97862':'#b96b4d'} stroke="#8d5734" stroke-width="1.4"/>
+      <use href={ref('leaf')} x="111" y="56" width="16" height="25" transform="rotate(32 119 69)"/>
+      {carlota && <>
+        <use href={ref('leaf')} x="98" y="52" width="13" height="22" transform="rotate(-32 104 63)"/>
+        <use href={ref('leaf')} x="125" y="51" width="13" height="22" transform="rotate(32 131 62)"/>
+      </>}
+      <use href={ref('flower')} x="109" y="50" width="25" height="25"/>
+      {carlota && <>
+        <use href={ref('pink-flower')} x="96" y="61" width="18" height="18"/>
+        <use href={ref('pink-flower')} x="120" y="62" width="15" height="15"/>
+        <use href={ref('bow')} x="29" y="61" width="36" height="29"/>
+      </>}
+    </symbol>
+    <symbol id={id('scissors')} viewBox="0 0 110 75">
+      <path d="M45 37 103 8q5 1 1 7L56 42l44 15q6 8-2 6L42 47Z" fill="#d6dddb" stroke="#647a78" stroke-width="2"/>
+      <ellipse cx="24" cy="23" rx="17" ry="12" transform="rotate(26 24 23)" fill="none" stroke="#398477" stroke-width="8"/>
+      <ellipse cx="24" cy="53" rx="17" ry="12" transform="rotate(-24 24 53)" fill="none" stroke="#398477" stroke-width="8"/>
+      <circle cx="49" cy="40" r="4" fill="#c59b4f"/>
+    </symbol>
+  </defs>
+  <rect x="1" y="1" width="358" height="222" rx="16" fill="#f3f1e7"/>
+  <rect x="1" y="1" width="358" height="222" rx="16" fill={fill('dots')}/>
+  <path d="M22 193h316" stroke="#b7c1af" stroke-width="1.5"/>
+  {scene==='measure' && <>
+    <use href={ref('cork-body')} x="51" y="21" width="122" height="172"/>
+    <path d="M66 51q47-14 92 0v13q-45-14-92 0Z" fill="#fff3d4" stroke="#a18b68" stroke-width="1.5"/>
+    <g transform="rotate(-12 257 127)">
+      <rect x="204" y="115" width="123" height="22" rx="3" fill="#e5c080" stroke="#947248" stroke-width="1.5"/>
+      {Array.from({length:20},(_,i)=><path d={'M'+(209+i*6)+' 115v'+(i%5===0?12:6)} stroke="#785c3d" stroke-width="1"/>)}
+    </g>
+    <path d="M203 74h113m-113-5v10m113-10v10" stroke="#36776a" stroke-width="2" fill="none"/>
+  </>}
+  {(scene==='prepare'||scene==='cut') && <>
+    <path d="m26 25 281 4 17 151-300 2Z" fill={scene==='cut'?'#d6b573':'#fff8e4'} stroke="#a18b68" stroke-width="1.5"/>
+    {[
+      flat('gore',39,40,52,108),flat('brim',99,37,93,93),flat('band',101,143,108,22),
+      flat('flowers',204,38,86,43),flat('center',206,90,25,26),flat('leaf',244,90,24,46)
+    ].map(({key,box,transform})=><g data-straw-place={key} data-straw-box={box} transform={transform}>
+      <use href={drawPart(key)} fill={scene==='cut'?fill('felt'):'none'} stroke="#806a48" stroke-width=".9" fill-rule="evenodd"/>
+    </g>)}
+    {scene==='prepare' ? <g fill="#285d56" font-size="10" font-weight="700">
+      {[[41,39,'A'],[102,35,'B'],[104,141,'C'],[207,36,'D'],[204,92,'E'],[242,92,'F']].map(([x,y,l])=><text x={x} y={y}>{l}</text>)}
+    </g> : <use href={ref('scissors')} x="250" y="122" width="92" height="65" transform="rotate(-15 290 150)"/>}
+  </>}
+  {scene==='texture' && <>
+    <g data-straw-place="gore" data-straw-box="31,25,115,151" transform={place('gore',31,25,115,151)}>
+      <use href={drawPart('gore')} fill={fill('felt')} stroke="#926b30" stroke-width=".8"/>
+      <use href={ref('guide-gore')} fill="none" stroke="#f8dfa2" stroke-width=".8" stroke-dasharray="1.1 1"/>
+    </g>
+    <g data-straw-place="brim" data-straw-box="153,22,148,148" transform={place('brim',153,22,148,148)}>
+      <use href={drawPart('brim')} fill={fill('felt')} stroke="#926b30" stroke-width=".8" fill-rule="evenodd"/>
+      <use href={ref('guide-brim')} fill="none" stroke="#f8dfa2" stroke-width=".8" stroke-dasharray="1.2 1"/>
+    </g>
+    <path d="m278 158 43-31" stroke="#687c7a" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M278 158q-24 13-9 22t33-3" fill="none" stroke="#b47e2c" stroke-width="1.8"/>
+  </>}
+  {scene==='crown' && <>
+    <g data-straw-place="gore" data-straw-box="27,25,110,150" transform={place('gore',27,25,110,150)}>
+      <use href={drawPart('gore')} fill={fill('felt')} stroke="#926b30" stroke-width=".8"/>
+    </g>
+    <path d="M158 151q3-88 84-100 79 12 83 100-83 28-167 0Z" fill={fill('felt')} stroke="#926b30" stroke-width="2"/>
+    <path d="M242 51q-43 34-50 105m50-105q-18 39-18 111m18-111q18 39 18 111m-18-111q43 34 50 105" fill="none" stroke="#a97934" stroke-width="2"/>
+    <path d="M242 53q-18 39-18 108" fill="none" stroke="#f5d992" stroke-width="2.5" stroke-dasharray="4 3"/>
+    <path d="m288 66 29-20" stroke="#687c7a" stroke-width="2.5" stroke-linecap="round"/>
+  </>}
+  {scene==='brim' && <>
+    <g data-straw-place="brim" data-straw-box="24,28,139,139" transform={place('brim',24,28,139,139)}>
+      <use href={drawPart('brim')} fill={fill('felt')} stroke="#926b30" stroke-width=".8" fill-rule="evenodd"/>
+      <use href={ref('guide-brim')} fill="none" stroke="#f4d28b" stroke-width=".7" stroke-dasharray="1.2 1"/>
+    </g>
+    {[0,1,2].map((n)=><g transform={'translate(0 '+(n*22)+')'}>
+      <ellipse cx="252" cy="59" rx="68" ry="21" fill={n===1?'#c5a57a':fill('felt')} stroke="#926b30" stroke-width="1.5"/>
+      <ellipse cx="252" cy="59" rx="27" ry="8" fill="#f3f1e7" stroke="#926b30" stroke-width="1.2"/>
+    </g>)}
+  </>}
+  {scene==='band' && <>
+    <use href={ref('hat')} x="19" y="29" width="204" height="144"/>
+    <g data-straw-place="band" data-straw-box="226,51,111,41" transform={place('band',226,51,111,41)}>
+      <use href={drawPart('band')} fill={carlota?'#d97862':'#b96b4d'} stroke="#926b30" stroke-width="1"/>
+      <use href={ref('guide-band')} fill="none" stroke="#f5d992" stroke-width="1" stroke-dasharray="2 1"/>
+    </g>
+    <path d="M231 117q51-15 100 0v15q-51-13-100 0Z" fill={carlota?'#d97862':'#b96b4d'} stroke="#926b30" stroke-width="1.5"/>
+  </>}
+  {scene==='flowers' && <>
+    <g data-straw-place="flowers" data-straw-box="26,28,146,81" transform={place('flowers',26,28,146,81)}>
+      <use href={drawPart('flowers')} fill={carlota?'#d97862':'#efe0a5'} stroke="#926b30" stroke-width=".8"/>
+    </g>
+    <g data-straw-place="center" data-straw-box="41,118,39,42" transform={place('center',41,118,39,42)}>
+      <use href={drawPart('center')} fill="#e4ab37" stroke="#926b30" stroke-width=".8"/>
+    </g>
+    <g data-straw-place="leaf" data-straw-box="96,117,43,48" transform={place('leaf',96,117,43,48)}>
+      <use href={drawPart('leaf')} fill="#64834c" stroke="#46603c" stroke-width=".8"/>
+    </g>
+    <use href={ref('hat')} x="174" y="35" width="166" height="135"/>
+  </>}
+  {scene==='bow' && <>
+    {['bow','tails','knot'].map((key,i)=><g data-straw-place={key} data-straw-box={['24,35,131,54','35,102,53,64','103,119,51,32'][i]}
+      transform={place(key,...([ [24,35,131,54],[35,102,53,64],[103,119,51,32] ][i] as [number,number,number,number]))}>
+      <use href={drawPart(key)} fill="#e8a4b4" stroke="#9a5d6b" stroke-width=".8"/>
+    </g>)}
+    <use href={ref('bow')} x="193" y="42" width="130" height="115"/>
+  </>}
+  {(scene==='assemble'||scene==='result') && <>
+    <ellipse cx="180" cy="191" rx="64" ry="5" fill="#56695b" opacity=".16"/>
+    <use href={ref('cork-body')} x="123" y="70" width="114" height="124"/>
+    <use href={ref('hat')} x="85" y="2" width="190" height="109"/>
+  </>}
+</svg>
