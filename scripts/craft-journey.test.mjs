@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {existsSync} from 'node:fs';
-import {craftProjects,normalizeJourney,finishAction,projectImage} from '../apps/web/src/lib/craft-projects.mjs';
+import {existsSync,readFileSync} from 'node:fs';
+import {craftProjects,craftMaterialIcons,normalizeJourney,finishAction,projectImage} from '../apps/web/src/lib/craft-projects.mjs';
 import {petoDecoration} from '../apps/web/src/lib/peto-decoration.mjs';
 import {wearableSuggestions} from '../apps/web/src/lib/wearable-patterns.mjs';
 import {corkPrintMarkup} from '../apps/web/src/lib/cork-print.mjs';
@@ -9,6 +9,14 @@ test('four featured projects have complete local visual steps',()=>{
   assert.equal(craftProjects.length,4);
   for(const p of craftProjects)for(const image of [p.cover,...p.steps.map(s=>s[0])])
     assert.ok(existsSync('apps/web/public'+projectImage(image)),image);
+});
+test('every material has a matching illustration',()=>{
+  const component = readFileSync('apps/web/src/components/CraftMaterialArt.astro','utf8');
+  for (const project of craftProjects) {
+    const icons = craftMaterialIcons[project.id];
+    assert.equal(icons.length,project.materials.length,project.id);
+    for (const icon of icons) assert.ok(component.includes("kind === '"+icon+"'"),icon);
+  }
 });
 test('journeys complete in order and recover safely from invalid storage',()=>{
   for(const p of craftProjects){

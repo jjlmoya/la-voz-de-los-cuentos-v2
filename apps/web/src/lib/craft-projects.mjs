@@ -1,4 +1,10 @@
 import {craftImageManifest} from './craft-image-manifest.mjs';
+export const craftMaterialIcons = {
+  peto:['cork','felt-blue','markers','thread','needle','tools','pattern','paper-pencil','buttons'],
+  cara:['cork','pencil','paint','brush','cloth'],
+  brazos:['felt-coral','felt-teal','cord','thread','tools'],
+  base:['card','card-flex','tape','measure','pattern','scissors','paper'],
+};
 // The four introductory projects. Each image shows the action beside it.
 export const craftProjects = [
   {

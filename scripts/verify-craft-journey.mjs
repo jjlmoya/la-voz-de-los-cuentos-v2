@@ -72,6 +72,7 @@ try {
       const overflow=await ev('document.documentElement.scrollWidth > innerWidth + 1');
       assert.equal(overflow,false,route+' overflow');
       assert.equal(await ev('document.querySelectorAll("[data-stage]:not([hidden])").length'),1);
+      assert.equal(await ev('Array.from(document.querySelectorAll(".craft-material-list label")).every(label=>!!label.querySelector("svg[aria-hidden=true]") && !!label.querySelector("input[type=checkbox]") && !!label.querySelector("[data-material-text]"))'),true,'illustrated materials '+route);
       await ev('document.querySelector("[data-stage=materials] [data-zoom-photo]").click()');
       assert.equal(await ev('document.querySelector("[data-photo-dialog]").open && !!document.querySelector("[data-photo-content] img")'),true,'photo zoom');
       assert.equal(await ev('document.documentElement.scrollWidth <= innerWidth + 1'),true,'zoom fits viewport');

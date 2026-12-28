@@ -81,6 +81,11 @@
 .craft-material-list label { display:flex; align-items:start; gap:9px; padding:6px 0; cursor:pointer; line-height:1.35; font-size:.95rem }
 .craft-material-list input { accent-color:var(--green); width:20px; height:20px; flex:none; margin:0 }
 .craft-material-list label:has(input:checked) span { color:var(--muted); text-decoration:line-through }
+.craft-material-list { gap:6px; }
+.craft-material-list label { display:grid; grid-template-columns:46px minmax(0,1fr) 22px; align-items:center; gap:9px; min-height:51px; padding:4px 8px 4px 4px; background:#fffaf0; border:1px solid var(--line); border-radius:11px; }
+.craft-material-art { display:block; width:46px; height:46px; border-radius:8px; background:linear-gradient(145deg,#f2e6cf,#e9dbc0); }
+.craft-material-list label:has(input:checked) { background:#e9f1e5; border-color:#a9c5a5; }
+.craft-material-list input { width:22px; height:22px; cursor:pointer; }
 .craft-print-link { border:1px solid var(--line); border-radius:10px; background:#edf2e8; color:var(--deep); padding:10px; margin:0 0 12px; cursor:pointer; font-weight:750; text-align:left }
 .craft-primary { min-height:48px; justify-content:center; font-size:1rem }
 .craft-primary:hover { background:#286455 }

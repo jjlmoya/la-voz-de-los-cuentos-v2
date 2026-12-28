@@ -1,7 +1,8 @@
 ---
-import { projectImage, projectImageSrcset } from '../lib/craft-projects.mjs';
+import { projectImage, projectImageSrcset, craftMaterialIcons } from '../lib/craft-projects.mjs';
 import { wardrobeImage } from '../lib/wardrobe-images.mjs';
 import CraftPhotoZoom from './CraftPhotoZoom.astro';
+import CraftMaterialArt from './CraftMaterialArt.astro';
 import '../styles/cork-workshop.css';
 const {project} = Astro.props;
 const materialsImage = project.id === 'peto' ? 'peto-1' : project.id + '-1';
@@ -29,7 +30,11 @@ const materialsImage = project.id === 'peto' ? 'peto-1' : project.id + '-1';
       <p class="craft-hint">Marca lo que ya tienes.</p>
       {project.digital && <details class="craft-digital"><summary>Ver el modelo digital</summary><img {...wardrobeImage(project.digital, 100)} alt={`${project.title} del armario digital`} width="100" height="100" decoding="async"/></details>}
       <ul class="craft-material-list">
-        {project.materials.map((material,index) => <li><label><input type="checkbox" data-material={index}/><span data-material-text={index}>{material}</span></label></li>)}
+        {project.materials.map((material,index) => <li><label>
+          <CraftMaterialArt kind={craftMaterialIcons[project.id][index]} uid={project.id + '-' + index}/>
+          <span data-material-text={index}>{material}</span>
+          <input type="checkbox" data-material={index}/>
+        </label></li>)}
       </ul>
       <button class="craft-print-link" type="button" data-open-pattern><span>{project.id === 'cara' ? 'Guía de dibujo a medida' : 'Plantilla a medida'}</span></button>
       <button class="craft-primary" type="button" data-next>Empezar </button>
