@@ -1,0 +1,117 @@
+---
+import CraftLayout from '../../../components/CraftLayout.astro';
+const images = '/taller-corcho/pies/';
+const steps = [
+  ['prepara','Prepara dos pies','Pide a una persona adulta que corte dos rectángulos iguales y lije los cantos. Ponlos juntos, con una ranura de 1 mm.'],
+  ['pega','Pon la cola','Pon una gota de cola blanca para madera en la parte trasera de cada pie.'],
+  ['apoya','Coloca el corcho','Centra el corcho sobre la ranura. Deja unos 5 mm de madera detrás del corcho. Presiona y deja secar según el envase.'],
+];
+---
+<CraftLayout title="Pies rígidos">
+  <article class="feet-guide">
+    <header>
+      <img src={images+'resultado.webp'} width="600" height="400" alt="Un corcho de pie sobre dos rectángulos planos de madera"/>
+      <div>
+        <h1>Pies rígidos</h1>
+        <p>Dos pies de madera para que tu corcho se sostenga.</p>
+        <a href="#montaje">Empezar</a>
+      </div>
+    </header>
+    <section id="montaje">
+      <h2>Materiales</h2>
+      <ul class="feet-materials">
+        <li>2 rectángulos de contrachapado de 3 mm</li>
+        <li>Cola blanca para madera</li>
+        <li>Regla, papel y lápiz</li>
+        <li>Lija fina</li>
+      </ul>
+      <div class="feet-size">
+        <label>Contorno de abajo <input data-feet-contour type="number" inputmode="decimal" min="20" max="400" step="0.1" value="75" required/> mm</label>
+        <output data-feet-cut aria-live="polite"></output>
+        <small>Mide el contorno con una tira de papel.</small>
+      </div>
+      {steps.map(([image,title,copy],index) => <section class="feet-step" data-feet-step>
+        <img src={images+image+'.webp'} width="600" height="400" loading="lazy" alt=""/>
+        <div>
+          <h2>{title}</h2><p>{copy}</p>
+          <button type="button" data-feet-back hidden>Atrás</button>
+          <button type="button" data-feet-next hidden>{index === steps.length-1 ? 'Comprobar' : 'Hecho'}</button>
+        </div>
+      </section>)}
+      <section class="feet-step" data-feet-step>
+        <img src={images+'resultado.webp'} width="600" height="400" loading="lazy" alt="Los dos pies apoyados sobre una mesa plana"/>
+        <div>
+          <h2>Prueba los pies</h2>
+          <p>Cuando seque, pon el corcho vestido sobre una mesa plana. Tócalo suavemente por delante, detrás y a los lados. Los dos pies deben quedarse planos. Si se tambalea, revisa el apoyo con una persona adulta.</p>
+          <button type="button" data-feet-back hidden>Atrás</button>
+          <a href="/taller-de-corcho/#bases">Taller</a>
+        </div>
+      </section>
+      <p class="feet-credit">Imágenes generadas como referencia de montaje.</p>
+    </section>
+  </article>
+</CraftLayout>
+<script>
+  import { progress } from '../../../lib/progress';
+  import { workshopStorageKey, normalizeWorkshop, activeCork } from '../../../lib/workshop-profiles.mjs';
+  const raw = progress.getItem(workshopStorageKey);
+  let profile = activeCork(normalizeWorkshop(null, null));
+  try { profile = activeCork(normalizeWorkshop(JSON.parse(raw || 'null'), null)); } catch {}
+  const contour = document.querySelector<HTMLInputElement>('[data-feet-contour]')!;
+  const cut = document.querySelector<HTMLOutputElement>('[data-feet-cut]')!;
+  contour.value = String(profile.circumference);
+  function updateCut() {
+    if (!contour.validity.valid) {
+      cut.textContent = 'Escribe entre 20 y 400 mm.';
+      return;
+    }
+    const diameter = contour.valueAsNumber / Math.PI;
+    const length = Math.max(35, Math.ceil(diameter + 11));
+    const width = Math.max(13, Math.ceil((diameter + 1) / 2));
+    cut.textContent = 'Cada pie · ' + length + ' × ' + width + ' mm';
+  }
+  contour.addEventListener('input', updateCut);
+  updateCut();
+  const steps = [...document.querySelectorAll<HTMLElement>('[data-feet-step]')];
+  const key = 'taller:pies:' + profile.id;
+  const saved = Number(progress.getItem(key));
+  let index = Number.isInteger(saved) && saved >= 0 && saved < steps.length ? saved : 0;
+  function showStep(move = false) {
+    steps.forEach((step,i) => {step.hidden = i !== index;});
+    if (move) {
+      try { progress.setItem(key, String(index)); } catch {}
+      const heading = steps[index].querySelector('h2')!;
+      heading.tabIndex = -1;
+      heading.focus();
+      steps[index].scrollIntoView();
+    }
+  }
+  steps.forEach(step => {
+    for (const [selector, delta] of [['[data-feet-back]', -1], ['[data-feet-next]', 1]] as const) {
+      const button = step.querySelector<HTMLButtonElement>(selector);
+      if (!button || step === steps[0] && delta === -1) continue;
+      button.hidden = false;
+      button.addEventListener('click', () => { index += delta; showStep(true); });
+    }
+  });
+  showStep();
+</script>
+<style>
+  .feet-guide { max-width:1040px; margin:auto }
+  header,.feet-step { display:grid; grid-template-columns:1.2fr 1fr; background:#fffaf0; border:1px solid #d5c6a9; border-radius:20px; overflow:hidden; align-items:center; margin:18px 0 }
+  header div,.feet-step div { padding:clamp(16px,4vw,36px) }
+  img { display:block; width:100%; height:auto; aspect-ratio:3/2; object-fit:cover }
+  h1,h2 { margin:0 0 8px; font-family:var(--font-display,Georgia,serif) }
+  h1 { font-size:clamp(2rem,5vw,4rem); line-height:1 }
+  p { line-height:1.45 }
+  .feet-guide :is(a,button) { display:inline-grid; place-items:center; min-height:46px; padding:8px 18px; border:0; border-radius:14px; background:#236e5c; color:white; text-decoration:none; font-weight:800; cursor:pointer }
+  .feet-guide [data-feet-back] { background:#eee2c9; color:#21453c }
+  .feet-materials { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; list-style:none; padding:0 }
+  .feet-materials li,.feet-size { padding:12px; background:#f7ecd5; border-radius:12px }
+  .feet-size { display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px }
+  .feet-size input { width:5ch; min-height:44px; background:#fffaf1; color:#28453e; border:1px solid #b89459; border-radius:8px; text-align:center }
+  output { background:#c9ebdf; border-radius:20px; padding:8px 12px; font-weight:800 }
+  small { flex-basis:100% }
+  .feet-credit { font-size:.8rem }
+  @media(max-width:650px) { header,.feet-step { grid-template-columns:1fr } }
+</style>
