@@ -241,6 +241,7 @@ if (measureForm) {
       const pattern = selectedGuidePattern(template, current, patternKind, faceDesign);
       section.querySelectorAll<SVGSVGElement>('[data-accessory-art]').forEach(art => {
         art.querySelector('[data-accessory-outline]')?.setAttribute('d', pattern.path);
+        art.querySelector('[data-footwear-detail]')?.setAttribute('d', pattern.guide ?? '');
         art.querySelectorAll<SVGGElement>('[data-accessory-place]').forEach(group => {
           const [x,y,w,h] = group.dataset.accessoryPlace!.split(',').map(Number);
           const scale = Math.min(w / pattern.width, h / pattern.canvasHeight);

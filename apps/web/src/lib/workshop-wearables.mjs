@@ -56,13 +56,21 @@ export const wearableRecipes = recipes.map(([slot,value,file,title,kind,detail,f
   const slug = 'pieza-' + (slot === 'shoes' ? 'calzado-' : '') + value.replace('#','').replace(/[^a-z0-9-]/g,'-');
   return {
     id: 'ropa-' + slot + '-' + value.replace('#',''), categoryId:'ropa', slug,
-    template:'wearable', patternKind:kind, art:'wearable', fieldSet:'wearable', measureSet:['violin','shovel'].includes(kind) ? 'hand-accessory' : kind === 'glasses' ? 'glasses' : value === 'sombrero-carlota' ? 'brim-carlota' : ['pinafore','jacket','dress','cape','vest','shorts','scarf','cone','brim'].includes(kind) ? kind : 'wearable',
+    template:'wearable', patternKind:kind, art:'wearable', fieldSet:'wearable', measureSet:['shoe','boots'].includes(kind) ? 'footwear' : ['violin','shovel'].includes(kind) ? 'hand-accessory' : kind === 'glasses' ? 'glasses' : value === 'sombrero-carlota' ? 'brim-carlota' : ['pinafore','jacket','dress','cape','vest','shorts','scarf','cone','brim'].includes(kind) ? kind : 'wearable',
     number:String(index + 1).padStart(2,'0'), category:slot === 'shoes' ? 'Calzado' : 'Ropa',
     hatStyle:kind === 'brim' ? (value === 'sombrero-carlota' ? 'carlota' : 'daisy') : undefined,
     dressMotif:kind === 'dress' ? (value === 'luna' ? 'moon' : 'flower') : undefined,
     title, color: kind === 'dress' ? (value === 'luna' ? '#633985' : '#276d74') : (slot === 'shoes' ? shoeColors[value] : undefined) ?? rewardColors[value] ?? ({luna:'#8766a5',mago:'#7555a4',panuelo:'#d69a37',paja:'#d0a04c',jardin:'#b96538',estrella:'#c95f4c',gafas:'#615344','nora-violin':'#876042','pala-corteza':'#855b3b','capa-carlota':'#647e2e','chaleco-tupi':'#505253'}[value] ?? '#438c7b'), description:kind === 'jacket' ? 'Una chaqueta violeta de fieltro con dos delanteros abiertos, espalda y mangas cosidas.' : 'Versión de manualidades de «' + title + '» del armario digital.',
     digital:wardrobeThumbnail(slot,file), slot, value, materials:specialMaterials[kind] ?? materials,
-    steps:kind === 'violin' ? [
+    steps:['shoe','boots'].includes(kind) ? [
+      ['measure',kind === 'boots' ? 'Mide la bota' : 'Mide el zapato','Mide el largo y el alto que caben junto al corcho sobre la base. Deja espacio para que la base siga apoyada en la mesa.'],
+      ['prepare','Prepara el par','Imprime al 100 % y comprueba la línea de 20 mm. Calca la silueta en fieltro. Gira el papel y calca la otra en espejo.'],
+      ['cut','Recorta las dos piezas','Corta los bordes continuos. Copia las marcas de la suela y borda una línea corta con ayuda adulta.'],
+      ['tab','Dobla dos pestañas','Recorta dos rectángulos de papel de 6 × 4 mm. Dobla cada uno por la mitad en ángulo recto.'],
+      ['sew','Cose las pestañas','Pon una mitad de la pestaña detrás de cada talón. Una persona adulta cose el papel al fieltro con puntadas pequeñas. Deja libre la otra mitad.'],
+      ['attach','Fija el par a la base','Coloca las piezas a los lados del corcho. Pega la mitad libre de cada pestaña a la plataforma rígida con cinta de papel.'],
+      ['assemble','Comprueba el apoyo','El corcho debe descansar en la plataforma. Los zapatos quedan a los lados. Si se despegan, vuelve a fijar las pestañas.'],
+    ] : kind === 'violin' ? [
       ['measure','Mide el violín','Presenta un papel junto a la mano. Marca el ancho del cuerpo y el largo desde la punta del mango hasta la base. Ajusta las dos medidas de la plantilla.'],
       ['prepare','Prepara la silueta','Imprime al 100 % y comprueba la línea de 20 mm. Calca la silueta dos veces en fieltro marrón madera.'],
       ['cut','Recorta las dos capas','Recorta los bordes de ambas siluetas. Conserva el mango completo y la curva de la caja.'],

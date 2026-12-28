@@ -196,6 +196,8 @@ Al borrar una medida del papel o del contorno de la base se elimina su valor gua
 
 Los accesorios de mano de tipo violín y pala usan `HandAccessoryArt.astro`. Las escenas muestran el papel de medida, la silueta, las capas y la unión a la mano de fieltro. El dibujo reutiliza el contorno de `makeWearablePattern`. Las medidas iniciales dependen de la altura del corcho y se pueden editar en la plantilla. Para añadir otra escena, incorpora su nombre a los pasos de la receta y al componente de ilustración. Comprueba el patrón y los materiales con `node --test scripts/hand-accessory.test.mjs`.
 
+Los zapatos y las botas usan `FootwearArt.astro`. El par se calca en espejo. Las pestañas cosidas fijan las piezas a la plataforma rígida. El corcho descansa sobre la plataforma. Los contornos y las marcas de bordado se actualizan con las medidas. Comprueba las recetas con `node --test scripts/footwear-pattern.test.mjs`.
+
 `wearable-materials.mjs` calcula el tamaño del fieltro y el número de hojas a partir del patrón. Las cantidades de colores y herramientas dependen del tipo de prenda. Al editar una medida, la ficha actualiza la lista. La búsqueda del catálogo incluye los materiales calculados.
 
 `node --test scripts/wearable-materials.test.mjs` comprueba la lista para dos tamaños de corcho. `node scripts/verify-legacy-journey.mjs` comprueba la actualización y el restablecimiento desde la interfaz.
