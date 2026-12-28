@@ -4,7 +4,7 @@ const imageBase = '/taller-corcho/pies/rigidos/';
 const steps = [
   { image:'suela', title:'Forma las suelas', text:'Haz dos óvalos iguales. Aplana la parte de abajo sobre papel de horno. Redondea las puntas y deja la parte de atrás gruesa.', alt:'Un dedo aplana uno de dos pequeños zapatos marrones sobre papel de horno' },
   { image:'piernas', title:'Marca las piernas', text:'Una persona adulta corta las dos varillas y marca 5 mm en un extremo. Presiona cada varilla recta en la parte trasera del zapato hasta la marca. Sácalas con cuidado y deja secar la pasta según el envase.', adult:true, alt:'Dos varillas de madera colocadas verticalmente en la parte trasera de los zapatos' },
-  { image:'agujeros', title:'Prepara el corcho', text:'Pon el corcho boca abajo. Una persona adulta marca dos puntos simétricos en el centro de la base. Sujeta el corcho con un sargento y un paño. Marca 5 mm desde la punta de la broca con cinta. Perfora recto hasta la cinta con la broca de 3 mm.', adult:true, alt:'Base de un corcho con dos agujeros y una broca metálica con cinta de tope' },
+  { image:'agujeros', title:'Prepara el corcho', text:'Pon el corcho boca abajo. Una persona adulta marca los centros con la plantilla o una regla. Sujeta el corcho con un sargento y un paño. Marca 5 mm desde la punta de la broca con cinta. Perfora recto hasta la cinta con la broca de 3 mm.', adult:true, alt:'Base de un corcho con dos agujeros y una broca metálica con cinta de tope' },
   { image:'encaje', title:'Prueba sin pegamento', text:'Cuando los zapatos estén secos, mete las varillas en ellos y encaja el corcho sin pegar. Ponlo de pie sobre la mesa. Las dos suelas deben apoyar planas. Si no encajan, pide ayuda antes de seguir. No fuerces las varillas.', alt:'Una mano acerca la base perforada del corcho a los dos zapatos con sus varillas' },
   { image:'cola', title:'Pega las varillas', text:'Separa las piezas. Pon una gota pequeña de cola en cada agujero del corcho y de los zapatos. Encaja las varillas, limpia el sobrante y deja secar en plano el tiempo del envase.', alt:'Una gota de cola blanca entra en un agujero de la base del corcho' },
   { image:'resultado', title:'Comprueba el equilibrio', text:'Cuando la cola esté seca, pon el corcho en una mesa plana. Tócalo suavemente por delante y por detrás. Si se tambalea, revisa las suelas con una persona adulta.', alt:'Corcho de pie con dos piernas cortas de madera y zapatos marrones' },
@@ -63,7 +63,7 @@ const steps = [
         <li><b>Cola blanca</b> compatible con madera, corcho y pasta seca</li>
         <li><b>1 trozo</b> de papel de horno</li>
       </ul>
-      <details><summary>Para la persona adulta</summary><p>Regla, lápiz, cinta de papel, taladro con broca de 3 mm, sargento pequeño y paño. Corta dos varillas a la medida con una sierra fina o pide que las corten en la tienda.</p></details>
+      <details><summary>Para la persona adulta</summary><p>Regla, lápiz, tijeras, cinta de papel, taladro con broca de 3 mm, sargento pequeño y paño. Corta dos varillas a la medida con una sierra fina o pide que las corten en la tienda.</p></details>
     </dialog>
     <dialog data-dialog="template" class="feet-dialog">
       <div class="dialog-heading"><h2>Plantilla</h2><button type="button" data-close>Cerrar</button></div>
@@ -96,8 +96,8 @@ const steps = [
     <p>Coloca el papel de horno encima. Forma los zapatos sobre los óvalos. La punta queda hacia arriba.</p>
     <div class="print-shoes"><div></div><div></div></div>
     <h2>Base del corcho</h2>
-    <p>Una persona adulta marca los centros de los agujeros con esta separación.</p>
-    <div class="print-holes"><i></i><i></i></div>
+    <p>Recorta el círculo. Comprueba que coincide con la base del corcho. Pégalo con cinta de papel y marca los dos centros. Una persona adulta retira el papel antes de perforar.</p>
+    <div class="print-cork"><div class="print-holes"><i></i><i></i></div></div>
     <p data-print-spacing></p>
   </div>
 </CraftLayout>
@@ -143,6 +143,7 @@ const steps = [
     sheet.style.setProperty('--shoe-length',size.shoeLength+'mm');
     sheet.style.setProperty('--shoe-width',size.shoeWidth+'mm');
     sheet.style.setProperty('--spacing',size.holeSpacing+'mm');
+    sheet.style.setProperty('--diameter',(profile.circumference / Math.PI).toFixed(2)+'mm');
   }
   const dots=find('[data-dots]');
   const next=find<HTMLButtonElement>('[data-next]');
@@ -287,7 +288,8 @@ const steps = [
     .print-shoes,.print-holes {display:flex;gap:1mm;align-items:center;margin:5mm 0}
     .print-shoes div {position:relative;box-sizing:border-box;width:var(--shoe-width);height:var(--shoe-length);border:.3mm solid black;border-radius:48% 48% 38% 38%}
     .print-shoes div::after {content:'';position:absolute;left:50%;top:65%;width:3mm;height:3mm;box-sizing:border-box;border:.3mm solid black;border-radius:50%;transform:translate(-50%,-50%)}
-    .print-holes {gap:calc(var(--spacing) - 3mm)}
+    .print-cork {position:relative;box-sizing:border-box;width:var(--diameter);height:var(--diameter);border:.3mm solid black;border-radius:50%;margin:5mm 0}
+    .print-holes {position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;gap:calc(var(--spacing) - 3mm)}
     .print-holes i {box-sizing:border-box;width:3mm;height:3mm;border:.3mm solid black;border-radius:50%}
   }
 </style>
