@@ -262,7 +262,7 @@ if (player) {
       } else {
         materials[8].closest('li')!.hidden = true;
         player.querySelector<HTMLElement>('[data-step-copy="9"]')!.textContent =
-          'Marca dónde llegan los dos D. Retira la ropa. Una persona adulta cose los extremos y borda dos círculos amarillos delante.';
+          'Marca dónde llegan los dos D. Retira la ropa. Una persona adulta cose los extremos. Pinta dos círculos amarillos delante.';
       }
     }
     if (project.id === 'brazos') {
