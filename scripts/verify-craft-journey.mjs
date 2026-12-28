@@ -353,7 +353,12 @@ try {
       activeId:'grande',profiles:[{id:'grande',name:'Grande',circumference:400,bodyHeight:100,fitRevision:0,overrides:{}}]
     }))`);
     await go('/taller-de-corcho/ropa/corona/');
+    const crownDecoration = await ev('document.querySelector("[data-guide-decoration]").getAttribute("d")');
+    await ev(`(()=>{const input=document.querySelector('[name=crownHeight]');input.value='24';input.dispatchEvent(new Event('input',{bubbles:true}));})()`);
+    assert.notEqual(await ev('document.querySelector("[data-guide-decoration]").getAttribute("d")'),crownDecoration,'decoration scales with crown');
+    assert.ok(await ev('document.querySelector("[data-material-label]").textContent.includes("fieltro amarillo dorado")'),'specific crown materials');
     await ev('document.querySelector("[data-guide-print]").click()');
+    assert.ok(await ev(`document.querySelector('[data-pattern-pages] [stroke-dasharray=".7 .7"]') !== null`),'decoration prints');
     assert.ok(await ev('document.querySelectorAll("[data-preview-grid] button").length > 1'),'multi-sheet navigation');
     const printedViewBox=await ev('document.querySelector("[data-pattern-pages] .pattern-sheet > svg").getAttribute("viewBox")');
     await ev('document.querySelector("[data-preview-mode-button=sheet]").click();document.querySelectorAll("[data-preview-grid] button")[1].click()');
@@ -362,6 +367,12 @@ try {
     await ev('document.querySelector("[data-preview-mode-button=pieces]").click()');
     assert.equal(await ev('document.querySelector("[data-pattern-pages] .pattern-sheet > svg").getAttribute("viewBox")'),printedViewBox,'preview leaves print unchanged');
     await ev('document.querySelector("[data-print-close]").click()');
+    await ev(`localStorage.setItem('lvc:v1:guest:taller:guia:v1:grande:crown',JSON.stringify({current:4,completed:[0,1,2,3,4]}))`);
+    await go('/taller-de-corcho/');
+    await go('/taller-de-corcho/ropa/corona/');
+    assert.equal(await ev('document.querySelector("[data-step-select][aria-current=step]").dataset.stepSelect'),'3','new decoration remains to do');
+    await ev('document.querySelector("[data-step-next]").click()');
+    assert.equal(await ev(`JSON.parse(localStorage.getItem('lvc:v1:guest:taller:guia:v1:grande:crown')).revision`),2,'migrated crown progress saved');
     await ev('localStorage.clear()');
     await go('/taller-de-corcho/');
     console.log('Recorridos, impresión y persistencia correctos · '+width+' px');

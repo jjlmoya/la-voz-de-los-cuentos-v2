@@ -26,3 +26,19 @@ test('la altura ajustada y el perfil son imprimibles en varias hojas', () => {
   assert.match(markup,/Esta línea mide 20 mm/);
   assert.ok(pattern.height <= pattern.bodyHeight);
 });
+
+test('la decoración queda en el frente y los materiales siguen el tamaño elegido', async () => {
+  const { crownMaterialList } = await import('../apps/web/src/lib/cork-patterns.mjs');
+  for (const [circumference, crownHeight] of [[20,5],[75,14],[220,40],[400,120]]) {
+    const pattern = makeCorkPattern('crown', {circumference, bodyHeight:150, height:crownHeight});
+    assert.match(pattern.decoration, /^M[\d.]+ [\d.]+L/);
+    assert.equal(pattern.decoration.includes('H'), crownHeight >= 10 && circumference >= 35);
+    assert.match(corkPrintMarkup(pattern,'Corona'), /stroke-dasharray=".7 .7"/);
+    const materials = crownMaterialList({circumference, bodyHeight:150, crownHeight});
+    assert.equal(materials.length, 5);
+    assert.match(materials[0][1], /fieltro amarillo dorado de al menos/);
+    assert.match(materials[1][1], /hojas? A4/);
+  }
+  assert.notEqual(crownMaterialList({circumference:75,bodyHeight:45,crownHeight:14})[0][1],
+    crownMaterialList({circumference:220,bodyHeight:100,crownHeight:30})[0][1]);
+});

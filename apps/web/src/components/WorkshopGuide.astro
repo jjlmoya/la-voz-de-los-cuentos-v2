@@ -1,4 +1,5 @@
 ---
+import { crownMaterialList } from '../lib/cork-patterns.mjs';
 import PrintPreviewControls from './PrintPreviewControls.astro';
 import { wearableMaterialList } from '../lib/wearable-materials.mjs';
 import { wardrobeImage, wardrobeTintClass } from '../lib/wardrobe-images.mjs';
@@ -25,7 +26,7 @@ const id = guide.id as string;
 const initial = { ...workshopMeasurements(75, 45, 14), ...(guide.patternKind ? wearableSuggestions(guide.patternKind, 75, 45) : {}) };
 const pattern = selectedGuidePattern(guide.template, { ...initial, circumference: 75, bodyHeight: 45, dressMotif:guide.dressMotif, hatStyle:guide.hatStyle }, guide.patternKind);
 const fields = guide.template === 'wearable' ? wearableFields(guide.patternKind) : guideFields[guide.fieldSet];
-const materials = guide.template === 'wearable' ? wearableMaterialList(guide, {...initial, circumference:75, bodyHeight:45, hatStyle:guide.hatStyle, dressMotif:guide.dressMotif}) : guide.materials;
+const materials = guide.template === 'wearable' ? wearableMaterialList(guide, {...initial, circumference:75, bodyHeight:45, hatStyle:guide.hatStyle, dressMotif:guide.dressMotif}) : guide.template === 'crown' ? crownMaterialList(initial) : guide.materials;
 ---
 <section class="guide-section" id={id} aria-labelledby={`title-${id}`} data-guide={id} data-template={guide.template} data-pattern-kind={guide.patternKind} data-dress-motif={guide.dressMotif} data-hat-style={guide.hatStyle}>
   <header class="guide-heading">
@@ -70,6 +71,7 @@ const materials = guide.template === 'wearable' ? wearableMaterialList(guide, {.
       <svg data-guide-preview viewBox={`0 0 ${pattern.width} ${pattern.canvasHeight}`} role="img" aria-label={`Vista previa de ${guide.title}`}>
         <path data-guide-path d={pattern.path} fill="#e1c897" stroke="#745c36" stroke-width=".6" stroke-linejoin="round"/>
         <g data-guide-labels>{(pattern.labels ?? []).map(label => <text x={label.x} y={label.y} font-size="2.7" text-anchor="middle" fill="#745c36">{label.text}</text>)}</g>
+        <path data-guide-decoration d={pattern.decoration ?? ''} fill="none" stroke="#a04436" stroke-width=".45" stroke-dasharray=".7 .7"/>
         <path data-guide-line d={'guide' in pattern ? pattern.guide : ''} fill="none" stroke="#745c36" stroke-width=".4" stroke-dasharray={guide.patternKind === 'shorts' ? 'none' : '1.5 1.5'}/>
       </svg>
       <p>Vista previa de la plantilla</p>

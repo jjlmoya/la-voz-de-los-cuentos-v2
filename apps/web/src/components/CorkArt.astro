@@ -3,7 +3,7 @@ import PaintedFaceArt from './PaintedFaceArt.astro';
 import SupportArt from './SupportArt.astro';
 import CrownArt from './CrownArt.astro';
 type Guide = 'crown' | 'face' | 'base' | 'arms';
-type Scene = 'result' | 'measure' | 'prepare' | 'cut' | 'assemble' | 'join' | 'material';
+type Scene = 'result' | 'measure' | 'prepare' | 'cut' | 'assemble' | 'join' | 'material' | 'decorate' | 'sew';
 const { guide, scene, uid, material } = Astro.props as { guide: Guide; scene: Scene; uid: string; material?: string };
 const id = (name: string) => `${uid}-${name}`;
 const ref = (name: string) => `#${id(name)}`;
@@ -222,7 +222,13 @@ const hand = 'M25 67 L20 53 C6 43 2 32 9 28 C15 24 21 32 27 39 L27 17 C27 1 57 1
     {material === 'cord' && <use href={ref('cord')} x="61" y="69" width="239" height="89"/>}
     {material === 'tape' && <use href={ref('tape')} x="101" y="64" width="161" height="101"/>}
     {material === 'card' && <use href={ref('base')} x="65" y="63" width="232" height="105"/>}
-    {material === 'pen' && <use href={ref('pen')} x="68" y="89" width="222" height="55" transform="rotate(-12 179 116)"/>}
+    {material === 'pen' && guide !== 'crown' && <use href={ref('pen')} x="68" y="89" width="222" height="55" transform="rotate(-12 179 116)"/>}
+    {material === 'pen' && guide === 'crown' && <g transform="rotate(-12 179 116)">
+      <path d="M66 110h20v13H66l-8-6Z" fill="#aa3e39" stroke="#86372c" stroke-width="2"/>
+      <rect x="83" y="105" width="153" height="23" rx="5" fill="#aa3e39" stroke="#86372c" stroke-width="2"/>
+      <path d="M95 110h124" stroke="#ef9a79" stroke-width="2" stroke-linecap="round"/>
+      <rect x="250" y="104" width="45" height="25" rx="5" fill="#aa3e39" stroke="#86372c" stroke-width="2"/>
+    </g>}
     {material === 'cork' && <use href={ref('body')} x="133" y="20" width="94" height="171"/>}
     {material === 'thread' && <>
       <path d="M130 61h75v100h-75Z" fill="#be915d" stroke="#835d3c" stroke-width="2"/>

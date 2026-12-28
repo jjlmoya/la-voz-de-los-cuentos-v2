@@ -2,7 +2,7 @@ import { wearableMaterialList } from '../lib/wearable-materials.mjs';
 import { workshopGuides, workshopMeasurements, selectedGuidePattern, makeWorkshopStrip } from '../lib/cork-guides.mjs';
 import { wearableSuggestions, wearableExtraPattern } from '../lib/wearable-patterns.mjs';
 import { normalizeFaceDesign, faceDesignFromQuery, faceShapes, faceTones, faceExpressions } from '../lib/face-designs.mjs';
-import { corkPatterns } from '../lib/cork-patterns.mjs';
+import { corkPatterns, crownMaterialList } from '../lib/cork-patterns.mjs';
 import { collarLength, braceDimensions, supportFit } from '../lib/support-geometry.mjs';
 import { pinaforeFit } from '../lib/pinafore-pattern.mjs';
 import { armFit } from '../lib/arm-pattern.mjs';
@@ -17,7 +17,7 @@ import { dressFit } from '../lib/dress-pattern.mjs';
 import { prepareCorkPrint, printCorkPattern } from './cork-print';
 
 import { progress } from '../lib/progress';
-import { readGuideJourney, completeGuideStep, guideJourneyKey } from '../lib/legacy-journey.mjs';
+import { readGuideJourney, readStoredGuideJourney, completeGuideStep, guideJourneyKey } from '../lib/legacy-journey.mjs';
 import { workshopStorageKey, legacyWorkshopKey, normalizeWorkshop, activeCork, newCorkProfile, updateCorkDimensions } from '../lib/workshop-profiles.mjs';
 import { mountFitReview } from './fit-review';
 import { corkMeasureVisual } from '../lib/cork-measure-visual.mjs';
@@ -163,7 +163,15 @@ if (measureForm) {
           if (material) label.textContent = material[1];
         });
       }
+      if (template === 'crown') {
+        const materials = crownMaterialList(current);
+        section.querySelectorAll<HTMLElement>('[data-material-label]').forEach(label => {
+          const material = materials[Number(label.dataset.materialLabel)];
+          if (material) label.textContent = material[1];
+        });
+      }
       const pattern = selectedGuidePattern(template, current, patternKind, faceDesign);
+      svg.querySelector('[data-guide-decoration]')?.setAttribute('d', pattern.decoration ?? '');
       svg.setAttribute('viewBox', `0 0 ${pattern.width} ${pattern.canvasHeight}`);
       path.setAttribute('d', pattern.path);
       line.setAttribute('d', 'guide' in pattern ? pattern.guide : '');
@@ -354,7 +362,7 @@ for (const section of document.querySelectorAll<HTMLElement>('.guide-steps')) {
   let corkId = activeCork(load()).id;
   let storageKey = guideJourneyKey(corkId, guideId || 'guia');
   function restore() {
-    try { return readGuideJourney(JSON.parse(progress.getItem(storageKey) || 'null'), steps.length); }
+    try { return readStoredGuideJourney(JSON.parse(progress.getItem(storageKey) || 'null'), steps.length, guideId); }
     catch { return readGuideJourney(null, steps.length); }
   }
   let journey = restore(), showAll = false, canSave = true;
@@ -362,7 +370,7 @@ for (const section of document.querySelectorAll<HTMLElement>('.guide-steps')) {
   const start = section.closest('.guide-section')?.querySelector<HTMLAnchorElement>('.guide-start');
   function saveJourney() {
     journey.current = index;
-    try { progress.setItem(storageKey, JSON.stringify(journey)); canSave = true; }
+    try { progress.setItem(storageKey, JSON.stringify(guideId === 'crown' ? {...journey, revision:2} : journey)); canSave = true; }
     catch { canSave = false; }
   }
   function update() {

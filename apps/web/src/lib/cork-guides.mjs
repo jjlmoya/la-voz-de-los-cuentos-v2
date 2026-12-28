@@ -9,11 +9,12 @@ export const workshopGuides = [
   {
     id: 'crown', digital: '/armario/corona-bordado.webp', categoryId: 'ropa', slug: 'corona', template: 'crown', art: 'crown', fieldSet: 'crown', measureSet: 'crown', number: '01', category: 'Ropa', title: 'Corona de fieltro',
     description: 'Una corona que rodea la parte alta del corcho y se cierra con una costura lateral.',
-    materials: [['felt','Fieltro fino'],['paper','Papel y regla'],['scissors','Tijeras'],['thread','Hilo y aguja']],
+    materials: [['felt','1 retal de fieltro amarillo dorado'],['paper','Papel A4, lápiz y regla'],['pen','1 rotulador textil rojo no tóxico'],['thread','1 aguja e hilo dorado'],['scissors','1 tijera']],
     steps: [
       ['measure', 'Mide la parte alta', 'Rodea el corcho con una tira de papel. Marca el punto donde se juntan los extremos y mide la tira con una regla.'],
-      ['prepare', 'Pasa el patrón al fieltro', 'Ajusta el alto e imprime al 100 %. Comprueba la línea de 20 mm. Sujeta el papel sobre el fieltro y repasa el borde. Copia las dos rayas de costura.'],
+      ['prepare', 'Pasa el patrón al fieltro', 'Ajusta el alto e imprime al 100 %. Comprueba la línea de 20 mm. Calca el borde sobre el fieltro dorado. Copia las rayas de costura, el rombo y la línea inferior.'],
       ['cut', 'Recorta la corona', 'Corta por la línea exterior, siguiendo cada pico y cada valle. Conserva los dos extremos completos para el solape.'],
+      ['decorate', 'Pinta la piedra y borda el borde', 'Prueba el rotulador rojo en un retal. Rellena el rombo sin salir de la marca. Si hay línea inferior, una persona adulta la borda con puntadas cortas de hilo dorado. Deja secar según el envase.'],
       ['sew', 'Cose el solape', 'Prueba la tira alrededor del corcho. Retírala y superpón los extremos hasta que coincidan las dos rayas. Una persona adulta cose ambas capas con varias puntadas.'],
       ['assemble', 'Coloca la corona', 'Desliza la corona desde arriba. El borde plano queda abajo y la costura detrás. Comprueba que se sostiene sin apretar el corcho.'],
     ],
@@ -152,6 +153,7 @@ export const stepMeasures = {
   crown: [
     [['circumference', 'Contorno']],
     [['crownWidth', 'Ancho con solape'], ['crownHeight', 'Alto']],
+    [],
     [],
     [['overlap', 'Solape sugerido']],
     [],

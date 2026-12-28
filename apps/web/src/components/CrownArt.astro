@@ -4,7 +4,7 @@ const { scene = 'result', uid } = Astro.props;
 const id = (name:string) => uid+'-'+name;
 const ref = (name:string) => '#'+id(name);
 const fill = (name:string) => 'url(#'+id(name)+')';
-const descriptions:Record<string,string> = {result:'Corona de fieltro colocada sobre el corcho', measure:'Medir el contorno con una tira de papel', prepare:'Calcar el borde de la corona', cut:'Recortar los picos del fieltro', sew:'Superponer las marcas y coser los extremos', assemble:'Deslizar la corona sobre el corcho'};
+const descriptions:Record<string,string> = {result:'Corona de fieltro colocada sobre el corcho', measure:'Medir el contorno con una tira de papel', prepare:'Calcar el borde de la corona', cut:'Recortar los picos del fieltro', decorate:'Pintar el rombo rojo y bordar la línea inferior', sew:'Superponer las marcas y coser los extremos', assemble:'Deslizar la corona sobre el corcho'};
 const pattern = makeCorkPattern('crown',{circumference:75,bodyHeight:45,height:14});
 ---
 <svg class="cork-art" viewBox="0 0 360 224" role="img" aria-label={descriptions[scene]}>
@@ -24,6 +24,7 @@ const pattern = makeCorkPattern('crown',{circumference:75,bodyHeight:45,height:1
     <symbol id={id('flat')} viewBox={'0 0 '+pattern.width+' '+pattern.canvasHeight}>
       <path d={pattern.path} fill={fill('felt')} stroke="#91601f" stroke-width=".55" stroke-linejoin="round"/>
       <path d={pattern.path} fill={fill('weave')}/>
+      <path d={pattern.decoration} fill="none" stroke="#a04436" stroke-width=".55" stroke-dasharray=".7 .7"/>
       <path d={pattern.guide} fill="none" stroke="#98612b" stroke-width=".55" stroke-dasharray="1 1"/>
     </symbol>
     <symbol id={id('ring')} viewBox="0 0 120 62">
@@ -31,6 +32,8 @@ const pattern = makeCorkPattern('crown',{circumference:75,bodyHeight:45,height:1
       <path d="M6 22 19 35 33 23 48 41 61 24 76 41 90 23 103 34 114 22v20q-54 32-108 0Z" fill={fill('felt')} stroke="#91601f" stroke-width="1.5"/>
       <path d="M6 22 19 35 33 23 48 41 61 24 76 41 90 23 103 34 114 22v20q-54 32-108 0Z" fill={fill('weave')}/>
       <path d="M10 40q50 29 100 0" fill="none" stroke="#fff0bc" stroke-width="1.4" stroke-dasharray="3 3"/>
+      <path d="M61 27 68 35 61 43 54 35Z" fill="#aa3e39" stroke="#83541f" stroke-width="1.2"/>
+      <path d="m58 34 3-4 3 4" fill="none" stroke="#ef9a79" stroke-width="1.2" stroke-linecap="round"/>
     </symbol>
     <symbol id={id('ruler')} viewBox="0 0 140 24">
       <rect x="1" y="1" width="138" height="22" rx="2" fill="#e5c080" stroke="#947248"/>
@@ -72,6 +75,16 @@ const pattern = makeCorkPattern('crown',{circumference:75,bodyHeight:45,height:1
     <use href={ref('flat')} x="42" y="65" width="233" height="69"/>
     <g transform="rotate(-20 290 107)"><use href={ref('scissors')} x="246" y="85" width="78" height="58"/></g>
     <text x="152" y="182" text-anchor="middle" fill="#536258" font-size="12">Corta el contorno</text>
+  </>}
+  {scene === 'decorate' && <>
+    <use href={ref('flat')} x="26" y="13" width="308" height="100"/>
+    <rect x="34" y="116" width="292" height="70" rx="10" fill="#fff8e4" stroke="#d3c5a5"/>
+    <path d="M48 128h126v45H48Z" fill={fill('felt')} stroke="#91601f" stroke-width="1.5"/>
+    <path d="M48 128h126v45H48Z" fill={fill('weave')}/>
+    <path d="m111 131 15 15-15 15-15-15Z" fill="#aa3e39" stroke="#86372c" stroke-width="1.5"/>
+    <path d="m101 145 10-10 6 6" fill="none" stroke="#ef9a79" stroke-width="2"/>
+    <path d="M54 168h114" stroke="#9b6523" stroke-width="2.5" stroke-dasharray="5 3" stroke-linecap="round"/>
+    <g transform="rotate(-18 237 147)"><path d="M190 140h70v13h-70l-10-6Z" fill="#aa3e39" stroke="#86372c" stroke-width="1.5"/><path d="M260 140h38v13h-38Z" fill="#e1d3b9" stroke="#86372c" stroke-width="1.5"/></g>
   </>}
   {scene === 'sew' && <>
     <use href={ref('flat')} x="35" y="9" width="290" height="85"/>

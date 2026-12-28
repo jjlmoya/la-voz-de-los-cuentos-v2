@@ -68,7 +68,7 @@ La portada actual muestra las cuatro piezas. La ilustración anterior se retiró
 
 La sección `/taller-de-corcho/materiales/` reúne la guía ilustrada de costura, la prueba de adhesivo textil y los materiales para pintura y soportes. Las fichas con fieltro enlazan al tutorial de costura. `FeltJoinArt.astro` contiene las escenas reutilizables.
 
-La corona usa cinco picos sobre el contorno efectivo. El patrón repite el perfil en el solape y marca dos líneas de costura separadas por el contorno del corcho. Al superponerlas, los picos coinciden. `CrownArt.astro` muestra el montaje y la costura ampliada.
+La corona usa cinco picos sobre el contorno efectivo. El patrón repite el perfil en el solape y marca dos líneas de costura separadas por el contorno del corcho. Al superponerlas, los picos coinciden. La plantilla incluye un rombo frontal para pintar y, cuando hay espacio suficiente, una línea inferior para bordar. `CrownArt.astro` muestra la decoración y la costura ampliada. `crownMaterialList` calcula el retal, las hojas y el hilo según las medidas. El progreso anterior conserva sus pasos y deja pendiente la nueva decoración.
 
 ## Chaqueta
 

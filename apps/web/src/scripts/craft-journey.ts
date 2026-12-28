@@ -1,7 +1,7 @@
 import { craftProjects, craftStorageKey, normalizeBaseChecks, baseReady, normalizeJourney, journeyForFit, journeyNeedsFitReview, finishAction, upgradeCraftJourneys, projectImage, projectImageSrcset } from '../lib/craft-projects.mjs';
 import { progress } from '../lib/progress';
 import { workshopStorageKey, legacyWorkshopKey, normalizeWorkshop, activeCork } from '../lib/workshop-profiles.mjs';
-import { guideJourneyKey, readGuideJourney } from '../lib/legacy-journey.mjs';
+import { guideJourneyKey, readStoredGuideJourney } from '../lib/legacy-journey.mjs';
 import { workshopGuides, workshopMeasurements, selectedGuidePattern, makeWorkshopStrip } from '../lib/cork-guides.mjs';
 import { wearableSuggestions } from '../lib/wearable-patterns.mjs';
 import { braceDimensions, collarLength, supportSuggestions, supportFit, supportPlacement } from '../lib/support-geometry.mjs';
@@ -45,7 +45,7 @@ function updateCards() {
     const guide = workshopGuides.find(item => item.id === tile.dataset.homeGuide);
     const resume = tile.querySelector<HTMLElement>('[data-category-resume]');
     if (!guide || !resume) return;
-    const state = readGuideJourney(readJson(guideJourneyKey(latestCork.id, guide.id)), guide.steps.length);
+    const state = readStoredGuideJourney(readJson(guideJourneyKey(latestCork.id, guide.id)), guide.steps.length, guide.id);
     resume.hidden = !state.completed.length && state.current === 0;
     resume.textContent = state.completed.length === guide.steps.length ? 'Ver resultado' : 'Continuar';
   });

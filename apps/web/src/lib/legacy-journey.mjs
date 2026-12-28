@@ -11,3 +11,13 @@ export function completeGuideStep(raw, count) {
   return {current:next, completed};
 }
 export const guideJourneyKey = (corkId, guideId) => 'taller:guia:v1:' + corkId + ':' + guideId;
+
+// The crown gained a decoration step before the seam and final fitting.
+export function readStoredGuideJourney(raw, count, guideId) {
+  if (guideId !== 'crown' || !raw || raw.revision === 2) return readGuideJourney(raw, count);
+  const old = readGuideJourney(raw, 5);
+  const newIndex = index => index >= 3 ? index + 1 : index;
+  const completed = old.completed.map(newIndex);
+  const current = old.current >= 3 ? 3 : old.current;
+  return readGuideJourney({current, completed}, count);
+}

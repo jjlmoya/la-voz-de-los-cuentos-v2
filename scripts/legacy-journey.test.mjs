@@ -10,3 +10,12 @@ test('catalog progress is isolated by cork and guide',()=>{
   assert.notEqual(guideJourneyKey('a','capa'),guideJourneyKey('b','capa'));
   assert.notEqual(guideJourneyKey('a','capa'),guideJourneyKey('a','vestido'));
 });
+
+test('la decoración nueva de la corona conserva el trabajo anterior', async () => {
+  const {readStoredGuideJourney} = await import('../apps/web/src/lib/legacy-journey.mjs');
+  assert.deepEqual(readStoredGuideJourney({current:4,completed:[0,1,2,3,4]},6,'crown'),
+    {current:3,completed:[0,1,2,4,5]});
+  assert.deepEqual(readStoredGuideJourney({revision:2,current:3,completed:[0,1,2,4,5]},6,'crown'),
+    {current:3,completed:[0,1,2,4,5]});
+  assert.deepEqual(readStoredGuideJourney({current:2,completed:[0,1]},6,'crown'),{current:2,completed:[0,1]});
+});
