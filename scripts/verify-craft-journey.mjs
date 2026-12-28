@@ -214,6 +214,8 @@ try {
         assert.equal(await ev('!document.querySelector("[data-placement]").hidden && /mm/.test(document.querySelector("[data-placement-front]").textContent)'),true,'placement');
       }
       if(route.startsWith('extremidades/')) {
+        assert.match(await ev(selector(stage(1) + ' [data-step-copy]') + '.textContent'), /Mide entre las marcas/);
+        assert.match(await ev(selector(stage(3) + ' [data-step-copy]') + '.textContent'), /Corta 2 cordones de [0-9.,]+ mm/);
         await ev('(()=>{const e=document.querySelector("[data-arm-band-measure]");e.value="";e.dispatchEvent(new Event("input",{bubbles:true}));})()');
         assert.equal(await ev(selector(stage(1) + ' [data-next]') + '.disabled'),true,'missing band measure blocks progress');
         await ev(selector(stage(1) + ' [data-open-pattern]') + '.click()');

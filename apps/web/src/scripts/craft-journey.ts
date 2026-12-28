@@ -290,7 +290,7 @@ if (player) {
     values.faceHeight = Math.min(values.faceHeight, cork.bodyHeight * .65);
   }
   if (project.id === 'brazos') {
-    player.querySelector<HTMLElement>('[data-step-copy="1"]')!.textContent =
+    player.querySelector<HTMLElement>('[data-step-copy="3"]')!.textContent =
       'Corta 2 cordones de ' + (values.armLength + 6) + ' mm cada uno.';
   }
   let faceDesign = normalizeFaceDesign(cork.faceDesign);
