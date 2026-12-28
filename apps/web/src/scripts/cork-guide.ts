@@ -470,6 +470,7 @@ if (measureForm) {
     const changed = updateCorkDimensions(saved, circumference.valueAsNumber, bodyHeight.valueAsNumber);
     showCorkVisual();
     persist(state);
+    document.dispatchEvent(new CustomEvent('workshop:profile-changed', {detail:saved.id}));
     renderCards();
     document.querySelectorAll<HTMLElement>('[data-measure-summary]').forEach(element => {
       element.textContent = saved.name + ' · ' + saved.circumference + ' × ' + saved.bodyHeight + ' mm';

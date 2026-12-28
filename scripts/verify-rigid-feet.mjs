@@ -38,7 +38,7 @@ try {
     await ev('document.querySelector("[data-open=kit]").click()');
     assert.equal(await ev('document.querySelector("[data-dialog=kit]").open'),true);
     await ev('document.querySelector("[data-dialog=kit] [data-close]").click();document.querySelector("[data-open=measure]").click()');
-    await ev('document.querySelector("[name=circumference]").value="90";document.querySelector("[data-form]").requestSubmit()');
+    await ev('document.querySelector("[data-edit-current]").click();(()=>{const input=document.querySelector("[data-measure-form] [name=circumference]");input.value="90";input.dispatchEvent(new Event("input",{bubbles:true}))})();document.querySelector("dialog.cork-editor-container").close();document.querySelector("[data-dialog=measure] [data-close]").click()');
     assert.equal(await ev('document.querySelector("[data-shoe]").textContent'),'25 × 12 × 8 mm');
     await ev('document.querySelector("[data-open=template]").click()');
     const template=await ev('(()=>{const q=s=>document.querySelector(s).getBoundingClientRect();return {width:q(".rigid-template-preview .template-shoe").width,spacing:(q(".rigid-template-preview .template-holes i:nth-child(2)").left-q(".rigid-template-preview .template-holes i:first-child").left)}})()');
@@ -49,11 +49,16 @@ try {
     await ev('document.querySelector("[data-next]").click();document.querySelector("[data-next]").click()');
     assert.equal(await ev('document.querySelector("[data-count]").textContent'),'Paso 3 de 7');
     await load();assert.equal(await ev('document.querySelector("[data-count]").textContent'),'Paso 3 de 7','resume');
+    await ev('document.querySelector("[data-open=measure]").click();document.querySelector("[data-cork-add]").click();document.querySelector("[data-preset]").click()');
+    assert.equal(await ev('document.querySelector("[data-count]").textContent'),'Paso 1 de 7','new cork starts independently');
+    await ev('document.querySelectorAll("[data-cork-card]")[0].click();document.querySelector("[data-dialog=measure] [data-close]").click()');
+    assert.equal(await ev('document.querySelector("[data-count]").textContent'),'Paso 3 de 7','previous cork resumes');
+
     await ev('for(let i=0;i<5;i++)document.querySelector("[data-next]").click()');
     assert.equal(await ev('document.querySelector("[data-finished]").hidden'),false);
     await ev('document.querySelector("[data-restart]").click()');
     assert.equal(await ev('document.querySelector("[data-count]").textContent'),'Paso 1 de 7');
-    await ev('document.querySelector("[data-open=measure]").click();document.querySelector("[name=circumference]").value="150";document.querySelector("[data-form]").requestSubmit()');
+    await ev('document.querySelector("[data-open=measure]").click();document.querySelector("[data-edit-current]").click();(()=>{const input=document.querySelector("[data-measure-form] [name=circumference]");input.value="150";input.dispatchEvent(new Event("input",{bubbles:true}))})();document.querySelector("dialog.cork-editor-container").close();document.querySelector("[data-dialog=measure] [data-close]").click()');
     assert.equal(await ev('document.querySelector("[data-warning]").hidden'),false);
     assert.equal(await ev('document.querySelector("[data-next]").disabled'),true);
     assert.equal(await ev('Array.from(document.querySelectorAll("[data-jump]")).every(b=>b.disabled)'),true,'invalid size blocks step navigation');

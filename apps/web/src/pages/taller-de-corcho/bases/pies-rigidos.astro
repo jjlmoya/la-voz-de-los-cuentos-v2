@@ -2,6 +2,8 @@
 import WorkshopAction from '../../../components/WorkshopAction.astro';
 import WorkshopIcon from '../../../components/WorkshopIcon.astro';
 import WorkshopSteps from '../../../components/WorkshopSteps.astro';
+import WorkshopMeasurements from '../../../components/WorkshopMeasurements.astro';
+import Cork from '../../../components/Cork.astro';
 import RigidFeetTemplate from '../../../components/RigidFeetTemplate.astro';
 import CraftLayout from '../../../components/CraftLayout.astro';
 const imageBase = '/taller-corcho/pies/rigidos/';
@@ -27,7 +29,7 @@ const steps = [
     <div class="quick-tools">
       <button type="button" data-open="kit"><img src={imageBase+'materiales.webp'} width="42" height="32" alt=""/>Materiales</button>
       <button type="button" data-open="template" aria-label="Plantilla" title="Plantilla"><span class="template-icon" aria-hidden="true"><i></i><i></i></span></button>
-      <button type="button" data-open="measure"><img src={imageBase+'resultado-300.webp'} width="42" height="32" alt=""/>Mi corcho</button>
+      <button type="button" data-open="measure"><span class="quick-cork" aria-hidden="true"><Cork compact/></span>Mis corchos</button>
     </div>
     <div class="step-nav" aria-label="Pasos del montaje">
       <div class="step-label" aria-live="polite" data-count>Paso 1 de {steps.length}</div>
@@ -76,14 +78,8 @@ const steps = [
       <WorkshopAction icon="print" label="Imprimir" data-print/>
     </dialog>
     <dialog data-dialog="measure" class="feet-dialog">
-      <div class="dialog-heading"><h2>Mi corcho</h2><button type="button" data-close>Cerrar</button></div>
-      <p data-profile></p>
-      <form data-form>
-        <label>Contorno en mm <input name="circumference" type="number" min="20" max="400" step="0.1" required/></label>
-        <label>Alto en mm <input name="height" type="number" min="10" max="250" step="0.1" required/></label>
-        <p>Rodea la base con una tira de papel para medir el contorno. Los cambios se guardan en tu corcho del taller.</p>
-        <button class="primary" type="submit">Guardar</button>
-      </form>
+      <div class="dialog-heading"><h2>Mis corchos</h2><button type="button" data-close>Cerrar</button></div>
+      <WorkshopMeasurements compact/>
     </dialog>
     <dialog data-dialog="result" class="feet-dialog">
       <div class="dialog-heading"><h2>Resultado</h2><button type="button" data-close>Cerrar</button></div>
@@ -106,7 +102,7 @@ const steps = [
 </CraftLayout>
 <script>
   import { progress } from '../../../lib/progress';
-  import { workshopStorageKey, normalizeWorkshop, activeCork, updateCorkDimensions } from '../../../lib/workshop-profiles.mjs';
+  import { workshopStorageKey, normalizeWorkshop, activeCork } from '../../../lib/workshop-profiles.mjs';
   import { rigidFeetSize } from '../../../lib/rigid-feet.mjs';
   const root = document.querySelector<HTMLElement>('[data-feet]')!;
   const find = <T extends HTMLElement>(s:string) => root.querySelector<T>(s)!;
@@ -133,7 +129,6 @@ const steps = [
     root.querySelectorAll<HTMLElement>('.size-note').forEach(note=>note.hidden=!size);
     find<HTMLButtonElement>('[data-open=template]').disabled=!size;
     root.querySelectorAll<HTMLButtonElement>('[data-jump]').forEach(button=>button.disabled=!size);
-    text('[data-profile]',profile.name);
     if (!size) {
       text('[data-warning]','La guía sirve para corchos de 18 a 30 mm de diámetro y de 25 a 70 mm de alto. Revisa las medidas en Mi corcho.');
       step=0; return;
@@ -179,32 +174,29 @@ const steps = [
   root.querySelectorAll<HTMLButtonElement>('[data-open]').forEach(button=>{
     button.onclick=()=>{
       const dialog=find<HTMLDialogElement>('[data-dialog="'+button.dataset.open+'"]');
-      if(button.dataset.open==='measure'){
-        const f=find<HTMLFormElement>('[data-form]');
-        (f.elements.namedItem('circumference') as HTMLInputElement).value=String(profile.circumference);
-        (f.elements.namedItem('height') as HTMLInputElement).value=String(profile.bodyHeight);
-      }
       dialog.showModal();
     };
   });
   root.querySelectorAll<HTMLButtonElement>('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog')?.close());
-  find<HTMLFormElement>('[data-form]').onsubmit=e=>{
-    e.preventDefault();
-    const f=find<HTMLFormElement>('[data-form]');
-    const changed=updateCorkDimensions(profile,Number((f.elements.namedItem('circumference') as HTMLInputElement).value),Number((f.elements.namedItem('height') as HTMLInputElement).value));
-    if(changed){
-      try{progress.setItem(workshopStorageKey,JSON.stringify(state));}catch{}
-      step=0;save();
-    }
-    dimensions();render();f.closest('dialog')?.close();
-  };
+  function syncProfile() {
+    try {
+      const updated=normalizeWorkshop(JSON.parse(progress.getItem(workshopStorageKey)||'null'),null);
+      const selected=activeCork(updated);
+      const changed=selected.id!==profile.id || selected.circumference!==profile.circumference || selected.bodyHeight!==profile.bodyHeight;
+      state=updated;profile=selected;
+      if(changed) restore();
+      dimensions();render();
+    } catch {}
+  }
+  document.addEventListener('workshop:profile-changed',syncProfile);
   window.addEventListener('storage',e=>{
-    if(e.key!==progress.key(workshopStorageKey)&&e.key!==null)return;
-    try{state=normalizeWorkshop(JSON.parse(progress.getItem(workshopStorageKey)||'null'),null);profile=activeCork(state);restore();dimensions();render();}catch{}
+    if(e.key===progress.key(workshopStorageKey)||e.key===null) syncProfile();
   });
+  window.addEventListener('pageshow',e=>{if(e.persisted) syncProfile();});
   restore();dimensions();render();
   root.dataset.ready="true";
 </script>
+<script src="../../../scripts/cork-guide.ts"></script>
 <style>
   .feet-workshop {max-width:1000px;margin:0 auto 32px;color:#23483f;--green:#226b55;--cream:#fff8e9;--gold:#edb954}
   .feet-workshop [hidden] {display:none!important}
@@ -237,6 +229,8 @@ const steps = [
   .template-icon {display:flex;align-items:center;justify-content:center;gap:4px;width:34px;height:30px;background:#fff9e9;border-radius:8px}
   .template-icon i {width:10px;height:21px;border:1px dashed #527d65;border-radius:50%;position:relative}
   .template-icon i::after {content:'';position:absolute;left:50%;top:65%;width:3px;height:3px;background:#527d65;border-radius:50%;transform:translate(-50%,-50%)}
+  .quick-cork {display:grid;place-items:center;width:34px;height:30px;border-radius:8px;background:#e9dfc9;overflow:hidden}
+  .quick-cork :global(.cork) {width:23px;height:29px}
   .quick-tools img {width:34px;height:30px;object-fit:cover;border-radius:8px}
   .quick-tools button,.dialog-heading button {min-height:42px;padding:8px 14px;font-size:.92rem}
   .feet-dialog {width:min(92vw,480px);max-height:85vh;overflow:auto;background:var(--cream);color:#23483f;border:1px solid #d6bd8b;border-radius:22px;padding:18px}
@@ -258,7 +252,7 @@ const steps = [
     .stage-content {padding:16px}
     .quick-tools {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
     .quick-tools button {flex-direction:column;justify-content:center;gap:3px;padding:5px;font-size:.85rem}
-    .quick-tools img,.template-icon {width:48px;height:32px}
+    .quick-tools img,.template-icon,.quick-cork {width:48px;height:32px}
     .stage-controls .primary {flex:1}
   }
   @media(prefers-reduced-motion:reduce) {.feet-workshop * {scroll-behavior:auto!important}}
