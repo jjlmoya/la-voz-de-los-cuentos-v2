@@ -3,6 +3,10 @@ import {existsSync,mkdtempSync,readFileSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import assert from 'node:assert/strict';
+import {wardrobeBasics} from '../apps/web/src/lib/wardrobe-pieces.mjs';
+import {wearableHref} from '../apps/web/src/lib/workshop-wearables.mjs';
+import {faceShapes,faceTones} from '../apps/web/src/lib/face-designs.mjs';
+import {wardrobe} from '../apps/web/src/lib/wardrobe.ts';
 const chrome=process.env.CHROME_BIN || ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome','/usr/bin/google-chrome','/usr/bin/chromium'].find(existsSync);
 if(!chrome) throw Error('Define CHROME_BIN.');
 const dir=mkdtempSync(join(tmpdir(),'craft-test-'));
@@ -47,7 +51,41 @@ try {
     await ev('document.querySelector("#profile-tab-armario").click()');
     await ev('document.querySelector("[data-category=coat]").click();document.querySelector("[data-wear=coat][data-piece=jardin]").click()');
     assert.equal(await ev('document.querySelector("[data-physical-guide]").getAttribute("href")'),'/taller-de-corcho/ropa/pieza-jardin/');
+    for (const [slot,value] of wardrobeBasics) {
+      const selector='[data-wear='+JSON.stringify(slot)+'][data-piece='+JSON.stringify(value)+']';
+      await ev('document.querySelector('+JSON.stringify('[data-category='+slot+']')+').click()');
+      await ev('document.querySelector('+JSON.stringify(selector)+').click()');
+      if (!await ev('document.querySelector('+JSON.stringify(selector)+').getAttribute("aria-pressed") === "true"')) {
+        await ev('document.querySelector('+JSON.stringify(selector)+').click()');
+      }
+      assert.equal(await ev('document.querySelector("[data-physical-guide]").getAttribute("href")'),wearableHref(slot,value),slot+':'+value);
+    }
+    await ev('document.querySelector("[data-category=buttons]").click()');
+    for (const shape of Object.keys(faceShapes)) for (const tone of Object.keys(faceTones)) {
+      await ev('document.querySelector('+JSON.stringify('[data-wear=shape][data-piece='+JSON.stringify(shape)+']')+').click();document.querySelector('+JSON.stringify('[data-wear=buttons][data-piece='+JSON.stringify(tone)+']')+').click()');
+      const face=new URL(await ev('document.querySelector("[data-physical-guide]").getAttribute("href")'),origin);
+      assert.equal(face.searchParams.get('ojos'),shape);
+      assert.equal(face.searchParams.get('color'),tone);
+    }
+    await ev('document.querySelector("[data-category=shoes]").click()');
+    for (const value of ['natural','azul','verde','rojo','boots']) {
+      await ev('document.querySelector('+JSON.stringify('[data-wear=shoes][data-piece='+JSON.stringify(value)+']')+').click()');
+      assert.equal(await ev('document.querySelector("[data-physical-guide]").getAttribute("href")'),wearableHref('shoes',value));
+    }
+    await ev('document.querySelector("[data-category=scene]").click()');
+    assert.equal(await ev('document.querySelector("[data-physical-guide]").hidden'),true,'scenes have no physical pattern');
     await ev('localStorage.clear()');
     console.log('Armario y guías físicas · '+width+' px');
   }
+  const choices=[...wardrobeBasics.map(([slot,value])=>[slot,value]),...wardrobe.map(item=>[item.slot,item.value]),
+    ...['natural','azul','verde','rojo','boots'].map(value=>['shoes',value])];
+  const routes=[...new Set(choices.map(([slot,value])=>wearableHref(slot,value)))];
+  for (let i=0;i<routes.length;i+=4) {
+    await Promise.all(routes.slice(i,i+4).map(async route=>{
+      assert.ok(route,'Missing physical guide');
+      const response=await fetch(new URL(route,origin),{method:'HEAD'});
+      assert.equal(response.status,200,route);
+    }));
+  }
+  console.log(routes.length+' rutas físicas disponibles');
 } finally {ws?.close();browser.kill();await sleep(300);try{rmSync(dir,{recursive:true,force:true})}catch{}}

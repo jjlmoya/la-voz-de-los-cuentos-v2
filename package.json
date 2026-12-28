@@ -23,6 +23,7 @@
     "qa:print": "node scripts/verify-cork-print.mjs",
     "qa:responsive": "node scripts/verify-cork-responsive.mjs",
     "qa:images": "node scripts/verify-cork-image-network.mjs",
+    "qa:wardrobe": "node scripts/verify-wardrobe-physical.mjs",
     "qa:serve": "ai-qa-inbox serve",
     "qa:init": "ai-qa-inbox init"
   },

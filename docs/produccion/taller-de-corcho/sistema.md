@@ -10,6 +10,8 @@ Los fondos del armario son escenarios digitales y quedan fuera de las prendas f�
 
 El catálogo completo está en `/taller-de-corcho/catalogo/`. Busca por nombre, categoría, material y términos de uso definidos en `workshop-catalog.mjs`. Los filtros, la búsqueda y la cantidad de resultados mostrados se guardan en la URL. Sin JavaScript se muestran todas las fichas y los enlaces de categoría siguen funcionando.
 
+`npm run qa:wardrobe` recorre las opciones del armario en móvil y escritorio. Comprueba los enlaces de prendas, calzado y combinaciones de ojos. También verifica la respuesta del preview para las rutas físicas de las piezas y recompensas.
+
 ## Medidas
 
 `workshop-profiles.mjs` normaliza la colección de corchos y migra las medidas anteriores. Se guarda el corcho activo, la cara elegida y los ajustes de cada guía en el almacenamiento del perfil del lector. Cada guía propone medidas iniciales y permite corregirlas. Las dimensiones se expresan en milímetros. Los tirantes, las patillas, las bandas y las copas tienen medidas propias cuando la pieza las necesita.
