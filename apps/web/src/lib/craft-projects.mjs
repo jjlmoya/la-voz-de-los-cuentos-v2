@@ -30,10 +30,10 @@ export const craftProjects = [
     cover:'cara-4', guideId:'face', template:'face',
     materials:['1 corcho limpio','1 lápiz suave','2 pinturas al agua no tóxicas, marrón oscuro y rosa','1 pincel fino','1 paño seco'],
     steps:[
-      ['cara-1','Limpia el corcho','Pasa el paño seco por la zona más lisa. Ese será el frente.'],
+      ['cara-limpia-v2','Limpia el corcho','Pasa el paño seco por la zona más lisa. Ese será el frente.'],
       ['cara-2','Dibuja la sonrisa','Marca dos ojos a la misma altura y una curva pequeña debajo. Hazlo suave con el lápiz.'],
       ['cara-3','Pinta los rasgos','Con marrón oscuro, pinta los dos ojos y repasa la curva con el pincel fino.'],
-      ['cara-4','Añade las mejillas','Da un toque rosa a cada lado. Deja secar el tiempo indicado en la pintura.'],
+      ['cara-mejillas-v2','Añade las mejillas','Da un toque rosa a cada lado. Deja secar el tiempo indicado en la pintura.'],
     ],
   },
   {

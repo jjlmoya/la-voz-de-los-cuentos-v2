@@ -104,6 +104,13 @@ export const craftImageManifest = {
     "w160": 160,
     "w480": 480
   },
+  "cara-limpia-v2": {
+    "width": 900,
+    "height": 600,
+    "hash": "e7d4adc474ce7644ad53294413fd783f485c2d4379c5d5e9064cd0d6804851d8",
+    "w160": 160,
+    "w480": 480
+  },
   "cara-2": {
     "width": 762,
     "height": 506,
@@ -115,6 +122,13 @@ export const craftImageManifest = {
     "width": 762,
     "height": 506,
     "hash": "c993efa716fdcf4a60b154c175321a4967d3d5cfbab5160de5f8e6ed7e423eb5",
+    "w160": 160,
+    "w480": 480
+  },
+  "cara-mejillas-v2": {
+    "width": 900,
+    "height": 600,
+    "hash": "766ed18539532aa7e5a57fc35125f72b3dde0b7b5d64ad44507686c89c53bbb4",
     "w160": 160,
     "w480": 480
   },
