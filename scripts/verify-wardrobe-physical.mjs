@@ -3,7 +3,7 @@ import {existsSync,mkdtempSync,readFileSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import assert from 'node:assert/strict';
-import {wardrobeBasics} from '../apps/web/src/lib/wardrobe-pieces.mjs';
+import {wardrobeBasics, wardrobeThumbnail} from '../apps/web/src/lib/wardrobe-pieces.mjs';
 import {wearableHref} from '../apps/web/src/lib/workshop-wearables.mjs';
 import {faceShapes,faceTones} from '../apps/web/src/lib/face-designs.mjs';
 import {wardrobe} from '../apps/web/src/lib/wardrobe.ts';
@@ -23,6 +23,20 @@ for (const {guide} of workshopRoutes()) {
 }
 assert.equal(craftProjects.find(project => project.id === 'peto').digital,
   workshopRoutes().find(({guide}) => guide.id === 'ropa-coat-jardin').guide.digital, 'peto del armario');
+const wardrobeImages = [
+  ...wardrobeBasics.map(([slot,value,file]) => [slot,value,file]),
+  ...wardrobe.map(item => [item.slot,item.value,item.condition === 'mission' ? item.thumbnail :
+    item.slot === 'coat' ? 'vestido' : item.value]),
+  ...['natural','azul','verde','rojo'].map(value => ['shoes',value,'zapatos']),
+  ['shoes','boots','botas'],
+];
+for (const [slot,value,file] of wardrobeImages) {
+  const guide = slot === 'hat' && value === 'corona'
+    ? workshopRoutes().find(({guide}) => guide.id === 'crown')?.guide
+    : workshopRoutes().find(({guide}) => guide.slot === slot && guide.value === value)?.guide;
+  assert.ok(guide, slot + ':' + value + ' · guía física');
+  assert.equal(guide.digital, wardrobeThumbnail(slot,file), slot + ':' + value + ' · mismo modelo del armario');
+}
 for (const color of ['azul','verde','rojo']) assert.ok(wardrobeTintClass('shoes',color).includes('wardrobe-tint-' + color));
 const chrome=process.env.CHROME_BIN || ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome','/usr/bin/google-chrome','/usr/bin/chromium'].find(existsSync);
 if(!chrome) throw Error('Define CHROME_BIN.');
