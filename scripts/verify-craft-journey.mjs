@@ -163,6 +163,10 @@ try {
       assert.equal(await ev(selector('[data-material]') + '.checked'),true,'materials '+route);
       await ev(selector('[data-stage=materials] [data-next]') + '.click()');
       for(let i=first+1;i<total;i++){
+        if (route.startsWith('ropa/') && [2,6,7,9].includes(i)) {
+          assert.equal(await ev('!!document.querySelector("[data-stage]:not([hidden]) [data-step-marks]")'),true,
+            'marcas de corte y costura del peto · paso ' + (i+1));
+        }
         if (await ev('!!document.querySelector("[data-stage]:not([hidden]) [data-mark-toggle]")')) {
           await ev('document.querySelector("[data-stage]:not([hidden]) [data-mark-toggle]").click()');
           assert.equal(await ev('document.querySelector("[data-stage]:not([hidden]) [data-step-marks]").hasAttribute("hidden")'),true,'hide marks');

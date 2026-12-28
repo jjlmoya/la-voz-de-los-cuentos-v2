@@ -1,9 +1,13 @@
 // Coordinates follow the 480 px reference photographs.
 export const craftStepMarks = {
+  'peto-recorte-v2': {
+    action:'Sigue el borde del papel',
+    paths:['M148 162 L400 152','M149 231 L220 226 L230 221 L240 226 L400 219'],
+  },
   'peto-bolsillo-v2': {
     action:'Cose aquí', open:'Deja abierto',
-    paths:['M130 128 L130 181 Q130 244 211 248 Q291 244 292 181 L292 128'],
-    openPaths:['M132 120 Q210 126 292 120'],
+    paths:['M163 131 L163 183 Q165 242 225 245 Q286 242 291 185 L291 131'],
+    openPaths:['M160 120 Q227 129 295 120'],
   },
   'peto-union-v2': {
     action:'Une el peto al cuerpo',
@@ -11,7 +15,7 @@ export const craftStepMarks = {
   },
   'peto-tirantes-plano': {
     action:'Cose los tirantes aquí',
-    paths:['M155 157 L183 158','M287 157 L310 153'],
+    paths:['M178 157 L196 153','M285 153 L305 153'],
   },
   'brazos-banda-costura': {
     action:'Cose los cordones aquí',

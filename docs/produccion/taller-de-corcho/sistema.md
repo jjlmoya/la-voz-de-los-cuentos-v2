@@ -178,7 +178,9 @@ En el primer paso del peto, `pinaforePlacement` propone las alturas del borde de
 
 ## Navegación compartida
 
-`WorkshopNavigation.astro` se usa en las fichas y en el catálogo. Cada sección destaca su proyecto inicial. Las demás prendas quedan en «Más guías» y en el catálogo completo. Las tarjetas destacadas comparten `CraftProjectCard.astro` y recuperan el progreso del corcho activo al volver desde el historial.
+`WorkshopNavigation.astro` se usa en las fichas y en la portada única del taller. Cada sección destaca su proyecto inicial. Las demás prendas quedan en «Más guías» de su categoría y se encuentran también con la búsqueda de la portada. Las tarjetas destacadas comparten `CraftProjectCard.astro` y recuperan el progreso del corcho activo al volver desde el historial.
+
+Las marcas sobre las fotografías se definen en `craft-step-marks.mjs` en coordenadas de 480 × 320. Revisa cada trazado sobre la fotografía y en la ampliación. En el bolsillo del peto, la línea verde sigue los lados y la base. La amarilla señala el borde que queda abierto. En los tirantes se marcan los puntos de unión.
 
 La prueba `node scripts/verify-craft-journey.mjs` comprueba la sección activa, el proyecto destacado y la recuperación del progreso. La mochila del sitio queda fuera de las tarjetas y los controles del recorrido.
 
