@@ -14,7 +14,7 @@ function clothSize(kind, values) {
   const main = makeWearablePattern(kind, values);
   const extra = wearableExtraPattern(kind, values);
   // Allow the printed pieces to sit side by side with room for tracing.
-  const width = main.width + (extra ? extra.width + 8 : 0);
+  const width = ['violin','shovel'].includes(kind) ? main.width * 2 + 8 : main.width + (extra ? extra.width + 8 : 0);
   const height = Math.max(main.canvasHeight, extra?.canvasHeight ?? 0);
   return Math.ceil((width + 10) / 10) + ' × ' + Math.ceil((height + 10) / 10) + ' cm';
 }
@@ -46,11 +46,11 @@ export function wearableMaterialList(guide, values) {
     bow:[['felt','1 retal de fieltro amarillo para la estrella']],
     glasses:[], violin:[],
     shovel:[['card','1 retal de cartón fino para 2 siluetas'],['tape','1 rollo de cinta de papel']],
+    violin:[['thread','30 cm de hilo marrón oscuro para el puente']],
     'top-hat':[], 'feather-hat':[['felt','1 retal de fieltro crema para la pluma']],
     shoe:[], boots:[],
   }[kind] ?? [];
-  const noThread = kind === 'shovel';
-  return [felt, ...extras, paper, scissors, ...(noThread ? [] : [thread])];
+  return [felt, ...extras, paper, scissors, thread];
 }
 
 // Swatches follow the same colors as the material list, including separate trims.

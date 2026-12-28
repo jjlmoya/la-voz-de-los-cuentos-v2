@@ -239,6 +239,20 @@ if (measureForm) {
         });
       }
       const pattern = selectedGuidePattern(template, current, patternKind, faceDesign);
+      section.querySelectorAll<SVGSVGElement>('[data-accessory-art]').forEach(art => {
+        art.querySelector('[data-accessory-outline]')?.setAttribute('d', pattern.path);
+        art.querySelectorAll<SVGGElement>('[data-accessory-place]').forEach(group => {
+          const [x,y,w,h] = group.dataset.accessoryPlace!.split(',').map(Number);
+          const scale = Math.min(w / pattern.width, h / pattern.canvasHeight);
+          group.setAttribute('transform', `translate(${x + (w - pattern.width * scale) / 2} ${y + (h - pattern.canvasHeight * scale) / 2}) scale(${scale})`);
+        });
+        art.querySelectorAll<SVGPathElement>('[data-accessory-string]').forEach(string => {
+          const x = pattern.width * Number(string.dataset.accessoryString);
+          string.setAttribute('d', `M${x} ${pattern.canvasHeight * .08}V${pattern.canvasHeight * .84}`);
+        });
+        art.querySelector('[data-accessory-bridge]')?.setAttribute('d',
+          `M${pattern.width * .32} ${pattern.canvasHeight * .72}H${pattern.width * .68}`);
+      });
       svg.querySelector('[data-guide-decoration]')?.setAttribute('d', pattern.decoration ?? '');
       const hero = section.querySelector<SVGSVGElement>('[data-hero-pattern]');
       hero?.setAttribute('viewBox', `0 0 ${pattern.width} ${pattern.canvasHeight}`);

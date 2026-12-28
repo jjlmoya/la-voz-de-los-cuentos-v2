@@ -56,13 +56,29 @@ export const wearableRecipes = recipes.map(([slot,value,file,title,kind,detail,f
   const slug = 'pieza-' + (slot === 'shoes' ? 'calzado-' : '') + value.replace('#','').replace(/[^a-z0-9-]/g,'-');
   return {
     id: 'ropa-' + slot + '-' + value.replace('#',''), categoryId:'ropa', slug,
-    template:'wearable', patternKind:kind, art:'wearable', fieldSet:'wearable', measureSet:kind === 'glasses' ? 'glasses' : value === 'sombrero-carlota' ? 'brim-carlota' : ['pinafore','jacket','dress','cape','vest','shorts','scarf','cone','brim'].includes(kind) ? kind : 'wearable',
+    template:'wearable', patternKind:kind, art:'wearable', fieldSet:'wearable', measureSet:['violin','shovel'].includes(kind) ? 'hand-accessory' : kind === 'glasses' ? 'glasses' : value === 'sombrero-carlota' ? 'brim-carlota' : ['pinafore','jacket','dress','cape','vest','shorts','scarf','cone','brim'].includes(kind) ? kind : 'wearable',
     number:String(index + 1).padStart(2,'0'), category:slot === 'shoes' ? 'Calzado' : 'Ropa',
     hatStyle:kind === 'brim' ? (value === 'sombrero-carlota' ? 'carlota' : 'daisy') : undefined,
     dressMotif:kind === 'dress' ? (value === 'luna' ? 'moon' : 'flower') : undefined,
-    title, color: kind === 'dress' ? (value === 'luna' ? '#633985' : '#276d74') : (slot === 'shoes' ? shoeColors[value] : undefined) ?? rewardColors[value] ?? ({luna:'#8766a5',mago:'#7555a4',panuelo:'#d69a37',paja:'#d0a04c',jardin:'#b96538',estrella:'#c95f4c',gafas:'#615344','capa-carlota':'#647e2e','chaleco-tupi':'#505253'}[value] ?? '#438c7b'), description:kind === 'jacket' ? 'Una chaqueta violeta de fieltro con dos delanteros abiertos, espalda y mangas cosidas.' : 'Versión de manualidades de «' + title + '» del armario digital.',
+    title, color: kind === 'dress' ? (value === 'luna' ? '#633985' : '#276d74') : (slot === 'shoes' ? shoeColors[value] : undefined) ?? rewardColors[value] ?? ({luna:'#8766a5',mago:'#7555a4',panuelo:'#d69a37',paja:'#d0a04c',jardin:'#b96538',estrella:'#c95f4c',gafas:'#615344','nora-violin':'#876042','pala-corteza':'#855b3b','capa-carlota':'#647e2e','chaleco-tupi':'#505253'}[value] ?? '#438c7b'), description:kind === 'jacket' ? 'Una chaqueta violeta de fieltro con dos delanteros abiertos, espalda y mangas cosidas.' : 'Versión de manualidades de «' + title + '» del armario digital.',
     digital:wardrobeThumbnail(slot,file), slot, value, materials:specialMaterials[kind] ?? materials,
-    steps:kind === 'brim' ? [
+    steps:kind === 'violin' ? [
+      ['measure','Mide el violín','Presenta un papel junto a la mano. Marca el ancho del cuerpo y el largo desde la punta del mango hasta la base. Ajusta las dos medidas de la plantilla.'],
+      ['prepare','Prepara la silueta','Imprime al 100 % y comprueba la línea de 20 mm. Calca la silueta dos veces en fieltro marrón madera.'],
+      ['cut','Recorta las dos capas','Recorta los bordes de ambas siluetas. Conserva el mango completo y la curva de la caja.'],
+      ['decorate','Borda las cuerdas','En la capa delantera, una persona adulta borda tres cuerdas claras desde el mango hasta el puente. Añade el puente con hilo marrón oscuro.'],
+      ['join','Une las capas','Pon la espalda bajo el delantero. Cose el borde con sobrehilado, dejando visibles las cuerdas. Una persona adulta maneja la aguja.'],
+      ['attach','Sujeta el mango','Coloca el mango sobre la mano de fieltro. Una persona adulta pasa dos puntadas alrededor del mango y a través de la mano.'],
+      ['assemble','Comprueba el violín','Tira suavemente del violín. Si se mueve, refuerza las puntadas de la mano sin atravesar el corcho.'],
+    ] : kind === 'shovel' ? [
+      ['measure','Mide la pala','Presenta un papel junto a la mano. Marca el largo del mango y el ancho de la hoja. Ajusta las medidas de la plantilla.'],
+      ['prepare','Prepara las capas','Imprime al 100 % y comprueba la línea de 20 mm. Calca dos siluetas en cartón fino y dos en fieltro marrón.'],
+      ['cut','Recorta la pala','Una persona adulta recorta el cartón. Recorta el fieltro siguiendo el mismo borde y conserva el mango.'],
+      ['join','Une el cartón','Pon los dos cartones juntos. Rodea el borde con cinta de papel y alísala. Comprueba que el mango queda firme.'],
+      ['cover','Cubre la pala','Coloca una silueta de fieltro a cada lado. Una persona adulta cose los bordes de fieltro con puntadas cortas alrededor del cartón.'],
+      ['attach','Sujeta el mango','Pon el mango sobre la mano de fieltro. Una persona adulta da dos puntadas alrededor del mango y a través de la mano.'],
+      ['assemble','Comprueba la pala','Tira suavemente del mango. Refuerza la unión a la mano si se mueve. La pala es un adorno.'],
+    ] : kind === 'brim' ? [
       ['measure','Mide la cabeza y el ala','Rodea la parte alta del corcho con papel. Mide cuánto sobresale el ala y el alto de la copa. Prueba el hueco de papel sobre el corcho.'],
       ['prepare','Prepara las piezas','Imprime al 100 % y comprueba la línea de 20 mm. Calca A seis veces, B dos veces en fieltro y una en cartón, y C una vez. D contiene flores grandes y pequeñas, E centros y F hojas.'],
       ['cut','Recorta la copa y el ala','Corta los bordes continuos. Una persona adulta recorta el hueco de B y el cartón. Copia las rayas de bordado y cierre. Recorta D, E y F en los colores del sombrero.'],

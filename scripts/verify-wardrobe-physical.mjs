@@ -105,6 +105,14 @@ try {
     }
     await ev('document.querySelector("[data-category=scene]").click()');
     assert.equal(await ev('document.querySelector("[data-physical-guide]").hidden'),true,'scenes have no physical pattern');
+    for (const slug of ['nora-violin','pala-corteza']) {
+      await go('/taller-de-corcho/ropa/pieza-' + slug + '/','[data-accessory-art]');
+      const before=await ev('document.querySelector("[data-accessory-outline]").getAttribute("d")');
+      await ev('(()=>{const input=document.querySelector("[data-guide-form] [name=garmentHeight]");input.value=String(Number(input.value)+5);input.dispatchEvent(new Event("input",{bubbles:true}));})()');
+      assert.notEqual(await ev('document.querySelector("[data-accessory-outline]").getAttribute("d")'),before,slug + ' · dibujo adaptable');
+      assert.equal(await ev('document.querySelector("[data-accessory-outline]").getAttribute("d") === document.querySelector("[data-guide-path]").getAttribute("d")'),true,slug + ' · dibujo y plantilla coinciden');
+      await ev('document.querySelector("[data-guide-reset]").click()');
+    }
     for (const [slug,filter] of [
       ['calzado-azul','190deg'],['calzado-verde','115deg'],['calzado-rojo','-26deg'],['7452ad','95deg']
     ]) {

@@ -32,6 +32,10 @@ export const wearableKinds = {
 export function wearableSuggestions(kind, circumference, bodyHeight) {
   const [, ratio, factor] = wearableKinds[kind] ?? wearableKinds.skirt;
   const result = { pieceWidth: Math.max(5, Math.round(circumference * factor)), garmentHeight: Math.max(5, Math.round(bodyHeight * ratio)) };
+  if (kind === 'violin' || kind === 'shovel') {
+    result.pieceWidth = Math.max(5, Math.round(bodyHeight * factor));
+    result.garmentHeight = Math.max(5, Math.round(bodyHeight * (kind === 'violin' ? .65 : .6)));
+  }
   if (kind === 'cone') {
     result.garmentHeight=Math.max(25,result.garmentHeight);
     result.wizardBrimWidth=Math.max(5,Math.min(60,Math.round(circumference*.15)));
@@ -132,7 +136,7 @@ export function makeWearablePattern(kind, values) {
     path='M'+p(0,.24)+' Q'+p(.2,-.12)+' '+p(.43,.3)+' Q'+p(.5,.15)+' '+p(.57,.3)+' Q'+p(.8,-.12)+' '+p(1,.24)+' L'+p(1,.77)+' Q'+p(.8,1.2)+' '+p(.57,.72)+' Q'+p(.5,.52)+' '+p(.43,.72)+' Q'+p(.2,1.2)+' '+p(0,.77)+'Z '+eye(.04)+' '+eye(.62);
   } else if (kind === 'violin') {
     path='M'+p(.42,0)+' L'+p(.58,0)+' L'+p(.58,.42)+' C'+p(.95,.36)+' '+p(.98,.57)+' '+p(.75,.64)+' C'+p(1.2,.7)+' '+p(1,1)+' '+p(.5,1)+' C'+p(0,1)+' '+p(-.2,.7)+' '+p(.25,.64)+' C'+p(.02,.57)+' '+p(.05,.36)+' '+p(.42,.42)+'Z';
-    guide='M'+p(.5,.1)+' L'+p(.5,.86);
+    guide=[.46,.5,.54].map(x=>'M'+p(x,.08)+' L'+p(x,.84)).join(' ')+' M'+p(.32,.72)+' L'+p(.68,.72);
   } else if (kind === 'shovel') {
     path='M'+p(.32,0)+' H'+(2+w*.68)+' V'+(2+h*.12)+' H'+(2+w*.58)+' V'+(2+h*.55)+' L'+p(1,.55)+' Q'+p(1,1)+' '+p(.5,1)+' Q'+p(0,1)+' '+p(0,.55)+' H'+(2+w*.42)+' V'+(2+h*.12)+' H'+(2+w*.32)+'Z';
   } else if (kind === 'shoe') {
