@@ -58,7 +58,51 @@ if (measureForm) {
           'Pinta dos óvalos pequeños con pintura ' + faceTones[faceDesign.tone].label.toLowerCase() + '.') +
       (shape.gloss && faceDesign.expression !== 'dormida' ? ' Añade un toque claro para el brillo.' : '');
   }
-  const select = document.querySelector<HTMLSelectElement>('[data-cork-select]')!;
+  const cards = document.querySelector<HTMLElement>('[data-cork-cards]')!;
+  const cardTemplate = document.querySelector<HTMLTemplateElement>('[data-cork-card-template]')!;
+  function renderCards() {
+    cards.querySelectorAll('[data-cork-card]').forEach(card => card.remove());
+    const add = cards.querySelector('[data-cork-add]')!;
+    const format = (n:number) => new Intl.NumberFormat('es', {maximumFractionDigits:1}).format(n);
+    for (const profile of state.profiles) {
+      const card = cardTemplate.content.firstElementChild!.cloneNode(true) as HTMLButtonElement;
+      card.dataset.corkCard = profile.id;
+      card.setAttribute('aria-pressed', String(profile.id === state.activeId));
+      card.querySelector('[data-card-name]')!.textContent = profile.name;
+      card.querySelector('[data-card-circumference]')!.textContent = format(profile.circumference);
+      card.querySelector('[data-card-height]')!.textContent = format(profile.bodyHeight);
+      const shape = corkMeasureVisual(profile.circumference, profile.bodyHeight);
+      const set = (selector:string, attrs:Record<string,number|string>) => {
+        const element = card.querySelector(selector);
+        for (const [key,value] of Object.entries(attrs)) element?.setAttribute(key,String(value));
+      };
+      set('[data-card-side]', {d:shape.side});
+      set('[data-card-top]', {cx:shape.cx,cy:shape.top,rx:shape.rx,ry:shape.ry});
+      set('[data-card-shadow]', {cy:shape.bottom+shape.ry+2,rx:shape.rx+5});
+      const strokes = Array.from({length:18}, (_,i) => {
+        const x = shape.cx - shape.rx * .8 + ((i*37)%97)/97 * shape.rx * 1.6;
+        const y = shape.top + (shape.bottom-shape.top) * (.13 + ((i*23)%89)/89 * .76);
+        return 'M' + x.toFixed(1) + ' ' + y.toFixed(1) + 'l' + Math.min(3,shape.rx*.16).toFixed(1) + ' 1.2';
+      }).join(' ');
+      set('[data-card-grain]', {d:strokes});
+      const pad = Math.max(5, shape.rx*.2);
+      set('svg:first-child', {viewBox:[shape.cx-shape.rx-pad,shape.top-shape.ry-pad,shape.rx*2+pad*2,
+        shape.bottom-shape.top+shape.ry*2+pad*2].join(' ')});
+      cards.insertBefore(card, add);
+    }
+    const addButton = add as HTMLButtonElement;
+    addButton.disabled = state.profiles.length >= 100;
+  }
+  cards.addEventListener('click', event => {
+    const card = (event.target as Element).closest<HTMLButtonElement>('[data-cork-card]');
+    if (!card || card.dataset.corkCard === state.activeId) return;
+    state.activeId = card.dataset.corkCard!;
+    saved = activeCork(state);
+    persist(state);
+    showSaved();
+    status.textContent = 'Corcho activo actualizado.';
+    cards.querySelector<HTMLButtonElement>('[aria-pressed=true]')?.focus();
+  });
   const nameInput = measureForm.elements.namedItem('name') as HTMLInputElement;
   const status = document.querySelector<HTMLElement>('[data-cork-status]')!;
   const deleteButton = document.querySelector<HTMLButtonElement>('[data-cork-delete]')!;
@@ -81,6 +125,11 @@ if (measureForm) {
     set('[data-cork-shadow]',{cy:shape.bottom+shape.ry+2,rx:shape.rx+5});
     set('[data-cork-height]',{d:shape.heightMark});
     set('[data-cork-width]',{d:shape.widthMark});
+    set('[data-top-view-shadow]',{r:shape.topViewRadius+3});
+    set('[data-top-view-face]',{r:shape.topViewRadius});
+    set('[data-top-view-grain]',{r:shape.topViewRadius});
+    set('[data-top-view-contour]',{r:shape.topViewRadius+3});
+    set('[data-top-view-width]',{d:'M'+(300-shape.topViewRadius)+' 105H'+(300+shape.topViewRadius)});
     const format = (n:number) => new Intl.NumberFormat('es',{maximumFractionDigits:1}).format(n) + ' mm';
     for (const [selector,value] of [['[data-visual-height]',saved.bodyHeight],['[data-visual-diameter]',shape.diameter],['[data-visual-circumference]',saved.circumference]] as const) {
       const element=visual.querySelector(selector);
@@ -244,13 +293,7 @@ if (measureForm) {
     document.dispatchEvent(new CustomEvent('workshop:profile-changed', {detail:saved.id}));
     if (!preserveQuery) faceDesign = normalizeFaceDesign(saved.faceDesign);
     showFaceDesign();
-    select.replaceChildren(...state.profiles.map(profile => {
-      const option = document.createElement('option');
-      option.value = profile.id;
-      option.textContent = profile.name;
-      return option;
-    }));
-    select.value = state.activeId;
+    renderCards();
     deleteButton.hidden = state.profiles.length < 2;
     confirmDelete.hidden = true;
     nameInput.value = saved.name;
@@ -279,6 +322,14 @@ if (measureForm) {
     sections.forEach(section => section.render());
   });
   measureForm.addEventListener('submit', event => event.preventDefault());
+  measureForm.querySelectorAll<HTMLButtonElement>('[data-measure-adjust]').forEach(button => {
+    button.addEventListener('click', () => {
+      const input = measureForm!.elements.namedItem(button.dataset.measureAdjust!) as HTMLInputElement;
+      const next = Math.max(Number(input.min), Math.min(Number(input.max), (input.valueAsNumber || Number(input.min)) + Number(button.dataset.delta)));
+      input.value = String(Math.round(next * 10) / 10);
+      input.dispatchEvent(new Event('input', {bubbles:true}));
+    });
+  });
   measureForm.addEventListener('input', () => {
     if (!measureForm!.checkValidity()) {
       measureError.textContent = 'Escribe un contorno y una altura dentro de los rangos indicados.';
@@ -290,11 +341,11 @@ if (measureForm) {
     const changed = updateCorkDimensions(saved, circumference.valueAsNumber, bodyHeight.valueAsNumber);
     showCorkVisual();
     persist(state);
-    select.selectedOptions[0].textContent = saved.name;
+    renderCards();
     document.querySelectorAll<HTMLElement>('[data-measure-summary]').forEach(element => {
       element.textContent = saved.name + ' · ' + saved.circumference + ' × ' + saved.bodyHeight + ' mm';
     });
-    status.textContent = changed ? 'Medidas guardadas. Los recorridos de este corcho deberán revisarse.' : 'Medidas guardadas en este dispositivo.';
+    status.textContent = changed && saved.pendingFits.length ? 'Guardado. Revisa las piezas ajustadas al cambiar de medida.' : 'Guardado en este dispositivo.';
     sections.forEach(section => { section.syncFields(); section.render(); });
   });
   deleteButton.addEventListener('click', () => {
@@ -313,14 +364,7 @@ if (measureForm) {
     persist(state);
     showSaved();
     status.textContent = 'Corcho eliminado.';
-    select.focus();
-  });
-  select.addEventListener('change', () => {
-    state.activeId = select.value;
-    saved = activeCork(state);
-    persist(state);
-    showSaved();
-    status.textContent = 'Corcho activo actualizado.';
+    cards.querySelector<HTMLButtonElement>('[aria-pressed=true]')?.focus();
   });
   document.querySelector('[data-cork-add]')?.addEventListener('click', () => {
     if (state.profiles.length >= 100) { status.textContent = 'La colección admite hasta 100 corchos.'; return; }

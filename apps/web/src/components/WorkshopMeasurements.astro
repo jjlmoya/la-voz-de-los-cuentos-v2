@@ -1,58 +1,82 @@
 ---
 import { projectImage, projectImageSrcset } from '../lib/craft-projects.mjs';
 import CorkMeasureVisual from './CorkMeasureVisual.astro';
+import CorkProfileCard from './CorkProfileCard.astro';
+import '../styles/workshop-measures.css';
 const { compact = false } = Astro.props;
 ---
 <section class:list={['measure-panel', { 'measure-compact': compact }]} aria-labelledby="measure-title">
-  {!compact && <figure class="measure-art">
-    <img src={projectImage('base-medida-1',480)} srcset={projectImageSrcset('base-medida-1')} sizes="(max-width:760px) 90vw, 35vw" alt="Una tira de papel rodea la parte inferior del corcho" width="762" height="506" decoding="async"/>
-    <figcaption>Rodea el corcho con papel</figcaption>
-  </figure>}
-  <div class="measure-copy">
-    <p class="workshop-kicker">Mi colección</p>
-    {compact ? <h2 id="measure-title">El corcho de esta guía</h2> : <h1 id="measure-title">Mis corchos y medidas</h1>}
-    <p>Guarda cada corcho con un nombre. Mide su altura y rodea el cuerpo con una tira de papel para medir el contorno.</p>
-    <div class="profile-picker">
-      <label>Corcho activo <select data-cork-select aria-label="Corcho activo"><option value="primer-corcho">Mi corcho</option></select></label>
-      <button type="button" class="guide-reset" data-cork-add>+ Añadir corcho</button>
-      <button type="button" class="guide-reset" data-cork-delete>Eliminar</button>
+  <header class="measure-heading">
+    {compact ? <h2 id="measure-title">El corcho de esta guía</h2> : <h1 id="measure-title">Mis corchos</h1>}
+    <p>Elige un corcho y ajusta sus medidas.</p>
+  </header>
+  <div class="measure-collection" aria-label="Tus corchos">
+    <div class="cork-profile-grid" data-cork-cards>
+      <CorkProfileCard/>
+      <button type="button" class="cork-add-card" data-cork-add>
+        <span class="cork-add-icon" aria-hidden="true">+</span>
+        <span>Añadir corcho</span>
+      </button>
     </div>
-    <div class="delete-confirm" data-delete-confirm hidden>
-      <p>¿Eliminar este corcho y sus medidas de piezas?</p>
-      <button type="button" data-delete-yes>Eliminar corcho</button>
-      <button type="button" data-delete-no>Cancelar</button>
-    </div>
-    <form class="measure-form" data-measure-form>
-      <label class="measure-name">Nombre <input name="name" type="text" maxlength="40" value="Mi corcho" required/></label>
-      <label>Contorno <span>mm</span><input name="circumference" type="number" min="20" max="400" step="0.1" value="75" required/></label>
-      <label>Altura <span>mm</span><input name="bodyHeight" type="number" min="10" max="250" step="0.1" value="45" required/></label>
-    </form>
-    {!compact && <CorkMeasureVisual/>}
-    <details class="measure-help">
-      <summary>Cómo medir mi corcho</summary>
-      <ol>
-        <li>
-          <img src={projectImage('base-medida-1',480)} srcset={projectImageSrcset('base-medida-1')} sizes="(max-width:760px) 80vw, 260px" alt="" width="762" height="506" loading="lazy" decoding="async"/>
-          <span>Rodea el corcho con una tira de papel y marca donde se juntan los extremos.</span>
-        </li>
-        <li>
-          <img src={projectImage('base-medida-4',480)} srcset={projectImageSrcset('base-medida-4')} sizes="(max-width:760px) 80vw, 260px" alt="" width="762" height="506" loading="lazy" decoding="async"/>
-          <span>Estira el papel. Mide desde el cero hasta la marca y escribe el contorno en mm.</span>
-        </li>
-        <li>
-          <div class="measure-height-visual" aria-hidden="true">
-            <img src={projectImage('cara-1',480)} alt="" width="762" height="506" loading="lazy" decoding="async"/>
-            <svg viewBox="260 140 190 250" preserveAspectRatio="none">
-              <rect x="413" y="154" width="27" height="222" rx="3" fill="#eac783" stroke="#674a2d" stroke-width="1.5"/>
-              {Array.from({length:23}, (_,i) => <path d={`M413 ${154+i*10}h${i%5 === 0 ? 14 : 8}`} stroke="#674a2d" stroke-width="1.5"/>)}
-              <path d="M398 154h14 M398 376h14" stroke="#fff9dc" stroke-width="3"/>
-            </svg>
-          </div>
-          <span>Apoya la regla junto al corcho. Mide desde la base hasta arriba y escribe la altura en mm.</span>
-        </li>
-      </ol>
-    </details>
-    <p class="measure-error" data-measure-error role="status"></p>
-    <p class="measure-note" data-cork-status role="status">Los cambios se guardan en este dispositivo. Ajusta cada pieza si el corcho se estrecha.</p>
+    <template data-cork-card-template><CorkProfileCard/></template>
   </div>
+  <div class="measure-workspace">
+    <div class="measure-preview">
+      <CorkMeasureVisual/>
+    </div>
+    <div class="measure-editor">
+      <h2>Medidas del corcho</h2>
+      <form class="measure-form" data-measure-form>
+        <label class="measure-name">Nombre
+          <input name="name" type="text" maxlength="40" value="Mi corcho" required/>
+        </label>
+        {[
+          {name:'circumference', title:'Contorno', min:20, max:400, value:75},
+          {name:'bodyHeight', title:'Altura', min:10, max:250, value:45},
+        ].map(field => <div class="measure-field">
+          <label for={'measure-' + field.name}>{field.title}</label>
+          <div class="measure-stepper">
+            <button type="button" data-measure-adjust={field.name} data-delta="-1" aria-label={'Reducir ' + field.title.toLowerCase()}>−</button>
+            <span class="measure-input-unit">
+              <input id={'measure-' + field.name} name={field.name} type="number" min={field.min} max={field.max} step="0.1" value={field.value} required/>
+              <span aria-hidden="true">mm</span>
+            </span>
+            <button type="button" data-measure-adjust={field.name} data-delta="1" aria-label={'Aumentar ' + field.title.toLowerCase()}>+</button>
+          </div>
+        </div>)}
+      </form>
+      <p class="measure-error" data-measure-error role="status"></p>
+      <p class="measure-save-status" data-cork-status role="status">Guardado en este dispositivo</p>
+      <button type="button" class="measure-delete" data-cork-delete>Eliminar este corcho</button>
+      <div class="delete-confirm" data-delete-confirm hidden>
+        <p>¿Eliminar este corcho y sus medidas?</p>
+        <button type="button" data-delete-yes>Eliminar corcho</button>
+        <button type="button" data-delete-no>Cancelar</button>
+      </div>
+    </div>
+  </div>
+  <details class="measure-help" open={!compact}>
+    <summary>Cómo medir mi corcho</summary>
+    <ol>
+      <li>
+        <img src={projectImage('base-medida-1',480)} srcset={projectImageSrcset('base-medida-1')} sizes="(max-width:640px) 90vw, 260px" alt="" width="762" height="506" loading="lazy" decoding="async"/>
+        <span>Rodea el corcho con papel y marca dónde se juntan los extremos.</span>
+      </li>
+      <li>
+        <img src={projectImage('base-medida-4',480)} srcset={projectImageSrcset('base-medida-4')} sizes="(max-width:640px) 90vw, 260px" alt="" width="762" height="506" loading="lazy" decoding="async"/>
+        <span>Estira el papel y mide desde el cero hasta la marca.</span>
+      </li>
+      <li>
+        <div class="measure-height-visual" aria-hidden="true">
+          <img src={projectImage('cara-1',480)} alt="" width="762" height="506" loading="lazy" decoding="async"/>
+          <svg viewBox="260 140 190 250" preserveAspectRatio="none">
+            <rect x="413" y="154" width="27" height="222" rx="3" fill="#eac783" stroke="#674a2d" stroke-width="1.5"/>
+            {Array.from({length:23}, (_,i) => <path d={`M413 ${154+i*10}h${i%5 === 0 ? 14 : 8}`} stroke="#674a2d" stroke-width="1.5"/>)}
+            <path d="M398 154h14 M398 376h14" stroke="#fff9dc" stroke-width="3"/>
+          </svg>
+        </div>
+        <span>Apoya la regla junto al corcho y mide su altura.</span>
+      </li>
+    </ol>
+  </details>
 </section>

@@ -11,7 +11,8 @@ export function corkMeasureVisual(circumference, height) {
     diameter, cx, rx:n(rx), ry:n(ry), top:n(top), bottom:n(bottom),
     side:'M'+n(left)+' '+n(top)+'V'+n(bottom)+'A'+n(rx)+' '+n(ry)+' 0 0 0 '+n(right)+' '+n(bottom)+'V'+n(top)+'Z',
     contourY:n((top+bottom)/2),
-    heightMark:'M246 '+n(top)+'V'+n(bottom)+' M241 '+n(top+5)+'l5-5 5 5 M241 '+n(bottom-5)+'l5 5 5-5 M'+n(right+3)+' '+n(top)+'H239 M'+n(right+3)+' '+n(bottom)+'H239',
-    widthMark:'M'+n(left)+' '+n(lineY)+'H'+n(right)+' M'+n(left+4)+' '+n(lineY-4)+'l-4 4 4 4 M'+n(right-4)+' '+n(lineY-4)+'l4 4-4 4',
+    heightMark:'M246 '+n(top)+'V'+n(bottom)+' M241 '+n(top)+'H251 M241 '+n(bottom)+'H251 M'+n(right+3)+' '+n(top)+'H239 M'+n(right+3)+' '+n(bottom)+'H239',
+    widthMark:'M'+n(left)+' '+n(lineY)+'H'+n(right)+' M'+n(left)+' '+n(lineY-4)+'v8 M'+n(right)+' '+n(lineY-4)+'v8',
+    topViewRadius:n(Math.max(14,Math.min(37,rx*.83))),
   };
 }

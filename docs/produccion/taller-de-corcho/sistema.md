@@ -203,3 +203,7 @@ Al borrar una medida del papel o del contorno de la base se elimina su valor gua
 La ficha de medidas reutiliza las fotografías del soporte. La ayuda muestra cómo marcar el contorno, medir el papel y medir la altura. La regla de la tercera imagen es una referencia gráfica.
 
 Las miniaturas del armario y del catálogo usan versiones WebP de 160 y 320 px cuando existen. Para regenerarlas, ejecuta `node scripts/optimize-wardrobe-thumbnails.mjs --write`. El manifiesto y las pruebas verifican las variantes y sus límites de tamaño. Los originales grandes registrados se pueden comprimir con `node scripts/optimize-large-webps.mjs --write`. El manifiesto evita recomprimir archivos que no han cambiado.
+
+## Colección de corchos
+
+La página `/taller-de-corcho/medidas/` muestra los perfiles como tarjetas seleccionables. La ficha activa ofrece edición del nombre, controles de altura y contorno y vistas lateral y superior. Los cambios válidos se guardan en el dispositivo. Las vistas son aproximaciones circulares y las medidas se toman con papel sobre el corcho real. La misma interfaz se usa en las fichas de las guías. Eliminar un perfil requiere confirmación.

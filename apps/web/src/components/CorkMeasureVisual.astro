@@ -3,15 +3,17 @@ import { corkMeasureVisual } from '../lib/cork-measure-visual.mjs';
 const shape=corkMeasureVisual(75,45);
 ---
 <figure class="measure-visual" data-measure-visual>
-  <svg viewBox="0 0 270 210" role="img" aria-label="Vista aproximada del tamaño del corcho" focusable="false">
+  <svg viewBox="0 0 360 218" role="img" aria-label="Vistas lateral y superior del corcho con sus medidas" focusable="false">
     <defs>
-      <linearGradient id="measure-cork-shade">
+      <radialGradient id="measure-cork-top-shade" cx=".35" cy=".28" r=".8"><stop stop-color="#f6d79e"/><stop offset="1" stop-color="#d8a268"/></radialGradient>
+    <linearGradient id="measure-cork-shade">
         <stop stop-color="#aa7043"/><stop offset=".24" stop-color="#d5a16b"/><stop offset=".6" stop-color="#e7ba80"/><stop offset="1" stop-color="#b57b49"/>
       </linearGradient>
       <pattern id="measure-cork-grain" width="17" height="19" patternUnits="userSpaceOnUse">
         <path d="m2 4 4 2m6 6 3-1m-10 5 2 1" stroke="#855632" stroke-opacity=".38" stroke-width="1.5" stroke-linecap="round"/>
       </pattern>
     </defs>
+    <g transform="translate(-15 0)">
     <ellipse data-cork-shadow cx="126" cy={shape.bottom+shape.ry+2} rx={shape.rx+5} ry="4" fill="#806542" opacity=".16"/>
     <path data-cork-side d={shape.side} fill="url(#measure-cork-shade)" stroke="#885b37" stroke-width="1.2"/>
     <path data-cork-grain d={shape.side} fill="url(#measure-cork-grain)"/>
@@ -19,6 +21,15 @@ const shape=corkMeasureVisual(75,45);
     <ellipse data-cork-contour cx={shape.cx} cy={shape.contourY} rx={shape.rx} ry={shape.ry} fill="none" stroke="#275f54" stroke-width="2.5" stroke-dasharray="5 4"/>
     <path data-cork-height d={shape.heightMark} fill="none" stroke="#275f54" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
     <path data-cork-width d={shape.widthMark} fill="none" stroke="#92601f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <circle data-top-view-shadow cx="300" cy="111" r={shape.topViewRadius+3} fill="#806542" opacity=".14"/>
+    <circle data-top-view-face cx="300" cy="105" r={shape.topViewRadius} fill="url(#measure-cork-top-shade)" stroke="#885b37" stroke-width="1.5"/>
+    <circle data-top-view-grain cx="300" cy="105" r={shape.topViewRadius} fill="url(#measure-cork-grain)"/>
+    <circle data-top-view-contour cx="300" cy="105" r={shape.topViewRadius+3} fill="none" stroke="#275f54" stroke-width="2" stroke-dasharray="4 3"/>
+    <path data-top-view-width d={`M${300-shape.topViewRadius} 105H${300+shape.topViewRadius}`} stroke="#92601f" stroke-width="1.5" fill="none"/>
+    <g fill="#49635b" font-size="12" font-weight="700" text-anchor="middle">
+      <text x="111" y="207">Vista lateral</text><text x="300" y="207">Vista superior</text>
+    </g>
   </svg>
   <figcaption>
     <strong>Vista aproximada</strong>

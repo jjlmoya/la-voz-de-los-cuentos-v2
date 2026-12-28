@@ -45,10 +45,10 @@ try {
     await go(route);
     assert.equal(await ev('document.querySelector("[data-step-status]").textContent.includes("Paso 4")'),true);
     assert.equal(await ev('document.querySelectorAll(".step-done").length'),1);
-    const original = await ev('document.querySelector("[data-cork-select]").value');
+    const original = await ev('document.querySelector("[data-cork-card][aria-pressed=true]").dataset.corkCard');
     await ev('document.querySelector("[data-cork-add]").click()');
     assert.equal(await ev('document.querySelector("[data-step-status]").textContent.includes("0 hechos")'),true);
-    await ev('(()=>{const s=document.querySelector("[data-cork-select]");s.value='+JSON.stringify(original)+';s.dispatchEvent(new Event("change",{bubbles:true}));})()');
+    await ev('Array.from(document.querySelectorAll("[data-cork-card]")).find(card=>card.dataset.corkCard==='+JSON.stringify(original)+').click()');
     assert.equal(await ev('document.querySelector("[data-step-status]").textContent.includes("1 hecho")'),true);
     await ev('document.querySelector("[data-show-all-steps]").click()');
     assert.equal(await ev('document.querySelectorAll("[data-step-index]:not([hidden])").length'),await ev('document.querySelectorAll("[data-step-index]").length'));
@@ -58,16 +58,14 @@ try {
       await ev('document.querySelectorAll("[data-step-select]")['+i+'].click();document.querySelector("[data-step-next]").click()');
     }
     assert.equal(await ev('!document.querySelector("[data-step-finish]").hidden'),true);
-    await send('Page.navigate',{url:origin+'/taller-de-corcho/ropa/'});
-    let catalogReady=false;
+    await send('Page.navigate',{url:origin+'/taller-de-corcho/'});
+    let homeReady=false;
     for(let i=0;i<100;i++){
-      catalogReady=await ev('location.pathname === "/taller-de-corcho/ropa/" && document.readyState === "complete" && !!document.querySelector("[data-card-journey]:not([hidden])")');
-      if(catalogReady) break;
+      homeReady=await ev('location.pathname === "/taller-de-corcho/" && document.readyState === "complete" && document.querySelector("[data-home-guide=ropa-hat-mago] [data-category-resume]")?.textContent === "Ver resultado"');
+      if(homeReady) break;
       await sleep(100);
     }
-    assert.ok(catalogReady,'El catálogo muestra el progreso');
-    await ev('document.querySelector(".category-more-guides summary").click()');
-    assert.equal(await ev('document.querySelector("[data-guide-id=ropa-hat-mago] [data-card-journey-action]").textContent'), 'Ver resultado');
+    assert.ok(homeReady,'La portada muestra el progreso de la guía');
     await ev('localStorage.clear()');
     console.log('Guías del catálogo · '+width+' px');
   }

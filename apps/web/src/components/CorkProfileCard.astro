@@ -1,0 +1,22 @@
+---
+import { corkMeasureVisual } from '../lib/cork-measure-visual.mjs';
+const shape = corkMeasureVisual(75,45);
+---
+<button type="button" class="cork-profile-card" data-cork-card="primer-corcho" aria-pressed="true">
+  <span class="cork-profile-picture" aria-hidden="true">
+    <svg viewBox="32 10 188 165" focusable="false">
+      <ellipse data-card-shadow cx={shape.cx} cy={shape.bottom+shape.ry+2} rx={shape.rx+5} ry="4" fill="#806542" opacity=".18"/>
+      <path data-card-side d={shape.side} fill="#ce945d" stroke="#885b37" stroke-width="1.5"/>
+      <path data-card-grain fill="none" stroke="#855632" stroke-opacity=".4" stroke-width="1.5" stroke-linecap="round"/>
+      <ellipse data-card-top cx={shape.cx} cy={shape.top} rx={shape.rx} ry={shape.ry} fill="#eac28a" stroke="#885b37" stroke-width="1.5"/>
+    </svg>
+    <span class="cork-card-active" aria-hidden="true">
+      <svg viewBox="0 0 20 20"><path d="m4 10 4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+  </span>
+  <span class="cork-profile-name" data-card-name>Mi corcho</span>
+  <span class="cork-profile-size">
+    <span>Contorno <b data-card-circumference>75</b> mm</span>
+    <span>Alto <b data-card-height>45</b> mm</span>
+  </span>
+</button>
