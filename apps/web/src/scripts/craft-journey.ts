@@ -208,7 +208,11 @@ if (player) {
     state = normalizeJourney(null, project); baseChecks = []; confirm.hidden = true; persist(); render(true);
   });
   const corkLink = player.querySelector<HTMLElement>('[data-active-cork]');
-  if (corkLink) corkLink.textContent = cork.name + ' · ' + cork.circumference + ' × ' + cork.bodyHeight + ' mm ';
+  if (corkLink) {
+    corkLink.textContent = cork.name + ' · ' + cork.circumference + ' × ' + cork.bodyHeight + ' mm';
+    corkLink.setAttribute('aria-label', 'Editar medidas de ' + corkLink.textContent);
+    corkLink.title = corkLink.textContent;
+  }
   const baseValues = {...workshopMeasurements(cork.circumference, cork.bodyHeight, Math.max(5,Math.round(cork.bodyHeight*.3))),
     ...(project.kind ? wearableSuggestions(project.kind, cork.circumference, cork.bodyHeight) : {}),
     ...cork.overrides[project.guideId], circumference:cork.circumference, bodyHeight:cork.bodyHeight};

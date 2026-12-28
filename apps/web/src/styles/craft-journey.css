@@ -117,8 +117,11 @@
   .craft-card-action { padding:9px; font-size:.84rem; border-radius:8px }
   .craft-card-progress { font-size:.68rem }
   .craft-player { margin-top:10px }
-  .craft-player-heading { align-items:start; margin:8px 0 15px }
-  .craft-player-heading .craft-measures-link { max-width:45%; overflow-wrap:anywhere }
+  .craft-player-heading { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,60%); align-items:center; gap:5px 8px; margin:8px 0 15px }
+  .craft-player-heading > div { display:contents }
+  .craft-player-heading .craft-eyebrow { grid-column:1; grid-row:1; margin:0 }
+  .craft-player-heading h1 { grid-column:1 / -1; grid-row:2; }
+  .craft-player-heading .craft-measures-link { grid-column:2; grid-row:1; justify-self:end; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .craft-journey { padding:12px; border-radius:14px; margin-bottom:10px }
   .craft-steps { gap:7px; margin-top:5px }
   .craft-steps button { flex-basis:62px; height:46px }
