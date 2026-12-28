@@ -3,6 +3,9 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'no
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
+import {workshopGuides} from '../apps/web/src/lib/cork-guides.mjs';
+import {guideHref} from '../apps/web/src/lib/workshop-catalog.mjs';
+import {craftProjects} from '../apps/web/src/lib/craft-projects.mjs';
 
 const chrome = process.env.CHROME_BIN || [
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
@@ -38,6 +41,7 @@ try {
     return result.result.value;
   };
   const origin = process.env.CORK_PREVIEW_URL || 'http://localhost:4321';
+  const illustratedGuides = workshopGuides.filter(guide => !craftProjects.some(project => project.guideId === guide.id));
   const routes = [
     ['ropa/pieza-jardin/', 'main'],
     ['ropa/pieza-jardin/', 'flower'],
@@ -46,26 +50,32 @@ try {
     ['bases/base-de-carton/', 'main'],
     ['bases/base-de-carton/', 'collar'],
     ['bases/base-de-carton/', 'braces'],
+    ...illustratedGuides.flatMap(guide => {
+      const route=guideHref(guide.id).replace('/taller-de-corcho/','');
+      const extra=['bow','glasses','pinafore','top-hat','feather-hat'].includes(guide.patternKind);
+      return extra ? [[route,'guide'],[route,'extra']] : [[route,'guide']];
+    }),
     ['ropa/corona/', 'legacy'],
   ];
   await send('Page.enable');
-  for (const [route, part] of routes) {
+  for (const [caseIndex, [route, part]] of routes.entries()) {
     if (part === 'legacy') {
       await evaluate(`localStorage.setItem('lvc:v1:guest:taller:corchos:v2',JSON.stringify({
         activeId:'grande',profiles:[{id:'grande',name:'Grande',circumference:400,bodyHeight:100,fitRevision:0,overrides:{}}]
       }))`);
     }
     const path = '/taller-de-corcho/' + route;
-    await send('Page.navigate',{url:origin + path});
+    const query='?qa-print=' + caseIndex;
+    await send('Page.navigate',{url:origin + path + query});
     let ready=false;
     for (let i=0; i<100; i++) {
-      ready=await evaluate('location.pathname === ' + JSON.stringify(path) + ' && document.readyState === "complete" && !!document.querySelector("[data-print-dialog]")');
+      ready=await evaluate('location.pathname === ' + JSON.stringify(path) + ' && location.search === ' + JSON.stringify(query) + ' && document.readyState === "complete" && !!document.querySelector("[data-print-dialog]")');
       if (ready) break;
       await sleep(100);
     }
     assert.ok(ready, route + ' cargada');
-    if (part === 'legacy') {
-      await evaluate('document.querySelector("[data-guide-print]").click()');
+    if (['legacy','guide','extra'].includes(part)) {
+      await evaluate('document.querySelector("' + (part === 'extra' ? '[data-extra-print]' : '[data-guide-print]') + '").click()');
     } else {
       if (route.startsWith('ropa/pieza-jardin/')) {
         await evaluate(`(()=>{const input=document.querySelector('[data-strap-measure]');input.value='40';input.dispatchEvent(new Event('input',{bubbles:true}));})()`);
@@ -81,7 +91,7 @@ try {
     const count = await evaluate('document.querySelectorAll("[data-pattern-pages] .pattern-sheet").length');
     assert.ok(count > 0, route + ' genera hojas');
     assert.equal(await evaluate('document.querySelector("[data-print-dialog]").open'),true);
-    const pdf = join(dir, route.split('/')[0] + '-' + part + '.pdf');
+    const pdf = join(dir, 'case-' + caseIndex + '.pdf');
     const output = await send('Page.printToPDF',{preferCSSPageSize:true,printBackground:false});
     writeFileSync(pdf,Buffer.from(output.data,'base64'));
     const info = execFileSync('pdfinfo',[pdf],{encoding:'utf8'});

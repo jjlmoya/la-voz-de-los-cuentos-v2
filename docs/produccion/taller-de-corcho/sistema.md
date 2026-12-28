@@ -48,7 +48,7 @@ Las ilustraciones de soportes están en `SupportArt.astro`. `WorkshopPieceArt.as
 
 La vista previa permite ampliar las piezas o consultar una hoja completa. En montajes de varias hojas, elige cada hoja en la cuadrícula. Recorta los márgenes señalados en gris y alinea las cruces con la hoja contigua. La vista ampliada conserva intactos los datos enviados a imprimir.
 
-`npm run qa:print:live` imprime desde las páginas del preview con el diálogo abierto y comprueba el número de páginas y la presencia de la línea de control. Requiere Chrome y las utilidades de Poppler. `npm run qa:print` comprueba además la escala física de la línea en el PDF.
+`npm run qa:print:live` genera PDF desde el preview con el diálogo abierto. Recorre todas las guías, sus piezas adicionales disponibles y los soportes. Comprueba el número de hojas y mide la línea de control de 20 mm en la primera página. Requiere Chrome y las utilidades de Poppler. `npm run qa:print` comprueba los patrones de forma independiente.
 
 Los patrones se calculan en `cork-patterns.mjs`, `cork-details.mjs` y `wearable-patterns.mjs`. La impresión usa hojas A4 con solape y una línea de control de 20 mm. La vista previa muestra el número de hojas y su posición. Selecciona A4 al 100 % en el diálogo de impresión y mide la línea de control. Las plantillas son puntos de partida y se comprueban con papel sobre el corcho antes de cortar el material definitivo.
 
@@ -167,6 +167,8 @@ Las guías anteriores también guardan el paso actual y los pasos marcados como 
 La prueba `node scripts/verify-legacy-journey.mjs` comprueba la recuperación, el cambio de corcho y el estado de la tarjeta en móvil y escritorio.
 
 En los cuatro proyectos destacados, la tira de miniaturas señala el paso actual y marca con una tilde los terminados. «Ver todos los pasos» abre la lista ilustrada. Solo se puede volver a los pasos realizados o abrir el siguiente. Al avanzar, la lista se repliega y el paso actual queda visible. La prueba `node scripts/verify-craft-journey.mjs` comprueba estos controles, el avance guardado y la recuperación en móvil y escritorio.
+
+En las demás guías, la tira reutiliza los dibujos SVG del montaje y refleja los ajustes de la plantilla. «Hecho y seguir» registra el paso. La barra y las marcas muestran el avance guardado. `node scripts/verify-legacy-journey.mjs` comprueba las miniaturas y la recuperación del recorrido.
 
 «Ampliar» abre la foto del paso en un diálogo. El detalle se carga al abrirlo y conserva la cara personalizada cuando corresponde. Al cerrar se recupera el foco del botón y se mantiene el paso actual.
 
