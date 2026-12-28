@@ -96,9 +96,6 @@ if (measureForm) {
     }
     existing.forEach(card => card.remove());
     const addButton = document.querySelector<HTMLButtonElement>('[data-cork-add]')!;
-    const count = document.querySelector<HTMLElement>('[data-collection-count]')!;
-    count.hidden = state.profiles.length < 2;
-    count.textContent = (state.profiles.indexOf(saved)+1) + ' / ' + state.profiles.length;
     addButton.disabled = state.profiles.length >= 100;
     revealActiveCard();
   }

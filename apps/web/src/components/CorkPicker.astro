@@ -1,0 +1,34 @@
+---
+import { corkPresets } from '../lib/workshop-profiles.mjs';
+import CorkProfileCard from './CorkProfileCard.astro';
+import WorkshopIcon from './WorkshopIcon.astro';
+const { compact } = Astro.props;
+---
+<div class="cork-picker">
+  <header class="measure-heading">
+    {compact && <button class="edit-current" type="button" data-edit-current aria-label="Editar este corcho" title="Editar este corcho" aria-haspopup="dialog"><WorkshopIcon name="ruler"/></button>}
+    <button type="button" class="cork-add-card" data-cork-add aria-label="Añadir corcho" aria-haspopup="dialog">
+      <span class="cork-add-icon" aria-hidden="true">+</span>
+    </button>
+  </header>
+  <dialog class="cork-chooser" data-cork-chooser aria-labelledby="new-cork-title">
+    <header><h2 id="new-cork-title">Nuevo corcho</h2>
+      <button type="button" data-chooser-close aria-label="Cerrar">×</button>
+    </header>
+    <div class="cork-presets">
+      {corkPresets.map(({name,diameter,height},i)=>
+        <button type="button" data-preset={i}>
+          <span class="preset-picture" aria-hidden="true"><i style={`height:${height*1.65}px;width:${diameter*1.65}px`}></i></span>
+          <strong>{name}</strong><span>{height} mm</span>
+        </button>)}
+    </div>
+    <p>Tapones de vino · Ø 24 mm</p>
+    <button class="custom-cork" type="button" data-custom-cork><WorkshopIcon name="ruler"/>A medida</button>
+  </dialog>
+  <div class="measure-collection" aria-label="Tus corchos">
+    <div class="cork-profile-grid" data-cork-cards>
+      <CorkProfileCard/>
+    </div>
+    <template data-cork-card-template><CorkProfileCard/></template>
+  </div>
+</div>
