@@ -1,0 +1,115 @@
+---
+import CorkArt from './CorkArt.astro';
+import WearableArt from './WearableArt.astro';
+import FaceOptions from './FaceOptions.astro';
+import PaintedFaceArt from './PaintedFaceArt.astro';
+import FeltSwatchesArt from './FeltSwatchesArt.astro';
+import WizardHatArt from './WizardHatArt.astro';
+import ScarfArt from './ScarfArt.astro';
+import ShortsArt from './ShortsArt.astro';
+import TextilePaintArt from './TextilePaintArt.astro';
+import VestArt from './VestArt.astro';
+import LeafCapeArt from './LeafCapeArt.astro';
+import PinaforeArt from './PinaforeArt.astro';
+import ArmsArt from './ArmsArt.astro';
+import JacketArt from './JacketArt.astro';
+import DressArt from './DressArt.astro';
+import { wearableFields, wearableSuggestions } from '../lib/wearable-patterns.mjs';
+import { guideFields, workshopMeasurements, selectedGuidePattern, stepMeasures } from '../lib/cork-guides.mjs';
+const { guide } = Astro.props;
+const id = guide.id as string;
+const initial = { ...workshopMeasurements(75, 45, 14), ...(guide.patternKind ? wearableSuggestions(guide.patternKind, 75, 45) : {}) };
+const pattern = selectedGuidePattern(guide.template, { ...initial, circumference: 75, bodyHeight: 45, dressMotif:guide.dressMotif, hatStyle:guide.hatStyle }, guide.patternKind);
+const fields = guide.template === 'wearable' ? wearableFields(guide.patternKind) : guideFields[guide.fieldSet];
+---
+<section class="guide-section" id={id} aria-labelledby={`title-${id}`} data-guide={id} data-template={guide.template} data-pattern-kind={guide.patternKind} data-dress-motif={guide.dressMotif} data-hat-style={guide.hatStyle}>
+  <header class="guide-heading">
+    <div>
+      <p class="guide-eyebrow"><span>{guide.number}</span> {guide.category}</p>
+      <h1 id={`title-${id}`}>{guide.title}</h1>
+      <p class="guide-description">{guide.description}</p>
+      <a class="guide-start" href="#pasos">Ir a los pasos <svg class="inline-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10m-4-4 4 4 4-4"/></svg></a>
+    </div>
+    <div class:list={["guide-result", { "has-digital": guide.digital }]}>{guide.digital && <figure class="digital-reference"><img class:list={{'violet-asset':guide.digitalTint}} src={guide.digital} alt={`Pieza digital de ${guide.title}`}/><figcaption>Armario digital</figcaption></figure>}
+      <figure class="physical-reference">
+        {guide.template === 'hand' ? <ArmsArt scene="result" uid={`result-${id}`}/> : guide.patternKind === 'dress' ? <DressArt color={guide.color} motif={guide.dressMotif} scene="result" uid={`result-${id}`}/> : guide.patternKind === 'jacket' ? <JacketArt color={guide.color} scene="result" uid={`result-${id}`}/> : guide.patternKind === 'cone' ? <WizardHatArt scene="result" uid={`result-${id}`}/> : guide.patternKind === 'scarf' ? <ScarfArt scene="result" uid={`result-${id}`}/> : guide.patternKind === 'shorts' ? <ShortsArt scene="result" uid={`result-${id}`}/> : guide.patternKind === 'vest' ? <VestArt scene="result" uid={`result-${id}`}/> : guide.patternKind === 'cape' ? <LeafCapeArt color={guide.color} scene="result" uid={`result-${id}`}/> : guide.patternKind === 'pinafore' ? <PinaforeArt color={guide.color} scene="result" uid={`result-${id}`}/> : guide.template === 'wearable' ? <WearableArt color={guide.color} kind={guide.patternKind} scene="result" uid={`result-${id}`}/> : guide.template === 'face' ? <PaintedFaceArt scene="result" uid={`result-${id}`} live/> : <CorkArt guide={guide.art} scene="result" uid={`result-${id}`}/>}
+        {guide.digital && <figcaption>Hecho a mano</figcaption>}
+      </figure></div>
+  </header>
+  <div class="guide-materials">
+    <h2>Materiales</h2>
+    <ul>{guide.materials.map(([material, label]) => <li>{['cape','vest','shorts','scarf','cone'].includes(guide.patternKind) && material === 'felt' ? <FeltSwatchesArt uid={`mat-${id}-${material}`} colors={guide.patternKind === 'cone' ? ['#553789','#e4ab37'] : guide.patternKind === 'scarf' ? ['#d99a24'] : guide.patternKind === 'shorts' ? ['#efd5a1'] : guide.patternKind === 'vest' ? ['#505253','#aaa9a5','#efe0a5'] : ['#647e2e','#efe0a5']} label={guide.patternKind === 'cone' ? 'Fieltro violeta y dorado' : guide.patternKind === 'scarf' ? 'Fieltro amarillo dorado' : guide.patternKind === 'shorts' ? 'Fieltro crema' : guide.patternKind === 'vest' ? 'Fieltro gris oscuro, gris claro y crema' : 'Fieltro verde y crema'}/> : guide.patternKind === 'shorts' && material === 'paint' ? <TextilePaintArt uid={`mat-${id}-paint`}/> : <CorkArt guide={guide.art} scene="material" material={material} uid={`mat-${id}-${material}`}/>}<span>{label}</span></li>)}</ul>
+    {guide.materials.some(([material]) => material === 'felt') && <div class="guide-material-links">
+      <a class="felt-help-link" href="/taller-de-corcho/materiales/#coser">Ver cómo coser y unir el fieltro</a>
+      {['dress','jacket','vest'].includes(guide.patternKind) && <a class="felt-help-link" href="/taller-de-corcho/materiales/#sobrehilado">Ver puntada de sobrehilado</a>}
+    </div>}
+  </div>
+  <div class="guide-pattern" id="plantilla">
+    <div class="guide-pattern-controls">
+      <p class="guide-eyebrow">{guide.template === 'face' ? 'Guía de dibujo' : 'Plantilla a escala'}</p>
+      <h2>Medidas de la pieza</h2>
+      <p>{['crown','skirt','pinafore','cape'].includes(guide.template) ? 'El ancho incluye el solape para la costura.' : guide.template === 'wearable' ? 'Ajusta el patrón al corcho activo. Comprueba el encaje con papel antes de cortar.' : guide.template === 'face' ? 'Esta guía sirve para practicar las proporciones. Dibuja y pinta directamente sobre el corcho.' : guide.template === 'base' ? 'Mide el contorno inferior para ajustar el aro. La ficha comprueba el espacio de la plataforma y los refuerzos con una huella circular aproximada.' : 'La plantilla incluye dos manos en espejo y la banda. Corta dos capas de cada mano. Ajusta la banda al contorno del corcho.'}</p>
+      <form data-guide-form aria-label={`Medidas de ${guide.title}`}>
+        <div class="guide-fields">{fields.map(([key, label, min, max]) => <label>{label} <span>mm</span><input type="number" name={key} min={min} max={max} step="0.1" value={initial[key as keyof typeof initial]} required/></label>)}</div>
+        <div class="guide-actions"><button type="button" class="guide-print" data-guide-print>{guide.print}</button><button type="button" class="guide-reset" data-guide-reset>Restablecer medidas</button></div>
+        {(guide.template === 'base' || ['bow','glasses','pinafore','top-hat','feather-hat'].includes(guide.patternKind)) && <div class="guide-extra-print">
+          <button type="button" class="guide-reset" data-extra-print>{guide.template === 'base' ? 'Imprimir aro con pestañas' : guide.template === 'hand' ? 'Imprimir banda de los brazos' : guide.patternKind === 'pinafore' ? 'Imprimir solo los tirantes' : 'Imprimir piezas adicionales'}</button>
+        </div>}
+        {guide.template === 'base' && <button type="button" class="guide-reset" data-brace-print>Imprimir dos refuerzos</button>}
+        <p data-guide-error class="guide-error" role="status" tabindex="-1"></p>
+        {guide.template === 'base' && <p data-guide-warning class="guide-warning" role="status"></p>}
+      </form>
+    </div>
+    <div class="guide-pattern-preview">
+      <svg data-guide-preview viewBox={`0 0 ${pattern.width} ${pattern.canvasHeight}`} role="img" aria-label={`Vista previa de ${guide.title}`}>
+        <path data-guide-path d={pattern.path} fill="#e1c897" stroke="#745c36" stroke-width=".6" stroke-linejoin="round"/>
+        <g data-guide-labels>{(pattern.labels ?? []).map(label => <text x={label.x} y={label.y} font-size="2.7" text-anchor="middle" fill="#745c36">{label.text}</text>)}</g>
+        <path data-guide-line d={'guide' in pattern ? pattern.guide : ''} fill="none" stroke="#745c36" stroke-width=".4" stroke-dasharray={guide.patternKind === 'shorts' ? 'none' : '1.5 1.5'}/>
+      </svg>
+      <p>Vista previa de la plantilla</p>
+      {guide.template === 'hand' && <p class="pattern-key">A Mano izquierda ×2 · B Mano derecha ×2 · C Banda ×1</p>}
+      {guide.patternKind === 'dress' && <p class="pattern-key">A Delantero · B y C Espalda · Líneas discontinuas para bordado y cierre</p>}
+      {guide.patternKind === 'jacket' && <p class="pattern-key">A y B Delanteros · C Espalda · D Mangas ×2</p>}
+      {guide.patternKind === 'cone' && <p class="pattern-key">A Copa ×2 · B Ala ×2 en fieltro y ×1 en cartón · C Cinta · D Estrellas</p>}
+      {guide.patternKind === 'scarf' && <p class="pattern-key">A Banda · B y C Extremos · D Nudo</p>}
+      {guide.patternKind === 'shorts' && <p class="pattern-key">A Cuerpo ×2 · B Banda ×1 · Círculos para pintar</p>}
+      {guide.patternKind === 'vest' && <p class="pattern-key">A y B Delanteros · C Espalda · D Bolsillos ×2 · E Presillas ×2 · F Cierre</p>}
+      {guide.patternKind === 'cape' && <p class="pattern-key">A Capa ×1 · B Hoja grande ×4 · C Hoja pequeña ×8</p>}
+      {guide.patternKind === 'pinafore' && <p class="pattern-key">A Cuerpo · B Peto · C Bolsillo · D Tirantes</p>}
+    </div>
+  </div>
+  {guide.template === 'face' && <FaceOptions/>}
+  <div class="guide-steps" id="pasos">
+    <div class="steps-heading"><div><p class="guide-eyebrow">Tutorial visual</p><h2>Montaje paso a paso</h2></div>
+      <button type="button" class="guide-reset" data-show-all-steps aria-pressed="false" hidden>Ver todos los pasos</button>
+    </div>
+    <nav class="step-navigation" data-step-navigation aria-label="Pasos del tutorial" hidden>
+      {guide.steps.map(([, title], index) => <button type="button" data-step-select={index} aria-label={`Paso ${index + 1} · ${title}`}><span>{index + 1}</span><small>{title}</small></button>)}
+    </nav>
+    <ol data-step-list>{guide.steps.map(([scene, title, copy], index) => <li class="guide-step" data-step-index={index}>
+      {guide.template === 'hand' ? <ArmsArt scene={scene} uid={`step-${id}-${index}`}/> : guide.patternKind === 'dress' ? <DressArt color={guide.color} motif={guide.dressMotif} scene={scene} uid={`step-${id}-${index}`}/> : guide.patternKind === 'jacket' ? <JacketArt color={guide.color} scene={scene} uid={`step-${id}-${index}`}/> : guide.patternKind === 'cone' ? <WizardHatArt scene={scene} uid={`step-${id}-${index}`}/> : guide.patternKind === 'scarf' ? <ScarfArt scene={scene} uid={`step-${id}-${index}`}/> : guide.patternKind === 'shorts' ? <ShortsArt scene={scene} uid={`step-${id}-${index}`}/> : guide.patternKind === 'vest' ? <VestArt scene={scene} uid={`step-${id}-${index}`}/> : guide.patternKind === 'cape' ? <LeafCapeArt color={guide.color} scene={scene} uid={`step-${id}-${index}`}/> : guide.patternKind === 'pinafore' ? <PinaforeArt color={guide.color} scene={scene} uid={`step-${id}-${index}`}/> : guide.template === 'wearable' ? <WearableArt color={guide.color} kind={guide.patternKind} scene={scene} uid={`step-${id}-${index}`}/> : <CorkArt guide={guide.art} scene={scene} uid={`step-${id}-${index}`}/>}
+      <div class="guide-step-copy"><p class="step-number">Paso {index + 1}</p><h3 tabindex="-1">{title}</h3><p>{copy}</p>
+        {(stepMeasures[guide.measureSet]?.[index] ?? []).length > 0 && <div class="step-measures">
+          {(stepMeasures[guide.measureSet]?.[index] ?? []).map(([key, label]) => <span>{label} <strong data-step-value={key}>{initial[key as keyof typeof initial] ?? 75}</strong> mm</span>)}
+        </div>}
+      </div>
+    </li>)}</ol>
+    <div class="step-controls" data-step-controls hidden>
+      <button type="button" class="guide-reset" data-step-prev>Anterior</button>
+      <span data-step-status role="status" aria-live="polite"></span>
+      <button type="button" class="guide-print" data-step-next>Siguiente</button>
+      <a class="guide-start" data-step-finish href={`/taller-de-corcho/${guide.categoryId}/`} hidden>Volver al catálogo</a>
+    </div>
+  </div>
+  <p class="guide-safety">{['crown','wearable','skirt','pinafore','cape','hand'].includes(guide.template) ? 'La aguja la maneja una persona adulta. Retira los útiles al terminar.' : guide.template === 'base' ? 'Pide ayuda adulta para cortar el cartón grueso.' : 'Usa tijeras infantiles y pide ayuda adulta cuando sea necesario.'}</p>
+  <dialog class="print-dialog" data-print-dialog aria-labelledby="print-dialog-title">
+    <div class="print-dialog-heading">
+      <div><p class="guide-eyebrow">Antes de imprimir</p><h2 id="print-dialog-title">Vista de las hojas</h2></div>
+      <button type="button" class="guide-reset" data-print-close>Volver a la guía</button>
+    </div>
+    <p>Imprime en A4 al 100 %. Comprueba con una regla que la línea de control mide 20 mm. Si hay varias hojas, alinea las cruces antes de calcar.</p>
+    <p class="print-sheet-count" data-print-count role="status"></p>
+    <div class="print-dialog-pages" data-print-preview></div>
+    <div class="print-dialog-actions"><button type="button" class="guide-print" data-print-confirm>Imprimir hojas</button></div>
+  </dialog>
+</section>

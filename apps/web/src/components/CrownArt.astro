@@ -1,0 +1,97 @@
+---
+import { makeCorkPattern } from '../lib/cork-patterns.mjs';
+const { scene = 'result', uid } = Astro.props;
+const id = (name:string) => uid+'-'+name;
+const ref = (name:string) => '#'+id(name);
+const fill = (name:string) => 'url(#'+id(name)+')';
+const descriptions:Record<string,string> = {result:'Corona de fieltro colocada sobre el corcho', measure:'Medir el contorno con una tira de papel', prepare:'Calcar el borde de la corona', cut:'Recortar los picos del fieltro', sew:'Superponer las marcas y coser los extremos', assemble:'Deslizar la corona sobre el corcho'};
+const pattern = makeCorkPattern('crown',{circumference:75,bodyHeight:45,height:14});
+---
+<svg class="cork-art" viewBox="0 0 360 224" role="img" aria-label={descriptions[scene]}>
+  <defs>
+    <linearGradient id={id('felt')} x2=".8" y2="1"><stop stop-color="#f8ce72"/><stop offset="1" stop-color="#c88a29"/></linearGradient>
+    <linearGradient id={id('cork')}><stop stop-color="#a56a40"/><stop offset=".45" stop-color="#edbb80"/><stop offset="1" stop-color="#a56a40"/></linearGradient>
+    <pattern id={id('weave')} width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 4 4 0" stroke="#fff1cd" stroke-width=".7" opacity=".38"/></pattern>
+    <pattern id={id('grain')} width="19" height="17" patternUnits="userSpaceOnUse"><path d="m2 3 3 1m7 4 3-2m-8 9 3 1" stroke="#81502d" stroke-width="1.5" opacity=".35" stroke-linecap="round"/></pattern>
+    <pattern id={id('dots')} width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#839c9a" opacity=".23"/></pattern>
+    <symbol id={id('body')} viewBox="0 0 100 140">
+      <path d="M12 17Q50 2 88 17v102q-38 17-76 0Z" fill={fill('cork')} stroke="#805332" stroke-width="2"/>
+      <path d="M12 17Q50 2 88 17v102q-38 17-76 0Z" fill={fill('grain')}/>
+      <ellipse cx="50" cy="17" rx="38" ry="12" fill="#eac08b" stroke="#805332" stroke-width="2"/>
+      <g fill="#4a4937"><ellipse cx="35" cy="52" rx="4" ry="5"/><ellipse cx="69" cy="52" rx="4" ry="5"/></g>
+      <path d="M41 70q11 11 22 0" fill="none" stroke="#824b39" stroke-width="2.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id={id('flat')} viewBox={'0 0 '+pattern.width+' '+pattern.canvasHeight}>
+      <path d={pattern.path} fill={fill('felt')} stroke="#91601f" stroke-width=".55" stroke-linejoin="round"/>
+      <path d={pattern.path} fill={fill('weave')}/>
+      <path d={pattern.guide} fill="none" stroke="#98612b" stroke-width=".55" stroke-dasharray="1 1"/>
+    </symbol>
+    <symbol id={id('ring')} viewBox="0 0 120 62">
+      <path d="M6 22 17 10 29 20 42 5 56 18 70 4 84 19 98 9 114 22v20q-54-16-108 0Z" fill="#b87825" stroke="#91601f" stroke-width="1.5"/>
+      <path d="M6 22 19 35 33 23 48 41 61 24 76 41 90 23 103 34 114 22v20q-54 32-108 0Z" fill={fill('felt')} stroke="#91601f" stroke-width="1.5"/>
+      <path d="M6 22 19 35 33 23 48 41 61 24 76 41 90 23 103 34 114 22v20q-54 32-108 0Z" fill={fill('weave')}/>
+      <path d="M10 40q50 29 100 0" fill="none" stroke="#fff0bc" stroke-width="1.4" stroke-dasharray="3 3"/>
+    </symbol>
+    <symbol id={id('ruler')} viewBox="0 0 140 24">
+      <rect x="1" y="1" width="138" height="22" rx="2" fill="#e5c080" stroke="#947248"/>
+      {Array.from({length:27},(_,i)=><path d={'M'+(5+i*5)+' 2v'+(i%5===0?13:6)} stroke="#785c3d" stroke-width="1"/>)}
+    </symbol>
+    <symbol id={id('scissors')} viewBox="0 0 90 65">
+      <path d="M35 32 84 7 49 37 83 53 33 42Z" fill="#d6dddb" stroke="#647a78" stroke-width="2"/>
+      <ellipse cx="19" cy="19" rx="13" ry="9" transform="rotate(25 19 19)" fill="none" stroke="#398477" stroke-width="7"/>
+      <ellipse cx="19" cy="48" rx="13" ry="9" transform="rotate(-25 19 48)" fill="none" stroke="#398477" stroke-width="7"/>
+      <circle cx="40" cy="35" r="3" fill="#b68547"/>
+    </symbol>
+  </defs>
+  <rect x="1" y="1" width="358" height="222" rx="16" fill="#f3f1e7"/>
+  <rect x="1" y="1" width="358" height="222" rx="16" fill={fill('dots')}/>
+  <path d="M22 193h316" stroke="#b7c1af" stroke-width="1.5"/>
+  {scene === 'result' && <>
+    <ellipse cx="180" cy="190" rx="57" ry="5" fill="#56695b" opacity=".16"/>
+    <use href={ref('body')} x="119" y="35" width="122" height="156"/>
+    <use href={ref('ring')} x="122" y="12" width="116" height="60"/>
+  </>}
+  {scene === 'measure' && <>
+    <use href={ref('body')} x="52" y="27" width="112" height="165"/>
+    <path d="M66 58q42 17 84 0v15q-42 17-84 0Z" fill="#fff3d4" stroke="#a18b68" stroke-width="1.5"/>
+    <path d="M145 66q25 9 31-4" fill="none" stroke="#a18b68" stroke-width="7"/>
+    <path d="M190 82h122v15H190Z" fill="#fff3d4" stroke="#a18b68" stroke-width="1.5"/>
+    <path d="M190 78v23m122-23v23" stroke="#a36d42" stroke-width="2" stroke-dasharray="3 2"/>
+    <use href={ref('ruler')} x="182" y="111" width="139" height="24"/>
+    <text x="251" y="68" text-anchor="middle" fill="#536258" font-size="12">Contorno</text>
+  </>}
+  {scene === 'prepare' && <>
+    <path d="m27 48 258-8 15 115-260 12Z" fill="#fff8e4" stroke="#a18b68" stroke-width="1.5"/>
+    <use href={ref('flat')} x="42" y="65" width="240" height="71"/>
+    <g transform="rotate(24 291 125)"><path d="M287 85h8v64l-4 12-4-12Z" fill="#e3ac52" stroke="#8d663e" stroke-width="1.5"/><path d="m287 149 4 12 4-12Z" fill="#b88a60"/></g>
+    <text x="157" y="182" text-anchor="middle" fill="#536258" font-size="12">Calca el borde</text>
+  </>}
+  {scene === 'cut' && <>
+    <path d="m28 48 260-8 16 117-264 10Z" fill={fill('felt')} stroke="#91601f" stroke-width="1.5"/>
+    <path d="m28 48 260-8 16 117-264 10Z" fill={fill('weave')}/>
+    <use href={ref('flat')} x="42" y="65" width="233" height="69"/>
+    <g transform="rotate(-20 290 107)"><use href={ref('scissors')} x="246" y="85" width="78" height="58"/></g>
+    <text x="152" y="182" text-anchor="middle" fill="#536258" font-size="12">Corta el contorno</text>
+  </>}
+  {scene === 'sew' && <>
+    <use href={ref('flat')} x="35" y="9" width="290" height="85"/>
+    <path d="M55 92q-16 21 29 32m-7-8 7 8-11 1" fill="none" stroke="#a36d42" stroke-width="2"/>
+    <rect x="96" y="103" width="227" height="80" rx="10" fill="#fff8e4" stroke="#d3c5a5"/>
+    <path d="M110 145h96v23h-96Z" fill="#b87825" stroke="#91601f" stroke-width="1.5"/>
+    <path d="M145 133h71v23h-71Z" fill={fill('felt')} stroke="#91601f" stroke-width="1.5"/>
+    <path d="M145 133h71v23h-71Z" fill={fill('weave')}/>
+    <path d="M164 131q-7 11 0 29m11-29q-7 11 0 29m11-29q-7 11 0 29" fill="none" stroke="#9b5631" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="m187 130 23-16" stroke="#657775" stroke-width="2" stroke-linecap="round"/>
+    <text x="266" y="139" text-anchor="middle" fill="#536258" font-size="11">Puntadas</text>
+    <text x="266" y="153" text-anchor="middle" fill="#536258" font-size="11">en las capas</text>
+    <text x="210" y="179" text-anchor="middle" fill="#536258" font-size="11">Superpón las marcas</text>
+  </>}
+  {scene === 'assemble' && <>
+    <use href={ref('body')} x="54" y="65" width="100" height="128"/>
+    <use href={ref('ring')} x="48" y="18" width="112" height="58"/>
+    <path d="M103 70v15m-5-5 5 5 5-5" fill="none" stroke="#a36d42" stroke-width="2"/>
+    <use href={ref('body')} x="205" y="45" width="110" height="148"/>
+    <use href={ref('ring')} x="202" y="22" width="116" height="60"/>
+    <path d="M170 112h22m-6-5 6 5-6 5" fill="none" stroke="#a36d42" stroke-width="2"/>
+  </>}
+</svg>

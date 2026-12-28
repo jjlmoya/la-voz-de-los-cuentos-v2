@@ -1,0 +1,33 @@
+---
+import CraftLayout from '../../components/CraftLayout.astro';
+import { craftProjects, projectImage, projectImageSrcset } from '../../lib/craft-projects.mjs';
+---
+<CraftLayout title="Taller de corchos">
+  <div class="craft-home" data-craft-home>
+    <header class="craft-intro">
+      <div class="craft-spark" aria-hidden="true"></div>
+      <p class="craft-eyebrow">Manos a la obra</p>
+      <h1>Tu taller de corchos</h1>
+      <p>Elige una pieza. Te enseñamos a hacerla, paso a paso.</p>
+    </header>
+    <section aria-label="Elige tu proyecto" class="craft-grid">
+      {craftProjects.map((project, index) => <a class="craft-card" href={project.href} data-project-card={project.id}>
+        <div class="craft-card-image">
+          <img src={projectImage(project.cover,480)} srcset={projectImageSrcset(project.cover)} sizes="(max-width:900px) 48vw, 290px" alt="" width="750" height="500" loading={index > 1 ? 'lazy' : 'eager'}/>
+          <span class="craft-category">{project.category}</span>
+        </div>
+        <div class="craft-card-body">
+          <h2>{project.title}</h2>
+          <div class="craft-card-progress" aria-label="Progreso del proyecto">
+            <span class="craft-progress-track"><i data-card-bar></i></span>
+            <span data-card-progress>0 de {project.steps.length} pasos</span>
+          </div>
+          <span class="craft-card-action" data-card-action>Empezar <b aria-hidden="true">›</b></span>
+        </div>
+      </a>)}
+    </section>
+    <div class="craft-home-note"><p>Tu progreso se guarda en este dispositivo.</p></div>
+    <a class="craft-archive" href="/taller-de-corcho/catalogo/">Más guías del taller</a>
+  </div>
+  <script src="../../scripts/craft-journey.ts"></script>
+</CraftLayout>

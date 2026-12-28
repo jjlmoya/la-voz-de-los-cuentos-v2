@@ -1,0 +1,153 @@
+---
+const { scene = 'stitch', uid, decorative = false } = Astro.props;
+const id = (name:string) => uid+'-'+name;
+const ref = (name:string) => '#'+id(name);
+const fill = (name:string) => 'url(#'+id(name)+')';
+const descriptions:Record<string,string> = {
+  hero:'Fieltro cosido, hilo y aguja sobre la mesa',
+  stitch:'Puntadas alrededor del borde del fieltro', school:'Dos capas de fieltro con pegamento escolar',
+  fabric:'Adhesivo aplicado sobre un retal', thread:'Aguja enhebrada e hilo con nudo',
+  layers:'Dos capas de fieltro alineadas', sew:'Aguja pasando por el borde de las dos capas',
+  finish:'Borde cosido con un nudo al final', dry:'Retales unidos durante el tiempo de curado',
+  peel:'Esquinas de los retales separadas para comprobar la unión',
+  'over-start':'Dos bordes de fieltro colocados juntos',
+  'over-stitch':'Puntadas de sobrehilado que cruzan los dos bordes',
+  'over-finish':'Nudo al final de la unión de fieltro',
+};
+---
+<svg class="cork-art felt-join-art" viewBox="0 0 360 224" role={decorative ? undefined : 'img'} aria-hidden={decorative ? 'true' : undefined} aria-label={decorative ? undefined : descriptions[scene]}>
+  <defs>
+    <linearGradient id={id('felt')} x2=".8" y2="1"><stop stop-color="#88c6b7"/><stop offset="1" stop-color="#378879"/></linearGradient>
+    <linearGradient id={id('gold')} x2=".8" y2="1"><stop stop-color="#f8ce72"/><stop offset="1" stop-color="#c88a29"/></linearGradient>
+    <pattern id={id('weave')} width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5 5 0" stroke="#fff1cd" stroke-width=".8" opacity=".34"/></pattern>
+    <pattern id={id('dots')} width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#839c9a" opacity=".23"/></pattern>
+    <symbol id={id('sheet')} viewBox="0 0 250 100">
+      <path d="M2 42 160 2 248 38 90 84Z" fill={fill('felt')} stroke="#28665b" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M2 42 160 2 248 38 90 84Z" fill={fill('weave')}/>
+      <path d="M2 42v6l88 42 158-46v-6L90 84Z" fill="#367d70" stroke="#28665b" stroke-width="1.5" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id={id('needle')} viewBox="0 0 100 22">
+      <path d="M2 16 86 5q12-2 12 3 0 4-11 5Z" fill="#c6d3d0" stroke="#637977" stroke-width="1.5"/>
+      <ellipse cx="88" cy="9" rx="5" ry="1.7" fill="#f3f1e7" stroke="#637977" stroke-width="1"/>
+    </symbol>
+    <symbol id={id('glue')} viewBox="0 0 65 100">
+      <path d="M21 21h23l2 13q12 8 12 18v38q0 7-7 7H14q-7 0-7-7V52q0-12 12-18Z" fill="#f4d18c" stroke="#977344" stroke-width="2"/>
+      <path d="M23 20 29 3h7l7 17Z" fill="#d98143" stroke="#955e35" stroke-width="1.5"/>
+      <path d="M8 52h49v29H8Z" fill="#fff3d4" stroke="#b69459"/>
+      <path d="M19 66h27" stroke="#b69459" stroke-width="2"/>
+    </symbol>
+  </defs>
+  <rect x="1" y="1" width="358" height="222" rx="16" fill="#f3f1e7"/>
+  <rect x="1" y="1" width="358" height="222" rx="16" fill={fill('dots')}/>
+  <path d="M22 193h316" stroke="#b7c1af" stroke-width="1.5"/>
+  {scene === 'hero' && <>
+    <ellipse cx="176" cy="170" rx="131" ry="15" fill="#62766a" opacity=".14"/>
+    <g transform="rotate(-8 165 119)"><use href={ref('sheet')} x="32" y="52" width="270" height="108"/></g>
+    <path d="M95 100 174 76 231 98 151 123Z" fill={fill('gold')} stroke="#91601f" stroke-width="1.6"/>
+    <path d="M95 100 174 76 231 98 151 123Z" fill={fill('weave')}/>
+    <path d="m105 101 43 17 74-22" fill="none" stroke="#885331" stroke-width="2.5" stroke-dasharray="5 4" stroke-linecap="round"/>
+    <g transform="rotate(-24 250 57)"><use href={ref('needle')} x="204" y="46" width="94" height="21"/></g>
+    <path d="M286 32q37-15 38 12t-40 28q-30 4-24 26" fill="none" stroke="#9b5631" stroke-width="2.5" stroke-linecap="round"/>
+    <g transform="translate(36 24) rotate(-17 24 31)">
+      <path d="M9 10h31l-4 42H13Z" fill="#a96c3e" stroke="#805332" stroke-width="1.5"/>
+      <path d="M12 15h25v32H12Z" fill="#b46b42"/>
+      {Array.from({length:8},(_,i)=><path d={'M12 '+(17+i*4)+'l25-3'} stroke="#e1a16d" stroke-width="1.5"/>)}
+      <ellipse cx="24" cy="10" rx="19" ry="6" fill="#dfb17a" stroke="#805332" stroke-width="1.5"/>
+      <ellipse cx="24" cy="52" rx="19" ry="6" fill="#c89560" stroke="#805332" stroke-width="1.5"/>
+    </g>
+  </>}
+  {scene === 'school' && <>
+    <g transform="rotate(-27 74 83)"><use href={ref('glue')} x="43" y="27" width="61" height="94"/></g>
+    <use href={ref('sheet')} x="105" y="80" width="215" height="86"/>
+    <path d="M133 100q18 5 30 3m-17 4q16 4 28 1" stroke="#fff9e6" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M116 71q-7 10 0 14 7-4 0-14Z" fill="#fff8e4" stroke="#a18b68"/>
+    <path d="M157 61q39-27 90-21l55 17-92 28Z" fill={fill('felt')} stroke="#28665b" stroke-width="1.5"/>
+    <path d="M157 61q39-27 90-21l55 17-92 28Z" fill={fill('weave')}/>
+    <path d="M225 80v14m-5-5 5 5 5-5" fill="none" stroke="#a36d42" stroke-width="2"/>
+  </>}
+  {scene === 'stitch' && <>
+    <use href={ref('sheet')} x="52" y="59" width="258" height="104"/>
+    <path d="m76 106 86 39 127-37" fill="none" stroke="#28665b" stroke-width="2"/>
+    <path d="m81 106 12 6m8 4 12 6m8 4 12 6m8 4 12 6m12 0 15-5m10-3 15-5m10-3 15-5m10-3 15-5" fill="none" stroke="#fff1cd" stroke-width="3" stroke-linecap="round"/>
+    <g transform="rotate(-26 242 56)"><use href={ref('needle')} x="193" y="43" width="101" height="22"/></g>
+    <path d="M284 40q36-29 40 4t-47 31q-17 5-24 24" fill="none" stroke="#9b5631" stroke-width="2.5" stroke-linecap="round"/>
+  </>}
+  {scene === 'fabric' && <>
+    <use href={ref('sheet')} x="108" y="92" width="210" height="84"/>
+    <g transform="rotate(22 75 84)"><use href={ref('glue')} x="43" y="24" width="64" height="98"/></g>
+    <path d="M120 82q-6 10 0 13 6-3 0-13Z" fill="#e1ae55" stroke="#977344"/>
+    <path d="m160 120 27 12 48-15" fill="none" stroke="#fff2cb" stroke-width="4" stroke-linecap="round"/>
+    <path d="M230 61 282 48 314 62 262 77Z" fill={fill('felt')} stroke="#28665b" stroke-width="1.5"/>
+    <path d="M230 61 282 48 314 62 262 77Z" fill={fill('weave')}/>
+    <path d="M268 82v12m-5-5 5 5 5-5" fill="none" stroke="#a36d42" stroke-width="2"/>
+  </>}
+  {scene === 'thread' && <>
+    <g transform="rotate(-16 176 91)"><use href={ref('needle')} x="102" y="74" width="148" height="33"/></g>
+    <path d="M238 67q39-36 64-15t-11 51q-30 20-67 4t-72 20q-27 20-75 7" fill="none" stroke="#9b5631" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="77" cy="134" r="3" fill="#9b5631"/>
+    <path d="M72 155q9-9 16-2m-13-4q11 11 15 0" fill="none" stroke="#9b5631" stroke-width="2.5" stroke-linecap="round"/>
+  </>}
+  {scene === 'layers' && <>
+    <use href={ref('sheet')} x="52" y="99" width="258" height="104"/>
+    <use href={ref('sheet')} x="52" y="43" width="258" height="104"/>
+    <path d="M91 119v19m-5-5 5 5 5-5m161-55v19m-5-5 5 5 5-5" fill="none" stroke="#a36d42" stroke-width="2" stroke-linecap="round"/>
+  </>}
+  {scene === 'sew' && <>
+    <use href={ref('sheet')} x="52" y="68" width="258" height="104"/>
+    <path d="m81 112 12 6m8 4 12 6m8 4 12 6m8 4 12 6m12 0 15-5m10-3 15-5m10-3 15-5m10-3 15-5" fill="none" stroke="#fff1cd" stroke-width="3" stroke-linecap="round"/>
+    <g transform="rotate(-34 219 85)"><use href={ref('needle')} x="175" y="74" width="92" height="20"/></g>
+    <path d="M251 60q34-29 57-10t-6 37q-24 14-50 13" fill="none" stroke="#9b5631" stroke-width="2.5" stroke-linecap="round"/>
+  </>}
+  {scene === 'finish' && <>
+    <path d="M54 91 215 54 305 90 143 133Z" fill={fill('felt')} stroke="#28665b" stroke-width="1.8"/>
+    <path d="M54 91 215 54 305 90 143 133Z" fill={fill('weave')}/>
+    <path d="M54 91v10l89 42 162-43V90l-162 43Z" fill="#367d70" stroke="#28665b" stroke-width="1.5"/>
+    <path d="m68 92 12 6m8 4 12 6m8 4 12 6m8 4 12 6m12 0 15-5m10-3 15-5m10-3 15-5m10-3 15-5" fill="none" stroke="#fff1cd" stroke-width="3" stroke-linecap="round"/>
+    <path d="M140 129q-8 9 2 11t3-9" fill="none" stroke="#9b5631" stroke-width="2.5"/>
+  </>}
+  {scene === 'test' && <>
+    <use href={ref('sheet')} x="35" y="100" width="151" height="60"/>
+    <path d="m76 111 27 11 46-13" stroke="#fff0bc" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <use href={ref('sheet')} x="174" y="75" width="151" height="60"/>
+    <path d="m202 102 37-29 30 15-36 26Z" fill={fill('felt')} stroke="#28665b" stroke-width="1.5"/>
+    <path d="M237 71v-18m-5 5 5-5 5 5" fill="none" stroke="#a36d42" stroke-width="2"/>
+    <path d="M166 91h16m-5-5 5 5-5 5" fill="none" stroke="#a36d42" stroke-width="2"/>
+  </>}
+  {scene === 'dry' && <>
+    <use href={ref('sheet')} x="43" y="83" width="235" height="94"/>
+    <path d="m88 111 92-24 48 20-95 25Z" fill="#70ad9f" stroke="#28665b" stroke-width="1.5"/>
+    <path d="m88 111 92-24 48 20-95 25Z" fill={fill('weave')}/>
+    <circle cx="266" cy="64" r="31" fill="#fff8e4" stroke="#977344" stroke-width="2"/>
+    <path d="M266 45v20l13 8" fill="none" stroke="#805c3b" stroke-width="2.5" stroke-linecap="round"/>
+    {Array.from({length:12},(_,i)=><circle cx={266+24*Math.sin(i*Math.PI/6)} cy={64-24*Math.cos(i*Math.PI/6)} r="1.5" fill="#977344"/>)}
+  </>}
+  {scene === 'peel' && <>
+    <use href={ref('sheet')} x="42" y="95" width="257" height="103"/>
+    <path d="M78 137q52-8 100-30 39-20 76-64l42 19q-35 47-79 67-45 19-93 30Z" fill={fill('felt')} stroke="#28665b" stroke-width="1.8"/>
+    <path d="M78 137q52-8 100-30 39-20 76-64l42 19q-35 47-79 67-45 19-93 30Z" fill={fill('weave')}/>
+    <path d="m260 38 12-17m-11 5 11-5 1 11M73 151l-17 19m2-11-2 11 12-2" fill="none" stroke="#a36d42" stroke-width="2.5" stroke-linecap="round"/>
+  </>}
+  {['over-start','over-stitch','over-finish'].includes(scene) && <>
+    <path d="M42 100 160 60 225 91 107 141Z" fill={fill('felt')} stroke="#28665b" stroke-width="1.8"/>
+    <path d="M42 100 160 60 225 91 107 141Z" fill={fill('weave')}/>
+    <path d="M107 141 225 91 294 122 176 174Z" fill={fill('gold')} stroke="#91601f" stroke-width="1.8"/>
+    <path d="M107 141 225 91 294 122 176 174Z" fill={fill('weave')}/>
+    <path d="M107 141 225 91" stroke="#675944" stroke-width="1.8"/>
+    {scene==='over-start' && <>
+      <path d="M100 147 218 97" stroke="#a36d42" stroke-width="2" stroke-dasharray="4 3"/>
+      <g transform="rotate(-25 207 64)"><use href={ref('needle')} x="158" y="52" width="100" height="22"/></g>
+      <path d="M246 48q36-12 38 7t-42 23q-15 5-24 18" fill="none" stroke="#9b5631" stroke-width="2.5"/>
+    </>}
+    {scene!=='over-start' && <>
+      {Array.from({length:7},(_,i)=>{
+        const x=116+i*15,y=137-i*6.35;
+        return <path d={'M'+(x-8)+' '+(y-10)+' Q'+(x+2)+' '+(y-9)+' '+(x+9)+' '+(y+10)} fill="none" stroke="#8d4e2c" stroke-width="3" stroke-linecap="round"/>;
+      })}
+      {scene==='over-stitch' && <>
+        <g transform="rotate(-25 242 66)"><use href={ref('needle')} x="194" y="54" width="100" height="22"/></g>
+        <path d="M283 49q35-16 38 8t-44 27l-44 12" fill="none" stroke="#9b5631" stroke-width="2.5"/>
+      </>}
+      {scene==='over-finish' && <path d="M107 143q-12 9 0 12t5-10q-8-8-13 0m8 10-12 11" fill="none" stroke="#9b5631" stroke-width="2.5" stroke-linecap="round"/>}
+    </>}
+  </>}
+</svg>

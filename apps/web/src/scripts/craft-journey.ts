@@ -1,0 +1,325 @@
+import { craftProjects, craftStorageKey, normalizeJourney, finishAction, upgradeCraftJourneys } from '../lib/craft-projects.mjs';
+import { progress } from '../lib/progress';
+import { workshopStorageKey, legacyWorkshopKey, normalizeWorkshop, activeCork } from '../lib/workshop-profiles.mjs';
+import { workshopMeasurements, selectedGuidePattern, makeWorkshopStrip } from '../lib/cork-guides.mjs';
+import { wearableSuggestions } from '../lib/wearable-patterns.mjs';
+import { braceDimensions, collarLength, supportSuggestions, supportFit } from '../lib/support-geometry.mjs';
+import { faceDesignFromQuery, normalizeFaceDesign, facePaintGeometry, faceTones, faceShapes } from '../lib/face-designs.mjs';
+import { petoDecoration } from '../lib/peto-decoration.mjs';
+import { pinaforeParts, pinaforePlacement } from '../lib/pinafore-pattern.mjs';
+import { printCorkPattern } from './cork-print';
+
+function readJson(key:string) {
+  try { return JSON.parse(progress.getItem(key) || 'null'); } catch { return null; }
+}
+const workshop = normalizeWorkshop(readJson(workshopStorageKey), (() => {
+  try { return JSON.parse(localStorage.getItem(legacyWorkshopKey) || 'null'); } catch { return null; }
+})());
+const cork = activeCork(workshop);
+// Progress belongs to the reader and to the selected physical cork.
+const key = craftStorageKey + ':' + cork.id;
+let stored = upgradeCraftJourneys(readJson(key));
+let storageAvailable = true;
+function save() {
+  try { progress.setItem(key, JSON.stringify(stored)); storageAvailable = true; }
+  catch { storageAvailable = false; }
+}
+function updateCards() {
+  document.querySelectorAll<HTMLElement>('[data-project-card]').forEach(card => {
+    const project = craftProjects.find(p => p.id === card.dataset.projectCard);
+    if (!project) return;
+    const state = normalizeJourney(stored[project.id], project);
+    const count = state.completed.length, total = project.steps.length;
+    card.querySelector<HTMLElement>('[data-card-progress]')!.textContent = count + ' de ' + total + ' pasos';
+    card.querySelector<HTMLElement>('[data-card-bar]')!.style.width = (count / total * 100) + '%';
+    card.querySelector<HTMLElement>('[data-card-action]')!.innerHTML =
+      (count === total ? 'Ver resultado' : count || state.current >= 0 ? 'Continuar' : 'Empezar') + ' <b aria-hidden="true">›</b>';
+  });
+}
+updateCards();
+const player = document.querySelector<HTMLElement>('[data-craft-player]');
+if (player) {
+  const project = craftProjects.find(p => p.id === player.dataset.projectId)!;
+  let state = normalizeJourney(stored[project.id], project);
+  const stages = [...player.querySelectorAll<HTMLElement>('[data-stage]')];
+  const jumps = [...player.querySelectorAll<HTMLButtonElement>('[data-jump]')];
+  const count = player.querySelector<HTMLElement>('[data-journey-count]')!;
+  const label = player.querySelector<HTMLElement>('[data-journey-label]')!;
+  const bar = player.querySelector<HTMLElement>('[data-journey-bar]')!;
+  const stepList = player.querySelector<HTMLElement>('.craft-steps')!;
+  const showSteps = player.querySelector<HTMLButtonElement>('[data-show-steps]')!;
+  const status = player.querySelector<HTMLElement>('[data-save-status]')!;
+  const total = project.steps.length;
+  function revealCurrentStep() {
+    if (showSteps.getAttribute('aria-expanded') === 'true') return;
+    const active = stepList.querySelector<HTMLElement>('[aria-current="step"]');
+    if (!active) return;
+    const left = active.getBoundingClientRect().left - stepList.getBoundingClientRect().left + stepList.scrollLeft;
+    if (left < stepList.scrollLeft || left + active.offsetWidth > stepList.scrollLeft + stepList.clientWidth) {
+      stepList.scrollLeft = Math.max(0, left - (stepList.clientWidth - active.offsetWidth) / 2);
+    }
+  }
+  function setStepsExpanded(expanded:boolean) {
+    showSteps.setAttribute('aria-expanded', String(expanded));
+    showSteps.textContent = expanded ? 'Ocultar lista' : 'Ver todos los pasos';
+    stepList.classList.toggle('is-expanded', expanded);
+    if (!expanded) revealCurrentStep();
+  }
+  showSteps.addEventListener('click', () => {
+    setStepsExpanded(showSteps.getAttribute('aria-expanded') !== 'true');
+  });
+  function persist() {
+    stored = {...stored, [project.id]:{...state, ...(project.id === 'peto' ? {revision:3} : ['base','brazos'].includes(project.id) ? {revision:2} : {})}};
+    save();
+  }
+  function render(focus = false) {
+    const stage = state.current < 0 ? 'materials' : state.current >= total ? 'done' : String(state.current);
+    for (const el of stages) el.hidden = el.dataset.stage !== stage;
+    count.textContent = state.completed.length + ' de ' + total + ' pasos';
+    label.textContent = stage === 'materials' ? 'Prepara tus materiales' : stage === 'done' ? 'Proyecto terminado' : 'Paso ' + (state.current + 1) + ' de ' + total;
+    bar.style.width = (state.completed.length / total * 100) + '%';
+    bar.parentElement?.setAttribute('aria-valuenow', String(state.completed.length));
+    for (const button of jumps) {
+      const n = Number(button.dataset.jump);
+      button.disabled = n > state.completed.length;
+      button.classList.toggle('is-done', n >= 0 && state.completed.includes(n));
+      button.querySelector('.craft-step-number')!.textContent = n >= 0 && state.completed.includes(n) ? '✓' : n < 0 ? 'M' : String(n + 1);
+      if ((n === -1 && stage === 'materials') || (n >= 0 && stage === String(n))) button.setAttribute('aria-current','step');
+      else button.removeAttribute('aria-current');
+    }
+    revealCurrentStep();
+    player.querySelectorAll<HTMLInputElement>('[data-material]').forEach(input => {
+      input.checked = state.materials.includes(Number(input.dataset.material));
+    });
+    const start = player.querySelector<HTMLButtonElement>('[data-stage="materials"] [data-next]')!;
+    start.innerHTML = (state.completed.length ? 'Continuar' : 'Empezar') + ' ';
+    status.textContent = storageAvailable ? 'Progreso guardado en este dispositivo.' : 'No se pudo guardar el progreso en este dispositivo.';
+    if (focus) {
+      setStepsExpanded(false);
+      const heading = stages.find(el => el.dataset.stage === stage)?.querySelector<HTMLElement>('[data-stage-heading]');
+      heading?.focus({preventScroll:true});
+      player.querySelector('.craft-journey')?.scrollIntoView({block:'start', behavior:'instant'});
+    }
+  }
+  player.querySelectorAll<HTMLInputElement>('[data-material]').forEach(input => input.addEventListener('change', () => {
+    const n = Number(input.dataset.material);
+    state.materials = input.checked ? [...new Set([...state.materials, n])] : state.materials.filter((i:number) => i !== n);
+    persist(); render();
+  }));
+  player.querySelectorAll<HTMLButtonElement>('[data-next]').forEach(button => button.addEventListener('click', () => {
+    const measure = button.closest('[data-stage]')?.querySelector<HTMLInputElement>('[data-strap-measure], [data-base-measure]');
+    if (measure && !measure.reportValidity()) return;
+    state = finishAction(state, project); persist(); render(true);
+  }));
+  player.querySelectorAll<HTMLButtonElement>('[data-back]').forEach(button => button.addEventListener('click', () => {
+    state.current = Math.max(-1, state.current - 1); persist(); render(true);
+  }));
+  for (const button of jumps) button.addEventListener('click', () => {
+    const n = Number(button.dataset.jump);
+    if (n > state.completed.length) return;
+    state.current = n; persist(); render(true);
+  });
+  const confirm = player.querySelector<HTMLElement>('[data-restart-confirm]')!;
+  player.querySelector('[data-restart]')?.addEventListener('click', () => { confirm.hidden = false; });
+  player.querySelector('[data-restart-no]')?.addEventListener('click', () => { confirm.hidden = true; });
+  player.querySelector('[data-restart-yes]')?.addEventListener('click', () => {
+    state = normalizeJourney(null, project); confirm.hidden = true; persist(); render(true);
+  });
+  const corkLink = player.querySelector<HTMLElement>('[data-active-cork]');
+  if (corkLink) corkLink.textContent = cork.name + ' · ' + cork.circumference + ' × ' + cork.bodyHeight + ' mm ';
+  const baseValues = {...workshopMeasurements(cork.circumference, cork.bodyHeight, Math.max(5,Math.round(cork.bodyHeight*.3))),
+    ...(project.kind ? wearableSuggestions(project.kind, cork.circumference, cork.bodyHeight) : {}),
+    ...cork.overrides[project.guideId], circumference:cork.circumference, bodyHeight:cork.bodyHeight};
+  if (project.template === 'base') {
+    const suggested = supportSuggestions(baseValues.baseCircumference, cork.bodyHeight);
+    Object.assign(baseValues, {
+      baseWidth:Math.max(baseValues.baseWidth, suggested.baseWidth),
+      baseDepth:Math.max(baseValues.baseDepth, suggested.baseDepth),
+      collarWidth:collarLength(baseValues.baseCircumference),
+    });
+  }
+  const values = baseValues;
+  if (project.id === 'cara') {
+    // Keep the drawing on the visible front of even a small cork.
+    values.faceWidth = Math.min(values.faceWidth, cork.circumference / Math.PI * .85);
+    values.faceHeight = Math.min(values.faceHeight, cork.bodyHeight * .65);
+  }
+  if (project.id === 'brazos') {
+    player.querySelector<HTMLElement>('[data-step-copy="1"]')!.textContent =
+      'Corta 2 cordones de ' + (values.armLength + 6) + ' mm cada uno.';
+  }
+  let faceDesign = normalizeFaceDesign(cork.faceDesign);
+  if (project.id === 'cara') {
+    faceDesign = faceDesignFromQuery(location.search, faceDesign);
+    if (['ojos','color','expresion'].some(key => new URLSearchParams(location.search).has(key))) {
+      cork.faceDesign = faceDesign;
+      try { progress.setItem(workshopStorageKey, JSON.stringify(workshop)); } catch { storageAvailable = false; }
+    }
+    const geometry = facePaintGeometry(values.faceWidth, values.faceHeight, faceDesign);
+    const spacing = player.querySelector<HTMLElement>('[data-face-spacing]');
+    const top = Math.max(0, Math.min(cork.bodyHeight * .25, cork.bodyHeight - values.faceHeight));
+    if (spacing) spacing.textContent = 'Ojos · ' + geometry.eyeSpacing.toFixed(1) + ' mm entre centros · ' +
+      (top + values.faceHeight * .36).toFixed(1) + ' mm desde arriba';
+    const title = faceDesign.expression === 'sorpresa' ? 'Cara sorpresa' : faceDesign.expression === 'dormida' ? 'Cara dormida' : project.title;
+    player.querySelector('h1')!.textContent = title;
+    if (faceDesign.expression !== 'alegre') stages[2].querySelector('[data-stage-heading]')!.textContent = 'Dibuja la expresión';
+    const ink = faceTones[faceDesign.tone].ink;
+    const tone = faceTones[faceDesign.tone].label.toLowerCase();
+    const gloss = faceShapes[faceDesign.shape].gloss && faceDesign.expression !== 'dormida';
+    const copy = player.querySelectorAll<HTMLElement>('[data-step-copy]');
+    if (faceDesign.expression === 'dormida') {
+      copy[1].textContent = 'Marca dos curvas suaves a la misma altura y una sonrisa pequeña.';
+      copy[2].textContent = 'Repasa las curvas con pintura ' + tone + ' y un pincel fino.';
+    } else {
+      copy[1].textContent = 'Marca dos ' + (faceShapes[faceDesign.shape].star ? 'estrellas' : 'ojos') + ' a la misma altura y ' + (faceDesign.expression === 'sorpresa' ? 'una boca ovalada.' : 'una sonrisa pequeña.');
+      copy[2].textContent = 'Pinta los ojos y la boca con ' + tone + '.' + (gloss ? ' Cuando seque, añade un toque blanco en cada ojo.' : '');
+    }
+    const materials = player.querySelectorAll<HTMLElement>('[data-material-text]');
+    materials[2].textContent = (gloss ? '3 pinturas' : '2 pinturas') + ' al agua no tóxicas, ' + tone + ', rosa' + (gloss ? ' y blanco' : '');
+    const standard = faceDesign.shape === 'round' && faceDesign.tone === 'natural' && faceDesign.expression === 'alegre';
+    if (!standard) player.querySelectorAll<HTMLElement>('[data-face-composite]').forEach((composite, index) => {
+      const holder = composite.parentElement!;
+      holder.querySelector('img')!.hidden = true;
+      composite.hidden = false;
+      const svg = composite.querySelector('svg')!;
+      // Map the measured frontal drawing onto the front of the reference cork.
+      const diameter = cork.circumference / Math.PI;
+      const w = Math.min(245, 249 * values.faceWidth / diameter);
+      const h = Math.min(490, 538 * values.faceHeight / cork.bodyHeight);
+      const x = 450 - w/2, y = 20 + 538 * top / cork.bodyHeight;
+      const stroke = index === 1 ? '#76644d' : ink;
+      const fill = index === 1 || faceDesign.expression === 'dormida' ? 'none' : ink;
+      svg.innerHTML = index === 0 ? '' : '<g transform="translate('+x+' '+y+') scale('+(w/values.faceWidth)+' '+(h/values.faceHeight)+') translate(-2 -2)" opacity="'+(index === 1 ? '.65' : '1')+'">' +
+        '<path d="'+geometry.eyes+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width=".45" stroke-linecap="round"/>' +
+        '<path d="'+geometry.mouth+'" fill="none" stroke="'+stroke+'" stroke-width=".55" stroke-linecap="round"/>' +
+        (index >= 2 && gloss ? '<path d="'+geometry.highlights+'" stroke="white" fill="none" stroke-width=".5" stroke-linecap="round"/>' : '') +
+        (index === 3 ? geometry.cheeks.map((c:{x:number,y:number}) => '<circle cx="'+c.x+'" cy="'+c.y+'" r="'+geometry.cheekRadius+'" fill="#d77d83" opacity=".8"/>').join('') : '') + '</g>';
+    });
+    if (!standard) {
+      const last = player.querySelector<HTMLElement>('[data-stage="3"] [data-face-composite]')!;
+      const done = player.querySelector<HTMLElement>('[data-stage="done"] .craft-stage-image')!;
+      done.querySelector('img')!.hidden = true;
+      done.append(last.cloneNode(true));
+    }
+  }
+  const picker = player.querySelector<HTMLDialogElement>('[data-pattern-picker]');
+  let fitsPeto = true;
+  player.querySelector('[data-flower-guide]')?.addEventListener('click', () => {
+    printCorkPattern(petoDecoration(values), 'Guía de dibujo del girasol');
+  });
+  if (picker) {
+    const main = selectedGuidePattern(project.template, values, project.kind);
+    const size = (n:number) => Math.ceil((n + 10) / 10);
+    const materials = player.querySelectorAll<HTMLElement>('[data-material-text]');
+    if (project.id === 'peto') {
+      materials[1].textContent = '1 pieza de fieltro azul vaquero de al menos ' + size(main.width) + ' × ' + size(main.canvasHeight) + ' cm';
+      materials[7].textContent = '1 tira de papel de al menos ' + size(2 * cork.bodyHeight + cork.circumference / Math.PI) + ' cm de largo y ' + Math.max(10, Math.ceil(values.strapWidth)) + ' mm de ancho, 1 lápiz';
+      const placement = pinaforePlacement(values, cork.bodyHeight);
+      fitsPeto = placement.fits;
+      player.querySelector<HTMLButtonElement>('[data-stage="0"] [data-next]')!.disabled = !fitsPeto;
+      player.querySelector<HTMLElement>('[data-placement]')!.hidden = !placement.fits;
+      player.querySelector<HTMLElement>('[data-placement-warning]')!.hidden = placement.fits;
+      player.querySelector<HTMLElement>('[data-placement-front]')!.textContent = placement.front + ' mm';
+      player.querySelector<HTMLElement>('[data-placement-back]')!.textContent = placement.back + ' mm';
+      const bib = pinaforeParts(values)[1];
+      const buttonSize = [5,4,3].find(size => size <= bib.width * .26 && size <= bib.height * .35);
+      if (buttonSize) {
+        materials[8].textContent = '2 botones de madera natural de ' + buttonSize + ' mm con agujeros';
+        materials[3].textContent = '1 m de hilo crema';
+      } else {
+        materials[8].closest('li')!.hidden = true;
+        player.querySelector<HTMLElement>('[data-step-copy="9"]')!.textContent =
+          'Marca dónde llegan los dos D. Retira la ropa. Una persona adulta cose los extremos y borda dos círculos amarillos delante.';
+      }
+    }
+    if (project.id === 'brazos') {
+      materials[0].textContent = '1 pieza de fieltro coral de al menos ' + size(values.handWidth * 2 + 8) + ' × ' + size(values.handHeight * 2 + 8) + ' cm';
+      materials[1].textContent = '1 tira de fieltro verde azulado de al menos ' + size(values.bandWidth) + ' × ' + size(values.bandHeight) + ' cm';
+      materials[2].textContent = '2 cordones de algodón de 2 mm, de ' + (values.armLength + 6) + ' mm de largo cada uno';
+    }
+    if (project.id === 'base') {
+      materials[0].textContent = '1 cartón rígido marrón de al menos ' + size(values.baseWidth * 2) + ' × ' + size(values.baseDepth + 30) + ' cm';
+      materials[1].textContent = '1 tira de cartón flexible marrón de al menos ' + size(values.collarWidth) + ' × ' + size(values.collarHeight) + ' cm';
+      materials[6].textContent = '1 tira de papel de al menos ' + size(cork.circumference + 20) + ' cm';
+    }
+    picker.querySelector<HTMLElement>('[data-pattern-measures]')!.textContent =
+      'Para ' + cork.name + ' · contorno ' + cork.circumference + ' mm · altura ' + cork.bodyHeight + ' mm.';
+    let open = player.querySelector<HTMLButtonElement>('[data-open-pattern]')!;
+    player.querySelectorAll<HTMLButtonElement>('[data-open-pattern]').forEach(trigger => trigger.addEventListener('click', () => { open = trigger; picker.showModal(); }));
+    const measure = player.querySelector<HTMLInputElement>('[data-strap-measure]');
+    const savedLength = cork.overrides[project.guideId]?.strapLength;
+    const prompt = picker.querySelector<HTMLElement>('[data-measure-prompt]');
+    const mainButton = picker.querySelector<HTMLButtonElement>('[data-print-part=main]')!;
+    function updatePrintAccess() {
+      const ready = !!(project.id === 'base' ? cork.overrides[project.guideId]?.baseCircumference : cork.overrides[project.guideId]?.strapLength);
+      if (prompt) {
+        prompt.querySelector('p')!.textContent = !fitsPeto ? 'Este peto necesita un corcho más alto.' : ready ? 'Puedes revisar la medida antes de imprimir.' : project.id === 'base' ? 'Mide primero el contorno inferior del corcho.' : 'Mide primero el papel para ajustar los tirantes.';
+        prompt.querySelector('button')!.textContent = !fitsPeto ? 'Elegir otro corcho' : ready ? 'Revisar medida' : project.id === 'base' ? 'Medir la base' : 'Medir tirantes';
+        mainButton.disabled = !ready || !fitsPeto;
+        if (project.id === 'base') picker.querySelectorAll<HTMLButtonElement>('[data-print-part]').forEach(button => { button.disabled = !ready; });
+        if (!fitsPeto) picker.querySelectorAll<HTMLButtonElement>('[data-print-part]').forEach(button => { button.disabled = true; });
+      }
+    }
+    updatePrintAccess();
+    picker.querySelector('[data-measure-go]')?.addEventListener('click', () => {
+      if (!fitsPeto) { location.href = '/taller-de-corcho/medidas/'; return; }
+      picker.close(); state.current = 0; persist(); render(true);
+    });
+    if (measure && savedLength) measure.value = String(Math.round((savedLength - 6) * 10) / 10);
+    measure?.addEventListener('input', () => {
+      if (!measure.validity.valid || !Number.isFinite(measure.valueAsNumber)) return;
+      const length = Math.round((measure.valueAsNumber + 6) * 10) / 10;
+      cork.overrides[project.guideId] = {...cork.overrides[project.guideId], strapLength:length};
+      Object.assign(values, {strapLength:length});
+      updatePrintAccess();
+      const updated = selectedGuidePattern(project.template, values, project.kind);
+      const size = (n:number) => Math.ceil((n + 10) / 10);
+      materials[1].textContent = '1 pieza de fieltro azul vaquero de al menos ' + size(updated.width) + ' × ' + size(updated.canvasHeight) + ' cm';
+      try { progress.setItem(workshopStorageKey, JSON.stringify(workshop)); } catch { storageAvailable = false; }
+    });
+    const baseMeasure = player.querySelector<HTMLInputElement>('[data-base-measure]');
+    const savedBase = cork.overrides[project.guideId]?.baseCircumference;
+    if (baseMeasure && savedBase) baseMeasure.value = String(savedBase);
+    baseMeasure?.addEventListener('input', () => {
+      if (!baseMeasure.validity.valid || !Number.isFinite(baseMeasure.valueAsNumber)) return;
+      const circumference = baseMeasure.valueAsNumber;
+      const suggested = supportSuggestions(circumference, cork.bodyHeight);
+      const old = cork.overrides[project.guideId] ?? {};
+      cork.overrides[project.guideId] = {...old, baseCircumference:circumference};
+      Object.assign(values, suggested, {
+        baseWidth:Math.max(suggested.baseWidth, old.baseWidth || 0),
+        baseDepth:Math.max(suggested.baseDepth, old.baseDepth || 0),
+        collarWidth:collarLength(circumference),
+      });
+      const fit = supportFit(values);
+      updatePrintAccess();
+      if (fit.errors.length) mainButton.disabled = true;
+      materials[0].textContent = '1 cartón rígido marrón de al menos ' + Math.ceil((values.baseWidth * 2 + 10) / 10) + ' × ' + Math.ceil((values.baseDepth + 40) / 10) + ' cm';
+      materials[1].textContent = '1 tira de cartón flexible marrón de al menos ' + Math.ceil((values.collarWidth + 10) / 10) + ' × ' + Math.ceil((values.collarHeight + 10) / 10) + ' cm';
+      try { progress.setItem(workshopStorageKey, JSON.stringify(workshop)); } catch { storageAvailable = false; }
+    });
+    picker.querySelector('[data-picker-close]')?.addEventListener('click', () => picker.close());
+    picker.querySelectorAll<HTMLButtonElement>('[data-print-part]').forEach(button => button.addEventListener('click', () => {
+      let pattern = selectedGuidePattern(project.template, values, project.kind, faceDesign);
+      if (project.id === 'cara') pattern = {...pattern, path:pattern.guide, guide:'', kind:'face'};
+      let title = project.title;
+      if (button.dataset.printPart === 'flower') {
+        pattern = petoDecoration(values); title = 'Guía de dibujo del girasol';
+      } else if (button.dataset.printPart === 'collar') {
+        pattern = makeWorkshopStrip(values.collarWidth, values.collarHeight, true); title = 'Collar con pestañas';
+      } else if (button.dataset.printPart === 'braces') {
+        const {height:h,width:w} = braceDimensions(values.collarHeight);
+        pattern = {width:2*w+10,canvasHeight:h+4,path:'M2 2v'+h+'h'+w+'Z M'+(w+6)+' 2v'+h+'h'+w+'Z',guide:''};
+        title = 'Dos refuerzos';
+      }
+      picker.close(); open.focus(); printCorkPattern(pattern, title);
+    }));
+  }
+  render();
+}
+window.addEventListener('storage', event => {
+  if (event.key === null || event.key?.endsWith(':' + workshopStorageKey) || event.key === 'lvc:v1:active' || event.key?.endsWith(':' + key)) {
+    stored = upgradeCraftJourneys(readJson(key));
+    if (player) location.reload(); else updateCards();
+  }
+});

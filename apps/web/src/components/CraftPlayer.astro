@@ -1,0 +1,104 @@
+---
+import { projectImage, projectImageSrcset } from '../lib/craft-projects.mjs';
+import '../styles/cork-workshop.css';
+const {project} = Astro.props;
+const materialsImage = project.id === 'peto' ? 'peto-1' : project.id + '-1';
+---
+<article class="craft-player" data-craft-player data-project-id={project.id}>
+  <a class="craft-back" href="/taller-de-corcho/"><span aria-hidden="true">‹</span> Todos los proyectos</a>
+  <header class="craft-player-heading">
+    <div><p class="craft-eyebrow">{project.category}</p><h1>{project.title}</h1></div>
+    <a class="craft-measures-link" href="/taller-de-corcho/medidas/" data-active-cork>Mis medidas </a>
+  </header>
+  <div class="craft-journey" aria-label="Tu recorrido">
+    <div class="craft-journey-label"><strong data-journey-label>Prepara tus materiales</strong><span data-journey-count>0 de {project.steps.length} pasos</span></div>
+    <div class="craft-journey-track" role="progressbar" aria-label="Pasos completados" aria-valuemin="0" aria-valuemax={project.steps.length} aria-valuenow="0"><i data-journey-bar></i></div>
+    <nav class="craft-steps" id="craft-step-list" aria-label="Pasos del proyecto">
+      <button type="button" data-jump="-1" aria-label="Materiales" aria-current="step"><img src={projectImage(materialsImage,160)} alt="" width="160" height="106"/><span class="craft-step-number" aria-hidden="true">M</span><span class="craft-step-name">Materiales</span></button>
+      {project.steps.map(([art,title], index) => <button type="button" data-jump={index} aria-label={`Paso ${index+1} · ${title}`} disabled><img src={projectImage(art,160)} alt="" width="160" height="106" loading="lazy"/><span class="craft-step-number" aria-hidden="true">{index+1}</span><span class="craft-step-name">{title}</span></button>)}
+    </nav>
+    <button class="craft-show-steps" type="button" data-show-steps aria-controls="craft-step-list" aria-expanded="false">Ver todos los pasos</button>
+  </div>
+  <div class="craft-stage" data-stage="materials">
+    <div class="craft-stage-image"><img src={projectImage(materialsImage,480)} srcset={projectImageSrcset(materialsImage)} sizes="(max-width:640px) 100vw, (max-width:900px) 48vw, 610px" alt={`Materiales para ${project.title}`} width="750" height="500" fetchpriority="high"/></div>
+    <div class="craft-stage-copy">
+      <p class="craft-eyebrow">Antes de empezar</p>
+      <h2 tabindex="-1" data-stage-heading>Prepara tus materiales</h2>
+      <p class="craft-hint">Marca lo que ya tienes.</p>
+      {project.digital && <details class="craft-digital"><summary>Ver el modelo digital</summary><img src={project.digital} alt="Peto azul con girasol del armario digital" width="100" height="100"/></details>}
+      <ul class="craft-material-list">
+        {project.materials.map((material,index) => <li><label><input type="checkbox" data-material={index}/><span data-material-text={index}>{material}</span></label></li>)}
+      </ul>
+      <button class="craft-print-link" type="button" data-open-pattern><span>{project.id === 'cara' ? 'Guía de dibujo a medida' : 'Plantilla a medida'}</span></button>
+      <button class="craft-primary" type="button" data-next>Empezar </button>
+    </div>
+  </div>
+  {project.steps.map(([art,title,copy],index) => <div class="craft-stage" data-stage={index} hidden>
+    <div class="craft-stage-image" data-step-image={index}>
+      <img src={projectImage(art,480)} srcset={projectImageSrcset(art)} sizes="(max-width:640px) 100vw, (max-width:900px) 48vw, 610px" alt={title} width="750" height="500" loading="lazy"/>
+      {project.id === 'cara' && <div class="craft-face-composite" data-face-composite hidden>
+        <img src={projectImage('cara-lienzo',480)} srcset={projectImageSrcset('cara-lienzo')} sizes="(max-width:640px) 100vw, 610px" alt="Referencia de la cara pintada sobre el corcho" width="900" height="600"/>
+        <svg viewBox="0 0 900 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" data-face-overlay></svg>
+      </div>}
+    </div>
+    <div class="craft-stage-copy">
+      <p class="craft-eyebrow">Paso {index+1} de {project.steps.length}</p>
+      <h2 tabindex="-1" data-stage-heading>{title}</h2>
+      <p class="craft-instruction" data-step-copy={index}>{copy}</p>
+      {project.id === 'peto' && index === 0 && <div class="craft-placement" data-placement hidden>
+        <small>Desde la base del corcho</small>
+        <div><span>Delante <b data-placement-front></b></span><span>Detrás <b data-placement-back></b></span></div>
+      </div>}
+      {project.id === 'peto' && index === 0 && <p class="craft-hint" data-placement-warning hidden>Este peto necesita un corcho más alto. <a href="/taller-de-corcho/medidas/">Elegir otro corcho</a></p>}
+      {((['peto','base'].includes(project.id) && index === 2) || (project.id === 'brazos' && index === 0)) &&
+        <button class="craft-print-link" type="button" data-open-pattern>Ver plantillas</button>}
+      {project.id === 'cara' && index === 1 && <button class="craft-print-link" type="button" data-open-pattern>Ver guía de dibujo</button>}
+      {project.id === 'peto' && index === 3 && <button class="craft-print-link" type="button" data-flower-guide>Ver guía del girasol</button>}
+      {project.id === 'cara' && index === 1 && <p class="craft-hint" data-face-spacing></p>}
+      {project.id === 'peto' && index === 1 && <div class="craft-strap-field"><label>Medida del papel en mm <input type="number" min="5" max="694" step="0.1" data-strap-measure required placeholder="Escribe la medida"/></label><small>La plantilla añadirá 6 mm para las costuras.</small><button type="button" class="craft-print-link" data-open-pattern>Ver plantilla a medida</button></div>}
+      {project.id === 'base' && index === 1 && <div class="craft-strap-field">
+        <label>Contorno de la base en mm <input type="number" min="20" max="400" step="0.1" data-base-measure required placeholder="Escribe la medida"/></label>
+        <small>La plantilla ajustará el collar y la plataforma.</small>
+        <button type="button" class="craft-print-link" data-open-pattern>Ver plantillas</button>
+      </div>}
+      <div class="craft-step-actions">
+        <button type="button" class="craft-secondary" data-back><span aria-hidden="true">‹</span> Atrás</button>
+        <button type="button" class="craft-primary" data-next>{index === project.steps.length-1 ? 'Terminar' : 'Hecho, siguiente'} <span aria-hidden="true">›</span></button>
+      </div>
+    </div>
+  </div>)}
+  <div class="craft-stage" data-stage="done" hidden>
+    <div class="craft-stage-image"><img src={projectImage(project.cover,480)} srcset={projectImageSrcset(project.cover)} sizes="(max-width:640px) 100vw, 610px" alt={`${project.title} terminado`} width="750" height="500"/></div>
+    <div class="craft-stage-copy">
+      <p class="craft-eyebrow"> Proyecto terminado</p>
+      <h2 tabindex="-1" data-stage-heading>¡Lo has conseguido!</h2>
+      <p class="craft-instruction">Tu pieza está lista. ¿Qué hacemos ahora?</p>
+      <a class="craft-primary" href="/taller-de-corcho/">Elegir otro proyecto </a>
+      <button class="craft-secondary" type="button" data-restart>Repetir proyecto</button>
+      <div class="craft-confirm" data-restart-confirm hidden><p>¿Empezar de nuevo?</p><button class="craft-secondary" type="button" data-restart-yes>Sí, reiniciar</button><button class="craft-secondary" type="button" data-restart-no>Cancelar</button></div>
+    </div>
+  </div>
+  <p class="craft-save-note" role="status" data-save-status>Tu progreso se guarda en este dispositivo.</p>
+  <noscript><p>Activa JavaScript para avanzar y guardar los pasos.</p></noscript>
+  {<dialog class="print-dialog craft-print-dialog" data-pattern-picker aria-labelledby="pattern-picker-title">
+    <div class="print-dialog-heading"><h2 id="pattern-picker-title">{project.id === 'cara' ? 'Guía de dibujo' : 'Plantilla a medida'}</h2><button class="guide-reset" type="button" data-picker-close>Cerrar</button></div>
+    <p data-pattern-measures></p>
+    <p>Imprime al 100 %. Comprueba la línea de 20 mm con una regla.</p>
+    {project.id === 'cara' && <p>Usa la hoja como referencia. Pinta directamente sobre el corcho.</p>}
+    {project.id === 'base' && <p>Prepara las tres plantillas antes de recortar.</p>}
+    {(project.id === 'peto' || project.id === 'base') && <div data-measure-prompt><p>Mide primero el papel para ajustar los tirantes.</p><button class="craft-secondary" type="button" data-measure-go>Medir tirantes</button></div>}
+    <div class="craft-pattern-options">
+      <button class="craft-primary" type="button" data-print-part="main">Ver plantilla</button>
+      {project.id === 'peto' && <button class="craft-secondary" type="button" data-print-part="flower">Ver girasol</button>}
+      {project.id === 'base' && <><button class="craft-secondary" type="button" data-print-part="collar">Ver collar</button><button class="craft-secondary" type="button" data-print-part="braces">Ver refuerzos</button></>}
+    </div>
+    <a href="/taller-de-corcho/medidas/">Editar medidas del corcho </a>
+  </dialog>}
+  <dialog class="print-dialog" data-print-dialog aria-labelledby="craft-print-title">
+    <div class="print-dialog-heading"><h2 id="craft-print-title">Vista de las hojas</h2><button type="button" class="guide-reset" data-print-close>Volver</button></div>
+    <p>Imprime en A4 al 100 %. Alinea las cruces si hay varias hojas.</p>
+    <p class="print-sheet-count" data-print-count role="status"></p>
+    <div class="print-dialog-pages" data-print-preview></div>
+    <div class="print-dialog-actions"><button type="button" class="guide-print" data-print-confirm>Imprimir hojas</button></div>
+  </dialog>
+</article>

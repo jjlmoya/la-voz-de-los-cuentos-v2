@@ -1,0 +1,386 @@
+import { workshopGuides, workshopMeasurements, selectedGuidePattern, makeWorkshopStrip } from '../lib/cork-guides.mjs';
+import { wearableSuggestions, wearableExtraPattern } from '../lib/wearable-patterns.mjs';
+import { normalizeFaceDesign, faceDesignFromQuery, faceShapes, faceTones, faceExpressions } from '../lib/face-designs.mjs';
+import { corkPatterns } from '../lib/cork-patterns.mjs';
+import { collarLength, braceDimensions, supportFit } from '../lib/support-geometry.mjs';
+import { pinaforeFit } from '../lib/pinafore-pattern.mjs';
+import { armFit } from '../lib/arm-pattern.mjs';
+import { jacketFit } from '../lib/jacket-pattern.mjs';
+import { strawFit } from '../lib/straw-hat-pattern.mjs';
+import { wizardFit } from '../lib/wizard-hat-pattern.mjs';
+import { scarfFit } from '../lib/scarf-pattern.mjs';
+import { shortsFit } from '../lib/shorts-pattern.mjs';
+import { vestFit } from '../lib/vest-pattern.mjs';
+import { capeDimensions, leafCapeFit } from '../lib/leaf-cape-pattern.mjs';
+import { dressFit } from '../lib/dress-pattern.mjs';
+import { prepareCorkPrint, printCorkPattern } from './cork-print';
+
+import { progress } from '../lib/progress';
+import { readGuideJourney, completeGuideStep, guideJourneyKey } from '../lib/legacy-journey.mjs';
+import { workshopStorageKey, legacyWorkshopKey, normalizeWorkshop, activeCork, newCorkProfile } from '../lib/workshop-profiles.mjs';
+type GuideId = string;
+type Values = ReturnType<typeof workshopMeasurements> & { circumference: number; bodyHeight: number };
+function load() {
+  try {
+    return normalizeWorkshop(JSON.parse(progress.getItem(workshopStorageKey) || 'null'),
+      JSON.parse(localStorage.getItem(legacyWorkshopKey) || 'null'));
+  } catch { return normalizeWorkshop(null, null); }
+}
+function persist(state: ReturnType<typeof load>) {
+  try { progress.setItem(workshopStorageKey, JSON.stringify(state)); } catch {}
+}
+
+const measureForm = document.querySelector<HTMLFormElement>('[data-measure-form]');
+if (measureForm) {
+  let state = load();
+  let saved = activeCork(state);
+  const faceOptions = document.querySelector<HTMLElement>('[data-face-options]');
+  let faceDesign = faceOptions ? faceDesignFromQuery(location.search, saved.faceDesign) : normalizeFaceDesign(saved.faceDesign);
+  function showFaceDesign() {
+    if (!faceOptions) return;
+    for (const [name,value] of Object.entries(faceDesign)) {
+      const input = faceOptions.querySelector<HTMLInputElement>('input[name="face-' + name + '"][value="' + value + '"]');
+      if (input) input.checked = true;
+    }
+    document.querySelectorAll<SVGSVGElement>('[data-face-preview]').forEach(svg => {
+      svg.dataset.faceShape = faceDesign.shape;
+      svg.dataset.faceExpression = svg.dataset.faceFixedExpression ?? faceDesign.expression;
+      svg.style.setProperty('--face-ink', faceTones[faceDesign.tone].ink);
+    });
+    const instruction = faceOptions.querySelector<HTMLElement>('[data-face-instruction]')!;
+    const shape = faceShapes[faceDesign.shape];
+    instruction.textContent = faceExpressions[faceDesign.expression].instruction + ' ' +
+      (faceDesign.expression === 'dormida' ? 'Pinta las curvas con un pincel fino.' :
+          shape.star ? 'Traza dos estrellas pequeñas con pintura ' + faceTones[faceDesign.tone].label.toLowerCase() + '.' :
+          'Pinta dos óvalos pequeños con pintura ' + faceTones[faceDesign.tone].label.toLowerCase() + '.') +
+      (shape.gloss && faceDesign.expression !== 'dormida' ? ' Añade un toque claro para el brillo.' : '');
+  }
+  const select = document.querySelector<HTMLSelectElement>('[data-cork-select]')!;
+  const nameInput = measureForm.elements.namedItem('name') as HTMLInputElement;
+  const status = document.querySelector<HTMLElement>('[data-cork-status]')!;
+  const deleteButton = document.querySelector<HTMLButtonElement>('[data-cork-delete]')!;
+  const confirmDelete = document.querySelector<HTMLElement>('[data-delete-confirm]')!;
+  const circumference = measureForm.elements.namedItem('circumference') as HTMLInputElement;
+  const bodyHeight = measureForm.elements.namedItem('bodyHeight') as HTMLInputElement;
+  const measureError = document.querySelector<HTMLElement>('[data-measure-error]')!;
+  const pages = document.querySelector<HTMLElement>('[data-pattern-pages]');
+
+  function defaultsForMeasures(): Values {
+    const { circumference: c, bodyHeight: h } = saved;
+    return { circumference: c, bodyHeight: h, ...workshopMeasurements(c, h, Math.max(5, Math.round(h * .3))) };
+  }
+
+  const sections = [...document.querySelectorAll<HTMLElement>('[data-guide]')].map(section => {
+    const id = section.dataset.guide as GuideId;
+    const template = section.dataset.template!;
+    const patternKind = section.dataset.patternKind;
+    const form = section.querySelector<HTMLFormElement>('[data-guide-form]')!;
+    const fields = [...form.querySelectorAll<HTMLInputElement>('input[type=number]')];
+    const svg = section.querySelector<SVGSVGElement>('[data-guide-preview]')!;
+    const path = section.querySelector<SVGPathElement>('[data-guide-path]')!;
+    const line = section.querySelector<SVGPathElement>('[data-guide-line]')!;
+    const error = section.querySelector<HTMLElement>('[data-guide-error]')!;
+    const name = workshopGuides.find(guide => guide.id === id)!.title;
+
+    function syncFields() {
+      const suggested = defaultsForMeasures();
+      if (template === 'wearable') Object.assign(suggested, wearableSuggestions(patternKind, saved.circumference, saved.bodyHeight));
+      for (const field of fields) {
+        const key = field.name as keyof Values;
+        if (key === 'crownHeight' || (key === 'garmentHeight' && template !== 'wearable')) field.max = String(saved.bodyHeight);
+        const custom = saved.overrides[id]?.[key];
+        const ratio = corkPatterns[template as keyof typeof corkPatterns]?.heightRatio;
+        const oldCollar = template === 'base' ? saved.overrides[id]?.collarWidth : undefined;
+        const oldCircumference = oldCollar ? Math.max(20, Math.min(400, Math.round((oldCollar > 74.7 ? oldCollar - 8 : oldCollar / 1.12) * 10) / 10)) : undefined;
+        if (key === 'collarHeight') field.max = String(Math.min(100, saved.bodyHeight + 8));
+        const value = custom ?? (key === 'baseCircumference' && oldCircumference ? oldCircumference :
+          key === 'garmentHeight' && ratio ? Math.max(5, Math.round(saved.bodyHeight * ratio)) : suggested[key]);
+        if (key === 'collarHeight') { field.value = String(Math.min(value, Number(field.max))); continue; }
+        field.value = String(key === 'crownHeight' || (key === 'garmentHeight' && template !== 'wearable') ? Math.min(value, saved.bodyHeight) : value);
+      }
+    }
+
+    function readValues(): Values {
+      const current = defaultsForMeasures();
+      if (patternKind === 'brim') Object.assign(current, {hatStyle: section.dataset.hatStyle});
+      if (patternKind === 'dress') Object.assign(current, { dressMotif: section.dataset.dressMotif });
+      for (const field of fields) current[field.name as keyof Values] = field.valueAsNumber;
+      if (patternKind === 'cape') {
+        const {overlap,trimLength} = capeDimensions(current.pieceWidth);
+        Object.assign(current, {capeOverlap:overlap,capeTrimLength:trimLength});
+      }
+      current.armCutLength = current.armLength + 6;
+      if (template === 'base') current.collarWidth = collarLength(current.baseCircumference);
+      return current;
+    }
+
+    function render() {
+      if (!measureForm!.checkValidity() || !form.checkValidity()) {
+        error.textContent = 'Revisa las medidas antes de imprimir.';
+        return false;
+      }
+      error.textContent = '';
+      const current = readValues();
+      const fit = template === 'base' ? supportFit(current) : null;
+      const fitErrors = template === 'hand' ? armFit(current) : patternKind === 'brim' ? strawFit(current) : patternKind === 'cone' ? wizardFit(current) : patternKind === 'scarf' ? scarfFit(current) : patternKind === 'shorts' ? shortsFit(current) : patternKind === 'vest' ? vestFit(current) : patternKind === 'cape' ? leafCapeFit(current) : patternKind === 'dress' ? dressFit(current) : patternKind === 'jacket' ? jacketFit(current) : patternKind === 'pinafore' ? pinaforeFit(current) : fit?.errors ?? [];
+      error.textContent = fitErrors.join(' ');
+      const warning = section.querySelector<HTMLElement>('[data-guide-warning]');
+      if (warning) warning.textContent = fit?.warnings.join(' ') ?? '';
+      section.querySelectorAll<HTMLElement>('[data-step-value]').forEach(element => {
+        const key = element.dataset.stepValue as keyof Values;
+        if (key in current) element.textContent = String(current[key]);
+      });
+      const pattern = selectedGuidePattern(template, current, patternKind, faceDesign);
+      svg.setAttribute('viewBox', `0 0 ${pattern.width} ${pattern.canvasHeight}`);
+      path.setAttribute('d', pattern.path);
+      line.setAttribute('d', 'guide' in pattern ? pattern.guide : '');
+      const labels = svg.querySelector('[data-guide-labels]');
+      if (labels) {
+        labels.replaceChildren(...('labels' in pattern ? pattern.labels : []).map(label => {
+          const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          text.setAttribute('x', String(label.x));
+          text.setAttribute('y', String(label.y));
+          text.setAttribute('font-size', '2.7');
+          text.setAttribute('text-anchor', 'middle');
+          text.setAttribute('fill', '#745c36');
+          text.textContent = label.text;
+          return text;
+        }));
+      }
+      return fitErrors.length === 0;
+    }
+    function canPrint() {
+      if (!measureForm!.reportValidity() || !form.reportValidity()) return false;
+      if (render()) return true;
+      error.focus();
+      return false;
+    }
+
+    form.addEventListener('submit', event => event.preventDefault());
+    form.addEventListener('input', event => {
+      const field = event.target as HTMLInputElement;
+      if (field.name && field.checkValidity()) {
+        saved.overrides[id] = { ...saved.overrides[id], [field.name]: field.valueAsNumber };
+        persist(state);
+      }
+      render();
+    });
+    section.querySelector('[data-guide-reset]')?.addEventListener('click', () => {
+      delete saved.overrides[id];
+      persist(state);
+      syncFields();
+      render();
+    });
+    section.querySelector('[data-guide-print]')?.addEventListener('click', () => {
+      if (!canPrint()) return;
+      printCorkPattern(selectedGuidePattern(template, readValues(), patternKind, faceDesign), name);
+    });
+    section.querySelector('[data-brace-print]')?.addEventListener('click', () => {
+      if (!canPrint()) return;
+      const { height:h, width:w } = braceDimensions(readValues().collarHeight);
+      printCorkPattern({width:2*w+10,canvasHeight:h+4,path:'M2 2v'+h+'h'+w+'Z M'+(w+6)+' 2v'+h+'h'+w+'Z',guide:''}, 'Dos refuerzos de cartón');
+    });
+    section.querySelector('[data-extra-print]')?.addEventListener('click', () => {
+      if (!canPrint()) return;
+      const current = readValues();
+      if (template === 'wearable') {
+        const extra = wearableExtraPattern(patternKind, current);
+        if (extra) printCorkPattern(extra, (patternKind === 'pinafore' ? 'Dos tirantes · ' : 'Piezas adicionales · ') + name);
+      }
+      if (template === 'base') printCorkPattern(makeWorkshopStrip(current.collarWidth, current.collarHeight, true), 'Collar con pestañas');
+      if (template === 'hand') printCorkPattern(makeWorkshopStrip(current.bandWidth, current.bandHeight), 'Banda de brazos');
+    });
+    return { section, syncFields, render, prepare() {
+      if (!render()) return false;
+      prepareCorkPrint(selectedGuidePattern(template, readValues(), patternKind, faceDesign), name);
+      return true;
+    } };
+  });
+
+  function showSaved(preserveQuery = false) {
+    document.dispatchEvent(new CustomEvent('workshop:profile-changed', {detail:saved.id}));
+    if (!preserveQuery) faceDesign = normalizeFaceDesign(saved.faceDesign);
+    showFaceDesign();
+    select.replaceChildren(...state.profiles.map(profile => {
+      const option = document.createElement('option');
+      option.value = profile.id;
+      option.textContent = profile.name;
+      return option;
+    }));
+    select.value = state.activeId;
+    deleteButton.hidden = state.profiles.length < 2;
+    confirmDelete.hidden = true;
+    nameInput.value = saved.name;
+    circumference.value = String(saved.circumference);
+    bodyHeight.value = String(saved.bodyHeight);
+    document.querySelectorAll<HTMLElement>('[data-measure-summary]').forEach(element => {
+      element.textContent = saved.name + " · " + saved.circumference + " × " + saved.bodyHeight + " mm";
+    });
+    sections.forEach(section => { section.syncFields(); section.render(); });
+  }
+
+  faceOptions?.addEventListener('change', () => {
+    const checked = (name:string) => faceOptions.querySelector<HTMLInputElement>('input[name="face-' + name + '"]:checked')?.value;
+    faceDesign = normalizeFaceDesign({shape:checked('shape'),tone:checked('tone'),expression:checked('expression')});
+    const url = new URL(location.href);
+    if (['ojos','color','expresion'].some(key => url.searchParams.has(key))) {
+      url.searchParams.set('ojos', faceDesign.shape);
+      url.searchParams.set('color', faceDesign.tone);
+      url.searchParams.set('expresion', faceDesign.expression);
+      history.replaceState(history.state, '', url);
+    }
+    saved.faceDesign = faceDesign;
+    persist(state);
+    showFaceDesign();
+    sections.forEach(section => section.render());
+  });
+  measureForm.addEventListener('submit', event => event.preventDefault());
+  measureForm.addEventListener('input', () => {
+    if (!measureForm!.checkValidity()) {
+      measureError.textContent = 'Escribe un contorno y una altura dentro de los rangos indicados.';
+      sections.forEach(section => section.render());
+      return;
+    }
+    measureError.textContent = '';
+    saved.name = nameInput.value.trim() || saved.name;
+    saved.circumference = circumference.valueAsNumber;
+    saved.bodyHeight = bodyHeight.valueAsNumber;
+    persist(state);
+    select.selectedOptions[0].textContent = saved.name;
+    document.querySelectorAll<HTMLElement>('[data-measure-summary]').forEach(element => {
+      element.textContent = saved.name + ' · ' + saved.circumference + ' × ' + saved.bodyHeight + ' mm';
+    });
+    status.textContent = 'Medidas guardadas en este dispositivo.';
+    sections.forEach(section => { section.syncFields(); section.render(); });
+  });
+  deleteButton.addEventListener('click', () => {
+    confirmDelete.hidden = false;
+    document.querySelector<HTMLButtonElement>('[data-delete-no]')?.focus();
+  });
+  document.querySelector('[data-delete-no]')?.addEventListener('click', () => {
+    confirmDelete.hidden = true;
+    deleteButton.focus();
+  });
+  document.querySelector('[data-delete-yes]')?.addEventListener('click', () => {
+    if (state.profiles.length < 2) return;
+    state.profiles = state.profiles.filter(profile => profile.id !== state.activeId);
+    state.activeId = state.profiles[0].id;
+    saved = activeCork(state);
+    persist(state);
+    showSaved();
+    status.textContent = 'Corcho eliminado.';
+    select.focus();
+  });
+  select.addEventListener('change', () => {
+    state.activeId = select.value;
+    saved = activeCork(state);
+    persist(state);
+    showSaved();
+    status.textContent = 'Corcho activo actualizado.';
+  });
+  document.querySelector('[data-cork-add]')?.addEventListener('click', () => {
+    if (state.profiles.length >= 100) { status.textContent = 'La colección admite hasta 100 corchos.'; return; }
+    const id = crypto.randomUUID();
+    state.profiles.push(newCorkProfile(id, 'Corcho ' + (state.profiles.length + 1)));
+    state.activeId = id;
+    saved = activeCork(state);
+    persist(state);
+    showSaved();
+    status.textContent = 'Corcho añadido. Escribe su nombre y sus medidas.';
+    nameInput.focus();
+    nameInput.select();
+  });
+  window.addEventListener('storage', event => {
+    if (event.key === progress.key(workshopStorageKey) || event.key === null) { state = load(); saved = activeCork(state); showSaved(); }
+  });
+  if (pages && sections.length) window.addEventListener('beforeprint', () => {
+    if (pages.dataset.prepared) return;
+    const focused = sections.find(item => item.section.contains(document.activeElement));
+    if (!(focused ?? sections[0]).prepare()) {
+      pages.textContent = 'Revisa las medidas de la guía antes de imprimir la plantilla.';
+    }
+  });
+  showSaved(true);
+}
+
+// The full sequence remains readable if JavaScript is unavailable.
+for (const section of document.querySelectorAll<HTMLElement>('.guide-steps')) {
+  const steps = [...section.querySelectorAll<HTMLElement>('[data-step-index]')];
+  const buttons = [...section.querySelectorAll<HTMLButtonElement>('[data-step-select]')];
+  const navigation = section.querySelector<HTMLElement>('[data-step-navigation]')!;
+  const controls = section.querySelector<HTMLElement>('[data-step-controls]')!;
+  const all = section.querySelector<HTMLButtonElement>('[data-show-all-steps]')!;
+  const previous = section.querySelector<HTMLButtonElement>('[data-step-prev]')!;
+  const next = section.querySelector<HTMLButtonElement>('[data-step-next]')!;
+  const finish = section.querySelector<HTMLAnchorElement>('[data-step-finish]')!;
+  const status = section.querySelector<HTMLElement>('[data-step-status]')!;
+  const guideId = section.closest<HTMLElement>('[data-guide]')?.dataset.guide;
+  let corkId = activeCork(load()).id;
+  let storageKey = guideJourneyKey(corkId, guideId || 'guia');
+  function restore() {
+    try { return readGuideJourney(JSON.parse(progress.getItem(storageKey) || 'null'), steps.length); }
+    catch { return readGuideJourney(null, steps.length); }
+  }
+  let journey = restore(), showAll = false, canSave = true;
+  let index = journey.current;
+  const start = section.closest('.guide-section')?.querySelector<HTMLAnchorElement>('.guide-start');
+  function saveJourney() {
+    journey.current = index;
+    try { progress.setItem(storageKey, JSON.stringify(journey)); canSave = true; }
+    catch { canSave = false; }
+  }
+  function update() {
+    section.classList.toggle('steps-interactive', !showAll);
+    steps.forEach((step, i) => { step.hidden = !showAll && i !== index; });
+    const done = journey.completed.length === steps.length;
+    buttons.forEach((button, i) => {
+      button.classList.toggle('step-done', journey.completed.includes(i));
+      button.setAttribute('aria-label', 'Paso ' + (i+1) + (journey.completed.includes(i) ? ' · Hecho' : '') + ' · ' + (steps[i].querySelector('h3')?.textContent || ''));
+      if (i === index && !showAll) button.setAttribute('aria-current','step');
+      else button.removeAttribute('aria-current');
+    });
+    previous.disabled = index === 0;
+    next.hidden = index === steps.length-1 && done;
+    next.textContent = index === steps.length-1 ? 'Marcar hecho' : 'Siguiente';
+    finish.hidden = !(index === steps.length-1 && done);
+    status.textContent = 'Paso ' + (index + 1) + ' de ' + steps.length + ' · ' + journey.completed.length + (journey.completed.length === 1 ? ' hecho' : ' hechos') + (canSave ? '' : ' · Sin guardar');
+    navigation.hidden = controls.hidden = showAll;
+    all.textContent = showAll ? 'Ver un paso cada vez' : 'Ver todos los pasos';
+    all.setAttribute('aria-pressed',String(showAll));
+    if (start) start.textContent = journey.completed.length ? 'Continuar paso a paso' : 'Ir a los pasos';
+  }
+  function moveTo(nextIndex:number, focus = false) {
+    index = Math.max(0, Math.min(steps.length-1,nextIndex));
+    saveJourney(); update();
+    if (focus) steps[index].querySelector<HTMLElement>('h3')?.focus({preventScroll:true});
+  }
+  navigation.hidden = controls.hidden = all.hidden = false;
+  buttons.forEach((button, i) => button.addEventListener('click', () => moveTo(i)));
+  navigation.addEventListener('keydown', event => {
+    const target = event.target as HTMLElement;
+    if (!target.closest('[data-step-select]')) return;
+    const nextIndex = event.key === 'ArrowRight' ? (index+1)%steps.length :
+      event.key === 'ArrowLeft' ? (index+steps.length-1)%steps.length :
+      event.key === 'Home' ? 0 : event.key === 'End' ? steps.length-1 : -1;
+    if (nextIndex < 0) return;
+    event.preventDefault(); moveTo(nextIndex); buttons[index].focus();
+  });
+  previous.addEventListener('click', () => moveTo(index-1, true));
+  next.addEventListener('click', () => {
+    journey.current = index;
+    journey = completeGuideStep(journey, steps.length);
+    moveTo(journey.current, true);
+  });
+  all.addEventListener('click', () => { showAll = !showAll; update(); });
+  document.addEventListener('workshop:profile-changed', (event) => {
+    corkId = (event as CustomEvent<string>).detail;
+    storageKey = guideJourneyKey(corkId, guideId || 'guia');
+    journey = restore(); index = journey.current; update();
+  });
+  window.addEventListener('storage', event => {
+    if (event.key === null || event.key?.endsWith(':' + storageKey)) {
+      journey = restore(); index = journey.current; update();
+    }
+  });
+  update();
+}

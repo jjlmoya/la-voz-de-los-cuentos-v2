@@ -1,0 +1,116 @@
+---
+import { pinaforeParts } from '../lib/pinafore-pattern.mjs';
+import { wearableSuggestions } from '../lib/wearable-patterns.mjs';
+const { scene = 'result', uid, color = '#b96538' } = Astro.props;
+const values = wearableSuggestions('pinafore', 75, 45);
+const [body, bib, pocket, strap] = pinaforeParts(values);
+const parts = [body,bib,pocket,strap];
+const id = (name:string) => uid+'-'+name;
+const ref = (name:string) => '#'+id(name);
+const fill = (name:string) => 'url(#'+id(name)+')';
+const fit = (w:number,h:number,x:number,y:number,boxW:number,boxH:number) => {
+  const scale=Math.min(boxW/w,boxH/h);
+  return 'translate('+(x+(boxW-w*scale)/2)+' '+(y+(boxH-h*scale)/2)+') scale('+scale+')';
+};
+const place = (part:any,x:number,y:number,w:number,h:number) => fit(part.width,part.height,x,y,w,h);
+const bibX=(body.width-(body.width-values.pieceWidth))/2-bib.width/2;
+const pocketX=(bib.width-pocket.width)/2, pocketY=bib.height-pocket.height-4;
+const flatH=bib.height+body.height-3;
+const pocketScale=Math.min(145/bib.width,166/bib.height);
+const flatScale=Math.min(265/body.width,172/flatH);
+const flatX=(360-body.width*flatScale)/2, flatY=(193-flatH*flatScale)/2;
+---
+<svg class="cork-art" viewBox="0 0 360 224" role="img" aria-label={'Peto de jardín · '+scene}>
+  <defs>
+    <linearGradient id={id('felt')} x2=".8" y2="1"><stop stop-color={color}/><stop offset="1" stop-color={color} stop-opacity=".85"/></linearGradient>
+    <linearGradient id={id('wood')}><stop stop-color="#aa7043"/><stop offset=".45" stop-color="#edbb80"/><stop offset="1" stop-color="#a36a40"/></linearGradient>
+    <pattern id={id('grain')} width="19" height="17" patternUnits="userSpaceOnUse"><path d="m2 3 3 1m7 4 3-2m-8 9 3 1" stroke="#81502d" stroke-width="1.5" stroke-linecap="round" opacity=".34"/></pattern>
+    <pattern id={id('weave')} width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="scale(.35)"><path d="M0 5 5 0" stroke="#fff3cd" stroke-width=".7" opacity=".22"/></pattern>
+    <pattern id={id('dots')} width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#839c9a" opacity=".23"/></pattern>
+    <symbol id={id('cork')} viewBox="0 0 100 140">
+      <path d="M12 17Q50 2 88 17v102q-38 17-76 0Z" fill={fill('wood')} stroke="#805332" stroke-width="2"/>
+      <path d="M12 17Q50 2 88 17v102q-38 17-76 0Z" fill={fill('grain')}/>
+      <ellipse cx="50" cy="17" rx="38" ry="12" fill="#eac08b" stroke="#805332" stroke-width="2"/>
+      <g fill="#4a4937"><ellipse cx="35" cy="52" rx="4" ry="5"/><ellipse cx="69" cy="52" rx="4" ry="5"/></g>
+      <path d="M41 70q11 11 22 0" fill="none" stroke="#824b39" stroke-width="2.5" stroke-linecap="round"/>
+    </symbol>
+    {parts.map(part => <symbol id={id(part.key)} viewBox={'0 0 '+part.width+' '+part.height}>
+      <path d={part.path} fill={fill('felt')} stroke="#805333" stroke-width=".65" stroke-linejoin="round"/>
+      <path d={part.path} fill={fill('weave')}/>
+      {part.guide && ['prepare','cut'].includes(scene) && <path d={part.guide} fill="none" stroke="#fff1c7" stroke-width=".65" stroke-dasharray="1.3 1.3"/>}
+    </symbol>)}
+    <symbol id={id('scissors')} viewBox="0 0 110 75">
+      <path d="M45 37 103 8q5 1 1 7L56 42l44 15q6 8-2 8L42 47Z" fill="#d6dddb" stroke="#647a78" stroke-width="2"/>
+      <ellipse cx="24" cy="23" rx="17" ry="12" transform="rotate(26 24 23)" fill="none" stroke="#398477" stroke-width="8"/>
+      <ellipse cx="24" cy="53" rx="17" ry="12" transform="rotate(-24 24 53)" fill="none" stroke="#398477" stroke-width="8"/>
+      <circle cx="49" cy="40" r="4" fill="#c59b4f"/>
+    </symbol>
+  </defs>
+  <rect x="1" y="1" width="358" height="222" rx="16" fill="#f3f1e7"/>
+  <rect x="1" y="1" width="358" height="222" rx="16" fill={fill('dots')}/>
+  <path d="M22 193h316" stroke="#b7c1af" stroke-width="1.5"/>
+  {scene === 'measure' && <>
+    <use href={ref('cork')} x="62" y="16" width="118" height="177"/>
+    <path d="M75 115q46 18 92 0v12q-46 18-92 0Z" fill="#fff3d4" stroke="#a18b68" stroke-width="1.5"/>
+    <path d="M88 115q-7-74 31-91 36 17 34 91" fill="none" stroke="#fff3d4" stroke-width="7"/>
+    <path d="M88 115q-7-74 31-91 36 17 34 91" fill="none" stroke="#a18b68" stroke-width="1.3" stroke-dasharray="3 3"/>
+    <path d="M206 113 312 91l4 15-106 22Z" fill="#e5c080" stroke="#947248" stroke-width="2"/>
+    {Array.from({length:15},(_,i)=><path d={'M'+(216+i*6)+' '+(112-i*1.25)+'l1 '+(i%3===0?8:4)} stroke="#785c3d" stroke-width="1.2"/>)}
+  </>}
+  {(scene === 'prepare' || scene === 'cut') && <>
+    <path d="m30 30 242-8 25 144-251 16Z" fill={scene === 'cut' ? color : '#fff8e4'} stroke="#a18b68" stroke-width="2"/>
+    {scene === 'cut' && <path d="m30 30 242-8 25 144-251 16Z" fill={fill('weave')}/>}
+    <g transform={place(body,48,38,215,38)}><use href={ref(body.key)} width={body.width} height={body.height}/></g>
+    <g transform={place(bib,56,81,76,78)}><use href={ref(bib.key)} width={bib.width} height={bib.height}/></g>
+    <g transform={place(pocket,140,88,52,55)}><use href={ref(pocket.key)} width={pocket.width} height={pocket.height}/></g>
+    <g transform={place(strap,194,81,23,76)}><use href={ref(strap.key)} width={strap.width} height={strap.height}/></g>
+    <g transform={place(strap,226,81,23,76)}><use href={ref(strap.key)} width={strap.width} height={strap.height}/></g>
+    {scene === 'prepare' && <>
+      {[[48,38,'A'],[57,82,'B'],[139,86,'C'],[193,82,'D']].map(([x,y,letter]) => <g>
+        <circle cx={x} cy={y} r="8" fill="#285d56"/><text x={x} y={Number(y)+3.5} text-anchor="middle" font-size="10" font-weight="bold" fill="#fffaf0">{letter}</text>
+      </g>)}
+    </>}
+    {scene === 'cut' ? <use href={ref('scissors')} x="233" y="116" width="100" height="69" transform="rotate(-15 283 150)"/> :
+      <path d="m254 153 56-46 7 8-56 46-13 3Z" fill="#e8a844" stroke="#976627" stroke-width="2"/>}
+  </>}
+  {scene === 'pocket' && <>
+    <g transform={'translate(65 20) scale('+pocketScale+')'}>
+      <use href={ref('bib')} width={bib.width} height={bib.height}/>
+      <g transform={'translate('+pocketX+' '+pocketY+')'}>
+        <use href={ref('pocket')} width={pocket.width} height={pocket.height}/>
+        <path d={'M.8 .8V'+(pocket.height*.65)+'Q.8 '+(pocket.height-.8)+' '+(pocket.width/2)+' '+(pocket.height-.8)+'Q'+(pocket.width-.8)+' '+(pocket.height-.8)+' '+(pocket.width-.8)+' '+(pocket.height*.65)+'V.8'}
+          fill="none" stroke="#fff0b7" stroke-width=".3" stroke-dasharray=".65 .55"/>
+      </g>
+    </g>
+    <g transform={place(pocket,241,61,72,65)}><use href={ref(pocket.key)} width={pocket.width} height={pocket.height}/></g>
+    <path d="M237 100q-16 0-30 10m8-1-8 1 4-7" fill="none" stroke="#38776b" stroke-width="2" stroke-linecap="round"/>
+    <path d="m246 151 50-16" stroke="#647a78" stroke-width="3" stroke-linecap="round"/>
+    <path d="M296 135q27 12 13 34t-41 4" fill="none" stroke="#b96538" stroke-width="2"/>
+  </>}
+  {scene === 'bib' && <>
+    <g transform={'translate('+flatX+' '+flatY+') scale('+flatScale+')'}>
+      <g transform={'translate(0 '+(bib.height-3)+')'}><use href={ref('body')} width={body.width} height={body.height}/></g>
+      <g transform={'translate('+bibX+' 0)'}><use href={ref('bib')} width={bib.width} height={bib.height}/>
+        <g transform={'translate('+pocketX+' '+pocketY+')'}><use href={ref('pocket')} width={pocket.width} height={pocket.height}/></g>
+      </g>
+      <path d={'M'+bibX+' '+(bib.height-1)+'h'+bib.width} stroke="#fff0b7" stroke-width=".45" stroke-dasharray=".8 .6"/>
+    </g>
+  </>}
+  {scene === 'wrap' && <>
+    <g transform={place(body,27,73,125,61)}><use href={ref(body.key)} width={body.width} height={body.height}/></g>
+    <path d="M155 111q25-24 48-6m-8-1 8 1-3-7" fill="none" stroke="#38776b" stroke-width="2.5" stroke-linecap="round"/>
+    <use href={ref('cork')} x="205" y="17" width="105" height="176"/>
+    <path d="M218 118q39 14 78 0v36q-39 14-78 0Z" fill={fill('felt')} stroke="#805333" stroke-width="2"/>
+    <path d="M220 150q37 14 74 0" fill="none" stroke="#fff0b7" stroke-width="1.6" stroke-dasharray="4 3"/>
+  </>}
+  {(scene === 'assemble' || scene === 'result') && <>
+    <use href={ref('cork')} x="119" y="12" width="122" height="181"/>
+    <path d="M134 121q46 16 92 0v42q-46 17-92 0Z" fill={fill('felt')} stroke="#805333" stroke-width="2"/>
+    <path d="M158 112h44l5 34h-54Z" fill={fill('felt')} stroke="#805333" stroke-width="2"/>
+    <path d="M158 114q-17-8-16-30l3-36 7-5-3 42q-1 16 15 24m38 5q17-8 16-30l-3-36-7-5 3 42q1 16-15 24" fill={fill('felt')} stroke="#805333" stroke-width="2"/>
+    <path d="M165 120h30v17q-15 7-30 0Z" fill="#d59658" stroke="#805333" stroke-width="1.5"/>
+    <path d="M168 123v12q12 5 24 0v-12M156 144h48" fill="none" stroke="#fff0b7" stroke-width="1.5" stroke-dasharray="3 2"/>
+    {scene === 'assemble' && <><path d="m83 50 42 27m-9-1 9 1-4-8M277 50l-42 27m9-1-9 1 4-8" fill="none" stroke="#38776b" stroke-width="2.2" stroke-linecap="round"/>
+      <g transform={place(strap,48,32,28,90)}><use href={ref(strap.key)} width={strap.width} height={strap.height}/></g><g transform={place(strap,284,32,28,90)}><use href={ref(strap.key)} width={strap.width} height={strap.height}/></g></>}
+  </>}
+</svg>

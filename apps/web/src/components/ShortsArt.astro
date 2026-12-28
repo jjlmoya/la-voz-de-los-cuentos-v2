@@ -1,0 +1,103 @@
+---
+import { shortsParts } from '../lib/shorts-pattern.mjs';
+import { wearableSuggestions } from '../lib/wearable-patterns.mjs';
+const {scene='result',uid}=Astro.props;
+const [a,b]=shortsParts(wearableSuggestions('shorts',75,45));
+const id=(name:string)=>uid+'-'+name;
+const ref=(name:string)=>'#'+id(name);
+const fill=(name:string)=>'url(#'+id(name)+')';
+const place=(part:any,x:number,y:number,w:number,h:number)=>{
+  const s=Math.min(w/part.width,h/part.height);
+  return 'translate('+(x+(w-part.width*s)/2)+' '+(y+(h-part.height*s)/2)+') scale('+s+')';
+};
+const dots=(part:any)=>part.dots.map((dot:any)=>dot);
+---
+<svg class="cork-art" viewBox="0 0 360 224" role="img" aria-label={'Calzoncillos del rey · '+scene}>
+  <defs>
+    <linearGradient id={id('cream')} x2=".8" y2="1"><stop stop-color="#ffebba"/><stop offset=".5" stop-color="#eacb91"/><stop offset="1" stop-color="#c59b5c"/></linearGradient>
+    <linearGradient id={id('wood')}><stop stop-color="#a36a40"/><stop offset=".42" stop-color="#edbf83"/><stop offset="1" stop-color="#a46a42"/></linearGradient>
+    <pattern id={id('grain')} width="19" height="17" patternUnits="userSpaceOnUse"><path d="m2 3 3 1m7 4 3-2m-8 9 3 1" stroke="#81502d" stroke-width="1.5" stroke-linecap="round" opacity=".34"/></pattern>
+    <pattern id={id('weave')} width="7" height="7" patternUnits="userSpaceOnUse"><path d="m1 2 2-1m2 5 1-1" stroke="#a1814b" stroke-width=".7" opacity=".3" stroke-linecap="round"/></pattern>
+    <pattern id={id('dots')} width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#839c9a" opacity=".23"/></pattern>
+    <symbol id={id('cork')} viewBox="0 0 100 140">
+      <path d="M12 17Q50 2 88 17v102q-38 17-76 0Z" fill={fill('wood')} stroke="#805332" stroke-width="2"/>
+      <path d="M12 17Q50 2 88 17v102q-38 17-76 0Z" fill={fill('grain')}/>
+      <ellipse cx="50" cy="17" rx="38" ry="12" fill="#eac08b" stroke="#805332" stroke-width="2"/>
+      <g fill="#4a4937"><ellipse cx="35" cy="52" rx="4" ry="5"/><ellipse cx="69" cy="52" rx="4" ry="5"/></g>
+      <path d="M41 70q11 11 22 0" fill="none" stroke="#824b39" stroke-width="2.5" stroke-linecap="round"/>
+    </symbol>
+    {[a,b].map(part=><symbol id={id(part.key)} viewBox={'0 0 '+part.width+' '+part.height}>
+      <path d={part.path} fill={fill('cream')} stroke="#987642" stroke-width=".65"/>
+      <path d={part.path} fill={fill('weave')}/>
+      {scene==='paint' ? <>
+        <path d={part.guide} fill="none" stroke="#a36658" stroke-width=".45"/>
+        {dots(part).filter((dot:any)=>dot.x<part.width*.47).map((dot:any)=><circle cx={dot.x} cy={dot.y} r={dot.r} fill="#922e47"/>)}
+      </> : scene==='prepare' || scene==='cut' ? <path d={part.guide} fill="none" stroke="#a36658" stroke-width=".45" stroke-dasharray="1 1"/> :
+        dots(part).map((dot:any)=><circle cx={dot.x} cy={dot.y} r={dot.r} fill="#922e47"/>)}
+    </symbol>)}
+    <symbol id={id('dressed')} viewBox="0 0 120 175">
+      <use href={ref('cork')} x="10" width="100" height="140"/>
+      <path d="M22 92q38 8 76 0 12 13 13 37 0 15-12 24l-23 1q-5-29-16-30-11 1-16 30l-23-1q-12-9-12-24 1-24 13-37Z" fill={fill('cream')} stroke="#987642" stroke-width="2"/>
+      <path d="M22 92q38 8 76 0 12 13 13 37 0 15-12 24l-23 1q-5-29-16-30-11 1-16 30l-23-1q-12-9-12-24 1-24 13-37Z" fill={fill('weave')}/>
+      {[[26,107],[41,110],[59,109],[78,109],[94,106],[20,122],[35,126],[49,119],[72,120],[87,125],[102,121],[25,141],[39,143],[82,143],[96,140]].map(([x,y])=><circle cx={x} cy={y} r="3.1" fill="#922e47"/>)}
+      <path d="M22 88q38 9 76 0l2 12q-40 9-80 0Z" fill={fill('cream')} stroke="#987642" stroke-width="1.8"/>
+      {[28,40,52,64,76,88,97].map((x,i)=><circle cx={x} cy={95+Math.sin(i/6*Math.PI)*4} r="2.5" fill="#922e47"/>)}
+      <path d="M23 90q37 8 74 0m-76 9q39 9 77 0m-79 51 24 1m33 0 23-1" fill="none" stroke="#fff1c8" stroke-width="1.3" stroke-dasharray="3 2"/>
+    </symbol>
+    <symbol id={id('scissors')} viewBox="0 0 110 75">
+      <path d="M45 37 103 8q5 1 1 7L56 42l44 15q6 8-2 8L42 47Z" fill="#d6dddb" stroke="#647a78" stroke-width="2"/>
+      <ellipse cx="24" cy="23" rx="17" ry="12" transform="rotate(26 24 23)" fill="none" stroke="#398477" stroke-width="8"/>
+      <ellipse cx="24" cy="53" rx="17" ry="12" transform="rotate(-24 24 53)" fill="none" stroke="#398477" stroke-width="8"/>
+      <circle cx="49" cy="40" r="4" fill="#c59b4f"/>
+    </symbol>
+  </defs>
+  <rect x="1" y="1" width="358" height="222" rx="16" fill="#f3f1e7"/>
+  <rect x="1" y="1" width="358" height="222" rx="16" fill={fill('dots')}/>
+  <path d="M22 193h316" stroke="#b7c1af" stroke-width="1.5"/>
+  {scene==='measure' && <>
+    <use href={ref('cork')} x="65" y="17" width="119" height="177"/>
+    <path d="M78 120q48 16 96 0v12q-48 18-96 0Z" fill="#fff3d4" stroke="#a18b68" stroke-width="1.5"/>
+    <path d="m211 130 102-30 4 14-102 30Z" fill="#e5c080" stroke="#947248" stroke-width="2"/>
+    {Array.from({length:15},(_,i)=><path d={'M'+(218+i*6)+' '+(129-i*1.76)+'l2 '+(i%3===0?8:4)} stroke="#785c3d" stroke-width="1.2"/>)}
+  </>}
+  {(scene==='prepare'||scene==='cut') && <>
+    <path d="m28 27 245-5 25 151-259 12Z" fill={scene==='cut'?'#efd5a1':'#fff8e4'} stroke="#a18b68" stroke-width="2"/>
+    <g transform={place(a,43,32,214,105)}><use href={ref('panel')} width={a.width} height={a.height}/></g>
+    <g transform={place(b,53,139,201,30)}><use href={ref('band')} width={b.width} height={b.height}/></g>
+    {scene==='prepare' ? <>
+      {[[46,39,'A'],[53,144,'B']].map(([x,y,l])=><g><circle cx={x} cy={y} r="8" fill="#285d56"/><text x={x} y={Number(y)+3.5} text-anchor="middle" font-size="10" font-weight="bold" fill="#fffaf0">{l}</text></g>)}
+      <path d="m250 156 56-46 7 8-56 46-13 3Z" fill="#e8a844" stroke="#976627" stroke-width="2"/>
+    </> : <use href={ref('scissors')} x="234" y="117" width="100" height="69" transform="rotate(-15 284 151)"/>}
+  </>}
+  {scene==='paint' && <>
+    <g transform={place(a,27,25,215,154)}><use href={ref('panel')} width={a.width} height={a.height}/></g>
+    <circle cx="280" cy="83" r="38" fill="#fff6d9" stroke="#a18b68" stroke-width="1.5"/>
+    <rect x="251" y="70" width="48" height="28" rx="4" fill={fill('cream')} stroke="#a28555"/>
+    <circle cx="270" cy="84" r="6" fill="#922e47"/>
+    <path d="m276 81 25-21 5 5-25 20Z" fill="#c99956" stroke="#926b39" stroke-width="1.5"/>
+    <path d="m276 81 5 4-8 4-5-4Z" fill="#922e47"/>
+    <path d="m239 109 10-10m-9 10 10-3-3-7" stroke="#38776b" fill="none" stroke-width="1.7"/>
+  </>}
+  {scene==='crotch' && <>
+    <g transform={place(a,23,25,137,147)}><use href={ref('panel')} width={a.width} height={a.height}/></g>
+    <g transform={place(a,196,25,137,147)}><use href={ref('panel')} width={a.width} height={a.height}/></g>
+    <path d="m157 90 35 0m-7-6 7 6-7 6" fill="none" stroke="#38776b" stroke-width="2.2"/>
+    <path d="M74 151q10-42 22-42t22 42 M42 102l-2 42" stroke="#ad6736" stroke-width="2.5" stroke-dasharray="4 3" fill="none"/>
+  </>}
+  {scene==='band' && <>
+    <g transform={place(a,43,40,274,127)}><use href={ref('panel')} width={a.width} height={a.height}/></g>
+    <g transform={place(b,43,26,274,32)}><use href={ref('band')} width={b.width} height={b.height}/></g>
+    <path d="m101 54 0 15m-4-5 4 5 4-5m150-15v15m-4-5 4 5 4-5" fill="none" stroke="#38776b" stroke-width="2"/>
+  </>}
+  {scene==='close' && <>
+    <g transform={place(a,26,24,195,154)}><use href={ref('panel')} width={a.width} height={a.height}/></g>
+    <circle cx="282" cy="91" r="40" fill="#fff6d9" stroke="#a18b68" stroke-width="1.5"/>
+    <path d="M254 73h22v37h-22Zm28 0h22v37h-22Z" fill={fill('cream')} stroke="#987642" stroke-width="1.3"/>
+    <path d="m271 77 16 6-16 6 16 6-16 6 16 6" fill="none" stroke="#a16b3f" stroke-width="1.8"/>
+    <path d="m287 83 23-20m-23 44q22 4 28 20" fill="none" stroke="#687c7a" stroke-width="1.8"/>
+  </>}
+  {(scene==='result'||scene==='assemble') && <>
+    <use href={ref('dressed')} x="95" y="3" width="170" height="199"/>
+    {scene==='assemble' && <><path d="m70 122 22-13m-8 0 8 0-3 7" fill="none" stroke="#38776b" stroke-width="2"/></>}
+  </>}
+</svg>

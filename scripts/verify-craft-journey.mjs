@@ -1,0 +1,140 @@
+import {spawn} from 'node:child_process';
+import {existsSync,mkdtempSync,readFileSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import assert from 'node:assert/strict';
+const chrome=process.env.CHROME_BIN || ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome','/usr/bin/google-chrome','/usr/bin/chromium'].find(existsSync);
+if(!chrome) throw Error('Define CHROME_BIN.');
+const dir=mkdtempSync(join(tmpdir(),'craft-test-'));
+const browser=spawn(chrome,['--headless','--disable-gpu','--no-first-run','--remote-debugging-port=0','--user-data-dir='+dir,'about:blank'],{stdio:'ignore'});
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));let ws;
+try {
+  const portFile=join(dir,'DevToolsActivePort');
+  for(let i=0;i<100&&!existsSync(portFile);i++)await sleep(100);
+  const port=readFileSync(portFile,'utf8').split('\n')[0];
+  const target=await fetch('http://127.0.0.1:'+port+'/json/new?about:blank',{method:'PUT'}).then(r=>r.json());
+  ws=new WebSocket(target.webSocketDebuggerUrl);
+  await new Promise((r,j)=>{ws.onopen=r;ws.onerror=j});
+  let id=0;const pending=new Map();
+  ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.method==='Runtime.exceptionThrown') console.error(m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text);if(pending.has(m.id)){const [r,j]=pending.get(m.id);pending.delete(m.id);m.error?j(Error(m.error.message)):r(m.result)}};
+  const send=(method,params={})=>new Promise((r,j)=>{const n=++id;pending.set(n,[r,j]);ws.send(JSON.stringify({id:n,method,params}))});
+  const ev=async expression=>{const r=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.text);return r.result.value};
+  const origin=process.env.CORK_PREVIEW_URL||'http://localhost:4321';
+  async function go(path) {
+    const url = new URL(path, origin);
+    await send('Page.navigate',{url:url.href});
+    for(let i=0;i<100;i++){if(await ev('location.pathname === '+JSON.stringify(url.pathname)+' && location.search === '+JSON.stringify(url.search)+' && document.readyState === "complete" && !!document.querySelector(".craft-shell")')) {await sleep(200);return;}await sleep(100)}
+    throw Error('No cargó '+path);
+  }
+  await send('Page.enable');await send('Runtime.enable');
+  const projects=[['ropa/pieza-jardin/',11],['caras/cara-pintada/',4],['extremidades/brazos-con-manos/',7],['bases/base-de-carton/',9]];
+  for(const width of [390,1280]){
+    await send('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<600});
+    await go('/taller-de-corcho/');
+    assert.equal(await ev('document.querySelectorAll("[data-project-card]").length'),4);
+    for(const [route,total] of projects){
+      await go('/taller-de-corcho/'+route);
+      const overflow=await ev('document.documentElement.scrollWidth > innerWidth + 1');
+      assert.equal(overflow,false,route+' overflow');
+      assert.equal(await ev('document.querySelectorAll("[data-stage]:not([hidden])").length'),1);
+      assert.equal(await ev('document.querySelector("[role=progressbar]").getAttribute("aria-valuenow")'),'0');
+      await ev('document.querySelector("[data-show-steps]").click()');
+      assert.equal(await ev('document.querySelector("[data-show-steps]").getAttribute("aria-expanded")'),'true');
+      assert.equal(await ev('document.querySelector("[data-jump=\\"1\\"]").disabled'),true);
+      await ev('document.querySelector("[data-material]").click()');
+      if(await ev('!!document.querySelector("[data-open-pattern]")')){
+        await ev('document.querySelector("[data-open-pattern]").click()');
+        assert.equal(await ev('document.querySelector("[data-pattern-picker]").open'),true);
+        if(route.startsWith('ropa/') || route.startsWith('bases/')) {
+          assert.equal(await ev('document.querySelector("[data-print-part=main]").disabled'),true);
+          await ev('document.querySelector("[data-measure-go]").click()');
+          await ev('document.querySelectorAll("[data-stage]")[1].querySelector("[data-next]").click()');
+          await ev('(()=>{const e=document.querySelector("[data-strap-measure], [data-base-measure]");e.value="67";e.dispatchEvent(new Event("input",{bubbles:true}));})()');
+          await ev('document.querySelectorAll("[data-jump]")[0].click()');
+          await ev('document.querySelector("[data-open-pattern]").click()');
+        }
+        await ev('document.querySelector("[data-print-part=main]").click()');
+        assert.equal(await ev('document.querySelector("[data-print-dialog]").open && !!document.querySelector("[data-print-preview] .pattern-sheet")'),true);
+        await ev('document.querySelector("[data-print-close]").click()');
+        const parts = route.startsWith('ropa/') ? ['flower'] : route.startsWith('bases/') ? ['collar','braces'] : [];
+        for (const part of parts) {
+          await ev('document.querySelector("[data-open-pattern]").click()');
+          await ev('document.querySelector("[data-print-part=' + part + ']").click()');
+          assert.equal(await ev('document.querySelector("[data-print-dialog]").open && !!document.querySelector("[data-print-preview] .pattern-sheet")'),true,'print '+part);
+          await ev('document.querySelector("[data-print-close]").click()');
+        }
+      }
+      const selector = (value) => 'document.querySelector(' + JSON.stringify(value) + ')';
+      const stage = (n) => '[data-stage="' + n + '"]';
+      await ev(selector('[data-stage=materials] [data-next]') + '.click()');
+      const first = route.startsWith('ropa/') || route.startsWith('bases/') ? 1 : 0;
+      if(route.startsWith('ropa/')) {
+        assert.equal(await ev('!document.querySelector("[data-placement]").hidden && /mm/.test(document.querySelector("[data-placement-front]").textContent)'),true,'placement');
+      }
+      if(route.startsWith('extremidades/')) {
+        await ev(selector(stage(0) + ' [data-open-pattern]') + '.click()');
+        assert.equal(await ev('document.querySelector("[data-pattern-picker]").open'),true,'hand template');
+        await ev('document.querySelector("[data-picker-close]").click()');
+      }
+      await ev(selector(stage(first) + ' [data-next]') + '.click()');
+      assert.equal(await ev('document.querySelector("[data-show-steps]").getAttribute("aria-expanded")'),'false');
+      await go('/taller-de-corcho/'+route);
+      assert.equal(await ev('!' + selector(stage(first+1)) + '.hidden'),true,'resume '+route);
+      assert.equal(await ev('Number(document.querySelector("[role=progressbar]").getAttribute("aria-valuenow"))'),first+1);
+      assert.equal(await ev('document.querySelectorAll(".craft-steps .is-done").length'),first+1);
+      await ev(selector('[data-jump="-1"]') + '.click()');
+      assert.equal(await ev(selector('[data-material]') + '.checked'),true,'materials '+route);
+      await ev(selector('[data-stage=materials] [data-next]') + '.click()');
+      for(let i=first+1;i<total;i++){
+        if((route.startsWith('ropa/') || route.startsWith('bases/')) && i === 1) await ev('(()=>{const e=document.querySelector("[data-strap-measure], [data-base-measure]");e.value="67";e.dispatchEvent(new Event("input",{bubbles:true}));})()');
+        if((route.startsWith('ropa/') || route.startsWith('bases/')) && i === 2) {
+          await ev(selector(stage(i) + ' [data-open-pattern]') + '.click()');
+          assert.equal(await ev('document.querySelector("[data-pattern-picker]").open && !document.querySelector("[data-print-part=main]").disabled'),true,'cutting template '+route);
+          await ev('document.querySelector("[data-picker-close]").click()');
+        }
+        if(route.startsWith('ropa/') && i === 3) {
+          await ev('document.querySelector("[data-flower-guide]").click()');
+          assert.equal(await ev('document.querySelector("[data-print-dialog]").open'),true);
+          assert.equal(await ev(`(()=>{
+            const svg=document.querySelector('[data-print-preview] svg');
+            const [flower,outline]=svg.querySelectorAll('path');
+            const length=flower.getTotalLength();
+            for(let d=0;d<=length;d+=.1) if(!outline.isPointInFill(flower.getPointAtLength(d))) return false;
+            return length>0;
+          })()`),true,'flower stays within pocket');
+          await ev('document.querySelector("[data-print-close]").click()');
+        }
+        await ev(selector(stage(i) + ' [data-next]') + '.click()');
+      }
+      assert.equal(await ev('!' + selector('[data-stage=done]') + '.hidden'),true);
+      await ev('document.querySelector("[data-restart]").click();document.querySelector("[data-restart-yes]").click()');
+      assert.equal(await ev('!document.querySelector("[data-stage=materials]").hidden'),true);
+    }
+    await go('/taller-de-corcho/caras/cara-pintada/?ojos=esmalte&color=azul&expresion=sorpresa');
+    assert.equal(await ev('document.querySelector("h1").textContent'), 'Cara sorpresa');
+    assert.equal(await ev('document.querySelectorAll("[data-face-composite]")[2].hidden === false'),true);
+    await ev('document.querySelector("[data-open-pattern]").click();document.querySelector("[data-print-part=main]").click()');
+    assert.equal(await ev('document.querySelector("[data-print-dialog]").open && !!document.querySelector("[data-print-preview] .pattern-sheet")'),true);
+    await go('/taller-de-corcho/caras/cara-pintada/');
+    assert.equal(await ev('document.querySelector("h1").textContent'), 'Cara sorpresa');
+    // A second cork must have an independent journey and use its own measurements.
+    await ev(`localStorage.setItem('lvc:v1:guest:taller:corchos:v2', JSON.stringify({
+      activeId:'segundo', profiles:[{id:'segundo',name:'Segundo',circumference:120,bodyHeight:70,overrides:{}}]
+    }))`);
+    await go('/taller-de-corcho/ropa/pieza-jardin/');
+    assert.equal(await ev('document.querySelector("[data-active-cork]").textContent.includes("120")'),true);
+    assert.equal(await ev('!document.querySelector("[data-stage=materials]").hidden'),true);
+    assert.equal(await ev('document.querySelectorAll("[data-material-text]")[1].textContent.includes("azul")'),true);
+    await ev(`localStorage.setItem('lvc:v1:guest:taller:corchos:v2', JSON.stringify({
+      activeId:'mini', profiles:[{id:'mini',name:'Mini',circumference:20,bodyHeight:10,overrides:{}}]
+    }))`);
+    await go('/taller-de-corcho/ropa/pieza-jardin/');
+    assert.equal(await ev('!document.querySelector("[data-placement-warning]").hidden && document.querySelector("[data-stage=\\"0\\"] [data-next]").disabled'),true,'short cork warning');
+    await ev('document.querySelector("[data-open-pattern]").click()');
+    assert.equal(await ev('document.querySelector("[data-print-part=main]").disabled'),true,'short cork print disabled');
+    await ev('document.querySelector("[data-picker-close]").click()');
+    await ev('localStorage.clear()');
+    await go('/taller-de-corcho/');
+    console.log('Recorridos, impresión y persistencia correctos · '+width+' px');
+  }
+} finally {ws?.close();browser.kill();await sleep(300);try{rmSync(dir,{recursive:true,force:true})}catch{}}

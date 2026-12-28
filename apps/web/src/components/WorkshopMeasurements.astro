@@ -1,0 +1,29 @@
+---
+import CorkArt from './CorkArt.astro';
+const { compact = false } = Astro.props;
+---
+<section class:list={['measure-panel', { 'measure-compact': compact }]} aria-labelledby="measure-title">
+  {!compact && <div class="measure-art"><CorkArt guide="crown" scene="measure" uid="global-measure"/></div>}
+  <div class="measure-copy">
+    <p class="workshop-kicker">Mi colección</p>
+    {compact ? <h2 id="measure-title">El corcho de esta guía</h2> : <h1 id="measure-title">Mis corchos y medidas</h1>}
+    <p>Guarda cada corcho con un nombre. Mide su altura y rodea el cuerpo con una tira de papel para medir el contorno.</p>
+    <div class="profile-picker">
+      <label>Corcho activo <select data-cork-select aria-label="Corcho activo"><option value="primer-corcho">Mi corcho</option></select></label>
+      <button type="button" class="guide-reset" data-cork-add>+ Añadir corcho</button>
+      <button type="button" class="guide-reset" data-cork-delete>Eliminar</button>
+    </div>
+    <div class="delete-confirm" data-delete-confirm hidden>
+      <p>¿Eliminar este corcho y sus medidas de piezas?</p>
+      <button type="button" data-delete-yes>Eliminar corcho</button>
+      <button type="button" data-delete-no>Cancelar</button>
+    </div>
+    <form class="measure-form" data-measure-form>
+      <label class="measure-name">Nombre <input name="name" type="text" maxlength="40" value="Mi corcho" required/></label>
+      <label>Contorno <span>mm</span><input name="circumference" type="number" min="20" max="400" step="0.1" value="75" required/></label>
+      <label>Altura <span>mm</span><input name="bodyHeight" type="number" min="10" max="250" step="0.1" value="45" required/></label>
+    </form>
+    <p class="measure-error" data-measure-error role="status"></p>
+    <p class="measure-note" data-cork-status role="status">Los cambios se guardan en este dispositivo. Ajusta cada pieza si el corcho se estrecha.</p>
+  </div>
+</section>

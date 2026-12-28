@@ -1,0 +1,14 @@
+---
+import CorkArt from './CorkArt.astro';
+import { guideSearchText } from '../lib/workshop-catalog.mjs';
+const { guide, href, category, uid } = Astro.props;
+---
+<a class="guide-card" href={href} data-workshop-card data-guide-id={guide.id} data-guide-count={guide.steps.length} data-category-id={guide.categoryId} data-slot={guide.slot ?? ''} data-search={guideSearchText(guide)}>
+  {guide.digital ? <div class="digital-card-art"><img class:list={{'violet-asset':guide.digitalTint}} src={guide.digital} alt="" loading="lazy" decoding="async"/><span>Armario digital</span></div> : <div class="catalog-card-illustration" aria-hidden="true"><CorkArt guide={guide.art} scene="result" uid={uid}/></div>}
+  <div class="guide-card-copy">
+    <span>{category}</span><strong>{guide.title}</strong>
+    <p>{guide.description}</p>
+    <span class="catalog-card-progress" data-card-journey hidden></span>
+    <small><span data-card-journey-action>Ver tutorial</span> <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9m-4-4 4 4-4 4" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></small>
+  </div>
+</a>

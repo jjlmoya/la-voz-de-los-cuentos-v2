@@ -1,0 +1,22 @@
+---
+const {uid, colors = ['#647e2e','#efe0a5'], label = 'Muestras de fieltro'} = Astro.props;
+const id=(name:string)=>uid+'-'+name;
+const fill=(name:string)=>'url(#'+id(name)+')';
+---
+<svg class="cork-art" viewBox="0 0 360 224" role="img" aria-label={label}>
+  <defs>
+    {colors.map((color:string,i:number)=><linearGradient id={id('felt'+i)} x2=".8" y2="1">
+      <stop stop-color={color}/><stop offset="1" stop-color={color} stop-opacity=".82"/>
+    </linearGradient>)}
+    <pattern id={id('weave')} width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 6 6 0M-2 2 2-2m2 10 4-4" stroke="#fff9df" stroke-width=".8" opacity=".34"/></pattern>
+    <pattern id={id('dots')} width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#839c9a" opacity=".23"/></pattern>
+  </defs>
+  <rect x="1" y="1" width="358" height="222" rx="16" fill="#f3f1e7"/>
+  <rect x="1" y="1" width="358" height="222" rx="16" fill={fill('dots')}/>
+  <path d="M22 193h316" stroke="#b7c1af" stroke-width="1.5"/>
+  {colors.map((_:string,i:number)=><g transform={i===0?'rotate(-9 152 108)':i===1?'translate(106 45) rotate(12 75 54)':'translate(191 104) rotate(-8 35 25)'}>
+    <rect x={i===0?66:0} y={i===0?51:0} width={i===0?179:i===1?125:68} height={i===0?113:i===1?84:48} rx="7" fill="#655333" opacity=".15" transform="translate(2 4)"/>
+    <rect x={i===0?66:0} y={i===0?51:0} width={i===0?179:i===1?125:68} height={i===0?113:i===1?84:48} rx="7" fill={fill('felt'+i)} stroke="#766747" stroke-width="1.7"/>
+    <rect x={i===0?66:0} y={i===0?51:0} width={i===0?179:i===1?125:68} height={i===0?113:i===1?84:48} rx="7" fill={fill('weave')}/>
+  </g>)}
+</svg>

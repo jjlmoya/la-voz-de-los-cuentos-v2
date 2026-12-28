@@ -1,0 +1,18 @@
+---
+import WorkshopLayout from '../../components/WorkshopLayout.astro';
+import CatalogBrowser from '../../components/CatalogBrowser.astro';
+import CorkArt from '../../components/CorkArt.astro';
+---
+<WorkshopLayout title="Catálogo completo · Taller de corchos" description="Busca tutoriales de ropa, caras, extremidades y soportes." section="all">
+  <header class="catalog-all-heading">
+    <div>
+      <p class="workshop-kicker">Catálogo del taller</p>
+      <h1>Todos los tutoriales</h1>
+      <p>Busca una pieza o elige una categoría para encontrar su guía de manualidades.</p>
+    </div>
+    <div class="catalog-heading-illustrations" aria-hidden="true">
+      {['crown','face','base'].map(guide => <CorkArt guide={guide} scene="result" uid={`catalog-heading-${guide}`}/>)}
+    </div>
+  </header>
+  <CatalogBrowser/>
+</WorkshopLayout>

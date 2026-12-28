@@ -1,0 +1,39 @@
+---
+import PaintedFaceArt from './PaintedFaceArt.astro';
+import { faceShapes, faceTones, faceExpressions } from '../lib/face-designs.mjs';
+const shapeImages = {round:'boton',star:'boton-estrella',mate:'mate','mate-star':'mate-star',esmalte:'esmalte'};
+---
+<section class="face-options" data-face-options aria-labelledby="face-options-title">
+  <h2 id="face-options-title">Diseña la cara</h2>
+  <p>Elige una forma y un color para pintarlos sobre el corcho. Los dibujos son una referencia para el pincel.</p>
+  <fieldset>
+    <legend>Forma de los ojos</legend>
+    <div class="face-shapes">
+      {Object.entries(faceShapes).map(([key,shape]) => <label class="face-choice">
+        <input type="radio" name="face-shape" value={key} checked={key === 'round'}/>
+        <img src={`/armario/${shapeImages[key as keyof typeof shapeImages]}.webp`} alt="" loading="lazy"/>
+        <span>{shape.label}</span>
+      </label>)}
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Color de pintura</legend>
+    <div class="face-tones">
+      {Object.entries(faceTones).map(([key,tone])=><label class="face-tone">
+        <input type="radio" name="face-tone" value={key} checked={key === 'natural'}/>
+        <span class="tone-swatch" style={`--tone:${tone.ink}`} aria-hidden="true"></span>{tone.label}
+      </label>)}
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Expresión</legend>
+    <div class="expression-grid">
+      {Object.entries(faceExpressions).map(([key,expression])=><label class="face-choice expression-choice">
+        <input type="radio" name="face-expression" value={key} aria-label={expression.label} checked={key === 'alegre'}/>
+        <PaintedFaceArt scene="result" expression={key} uid={`expression-${key}`} live fixedExpression/>
+        <span>{expression.label}</span>
+      </label>)}
+    </div>
+  </fieldset>
+  <p class="face-instruction" data-face-instruction role="status">{faceExpressions.alegre.instruction}</p>
+</section>

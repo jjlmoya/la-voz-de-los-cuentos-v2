@@ -20,6 +20,8 @@
     "test:maps": "node --test packages/maps/*.test.mjs",
     "qa:clear": "ai-qa-inbox clear",
     "qa:add": "ai-qa-inbox add",
+    "qa:print": "node scripts/verify-cork-print.mjs",
+    "qa:responsive": "node scripts/verify-cork-responsive.mjs",
     "qa:serve": "ai-qa-inbox serve",
     "qa:init": "ai-qa-inbox init"
   },

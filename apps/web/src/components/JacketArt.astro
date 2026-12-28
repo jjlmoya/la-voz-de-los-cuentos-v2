@@ -1,0 +1,127 @@
+---
+import { jacketParts } from '../lib/jacket-pattern.mjs';
+import { wearableSuggestions } from '../lib/wearable-patterns.mjs';
+const { scene = 'result', uid, color = '#7452ad' } = Astro.props;
+const parts=jacketParts(wearableSuggestions('jacket',75,45));
+const [a,b,c,d]=parts;
+const id=(n:string)=>uid+'-'+n, ref=(n:string)=>'#'+id(n), fill=(n:string)=>'url(#'+id(n)+')';
+const place=(part:any,x:number,y:number,w:number,h:number)=>{
+  const scale=Math.min(w/part.width,h/part.height);
+  return 'translate('+(x+(w-part.width*scale)/2)+' '+(y+(h-part.height*scale)/2)+') scale('+scale+')';
+};
+const partAt=(part:any,x:number,y:number,w:number,h:number)=>({href:ref(part.key),transform:place(part,x,y,w,h),width:part.width,height:part.height});
+const flatScale=Math.min(155/c.width,140/(2*c.height));
+const flatX=20+(155-c.width*flatScale)/2, flatY=24+c.height*flatScale;
+const descriptions:Record<string,string> = {
+  result:'Chaqueta violeta abierta sobre el corcho', measure:'Medir el contorno y el largo de la chaqueta',
+  prepare:'Dos delanteros, espalda y mangas en el patrón', cut:'Recortar las cinco piezas de fieltro',
+  shoulders:'Delanteros unidos a la espalda por los hombros', sleeves:'Mangas cosidas a las sisas con la chaqueta abierta',
+  sides:'Costura continua desde el puño al bajo', assemble:'Chaqueta colocada alrededor del corcho',
+};
+---
+<svg class="cork-art" viewBox="0 0 360 224" role="img" aria-label={descriptions[scene]}>
+  <defs>
+    <linearGradient id={id('felt')} x2=".8" y2="1"><stop stop-color={color}/><stop offset="1" stop-color={color} stop-opacity=".85"/></linearGradient>
+    <linearGradient id={id('cork')}><stop stop-color="#aa7043"/><stop offset=".45" stop-color="#edbb80"/><stop offset="1" stop-color="#a36a40"/></linearGradient>
+    <pattern id={id('weave')} width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 4 4 0" stroke="#fff1cd" stroke-width=".7" opacity=".3"/></pattern>
+    <pattern id={id('grain')} width="19" height="17" patternUnits="userSpaceOnUse"><path d="m2 3 3 1m7 4 3-2m-9 7 3 1" stroke="#81502d" stroke-width="1.5" opacity=".35" stroke-linecap="round"/></pattern>
+    <pattern id={id('dots')} width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#839c9a" opacity=".23"/></pattern>
+    {parts.map(part=><symbol id={id(part.key)} viewBox={'0 0 '+part.width+' '+part.height}>
+      <path d={part.path} fill={fill('felt')} stroke="#49366d" stroke-width=".65" stroke-linejoin="round"/>
+      <path d={part.path} fill={fill('weave')}/>
+      {part.guide && <path d={part.guide} fill="none" stroke="#fff0bc" stroke-width=".6" stroke-dasharray="1 1"/>}
+    </symbol>)}
+    <symbol id={id('body')} viewBox="0 0 100 140">
+      <path d="M12 17Q50 2 88 17v102q-38 17-76 0Z" fill={fill('cork')} stroke="#805332" stroke-width="2"/>
+      <path d="M12 17Q50 2 88 17v102q-38 17-76 0Z" fill={fill('grain')}/>
+      <ellipse cx="50" cy="17" rx="38" ry="12" fill="#eac08b" stroke="#805332" stroke-width="2"/>
+      <g fill="#4a4937"><ellipse cx="35" cy="44" rx="4" ry="5"/><ellipse cx="69" cy="44" rx="4" ry="5"/></g>
+      <path d="M41 59q11 11 22 0" fill="none" stroke="#824b39" stroke-width="2.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id={id('coat')} viewBox="0 0 120 80">
+      {['M29 12 43 7 Q48 17 55 22 L53 75 Q39 79 29 74 L32 39 17 56 4 44Z',
+        'M91 12 77 7 Q72 17 65 22 L67 75 Q81 79 91 74 L88 39 103 56 116 44Z'].map(path=><>
+        <path d={path} fill={fill('felt')} stroke="#49366d" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d={path} fill={fill('weave')}/>
+      </>)}
+      <path d="M43 7 55 22 53 75m24-68L65 22l2 53M30 14l5 24m55-24-5 24" fill="none" stroke="#e0c5f6" stroke-width="1.4" stroke-dasharray="3 2"/>
+    </symbol>
+    <symbol id={id('scissors')} viewBox="0 0 90 65">
+      <path d="M35 32 84 7 49 37 83 53 33 42Z" fill="#d6dddb" stroke="#647a78" stroke-width="2"/>
+      <ellipse cx="19" cy="19" rx="13" ry="9" transform="rotate(25 19 19)" fill="none" stroke="#398477" stroke-width="7"/>
+      <ellipse cx="19" cy="48" rx="13" ry="9" transform="rotate(-25 19 48)" fill="none" stroke="#398477" stroke-width="7"/>
+      <circle cx="40" cy="37" r="4" fill="#b68547"/>
+    </symbol>
+  </defs>
+  <rect x="1" y="1" width="358" height="222" rx="16" fill="#f3f1e7"/>
+  <rect x="1" y="1" width="358" height="222" rx="16" fill={fill('dots')}/>
+  <path d="M22 193h316" stroke="#b7c1af" stroke-width="1.5"/>
+  {scene === 'result' && <>
+    <ellipse cx="180" cy="191" rx="57" ry="5" fill="#56695b" opacity=".16"/>
+    <use href={ref('body')} x="123" y="12" width="114" height="181"/>
+    <use href={ref('coat')} x="87" y="87" width="186" height="103"/>
+  </>}
+  {scene === 'measure' && <>
+    <use href={ref('body')} x="50" y="23" width="110" height="168"/>
+    <path d="M63 90q42 17 84 0v15q-42 17-84 0Z" fill="#fff3d4" stroke="#a18b68" stroke-width="1.5"/>
+    <path d="M187 112h127v18H187Z" fill="#e5c080" stroke="#947248" stroke-width="1.5"/>
+    {Array.from({length:20},(_,i)=><path d={'M'+(191+i*6)+' 112v'+(i%5===0?11:5)} stroke="#785c3d" stroke-width="1"/>)}
+    <path d="M180 64h116m-6-5 6 5-6 5M170 86v73m-5-6 5 6 5-6" fill="none" stroke="#a36d42" stroke-width="2"/>
+    <text x="238" y="52" text-anchor="middle" fill="#536258" font-size="12">Contorno</text>
+    <text x="248" y="158" text-anchor="middle" fill="#536258" font-size="12">Largo de manga</text>
+  </>}
+  {(scene === 'prepare' || scene === 'cut') && <>
+    <path d="M27 29 301 23l24 153-284 9Z" fill={scene==='cut'?color:'#fff8e4'} stroke="#a18b68" stroke-width="1.5"/>
+    <use {...partAt(a,43,35,43,75)}/><use {...partAt(b,89,35,43,75)}/><use {...partAt(c,137,35,116,75)}/>
+    <use {...partAt(d,50,112,65,57)}/><use {...partAt(d,120,112,65,57)}/>
+    {scene==='cut' && <g transform="rotate(-15 276 126)"><use href={ref('scissors')} x="229" y="99" width="85" height="62"/></g>}
+  </>}
+  {scene === 'shoulders' && <>
+    <g transform={'translate('+flatX+' '+flatY+') scale('+flatScale+')'}>
+      <use href={ref('back')} width={c.width} height={c.height}/>
+      <use href={ref('left')} width={a.width} height={a.height} transform={'translate('+a.width+' 0) rotate(180)'}/>
+      <use href={ref('right')} width={b.width} height={b.height} transform={'translate('+c.width+' 0) rotate(180)'}/>
+      <path d={c.guide} fill="none" stroke="#f8d48e" stroke-width={1.6/flatScale} stroke-linecap="round"/>
+    </g>
+    <rect x="194" y="43" width="145" height="126" rx="10" fill="#fff8e4" stroke="#d3c5a5"/>
+    <path d="M210 78h112v30H210Z" fill={fill('felt')} stroke="#49366d" stroke-width="1.5"/>
+    <path d="M210 108h112v30H210Z" fill="#a38bc5" stroke="#49366d" stroke-width="1.5"/>
+    <path d="M210 78h112v60H210Z" fill={fill('weave')}/>
+    <path d="M217 103q-5 6 0 11m12-11q-5 6 0 11m12-11q-5 6 0 11m12-11q-5 6 0 11m12-11q-5 6 0 11m12-11q-5 6 0 11m12-11q-5 6 0 11m12-11q-5 6 0 11" fill="none" stroke="#a66541" stroke-width="2" stroke-linecap="round"/>
+    <text x="266" y="62" text-anchor="middle" fill="#536258" font-size="12">Puntadas</text>
+    <text x="266" y="153" text-anchor="middle" fill="#536258" font-size="11">Bordes unidos</text>
+    <text x="97" y="181" text-anchor="middle" fill="#536258" font-size="11">Chaqueta abierta</text>
+  </>}
+  {scene === 'sleeves' && <>
+    <use {...partAt(d,30,54,112,112)}/>
+    <g transform={place(d,30,54,112,112)}>
+      <circle cx={d.width/2} cy="0" r={d.width*.045} fill="#f3c477" stroke="#805332" stroke-width={d.width*.025}/>
+    </g>
+    <text x="86" y="40" text-anchor="middle" fill="#536258" font-size="12">Centro de D</text>
+    <path d="M143 109h31m-6-5 6 5-6 5" fill="none" stroke="#a36d42" stroke-width="2"/>
+    <path d="M186 55 289 63Q258 76 252 96Q258 117 289 144L186 155Z" fill={fill('felt')} stroke="#49366d" stroke-width="1.5"/>
+    <path d="M186 55 289 63Q258 76 252 96Q258 117 289 144L186 155Z" fill={fill('weave')}/>
+    <path d="M289 63Q258 76 252 96Q258 117 289 144L338 144V63Z" fill="#a38bc5" stroke="#49366d" stroke-width="1.5"/>
+    <path d="M289 63Q258 76 252 96Q258 117 289 144L338 144V63Z" fill={fill('weave')}/>
+    <path d="M289 63Q258 76 252 96Q258 117 289 144" fill="none" stroke="#fff0bc" stroke-width="2.5" stroke-dasharray="4 3"/>
+    <path d="M186 96h66" stroke="#fff0bc" stroke-width="2.5" stroke-dasharray="4 3"/>
+    <circle cx="252" cy="96" r="5" fill="#f3c477" stroke="#805332" stroke-width="1.5"/>
+    <text x="263" y="42" text-anchor="middle" fill="#536258" font-size="12">Hombro</text>
+    <path d="M263 47 254 85" stroke="#a36d42" stroke-width="1.5" fill="none"/>
+    <text x="268" y="178" text-anchor="middle" fill="#536258" font-size="11">Costura de unión</text>
+  </>}
+  {scene === 'sides' && <>
+    <use href={ref('coat')} x="53" y="41" width="171" height="132"/>
+    <path d="m61 113 12 14m143-14-12 14m-131 2 3 26m128-26-3 26" stroke="#e0c5f6" stroke-width="2.5" stroke-dasharray="4 3" fill="none"/>
+    <rect x="232" y="62" width="97" height="104" rx="10" fill="#fff8e4" stroke="#d3c5a5"/>
+    <path d="M244 112h70v20h-70Z" fill={fill('felt')} stroke="#49366d"/>
+    <path d="m254 107 3 30m10-30 3 30m10-30 3 30m10-30 3 30" stroke="#a66541" stroke-width="2.5" fill="none"/>
+    <text x="280" y="90" text-anchor="middle" fill="#536258" font-size="11">Puntadas</text>
+  </>}
+  {scene === 'assemble' && <>
+    <use href={ref('body')} x="45" y="28" width="90" height="158"/>
+    <path d="M151 111h35m-6-5 6 5-6 5" fill="none" stroke="#a36d42" stroke-width="2"/>
+    <use href={ref('body')} x="218" y="22" width="92" height="169"/>
+    <use href={ref('coat')} x="187" y="94" width="155" height="91"/>
+  </>}
+</svg>

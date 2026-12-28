@@ -1,0 +1,19 @@
+---
+import WorkshopLayout from '../../../components/WorkshopLayout.astro';
+import CorkArt from '../../../components/CorkArt.astro';
+import CatalogBrowser from '../../../components/CatalogBrowser.astro';
+import { workshopCategories, guidesInCategory } from '../../../lib/workshop-catalog.mjs';
+export function getStaticPaths() {
+  return workshopCategories.map(category => ({ params: { category: category.id }, props: { category } }));
+}
+const { category } = Astro.props;
+const guides = guidesInCategory(category.id);
+---
+<WorkshopLayout title={`${category.title} · Taller de corchos`} description={category.description} category={category}>
+  <header class="catalog-heading">
+    <div><p class="workshop-kicker">Catálogo del taller</p><h1>{category.title}</h1><p>{category.description}</p><p class="catalog-count">{guides.length} {guides.length === 1 ? 'tutorial' : 'tutoriales'}</p></div>
+    <div class="catalog-hero-art"><CorkArt guide={category.cover} scene="result" uid={`category-${category.id}`}/></div>
+  </header>
+  <CatalogBrowser category={category}/>
+  <a class="back-to-catalog" href="/taller-de-corcho/catalogo/">Buscar en todo el catálogo</a>
+</WorkshopLayout>

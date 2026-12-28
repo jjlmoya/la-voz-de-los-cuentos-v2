@@ -1,0 +1,95 @@
+---
+import WorkshopLayout from '../../components/WorkshopLayout.astro';
+import FeltJoinArt from '../../components/FeltJoinArt.astro';
+import CorkArt from '../../components/CorkArt.astro';
+const supplies = [
+  ['base','card','Cartón rígido','Para la plataforma y los refuerzos del soporte. Usa dos capas en la base.','/taller-de-corcho/bases/base-de-carton/'],
+  ['base','tape','Cinta de papel','Para fijar el aro y los refuerzos al cartón.','/taller-de-corcho/bases/base-de-carton/'],
+  ['face','paint','Pintura acrílica al agua','Elige pintura infantil no tóxica para pintar la cara directamente sobre el corcho.','/taller-de-corcho/caras/cara-pintada/'],
+  ['arms','cord','Cordón de algodón','Un cordón fino para los brazos. Las patas y los soportes necesitan material rígido.','/taller-de-corcho/extremidades/brazos-con-manos/'],
+];
+const methods = [
+  {id:'coser', scene:'stitch', title:'Coser', note:'Unión flexible y desmontable con hilo.'},
+  {id:'adhesivo', scene:'fabric', title:'Adhesivo textil', note:'Comprueba que sea compatible con tu fieltro.'},
+  {id:'pegamento', scene:'school', title:'Pegamento escolar', note:'Puede soltarse al separar las fibras.'},
+];
+const sewing = [
+  ['thread','Prepara el hilo','Una persona adulta enhebra la aguja y hace un nudo en el extremo del hilo. Usa hilo de coser y una aguja adecuada al grosor del fieltro.'],
+  ['layers','Alinea las capas','Pon las dos piezas una sobre otra. Haz coincidir los bordes. Sujétalas con los dedos lejos de la punta de la aguja.'],
+  ['sew','Da puntadas pequeñas','Pasa la aguja por las dos capas, a unos 2 o 3 mm del borde. Vuelve a subir y bajar a intervalos parecidos. En piezas muy pequeñas, reduce la distancia para no romper el borde.'],
+  ['finish','Cierra el hilo','Al llegar al final, una persona adulta hace un nudo por detrás y corta el hilo. Tira suavemente de las capas para comprobar la unión.'],
+];
+const adhesive = [
+  ['fabric','Prueba en un retal','Elige un adhesivo que indique que sirve para fieltro y el tipo de fibra que usas. Una persona adulta aplica la cantidad indicada en dos retales limpios.'],
+  ['dry','Espera el tiempo indicado','Junta los retales siguiendo las instrucciones del envase. Déjalos inmóviles durante el tiempo de curado indicado.'],
+  ['peel','Comprueba la unión','Separa las esquinas con un tirón suave. Si se despegan o el fieltro queda rígido, cambia de técnica antes de usarla en la prenda.'],
+];
+const overcast = [
+  ['over-start','Junta los bordes','Coloca las dos piezas planas, con los bordes tocándose. Una persona adulta hace un nudo y pasa la aguja por el primer borde.'],
+  ['over-stitch','Rodea la unión','Pasa la aguja por el otro borde, a unos 2 mm del borde. Cruza de nuevo al primero. Repite con puntadas espaciadas sin tirar demasiado del hilo.'],
+  ['over-finish','Remata por detrás','Al llegar al final, una persona adulta hace un nudo en la parte trasera y corta el hilo. Abre las piezas suavemente para comprobar la costura.'],
+];
+---
+<WorkshopLayout title="Materiales · Taller de corchos" description="Guía visual de materiales, costuras y adhesivos para el taller." section="materials">
+  <header class="felt-guide-heading">
+    <div>
+    <p class="workshop-kicker">Materiales del taller</p>
+    <h1>Materiales del taller</h1>
+    <p>Aprende a unir el fieltro y elige los materiales para pintar, vestir y sostener tus corchos.</p>
+    <nav class="felt-shortcuts" aria-label="Ir a materiales"><a href="#fieltro">Uniones de fieltro</a><a href="#otros-materiales">Otros materiales</a></nav>
+    </div>
+    <FeltJoinArt scene="hero" uid="felt-hero" decorative/>
+  </header>
+  <div class="felt-section-title" id="fieltro"><p class="workshop-kicker">Ropa y accesorios</p><h2>Cómo unir el fieltro</h2><p>Elige una técnica y sigue sus pasos.</p></div>
+  <nav class="felt-methods" aria-label="Técnicas para unir fieltro">
+    {methods.map(method=><a href={'#'+method.id}>
+      <FeltJoinArt scene={method.scene} uid={'method-'+method.id} decorative/>
+      <div><h2>{method.title}</h2><p>{method.note}</p><span>Ver técnica</span></div>
+    </a>)}
+  </nav>
+  <section class="felt-technique" id="coser" aria-labelledby="sew-title">
+    <p class="workshop-kicker">Técnica 01</p>
+    <h2 id="sew-title">Coser dos capas</h2>
+    <p>Necesitas fieltro, hilo, aguja y tijeras. Una persona adulta maneja la aguja y corta el hilo.</p>
+    <ol class="felt-steps">{sewing.map(([scene,title,copy],i)=><li>
+      <FeltJoinArt scene={scene} uid={'sewing-'+i}/>
+      <div><p class="step-number">Paso {i+1}</p><h3>{title}</h3><p>{copy}</p></div>
+    </li>)}</ol>
+    <a class="guide-start" href="/taller-de-corcho/ropa/corona/">Practicar con una corona</a>
+    <a class="guide-start" href="#sobrehilado">Ver unión de bordes</a>
+  </section>
+  <section class="felt-technique" id="sobrehilado" aria-labelledby="overcast-title">
+    <p class="workshop-kicker">Costura de unión</p>
+    <h2 id="overcast-title">Unir bordes con sobrehilado</h2>
+    <p>Esta puntada sirve para unir los hombros y los laterales del vestido o la chaqueta.</p>
+    <ol class="felt-steps">{overcast.map(([scene,title,copy],i)=><li>
+      <FeltJoinArt scene={scene} uid={'overcast-'+i}/>
+      <div><p class="step-number">Paso {i+1}</p><h3>{title}</h3><p>{copy}</p></div>
+    </li>)}</ol>
+  </section>
+  <section class="felt-technique" id="adhesivo" aria-labelledby="adhesive-title">
+    <p class="workshop-kicker">Técnica 02</p>
+    <h2 id="adhesive-title">Probar un adhesivo textil</h2>
+    <p>La resistencia depende del fieltro y del adhesivo. Sigue las instrucciones y las precauciones del fabricante.</p>
+    <ol class="felt-steps">{adhesive.map(([scene,title,copy],i)=><li>
+      <FeltJoinArt scene={scene} uid={'adhesive-'+i}/>
+      <div><p class="step-number">Paso {i+1}</p><h3>{title}</h3><p>{copy}</p></div>
+    </li>)}</ol>
+  </section>
+  <section class="felt-technique felt-caution" id="pegamento" aria-labelledby="school-title">
+    <FeltJoinArt scene="school" uid="school-detail"/>
+    <div><p class="workshop-kicker">Antes de pegar</p><h2 id="school-title">Por qué puede soltarse el pegamento</h2>
+      <p>El pegamento de barra y algunos pegamentos escolares pueden dejar las capas de fieltro sueltas. Si necesitas sujetar una prenda, prueba una costura. Para una decoración ligera, prueba primero un adhesivo textil en un retal.</p>
+      <a class="guide-start" href="#coser">Ver cómo coser</a>
+    </div>
+  </section>
+  <section class="felt-technique" id="otros-materiales" aria-labelledby="supplies-title">
+    <p class="workshop-kicker">Pintura y estructura</p>
+    <h2 id="supplies-title">Otros materiales del taller</h2>
+    <div class="felt-supplies">{supplies.map(([art,material,title,copy,href],i)=><a href={href}>
+      <div class="felt-supply-art" aria-hidden="true"><CorkArt guide={art} material={material} scene="material" uid={'supply-'+i}/></div>
+      <div><h3>{title}</h3><p>{copy}</p><span>Ver guía relacionada</span></div>
+    </a>)}</div>
+  </section>
+  <a class="back-to-catalog" href="/taller-de-corcho/">Volver al taller</a>
+</WorkshopLayout>
