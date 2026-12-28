@@ -77,5 +77,35 @@
 .guide-section .steps-interactive .step-navigation[hidden] { display:none !important; }
 @media (max-width:640px) {
   .guide-section .steps-interactive .step-controls { flex-wrap:wrap; }
-  .guide-section .steps-interactive .step-controls [data-step-status] { order:-1; flex:1 0 100%; }
+}
+.step-progress-label { display:block; margin-top:3px; color:#49635b; font:750 .85rem/1.3 var(--font-ui,system-ui,sans-serif); }
+.step-progress-track { height:6px; margin:0 0 9px; overflow:hidden; border-radius:999px; background:#dce7d9; }
+.step-progress-track span { display:block; height:100%; width:0; border-radius:inherit; background:#39766b; }
+.guide-section .steps-interactive .step-navigation.has-step-thumbnails {
+  position:relative; flex-wrap:nowrap; gap:8px; overflow-x:auto; padding:4px 3px 7px;
+  scrollbar-width:thin; scrollbar-color:#91aa97 transparent;
+}
+.guide-section .steps-interactive .has-step-thumbnails button {
+  display:block; flex:0 0 90px; width:90px; height:auto; min-height:0;
+  overflow:hidden; padding:0; border-radius:11px; background:#f3f1e7;
+}
+.guide-section .steps-interactive .has-step-thumbnails .step-thumbnail {
+  display:block; width:100%; height:auto; aspect-ratio:360/224; pointer-events:none;
+}
+.guide-section .steps-interactive .has-step-thumbnails button span {
+  position:absolute; top:3px; left:3px; display:grid; place-items:center;
+  width:21px; height:21px; border:1px solid #9db2a1; border-radius:7px;
+  background:#fffaf0; color:#285d56; font-size:.72rem;
+}
+.guide-section .steps-interactive .has-step-thumbnails button[aria-current] span {
+  border-color:#285d56; background:#285d56; color:#fffaf0;
+}
+.guide-section .steps-interactive .has-step-thumbnails button.step-done span {
+  background:#dceade; color:#285d56;
+}
+.guide-section .steps-interactive .has-step-thumbnails button.step-done[aria-current] span {
+  background:#285d56; color:#fffaf0;
+}
+@media (max-width:640px) {
+  .guide-section .steps-interactive .has-step-thumbnails button { flex-basis:72px; width:72px; }
 }

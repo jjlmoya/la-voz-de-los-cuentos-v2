@@ -485,6 +485,7 @@ for (const section of document.querySelectorAll<HTMLElement>('.guide-steps')) {
   const next = section.querySelector<HTMLButtonElement>('[data-step-next]')!;
   const finish = section.querySelector<HTMLAnchorElement>('[data-step-finish]')!;
   const status = section.querySelector<HTMLElement>('[data-step-status]')!;
+  const progressBar = section.querySelector<HTMLElement>('[data-step-progress]')!;
   const guideId = section.closest<HTMLElement>('[data-guide]')?.dataset.guide;
   let corkId = activeCork(load()).id;
   let storageKey = guideJourneyKey(corkId, guideId || 'guia');
@@ -494,6 +495,34 @@ for (const section of document.querySelectorAll<HTMLElement>('.guide-steps')) {
   }
   let journey = restore(), showAll = false, canSave = true;
   let index = journey.current;
+  // Reuse the actual step drawings, including their live pattern adjustments.
+  // SVG references avoid downloading or duplicating the illustrations.
+  steps.forEach((step, i) => {
+    const art = step.querySelector<SVGSVGElement>('svg.cork-art');
+    const button = buttons[i];
+    if (!art || !button) return;
+    art.id = 'guide-step-art-' + guideId + '-' + i;
+    const preview = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    preview.setAttribute('viewBox', art.getAttribute('viewBox') || '0 0 360 224');
+    preview.setAttribute('aria-hidden', 'true');
+    preview.setAttribute('focusable', 'false');
+    preview.classList.add('step-thumbnail');
+    const reference = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+    reference.setAttribute('href', '#' + art.id);
+    reference.setAttribute('width', '360');
+    reference.setAttribute('height', '224');
+    preview.append(reference);
+    button.prepend(preview);
+  });
+  navigation.classList.add('has-step-thumbnails');
+  function revealStepThumbnail() {
+    const button = buttons[index];
+    if (!button || !navigation.clientWidth) return;
+    const left = button.getBoundingClientRect().left - navigation.getBoundingClientRect().left + navigation.scrollLeft;
+    if (left < navigation.scrollLeft) navigation.scrollLeft = left;
+    else if (left + button.offsetWidth > navigation.scrollLeft + navigation.clientWidth)
+      navigation.scrollLeft = left + button.offsetWidth - navigation.clientWidth;
+  }
   const start = section.closest('.guide-section')?.querySelector<HTMLAnchorElement>('.guide-start');
   function saveJourney() {
     journey.current = index;
@@ -506,18 +535,24 @@ for (const section of document.querySelectorAll<HTMLElement>('.guide-steps')) {
     const done = journey.completed.length === steps.length;
     buttons.forEach((button, i) => {
       button.classList.toggle('step-done', journey.completed.includes(i));
+      button.querySelector('span')!.textContent = journey.completed.includes(i) ? '✓' : String(i+1);
       button.setAttribute('aria-label', 'Paso ' + (i+1) + (journey.completed.includes(i) ? ' · Hecho' : '') + ' · ' + (steps[i].querySelector('h3')?.textContent || ''));
       if (i === index && !showAll) button.setAttribute('aria-current','step');
       else button.removeAttribute('aria-current');
     });
     previous.disabled = index === 0;
     next.hidden = index === steps.length-1 && done;
-    next.textContent = index === steps.length-1 ? 'Marcar hecho' : 'Siguiente';
+    next.textContent = journey.completed.includes(index) ? 'Siguiente' :
+      journey.completed.length === steps.length-1 ? 'Terminar' : 'Hecho y seguir';
     finish.hidden = !(index === steps.length-1 && done);
     status.textContent = 'Paso ' + (index + 1) + ' de ' + steps.length + ' · ' + journey.completed.length + (journey.completed.length === 1 ? ' hecho' : ' hechos') + (canSave ? '' : ' · Sin guardar');
+    progressBar.setAttribute('aria-valuenow', String(journey.completed.length));
+    progressBar.querySelector<HTMLElement>('span')!.style.width = (journey.completed.length / steps.length * 100) + '%';
     navigation.hidden = controls.hidden = showAll;
-    all.textContent = showAll ? 'Ver un paso cada vez' : 'Ver todos los pasos';
+    all.textContent = showAll ? 'Paso a paso' : 'Ver todos';
+    all.setAttribute('aria-label', showAll ? 'Ver un paso cada vez' : 'Ver todos los pasos');
     all.setAttribute('aria-pressed',String(showAll));
+    if (!showAll) revealStepThumbnail();
     if (start?.hasAttribute('data-guide-resume')) {
       const started = journey.completed.length > 0 || journey.current > 0;
       start.textContent = started ? (done ? 'Ver montaje' : 'Continuar montaje') : 'Preparar materiales';
@@ -527,7 +562,10 @@ for (const section of document.querySelectorAll<HTMLElement>('.guide-steps')) {
   function moveTo(nextIndex:number, focus = false) {
     index = Math.max(0, Math.min(steps.length-1,nextIndex));
     saveJourney(); update();
-    if (focus) steps[index].querySelector<HTMLElement>('h3')?.focus({preventScroll:true});
+    if (focus) {
+      steps[index].querySelector<HTMLElement>('h3')?.focus({preventScroll:true});
+      steps[index].scrollIntoView({block:'start', behavior:'instant'});
+    }
   }
   navigation.hidden = controls.hidden = all.hidden = false;
   buttons.forEach((button, i) => button.addEventListener('click', () => moveTo(i)));
@@ -544,7 +582,7 @@ for (const section of document.querySelectorAll<HTMLElement>('.guide-steps')) {
   next.addEventListener('click', () => {
     journey.current = index;
     journey = completeGuideStep(journey, steps.length);
-    moveTo(journey.current, true);
+    moveTo(journey.completed.length === steps.length ? steps.length - 1 : journey.current, true);
   });
   all.addEventListener('click', () => { showAll = !showAll; update(); });
   document.addEventListener('workshop:profile-changed', (event) => {

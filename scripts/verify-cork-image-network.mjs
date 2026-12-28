@@ -25,7 +25,7 @@ try {
     if (message.method === 'Network.responseReceived') {
       const response=message.params.response;
       if (response.mimeType?.startsWith('image/') && response.url.startsWith(origin+'/')) {
-        images.set(message.params.requestId,{url:response.url,bytes:0});
+        images.set(message.params.requestId,{url:response.url,loaderId:message.params.loaderId,bytes:0});
       }
     }
     if (message.method === 'Network.loadingFinished') {
@@ -55,7 +55,8 @@ try {
     await send('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<600});
     for (const path of ['/taller-de-corcho/','/taller-de-corcho/ropa/corona/','/taller-de-corcho/ropa/pieza-jardin/','/taller-de-corcho/bases/base-de-carton/']) {
       images.clear();
-      await send('Page.navigate',{url:origin+path});
+      const {loaderId}=await send('Page.navigate',{url:origin+path});
+      assert.ok(loaderId,'Navigation must create a document: '+path);
       let ready=false;
       for (let i=0;i<100;i++) {
         ready=await evaluate('location.pathname === '+JSON.stringify(path)+' && document.readyState === "complete" && !!document.querySelector(".craft-shell, .workshop-shell")');
@@ -64,7 +65,8 @@ try {
       }
       assert.ok(ready,'Page did not load: '+path);
       await sleep(900);
-      const rows=[...images.values()];
+      // Requests from the previous page can finish after navigation starts.
+      const rows=[...images.values()].filter(image => image.loaderId === loaderId);
       assert.ok(rows.length && rows.every(image => image.bytes > 0),'Image requests must finish: '+path);
       const bytes=rows.reduce((sum,image) => sum+image.bytes,0);
       const budget=width<600 ? 200*1024 : 450*1024;

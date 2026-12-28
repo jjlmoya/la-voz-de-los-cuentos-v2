@@ -82,9 +82,10 @@ const materials = guide.template === 'wearable' ? wearableMaterialList(guide, {.
   {guide.digital && <a class="workshop-guide-next" href="#pasos">Ir al montaje</a>}
   {guide.template === 'face' && <FaceOptions/>}
   <div class="guide-steps" id="pasos">
-    <div class="steps-heading"><div><p class="guide-eyebrow">Tutorial visual</p><h2>Montaje paso a paso</h2></div>
-      <button type="button" class="guide-reset" data-show-all-steps aria-pressed="false" hidden>Ver todos los pasos</button>
+    <div class="steps-heading"><div><h2>Montaje</h2><span class="step-progress-label" data-step-status role="status" aria-live="polite"></span></div>
+      <button type="button" class="guide-reset" data-show-all-steps aria-pressed="false" hidden>Ver todos</button>
     </div>
+    <div class="step-progress-track" data-step-progress role="progressbar" aria-label="Pasos completados" aria-valuemin="0" aria-valuemax={guide.steps.length} aria-valuenow="0"><span></span></div>
     <nav class="step-navigation" data-step-navigation aria-label="Pasos del tutorial" hidden>
       {guide.steps.map(([, title], index) => <button type="button" data-step-select={index} title={title} aria-label={`Paso ${index + 1} · ${title}`}><span>{index + 1}</span><small>{title}</small></button>)}
     </nav>
@@ -99,7 +100,6 @@ const materials = guide.template === 'wearable' ? wearableMaterialList(guide, {.
     </li>)}</ol>
     <div class="step-controls" data-step-controls hidden>
       <button type="button" class="guide-reset" data-step-prev>Anterior</button>
-      <span data-step-status role="status" aria-live="polite"></span>
       <button type="button" class="guide-print" data-step-next>Siguiente</button>
       <a class="guide-start" data-step-finish href={`/taller-de-corcho/#${guide.categoryId === 'ropa' ? 'ropa' : 'proyectos'}`} hidden>Volver al taller</a>
     </div>

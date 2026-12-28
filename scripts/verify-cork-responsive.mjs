@@ -82,8 +82,8 @@ try {
         const checked = await evaluate(`(() => {
           const section=document.querySelector('[data-guide]');
           const ids=[...section.querySelectorAll('svg [id]')].map(el=>el.id);
-          const references=[...section.querySelectorAll('svg use')].map(el=>el.getAttribute('href'));
-          const svgValid=new Set(ids).size===ids.length && references.every(ref=>ref && document.getElementById(ref.slice(1))?.tagName.toLowerCase()==='symbol');
+          const references=[...section.querySelectorAll('svg use')];
+          const svgValid=new Set(ids).size===ids.length && references.every(el=>{const target=document.getElementById((el.getAttribute('href')||'').slice(1));return el.closest('.step-thumbnail') ? target?.matches('svg.cork-art') : target?.tagName.toLowerCase()==='symbol'});
           const input=section.querySelector('input[name="garmentHeight"]');
           const preview=section.querySelector('[data-guide-path]');
           const before=preview.getAttribute('d');
@@ -159,8 +159,8 @@ try {
         const checked = await evaluate(`(() => {
           const section=document.querySelector('[data-guide]');
           const ids=[...section.querySelectorAll('svg [id]')].map(el=>el.id);
-          const references=[...section.querySelectorAll('svg use')].map(el=>el.getAttribute('href'));
-          const svgValid=new Set(ids).size===ids.length && references.every(ref=>ref && document.getElementById(ref.slice(1))?.tagName.toLowerCase()==='symbol');
+          const references=[...section.querySelectorAll('svg use')];
+          const svgValid=new Set(ids).size===ids.length && references.every(el=>{const target=document.getElementById((el.getAttribute('href')||'').slice(1));return el.closest('.step-thumbnail') ? target?.matches('svg.cork-art') : target?.tagName.toLowerCase()==='symbol'});
           const input=section.querySelector('input[name="garmentHeight"]');
           const preview=section.querySelector('[data-guide-path]');
           const before=preview.getAttribute('d');

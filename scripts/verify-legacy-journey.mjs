@@ -34,6 +34,11 @@ try {
     await send('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<600});
     const route='/taller-de-corcho/ropa/pieza-mago/';
     await go(route);
+    assert.equal(await ev('document.querySelectorAll(".step-thumbnail use").length === document.querySelectorAll("[data-step-index]").length'),true,'each step has a drawing');
+    assert.equal(await ev('Array.from(document.querySelectorAll(".step-thumbnail use")).every(use => {const target=document.querySelector(use.getAttribute("href"));return !!target && use.getBBox().width>0})'),true,'step drawings resolve');
+    await ev('document.querySelectorAll("[data-step-select]")[document.querySelectorAll("[data-step-select]").length-1].click()');
+    assert.equal(await ev('(()=>{const n=document.querySelector("[data-step-navigation]"),b=n.querySelector("[aria-current=step]"),r=b.getBoundingClientRect(),v=n.getBoundingClientRect();return r.left>=v.left-1 && r.right<=v.right+1})()'),true,'current drawing stays in view');
+    await ev('document.querySelector("[data-step-select]").click()');
     const originalFelt = await ev('document.querySelector("[data-material-label]").textContent');
     await ev(`(()=>{const input=document.querySelector('[data-guide-form] [name=pieceWidth]');
       input.value='140';input.dispatchEvent(new Event('input',{bubbles:true}));})()`);
@@ -45,6 +50,7 @@ try {
     await go(route);
     assert.equal(await ev('document.querySelector("[data-step-status]").textContent.includes("Paso 4")'),true);
     assert.equal(await ev('document.querySelectorAll(".step-done").length'),1);
+    assert.equal(await ev('document.querySelector("[data-step-progress]").getAttribute("aria-valuenow")'),'1','progress reflects completed steps');
     const original = await ev('document.querySelector("[data-cork-card][aria-pressed=true]").dataset.corkCard');
     await ev('document.querySelector("[data-cork-add]").click()');
     assert.equal(await ev('document.querySelector("[data-step-status]").textContent.includes("0 hechos")'),true);
