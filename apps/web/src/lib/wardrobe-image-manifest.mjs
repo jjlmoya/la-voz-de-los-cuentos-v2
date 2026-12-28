@@ -22,7 +22,7 @@ export const wardrobeImageManifest = {
   "/armario/calzones-delante.webp": {
     "160": 160,
     "320": 320,
-    "hash": "bcfb68b4eab5483ddbe78fa1012619ac6475a80afb87ced79b9505b04b187b68"
+    "hash": "d164feb6e87984b2894cfdd3c0a46e0ba90f7a105421d96fab3a0f96d9ff4ef5"
   },
   "/armario/canotier.webp": {
     "160": 160,
@@ -87,7 +87,7 @@ export const wardrobeImageManifest = {
   "/armario/observatorio.webp": {
     "160": 160,
     "320": 320,
-    "hash": "f448a3ed1fc4ec0388abb5dc3a0311d489b8059ea8570ec84205ed67dc217d77"
+    "hash": "4f8a7bb8a392278c56c58b4ddf016bd3b1d9629c66332d08118e3884b00c8bb9"
   },
   "/armario/pala-corteza-miniatura.webp": {
     "160": 160,
@@ -127,7 +127,7 @@ export const wardrobeImageManifest = {
   "/armario/teatro.webp": {
     "160": 160,
     "320": 320,
-    "hash": "f03aa29b101248be8b40d3e17d5414fe3b86154d3c15bf5152081de931ca1a8b"
+    "hash": "14ff55415cd19515baa6b763772212caedf3164e4d0c1d3e36d44555f0ee14dd"
   },
   "/armario/vestido-bordado.webp": {
     "160": 160,

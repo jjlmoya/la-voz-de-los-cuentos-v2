@@ -1,0 +1,27 @@
+{
+  "armario/calzones-delante.webp": {
+    "before": 382468,
+    "after": 211892,
+    "hash": "d164feb6e87984b2894cfdd3c0a46e0ba90f7a105421d96fab3a0f96d9ff4ef5"
+  },
+  "armario/chaleco-delante-v2.webp": {
+    "before": 507210,
+    "after": 106936,
+    "hash": "4ec01e1b067c40e4e7049221f22715e748995fb452295591d0ae2baa454307ad"
+  },
+  "armario/teatro.webp": {
+    "before": 250054,
+    "after": 171216,
+    "hash": "14ff55415cd19515baa6b763772212caedf3164e4d0c1d3e36d44555f0ee14dd"
+  },
+  "armario/observatorio.webp": {
+    "before": 243006,
+    "after": 208924,
+    "hash": "4f8a7bb8a392278c56c58b4ddf016bd3b1d9629c66332d08118e3884b00c8bb9"
+  },
+  "objetos/cuna-de-fresno-en-tocon.webp": {
+    "before": 485896,
+    "after": 447536,
+    "hash": "ecd767de0ac27cacb94c920d4ae594ddcb908bbe0f2693cdb360b6b69383851d"
+  }
+}
