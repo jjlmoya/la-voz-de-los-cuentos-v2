@@ -3,8 +3,8 @@ const { field, initial = {}, id, inputProps = {} } = Astro.props;
 const [key,label,min,max] = field;
 const profile = id === 'measure';
 const inputId = id + '-' + key;
-const short = label.replace(/^(Ancho|Largo|Alto) (del violín|de la pala|de la pieza|del zapato|de la bota|del lazo)$/, '$1');
-const vertical = /^(Altura|Alto|Fondo|Largo$|Largo del violín|Largo de la pala)/.test(label);
+const short = id === "review" && key === "strapLength" ? "Papel" : label.replace(/^(Ancho|Largo|Alto) (del tirante|de la base|del violín|de la pala|de la pieza|del zapato|de la bota|del lazo)$/, '$1');
+const vertical = /^(Altura|Alto|Fondo|Largo del papel|Largo$|Largo del violín|Largo de la pala)/.test(label);
 ---
 <div class="pattern-field" data-axis={vertical ? 'y' : 'x'}>
   <label for={inputId}>

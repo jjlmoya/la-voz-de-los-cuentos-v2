@@ -189,10 +189,10 @@
 .craft-strap-field .pattern-dial input:placeholder-shown { width:100%; min-width:0 }
 .craft-strap-field .pattern-dial:has(input:placeholder-shown) { background:#fffbef; border-style:dashed }
 .craft-strap-field .pattern-dial input { min-height:44px; border-bottom:2px dashed var(--edge) }
-.craft-strap-field [data-cut-length]:not([hidden]) {
+.craft-player :is([data-cut-length], [data-review-length]):not([hidden]) {
   display:flex; align-items:center; gap:12px; font-size:.94rem; font-weight:800;
 }
-.craft-strap-field [data-cut-length]::before {
+.craft-player :is([data-cut-length], [data-review-length])::before {
   content:""; flex:1; height:18px; border-radius:4px; background:
     linear-gradient(to right,#e6a544 var(--left),transparent var(--left) calc(100% - var(--right)),#e6a544 0),
     var(--strip);

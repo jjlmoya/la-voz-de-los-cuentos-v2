@@ -22,7 +22,7 @@ const materialsImage = project.id === 'peto' ? 'peto-1' : project.id + '-1';
     <div><p class="craft-eyebrow">{project.category}</p><h1>{project.title}</h1></div>
     <a class="craft-measures-link" href="/taller-de-corcho/medidas/" data-active-cork>Mis medidas </a>
   </header>
-  <FitReview/>
+  <FitReview project={project}/>
   <div class="craft-journey" aria-label="Tu recorrido">
     <div class="craft-journey-label"><strong data-journey-label>Tu progreso</strong><span data-journey-count>0 de {project.steps.length} pasos</span></div>
     <div class="craft-journey-track" role="progressbar" aria-label="Pasos completados" aria-valuemin="0" aria-valuemax={project.steps.length} aria-valuenow="0"><i data-journey-bar></i></div>

@@ -1,3 +1,4 @@
+import { showCutLength, strapPaperLength, strapCutLength } from './cut-length';
 import { mountPatternDials } from './pattern-dial';
 import { craftProjects, craftStorageKey, normalizeBaseChecks, baseReady, normalizeJourney, journeyForFit, journeyNeedsFitReview, finishAction, upgradeCraftJourneys, projectImage, projectImageSrcset } from '../lib/craft-projects.mjs';
 import { progress } from '../lib/progress';
@@ -76,7 +77,7 @@ window.addEventListener('storage', updateCards);
 const player = document.querySelector<HTMLElement>('[data-craft-player]');
 if (player) {
   const project = craftProjects.find(p => p.id === player.dataset.projectId)!;
-  const pendingFit = mountFitReview(player.querySelector('[data-fit-review]'), cork, project.guideId, saveWorkshop);
+  const pendingFit = mountFitReview(player.querySelector('[data-fit-review]'), cork, project, saveWorkshop);
   let state = journeyForFit(stored[project.id], project, cork.fitRevision);
   let previousArms = project.id === 'brazos' && !journeyNeedsFitReview(stored.brazos, cork.fitRevision) ? stored.brazos?.previousArms : null;
   let baseChecks: string[] = journeyNeedsFitReview(stored.base, cork.fitRevision) ? [] : normalizeBaseChecks(stored.base?.baseChecks);
@@ -505,7 +506,7 @@ if (player) {
     const savedLength = cork.overrides[project.guideId]?.strapLength;
     const savedBase = cork.overrides[project.guideId]?.baseCircumference;
     const savedArm = cork.overrides[project.guideId]?.armBandCircumference;
-    if (measure && savedLength) measure.value = String(Math.round((savedLength - 6) * 10) / 10);
+    if (measure && savedLength) measure.value = String(strapPaperLength(savedLength));
     if (baseMeasure && savedBase) baseMeasure.value = String(savedBase);
     if (armMeasure && savedArm) armMeasure.value = String(savedArm);
     function showMeasureError(input: HTMLInputElement) {
@@ -565,19 +566,7 @@ if (player) {
     function updatePrintAccess() {
       const currentMeasure = project.id === 'base' ? baseMeasure : project.id === 'brazos' ? armMeasure : measure;
       const measureValid = !!currentMeasure && currentMeasure.validity.valid && Number.isFinite(currentMeasure.valueAsNumber);
-      if (cutLength) {
-        cutLength.hidden = !measureValid;
-        if (measureValid) {
-          const mm = currentMeasure!.valueAsNumber;
-          const length = project.id === 'base' ? collarLength(mm) : project.id === 'brazos' ? armBandLength(mm) : mm + 6;
-          const piece = project.id === 'base' ? 'Collar' : project.id === 'brazos' ? 'Banda' : 'Tirante';
-          const margin = (length - mm) * 100 / length;
-          cutLength.style.setProperty('--left', (project.id === 'peto' ? margin / 2 : 0) + '%');
-          cutLength.style.setProperty('--right', (project.id === 'peto' ? margin / 2 : margin) + '%');
-          cutLength.style.setProperty('--strip', project.id === 'peto' ? '#355c89' : project.id === 'base' ? '#96653a' : '#237664');
-          cutLength.textContent = piece + ' · ' + length.toLocaleString('es', {maximumFractionDigits:1}) + ' mm';
-        }
-      }
+      if (cutLength) showCutLength(cutLength, project.id, currentMeasure);
       const platformValid = project.id !== 'base' || (
         [...player!.querySelectorAll<HTMLInputElement>('[data-base-width], [data-base-depth]')].every(input => input.validity.valid) &&
         supportFit(values).errors.length === 0);
@@ -616,7 +605,7 @@ if (player) {
     });
     measure?.addEventListener('input', () => {
       if (!showMeasureError(measure)) { clearMeasurement('strapLength'); return; }
-      const length = Math.round((measure.valueAsNumber + 6) * 10) / 10;
+      const length = strapCutLength(measure.valueAsNumber);
       if (values.strapLength !== length) invalidateCutting();
       cork.overrides[project.guideId] = {...cork.overrides[project.guideId], strapLength:length};
       Object.assign(values, {strapLength:length});

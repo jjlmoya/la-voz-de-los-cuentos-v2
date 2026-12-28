@@ -389,7 +389,7 @@ try {
     await ev('document.querySelector("[data-picker-close]").click()');
     await ev(`localStorage.setItem('lvc:v1:guest:taller:corchos:v2',JSON.stringify({
       activeId:'uno',profiles:[{id:'uno',name:'Uno',circumference:75,bodyHeight:45,fitRevision:0,
-      overrides:{'ropa-coat-jardin':{strapLength:72},crown:{crownHeight:14}}}]
+      overrides:{'ropa-coat-jardin':{strapLength:72},crown:{crownHeight:14},arms:{armBandCircumference:75,bandWidth:83},base:{baseCircumference:74}}}]
     }));
     localStorage.setItem('lvc:v1:guest:taller:recorridos:v1:uno',JSON.stringify({
       peto:{revision:3,fitRevision:0,completed:[0,1],current:2,materials:[0]},
@@ -423,11 +423,28 @@ try {
     await sleep(200);
     assert.equal(await ev('!document.querySelector("[data-fit-review-error]").hidden && document.querySelector("[data-stage=materials] [data-next]").disabled'),true,'failed project review remains locked');
     await ev('Storage.prototype.setItem=window.__originalSetItem;');
-    await ev(`(()=>{const form=document.querySelector('[data-fit-review-form]');form.querySelector('input').value='80';form.requestSubmit();})()`);
+    assert.equal(await ev('document.querySelector("[data-fit-review-form] input").value'),'66','review asks for paper without the two seam allowances');
+    await ev(`document.querySelector('[data-fit-review-form] [data-adjust="1"]').click()`);
+    assert.equal(await ev('document.querySelector("[data-review-length]").textContent'),'Tirante · 73 mm','the cut strip updates once per tap');
+    await ev('document.querySelector("[data-fit-review-form]").requestSubmit()');
     await sleep(500);
     await go('/taller-de-corcho/ropa/pieza-jardin/');
     assert.equal(await ev('document.querySelector("[data-fit-review]").hidden && !document.querySelector("[data-stage=materials] [data-next]").disabled'),true,'review unlocks project');
-    assert.equal(await ev(`JSON.parse(localStorage.getItem('lvc:v1:guest:taller:corchos:v2')).profiles[0].overrides['ropa-coat-jardin'].strapLength`),80,'review saves adjustment');
+    assert.equal(await ev(`JSON.parse(localStorage.getItem('lvc:v1:guest:taller:corchos:v2')).profiles[0].overrides['ropa-coat-jardin'].strapLength`),73,'review saves adjustment with seams once');
+    assert.equal(await ev('document.querySelector("[data-strap-measure]").value'),'67','step and review agree');
+    await go('/taller-de-corcho/extremidades/brazos-con-manos/');
+    assert.equal(await ev('document.querySelectorAll("[data-fit-review-form] input").length'),1,'band length is derived, not a second choice');
+    await ev(`document.querySelector('[data-fit-review-form] [data-adjust="1"]').click()`);
+    assert.equal(await ev('document.querySelector("[data-review-length]").textContent'),'Banda · 84 mm');
+    await ev('document.querySelector("[data-fit-review-form]").requestSubmit()');
+    await sleep(500);
+    assert.deepEqual(await ev(`JSON.parse(localStorage.getItem('lvc:v1:guest:taller:corchos:v2')).profiles[0].overrides.arms`),{armBandCircumference:76,bandWidth:84});
+    await go('/taller-de-corcho/bases/base-de-carton/');
+    await ev('document.querySelector("[data-fit-reset]").click()');
+    await sleep(500);
+    assert.deepEqual(await ev(`(()=>{const p=JSON.parse(localStorage.getItem('lvc:v1:guest:taller:corchos:v2')).profiles[0];
+      return [p.overrides.base === undefined,p.pendingFits,p.overrides.arms.bandWidth]})()`),[true,['crown'],84],'reset affects only the current piece');
+    assert.equal(await ev('document.querySelector("[data-base-measure]").value'),'','reset asks for a real contour again');
     await ev(`localStorage.setItem('lvc:v1:guest:taller:corchos:v2',JSON.stringify({
       activeId:'grande',profiles:[{id:'grande',name:'Grande',circumference:400,bodyHeight:100,fitRevision:0,overrides:{}}]
     }))`);
