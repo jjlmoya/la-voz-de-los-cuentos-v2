@@ -37,6 +37,8 @@ try {
     assert.equal(await ev('document.documentElement.scrollWidth > innerWidth + 1'),false,'measurement overflow');
     await go('/taller-de-corcho/');
     assert.equal(await ev('document.querySelectorAll("[data-project-card]").length'),4);
+    assert.equal(await ev('getComputedStyle(document.querySelector(".backpack-toggle")).position'), 'relative', 'backpack stays clear of projects');
+    assert.equal(await ev('document.querySelector(".craft-intro-action").getAttribute("href")'), '#proyectos');
     assert.equal(await ev('Array.from(document.querySelectorAll("[data-project-card] img")).every(img=>img.srcset.includes("480w"))'),true);
     for (const [category,project] of [['ropa','peto'],['caras','cara'],['extremidades','brazos'],['bases','base']]) {
       await go('/taller-de-corcho/' + category + '/');
