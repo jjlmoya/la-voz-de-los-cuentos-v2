@@ -1,0 +1,65 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {existsSync} from 'node:fs';
+import {craftProjects,normalizeJourney,finishAction,projectImage} from '../apps/web/src/lib/craft-projects.mjs';
+import {petoDecoration} from '../apps/web/src/lib/peto-decoration.mjs';
+import {wearableSuggestions} from '../apps/web/src/lib/wearable-patterns.mjs';
+import {corkPrintMarkup} from '../apps/web/src/lib/cork-print.mjs';
+test('four featured projects have complete local visual steps',()=>{
+  assert.equal(craftProjects.length,4);
+  for(const p of craftProjects)for(const image of [p.cover,...p.steps.map(s=>s[0])])
+    assert.ok(existsSync('apps/web/public'+projectImage(image)),image);
+});
+test('journeys complete in order and recover safely from invalid storage',()=>{
+  for(const p of craftProjects){
+    let state=normalizeJourney({completed:[2,99],current:99,materials:[0,0,-1]},p);
+    assert.deepEqual(state,{completed:[],current:-1,materials:[0]});
+    state=finishAction(state,p);
+    for(let i=0;i<p.steps.length;i++)state=finishAction(state,p);
+    assert.equal(state.current,p.steps.length);
+    assert.equal(state.completed.length,p.steps.length);
+    assert.deepEqual(finishAction(state,p),state);
+    assert.equal(finishAction({...state,current:-1},p).current,p.steps.length);
+  }
+});
+test('sunflower template scales with the cork and prints at actual size',()=>{
+  const a=petoDecoration(wearableSuggestions('pinafore',75,45));
+  const b=petoDecoration(wearableSuggestions('pinafore',120,70));
+  assert.ok(b.width>a.width);
+  assert.match(corkPrintMarkup(a,'Girasol'),/20 mm/);
+});
+
+test('older peto journeys retain completed work when measurement is introduced', async () => {
+  const {upgradeCraftJourneys}=await import('../apps/web/src/lib/craft-projects.mjs');
+  const old={peto:{completed:[0,1,2],current:3,materials:[0]},cara:{completed:[0],current:1}};
+  const updated=upgradeCraftJourneys(old);
+  assert.deepEqual(updated.peto.completed,[0,1,2,3,4,5]);
+  assert.equal(updated.peto.current,6);
+  assert.deepEqual(updated.cara,old.cara);
+  assert.deepEqual(upgradeCraftJourneys(updated),updated);
+  assert.deepEqual(upgradeCraftJourneys({peto:{completed:[],current:0}}).peto.completed,[]);
+});
+test('pinafore strap estimate reaches from chest over the top to rear waist', async () => {
+  const {suggestedStrapLength}=await import('../apps/web/src/lib/pinafore-pattern.mjs');
+  assert.equal(suggestedStrapLength(75,45,32),73);
+  assert.ok(suggestedStrapLength(75,70,32)>suggestedStrapLength(75,45,32));
+});
+
+test('older base journeys preserve completed actions after adding the bottom measurement', async () => {
+  const {upgradeCraftJourneys}=await import('../apps/web/src/lib/craft-projects.mjs');
+  const updated=upgradeCraftJourneys({base:{completed:[0,1],current:2,materials:[0]}});
+  assert.deepEqual(updated.base.completed,[0,1,2,3]);
+  assert.equal(updated.base.current,4);
+  assert.deepEqual(upgradeCraftJourneys(updated),updated);
+});
+
+test('older arm journeys preserve cutting, sewing and assembly progress', async () => {
+  const {upgradeCraftJourneys}=await import('../apps/web/src/lib/craft-projects.mjs');
+  const updated=upgradeCraftJourneys({brazos:{completed:[0,1,2],current:3,materials:[0]}});
+  assert.deepEqual(updated.brazos.completed,[0,1,2,3]);
+  assert.equal(updated.brazos.current,4);
+  assert.deepEqual(upgradeCraftJourneys(updated),updated);
+  const done=upgradeCraftJourneys({brazos:{completed:[0,1,2,3],current:4}});
+  assert.equal(done.brazos.current,7);
+  assert.equal(done.brazos.completed.length,7);
+});

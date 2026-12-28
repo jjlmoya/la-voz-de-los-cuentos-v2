@@ -1,0 +1,29 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { handOutline, armBandMarks, makeArmPattern, armFit } from '../apps/web/src/lib/arm-pattern.mjs';
+import { workshopMeasurements, selectedGuidePattern, guidePrintPattern } from '../apps/web/src/lib/cork-guides.mjs';
+import { corkPrintMarkup } from '../apps/web/src/lib/cork-print.mjs';
+
+test('las manos en espejo comparten dimensiones y las marcas de unión', () => {
+  const values = { ...workshopMeasurements(96, 58, 14), circumference:96 };
+  const pattern = makeArmPattern(values);
+  assert.notEqual(handOutline(11,14), handOutline(11,14,0,0,true));
+  assert.deepEqual(armBandMarks(values.bandWidth,96), [24,72]);
+  assert.deepEqual(pattern.labels.map(l => l.text), ['A','B','C']);
+  assert.deepEqual(armFit(values), []);
+  assert.equal(selectedGuidePattern('hand', values).path, pattern.path);
+  assert.equal(guidePrintPattern('arms',96,58,14).path, pattern.path);
+  assert.match(corkPrintMarkup(pattern,'Brazos'), /Mano izquierda ×2/);
+});
+
+test('la ficha adapta el patrón a tamaños extremos y rechaza uniones inviables', () => {
+  for (const [c,h] of [[20,10],[75,45],[400,250]]) {
+    const values = { ...workshopMeasurements(c,h,5), circumference:c };
+    const pattern = makeArmPattern(values);
+    assert.ok(pattern.width >= values.bandWidth);
+    assert.ok(pattern.canvasHeight > values.handHeight + values.bandHeight);
+    assert.deepEqual(armFit(values), []);
+    assert.equal(values.armCutLength, values.armLength + 6);
+  }
+  assert.equal(armFit({circumference:75,bandWidth:75,bandHeight:5,handWidth:5,handHeight:5}).length, 3);
+});
