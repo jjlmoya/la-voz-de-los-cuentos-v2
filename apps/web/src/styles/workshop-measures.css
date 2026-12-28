@@ -191,3 +191,36 @@ body:has([data-workshop-storage-warning]) .measure-save-status::before { content
 .measure-collection .cork-profile-grid {scrollbar-color:#77a99c #e0ebe5;scrollbar-width:thin}
 .measure-heading .cork-add-card {flex-shrink:0}
 @media(max-width:480px){.measure-collection .cork-profile-grid {max-height:175px}}
+
+.measure-panel.measure-compact {
+  display:flex;align-items:center;gap:8px;max-width:none;margin:0 0 16px;
+  padding:6px 0;border-bottom:1px solid #ccd9d1;
+}
+.measure-compact .measure-heading {order:2;display:grid;gap:6px;margin:0}
+.measure-compact .measure-heading :is(h2,[data-collection-count]),.measure-compact .cork-profile-size {display:none}
+.measure-compact .measure-heading button {display:grid;place-items:center;min-height:44px;width:44px;border-radius:14px;cursor:pointer}
+.measure-compact .edit-current,.close-editor button {background:#fffaf0;color:#265450;border:1px solid #cbdbcc}
+.measure-compact .measure-collection {min-width:0;flex:0 1 auto;max-width:100%}
+.measure-compact .cork-profile-grid {display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px;scroll-snap-type:x proximity;padding:5px}
+.measure-compact .cork-profile-card {scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:0 0 90px;padding:4px;gap:4px;border:0;background:transparent}
+.measure-compact .cork-profile-picture {width:56px;height:56px;border-radius:50%;background:#ffe5ba;overflow:visible}
+.measure-compact .cork-profile-card:nth-child(3n+2) .cork-profile-picture {background:#d4ede6}
+.measure-compact .cork-profile-card:nth-child(3n) .cork-profile-picture {background:#e8e2fa}
+.measure-compact .cork-profile-card[aria-pressed=true] {box-shadow:none;background:transparent}
+.measure-compact .cork-profile-card[aria-pressed=true] .cork-profile-picture {box-shadow:0 0 0 3px #efa939}
+.measure-compact .cork-profile-name {align-self:center;max-width:82px;font-size:.84rem}
+.measure-compact .cork-card-active {right:-3px;top:-2px}
+dialog.cork-editor-container {box-sizing:border-box;width:min(94vw,850px);max-height:90dvh;border:0;padding:12px;border-radius:24px;background:#fffaf0;color:#24443e}
+dialog.cork-editor-container::backdrop {background:#16322e88}
+.close-editor {text-align:right}
+.close-editor button {width:44px;height:44px;font-size:1.6rem;border-radius:14px;cursor:pointer}
+@media(max-width:640px) {
+  .measure-compact .cork-profile-card {flex-basis:72px}
+  .measure-compact .cork-profile-name {max-width:64px}
+}
+@media(max-width:480px) {
+  .measure-compact .cork-profile-grid {gap:2px;padding:4px}
+  .measure-compact .cork-profile-card {flex-basis:clamp(48px, calc((100vw - 106px) / 5), 72px);min-width:0;padding:4px 0}
+  .measure-compact .cork-profile-picture {width:44px;height:44px}
+  .measure-compact .cork-profile-name {max-width:100%;font-size:.75rem}
+}

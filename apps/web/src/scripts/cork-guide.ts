@@ -106,6 +106,8 @@ if (measureForm) {
     const active = cards.querySelector<HTMLElement>('[aria-pressed=true]');
     if (active) {
       const row = active.getBoundingClientRect(), box = cards.getBoundingClientRect();
+      if (row.left < box.left) cards.scrollLeft += row.left - box.left - 4;
+      else if (row.right > box.right) cards.scrollLeft += row.right - box.right + 4;
       if (row.top < box.top) cards.scrollTop += row.top - box.top;
       else if (row.bottom > box.bottom) cards.scrollTop += row.bottom - box.bottom;
     }
@@ -494,9 +496,12 @@ if (measureForm) {
     saved = activeCork(state);
     persist(state);
     showSaved();
+    editor?.close();
     setCorkStatus('Corcho eliminado.');
     cards.querySelector<HTMLButtonElement>('[aria-pressed=true]')?.focus();
   });
+  const editor = document.querySelector<HTMLDialogElement>('dialog.cork-editor-container');
+  document.querySelector('[data-edit-current]')?.addEventListener('click', () => editor?.showModal());
   const chooser = document.querySelector<HTMLDialogElement>('[data-cork-chooser]')!;
   document.querySelector('[data-cork-add]')?.addEventListener('click', () => chooser.showModal());
   chooser.querySelector('[data-chooser-close]')!.addEventListener('click', () => chooser.close());
@@ -511,7 +516,7 @@ if (measureForm) {
       showSaved();
       setCorkStatus('Guardado');
       if (preset) cards.querySelector<HTMLButtonElement>('[aria-pressed=true]')?.focus();
-      else { nameInput.focus(); nameInput.select(); }
+      else { editor?.showModal(); nameInput.focus(); nameInput.select(); }
     });
   });
   window.addEventListener('pageshow', event => {

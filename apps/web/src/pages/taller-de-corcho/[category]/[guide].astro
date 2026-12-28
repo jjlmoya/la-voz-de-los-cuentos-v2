@@ -17,10 +17,7 @@ const project = craftProjects.find(item => item.guideId === guide.id);
 ---
 {project ? <CraftLayout title={project.title}><CraftPlayer project={project}/><script src="../../../scripts/craft-journey.ts"></script><div slot="print" class="pattern-print" data-pattern-pages aria-hidden="true"></div></CraftLayout> :
 <WorkshopLayout title={`${guide.title} · Taller de corchos`} description={guide.description} category={category} guide={guide}>
-  <details class="guide-measure-details">
-    <summary>Medidas del corcho <span data-measure-summary>75 × 45 mm</span></summary>
-    <WorkshopMeasurements compact/>
-  </details>
+  <WorkshopMeasurements compact/>
   <WorkshopGuide guide={guide}/>
   <WorkshopBackLink href={workshopHomeHref(category.id)}/>
   <div slot="print" class="pattern-print" data-pattern-pages aria-hidden="true"></div>

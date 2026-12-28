@@ -8,10 +8,12 @@ import '../styles/workshop-measures.css';
 import '../styles/pattern-board.css';
 import PatternField from './PatternField.astro';
 const { compact = false } = Astro.props;
+const Editor = compact ? 'dialog' : 'div';
 ---
 <section class:list={['measure-panel', { 'measure-compact': compact }]} aria-labelledby="measure-title">
   <header class="measure-heading">
-    {compact ? <h2 id="measure-title">El corcho de esta guía</h2> : <h1 id="measure-title">Mis corchos</h1>}
+    {compact ? <h2 id="measure-title">Mis corchos</h2> : <h1 id="measure-title">Mis corchos</h1>}
+    {compact && <button class="edit-current" type="button" data-edit-current aria-label="Editar este corcho" title="Editar este corcho" aria-haspopup="dialog"><WorkshopIcon name="ruler"/></button>}
     <span data-collection-count hidden></span>
     <button type="button" class="cork-add-card" data-cork-add aria-label="Añadir corcho" aria-haspopup="dialog">
       <span class="cork-add-icon" aria-hidden="true">+</span>
@@ -37,6 +39,8 @@ const { compact = false } = Astro.props;
     </div>
     <template data-cork-card-template><CorkProfileCard/></template>
   </div>
+  <Editor class="cork-editor-container" aria-label="Medidas del corcho">
+    {compact && <form method="dialog" class="close-editor"><button aria-label="Cerrar">×</button></form>}
   <div class="measure-workspace" data-focused-measure="circumference">
     <div class="measure-preview">
       <CorkMeasureVisual/>
@@ -85,4 +89,5 @@ const { compact = false } = Astro.props;
       </li>
     </ol>
   </details>
+  </Editor>
 </section>
