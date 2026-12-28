@@ -323,6 +323,7 @@ try {
     await go('/taller-de-corcho/caras/cara-pintada/?ojos=esmalte&color=azul&expresion=sorpresa');
     assert.equal(await ev('document.querySelector("h1").textContent'), 'Cara sorpresa');
     assert.equal(await ev('document.querySelectorAll("[data-face-composite]")[2].hidden === false'),true);
+    assert.equal(await ev('document.querySelectorAll("[data-face-thumb]").length'),4,'custom thumbnails match the painted face');
     assert.equal(await ev('Array.from(document.querySelectorAll("[data-step-marks]")).every(e=>e.hasAttribute("hidden"))'),true,'custom face uses its own geometry');
     await ev(`(()=>{document.querySelector('[data-stage=materials] [data-next]').click();for(let i=0;i<2;i++)document.querySelector('[data-stage]:not([hidden]) [data-next]').click();document.querySelector('[data-stage]:not([hidden]) [data-zoom-photo]').click()})()`);
     assert.equal(await ev('!!document.querySelector("[data-photo-content] [data-face-overlay] path")'),true,'custom face zoom');
@@ -331,6 +332,20 @@ try {
     assert.equal(await ev('document.querySelector("[data-print-dialog]").open && !!document.querySelector("[data-print-preview] .pattern-sheet")'),true);
     await go('/taller-de-corcho/caras/cara-pintada/');
     assert.equal(await ev('document.querySelector("h1").textContent'), 'Cara sorpresa');
+    await ev(`document.querySelector('[data-stage=materials] [data-next]').click();
+      document.querySelector('[data-stage="0"] [data-next]').click();
+      document.querySelector('[data-jump="-1"]').click();
+      document.querySelector('[data-face-options] input[name=face-shape][value=round]').click();
+      document.querySelector('[data-face-options] input[name=face-tone][value=natural]').click();
+      document.querySelector('[data-face-options] input[name=face-expression][value=alegre]').click();`);
+    assert.equal(await ev('document.querySelector("h1").textContent'), 'Sonrisa pintada');
+    assert.equal(await ev('document.querySelectorAll("[data-face-thumb]").length'),0,'standard thumbnails restored');
+    assert.equal(await ev('Array.from(document.querySelectorAll("[data-face-composite]")).every(e=>e.hidden && !e.parentElement.querySelector("img").hidden)'),true,'standard photos restored');
+    assert.equal(await ev('document.querySelector("[data-journey-count]").textContent.startsWith("0 de")'),true,'changed design resets progress');
+    await go('/taller-de-corcho/caras/cara-pintada/');
+    assert.equal(await ev('document.querySelector("[data-face-options] input[name=face-expression]:checked").value'),'alegre','face choice saved');
+    await ev('document.querySelector("[data-face-options] input[name=face-shape][value=mate-star]").click()');
+    assert.equal(await ev('document.querySelectorAll("[data-material-text]")[2].textContent.includes("marrón mate")'),true,'paint finish follows the selected shape');
     // A second cork must have an independent journey and use its own measurements.
     await ev(`localStorage.setItem('lvc:v1:guest:taller:corchos:v2', JSON.stringify({
       activeId:'segundo', profiles:[{id:'segundo',name:'Segundo',circumference:120,bodyHeight:70,overrides:{}}]

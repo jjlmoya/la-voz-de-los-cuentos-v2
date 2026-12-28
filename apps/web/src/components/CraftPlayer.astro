@@ -9,6 +9,7 @@ import CraftMarkLegend from './CraftMarkLegend.astro';
 import FeltSewingHelp from './FeltSewingHelp.astro';
 import PrintPreviewControls from './PrintPreviewControls.astro';
 import SupportPlacementArt from './SupportPlacementArt.astro';
+import FaceOptions from './FaceOptions.astro';
 import '../styles/cork-workshop.css';
 const {project} = Astro.props;
 const materialsImage = project.id === 'peto' ? 'peto-1' : project.id + '-1';
@@ -35,6 +36,7 @@ const materialsImage = project.id === 'peto' ? 'peto-1' : project.id + '-1';
       <p class="craft-eyebrow">Antes de empezar</p>
       <h2 tabindex="-1" data-stage-heading>Prepara tus materiales</h2>
       <p class="craft-hint">Marca lo que ya tienes.</p>
+      {project.id === 'cara' && <details class="craft-face-options"><summary>Cambiar cara</summary><FaceOptions compact/></details>}
       <div class="craft-material-progress">
         <span data-material-count role="status" aria-live="polite"></span>
         <span class="craft-progress-track" aria-hidden="true"><i data-material-bar></i></span>

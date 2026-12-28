@@ -295,58 +295,130 @@ if (player) {
   }
   let faceDesign = normalizeFaceDesign(cork.faceDesign);
   if (project.id === 'cara') {
+    function resetFaceJourney() {
+      state.completed = [];
+      state.current = -1;
+      state.materials = state.materials.filter((index:number) => index !== 2);
+      persist();
+    }
+    const previousDesign = faceDesign;
     faceDesign = faceDesignFromQuery(location.search, faceDesign);
     if (['ojos','color','expresion'].some(key => new URLSearchParams(location.search).has(key))) {
       cork.faceDesign = faceDesign;
       saveWorkshop();
+      if (JSON.stringify(previousDesign) !== JSON.stringify(faceDesign)) resetFaceJourney();
     }
-    const geometry = facePaintGeometry(values.faceWidth, values.faceHeight, faceDesign);
-    const spacing = player.querySelector<HTMLElement>('[data-face-spacing]');
-    const top = Math.max(0, Math.min(cork.bodyHeight * .25, cork.bodyHeight - values.faceHeight));
-    if (spacing) spacing.textContent = 'Ojos · ' + geometry.eyeSpacing.toFixed(1) + ' mm entre centros · ' +
-      (top + values.faceHeight * .36).toFixed(1) + ' mm desde arriba';
-    const title = faceDesign.expression === 'sorpresa' ? 'Cara sorpresa' : faceDesign.expression === 'dormida' ? 'Cara dormida' : project.title;
-    player.querySelector('h1')!.textContent = title;
-    if (faceDesign.expression !== 'alegre') stages[2].querySelector('[data-stage-heading]')!.textContent = 'Dibuja la expresión';
-    const ink = faceTones[faceDesign.tone].ink;
-    const tone = faceTones[faceDesign.tone].label.toLowerCase();
-    const gloss = faceShapes[faceDesign.shape].gloss && faceDesign.expression !== 'dormida';
-    const copy = player.querySelectorAll<HTMLElement>('[data-step-copy]');
-    if (faceDesign.expression === 'dormida') {
-      copy[1].textContent = 'Marca dos curvas suaves a la misma altura y una sonrisa pequeña.';
-      copy[2].textContent = 'Repasa las curvas con pintura ' + tone + ' y un pincel fino.';
-    } else {
-      copy[1].textContent = 'Marca dos ' + (faceShapes[faceDesign.shape].star ? 'estrellas' : 'ojos') + ' a la misma altura y ' + (faceDesign.expression === 'sorpresa' ? 'una boca ovalada.' : 'una sonrisa pequeña.');
-      copy[2].textContent = 'Pinta los ojos y la boca con ' + tone + '.' + (gloss ? ' Cuando seque, añade un toque blanco en cada ojo.' : '');
-    }
-    const materials = player.querySelectorAll<HTMLElement>('[data-material-text]');
-    materials[2].textContent = (gloss ? '3 pinturas' : '2 pinturas') + ' al agua no tóxicas, ' + tone + ', rosa' + (gloss ? ' y blanco' : '');
-    const standard = faceDesign.shape === 'round' && faceDesign.tone === 'natural' && faceDesign.expression === 'alegre';
-    if (!standard) player.querySelectorAll('[data-step-marks], [data-mark-toggle], [data-mark-legend]').forEach(element => { element.setAttribute('hidden',''); });
-    if (!standard) player.querySelectorAll<HTMLElement>('[data-face-composite]').forEach((composite, index) => {
-      const holder = composite.parentElement!;
-      holder.querySelector('img')!.hidden = true;
-      composite.hidden = false;
-      const svg = composite.querySelector('svg')!;
-      // Map the measured frontal drawing onto the front of the reference cork.
-      const diameter = cork.circumference / Math.PI;
-      const w = Math.min(245, 249 * values.faceWidth / diameter);
-      const h = Math.min(490, 538 * values.faceHeight / cork.bodyHeight);
-      const x = 450 - w/2, y = 20 + 538 * top / cork.bodyHeight;
-      const stroke = index === 1 ? '#76644d' : ink;
-      const fill = index === 1 || faceDesign.expression === 'dormida' ? 'none' : ink;
-      svg.innerHTML = index === 0 ? '' : '<g transform="translate('+x+' '+y+') scale('+(w/values.faceWidth)+' '+(h/values.faceHeight)+') translate(-2 -2)" opacity="'+(index === 1 ? '.65' : '1')+'">' +
-        '<path d="'+geometry.eyes+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width=".45" stroke-linecap="round"/>' +
-        '<path d="'+geometry.mouth+'" fill="none" stroke="'+stroke+'" stroke-width=".55" stroke-linecap="round"/>' +
-        (index >= 2 && gloss ? '<path d="'+geometry.highlights+'" stroke="white" fill="none" stroke-width=".5" stroke-linecap="round"/>' : '') +
-        (index === 3 ? geometry.cheeks.map((c:{x:number,y:number}) => '<circle cx="'+c.x+'" cy="'+c.y+'" r="'+geometry.cheekRadius+'" fill="#d77d83" opacity=".8"/>').join('') : '') + '</g>';
-    });
-    if (!standard) {
-      const last = player.querySelector<HTMLElement>('[data-stage="3"] [data-face-composite]')!;
+    function renderFace() {
+      const geometry = facePaintGeometry(values.faceWidth, values.faceHeight, faceDesign);
+      const spacing = player.querySelector<HTMLElement>('[data-face-spacing]');
+      const top = Math.max(0, Math.min(cork.bodyHeight * .25, cork.bodyHeight - values.faceHeight));
+      if (spacing) spacing.textContent = 'Ojos · ' + geometry.eyeSpacing.toFixed(1) + ' mm entre centros · ' +
+        (top + values.faceHeight * .36).toFixed(1) + ' mm desde arriba';
+      const title = faceDesign.expression === 'sorpresa' ? 'Cara sorpresa' : faceDesign.expression === 'dormida' ? 'Cara dormida' : project.title;
+      player.querySelector('h1')!.textContent = title;
+      stages[2].querySelector('[data-stage-heading]')!.textContent = faceDesign.expression === 'alegre' ? project.steps[1][1] : 'Dibuja la expresión';
+      const ink = faceTones[faceDesign.tone].ink;
+      const tone = faceTones[faceDesign.tone].label.toLowerCase();
+      const paintTone = ['mate','mate-star'].includes(faceDesign.shape) ? tone + ' mate' : tone;
+      const gloss = faceShapes[faceDesign.shape].gloss && faceDesign.expression !== 'dormida';
+      const copy = player.querySelectorAll<HTMLElement>('[data-step-copy]');
+      if (faceDesign.expression === 'dormida') {
+        copy[1].textContent = 'Marca dos curvas suaves a la misma altura y una sonrisa pequeña.';
+        copy[2].textContent = 'Repasa las curvas con pintura ' + tone + ' y un pincel fino.';
+      } else {
+        copy[1].textContent = 'Marca dos ' + (faceShapes[faceDesign.shape].star ? 'estrellas' : 'ojos') + ' a la misma altura y ' + (faceDesign.expression === 'sorpresa' ? 'una boca ovalada.' : 'una sonrisa pequeña.');
+        copy[2].textContent = 'Pinta los ojos y la boca con ' + tone + '.' + (gloss ? ' Cuando seque, añade un toque blanco en cada ojo.' : '');
+      }
+      const materials = player.querySelectorAll<HTMLElement>('[data-material-text]');
+      materials[2].textContent = (gloss ? '3 pinturas' : '2 pinturas') + ' al agua no tóxicas, ' + paintTone + ', rosa' + (gloss ? ' y blanco' : '');
+      const standard = faceDesign.shape === 'round' && faceDesign.tone === 'natural' && faceDesign.expression === 'alegre';
+      player.querySelectorAll<HTMLElement>('[data-step-marks], [data-mark-toggle], [data-mark-legend]').forEach(element => { element.hidden = false; });
+      player.querySelectorAll('[data-face-done-composite], [data-face-thumb]').forEach(element => element.remove());
+      player.querySelectorAll<HTMLImageElement>('[data-face-original-thumb]').forEach(image => { image.hidden = false; });
       const done = player.querySelector<HTMLElement>('[data-stage="done"] .craft-stage-image')!;
-      done.querySelector('img')!.hidden = true;
-      done.append(last.cloneNode(true));
+      done.querySelector('img')!.hidden = false;
+      player.querySelectorAll<HTMLElement>('[data-face-composite]').forEach(composite => {
+        composite.hidden = true;
+        composite.parentElement!.querySelector('img')!.hidden = false;
+      });
+      if (!standard) player.querySelectorAll('[data-step-marks], [data-mark-toggle], [data-mark-legend]').forEach(element => { element.setAttribute('hidden',''); });
+      if (!standard) player.querySelectorAll<HTMLElement>('[data-face-composite]').forEach((composite, index) => {
+        const holder = composite.parentElement!;
+        holder.querySelector('img')!.hidden = true;
+        composite.hidden = false;
+        const svg = composite.querySelector('svg')!;
+        // Map the measured frontal drawing onto the front of the reference cork.
+        const diameter = cork.circumference / Math.PI;
+        const w = Math.min(245, 249 * values.faceWidth / diameter);
+        const h = Math.min(490, 538 * values.faceHeight / cork.bodyHeight);
+        const x = 450 - w/2, y = 20 + 538 * top / cork.bodyHeight;
+        const stroke = index === 1 ? '#76644d' : ink;
+        const fill = index === 1 || faceDesign.expression === 'dormida' ? 'none' : ink;
+        svg.innerHTML = index === 0 ? '' : '<g transform="translate('+x+' '+y+') scale('+(w/values.faceWidth)+' '+(h/values.faceHeight)+') translate(-2 -2)" opacity="'+(index === 1 ? '.65' : '1')+'">' +
+          '<path d="'+geometry.eyes+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width=".45" stroke-linecap="round"/>' +
+          '<path d="'+geometry.mouth+'" fill="none" stroke="'+stroke+'" stroke-width=".55" stroke-linecap="round"/>' +
+          (index >= 2 && gloss ? '<path d="'+geometry.highlights+'" stroke="white" fill="none" stroke-width=".5" stroke-linecap="round"/>' : '') +
+          (index === 3 ? geometry.cheeks.map((c:{x:number,y:number}) => '<circle cx="'+c.x+'" cy="'+c.y+'" r="'+geometry.cheekRadius+'" fill="#d77d83" opacity=".8"/>').join('') : '') + '</g>';
+      });
+      if (!standard) {
+        const last = player.querySelector<HTMLElement>('[data-stage="3"] [data-face-composite]')!;
+        done.querySelector('img')!.hidden = true;
+        const finished = last.cloneNode(true) as HTMLElement;
+        finished.dataset.faceDoneComposite = '';
+        done.append(finished);
+        player.querySelectorAll<HTMLButtonElement>('[data-jump]:not([data-jump="-1"])').forEach(button => {
+          const stage = player.querySelector<HTMLElement>('[data-stage="' + button.dataset.jump + '"]')!;
+          const overlay = stage.querySelector('[data-face-overlay]')!;
+          const original = button.querySelector('img')!;
+          original.dataset.faceOriginalThumb = '';
+          original.hidden = true;
+          const thumb = document.createElement('span');
+          thumb.className = 'craft-face-thumb';
+          thumb.dataset.faceThumb = '';
+          const image = document.createElement('img');
+          image.src = projectImage('cara-lienzo', 160);
+          image.alt = '';
+          image.decoding = 'async';
+          thumb.append(image, overlay.cloneNode(true));
+          button.prepend(thumb);
+        });
+      }
     }
+    const options = player.querySelector<HTMLElement>('[data-face-options]')!;
+    function syncFaceOptions() {
+      for (const [key,value] of Object.entries(faceDesign)) {
+        const input = options.querySelector<HTMLInputElement>('input[name="face-' + key + '"][value="' + value + '"]');
+        if (input) input.checked = true;
+      }
+      const ink = faceTones[faceDesign.tone].ink;
+      options.style.setProperty('--face-option-ink', ink);
+      options.querySelectorAll<SVGSVGElement>('[data-face-preview]').forEach(preview => {
+        preview.dataset.faceShape = faceDesign.shape;
+        preview.dataset.faceExpression = preview.dataset.faceFixedExpression ?? faceDesign.expression;
+        preview.style.setProperty('--face-ink', ink);
+      });
+    }
+    options.addEventListener('change', () => {
+      const selected = (key:string) => options.querySelector<HTMLInputElement>('input[name="face-' + key + '"]:checked')?.value;
+      const next = normalizeFaceDesign({shape:selected('shape'),tone:selected('tone'),expression:selected('expression')});
+      if (JSON.stringify(next) === JSON.stringify(faceDesign)) return;
+      faceDesign = next;
+      syncFaceOptions();
+      cork.faceDesign = next;
+      saveWorkshop();
+      resetFaceJourney();
+      const url = new URL(location.href);
+      if (['ojos','color','expresion'].some(key => url.searchParams.has(key))) {
+        url.searchParams.set('ojos', next.shape);
+        url.searchParams.set('color', next.tone);
+        url.searchParams.set('expresion', next.expression);
+        history.replaceState(history.state, '', url);
+      }
+      renderFace();
+      render();
+    });
+    syncFaceOptions();
+    renderFace();
   }
   const picker = player.querySelector<HTMLDialogElement>('[data-pattern-picker]');
   let fitsPeto = true;

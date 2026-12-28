@@ -1,18 +1,23 @@
 ---
-import { wardrobeImage } from '../lib/wardrobe-images.mjs';
 import PaintedFaceArt from './PaintedFaceArt.astro';
-import { faceShapes, faceTones, faceExpressions } from '../lib/face-designs.mjs';
-const shapeImages = {round:'boton',star:'boton-estrella',mate:'mate','mate-star':'mate-star',esmalte:'esmalte'};
+import { faceShapes, faceTones, faceExpressions, faceEyePath } from '../lib/face-designs.mjs';
+const { compact = false } = Astro.props;
 ---
-<section class="face-options" data-face-options aria-labelledby="face-options-title">
-  <h2 id="face-options-title">Diseña la cara</h2>
-  <p>Elige una forma y un color para pintarlos sobre el corcho. Los dibujos son una referencia para el pincel.</p>
+<section class="face-options" data-face-options aria-label="Diseña la cara">
+  {!compact && <><h2>Diseña la cara</h2>
+    <p>Elige una forma y un color para pintarlos sobre el corcho.</p></>}
+  <div class="face-option-preview" data-face-option-preview>
+    <PaintedFaceArt scene="result" uid="face-option-preview" live/>
+  </div>
   <fieldset>
     <legend>Forma de los ojos</legend>
     <div class="face-shapes">
       {Object.entries(faceShapes).map(([key,shape]) => <label class="face-choice">
         <input type="radio" name="face-shape" value={key} checked={key === 'round'}/>
-        <img {...wardrobeImage(`/armario/${shapeImages[key as keyof typeof shapeImages]}.webp`, 80)} decoding="async" alt="" loading="lazy"/>
+        <svg viewBox="0 0 100 48" aria-hidden="true" focusable="false">
+          {[32,68].map(x => <path d={faceEyePath(x,24,10,12,key)} fill="var(--face-option-ink, #68432f)"/>)}
+          {shape.gloss && [32,68].map(x => <path d={`M${x-4} 21l4-4`} stroke="#fff5db" stroke-width="2.5" stroke-linecap="round"/>)}
+        </svg>
         <span>{shape.label}</span>
       </label>)}
     </div>
@@ -36,5 +41,5 @@ const shapeImages = {round:'boton',star:'boton-estrella',mate:'mate','mate-star'
       </label>)}
     </div>
   </fieldset>
-  <p class="face-instruction" data-face-instruction role="status">{faceExpressions.alegre.instruction}</p>
+  {!compact && <p class="face-instruction" data-face-instruction role="status">{faceExpressions.alegre.instruction}</p>}
 </section>

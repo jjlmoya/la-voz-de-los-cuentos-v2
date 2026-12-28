@@ -26,6 +26,8 @@ Al cambiar el contorno o la altura aumenta la revisión de medidas del corcho. L
 
 `face-designs.mjs` reúne formas, colores y expresiones. El enlace desde el armario transmite la forma y el color elegidos. La guía permite combinarlos y muestra cómo pintar los rasgos directamente en el corcho. La guía impresa sirve para practicar las proporciones. Las líneas discontinuas señalan los rasgos.
 
+En la guía de la cara, «Cambiar cara» abre una vista previa con las opciones de pintura. La elección se guarda en el corcho activo y actualiza las imágenes, los materiales y la guía de dibujo. Al cambiar el diseño se reinician los pasos de la cara y se vuelve a pedir la pintura.
+
 ## Soportes
 
 `support-geometry.mjs` calcula el largo del aro a partir del contorno inferior medido y añade el solape. El alto del collar incluye pestañas de 8 mm. Los refuerzos se ajustan a la pared del collar y necesitan espacio detrás sobre la plataforma.
