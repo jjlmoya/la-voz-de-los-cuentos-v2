@@ -3,7 +3,7 @@ import WorkshopAction from '../../../components/WorkshopAction.astro';
 import WorkshopIcon from '../../../components/WorkshopIcon.astro';
 import WorkshopSteps from '../../../components/WorkshopSteps.astro';
 import WorkshopMeasurements from '../../../components/WorkshopMeasurements.astro';
-import Cork from '../../../components/Cork.astro';
+import CorkProfileArt from '../../../components/CorkProfileArt.astro';
 import RigidFeetTemplate from '../../../components/RigidFeetTemplate.astro';
 import CraftLayout from '../../../components/CraftLayout.astro';
 const imageBase = '/taller-corcho/pies/rigidos/';
@@ -34,8 +34,8 @@ const steps = [
     </header>
     <div class="quick-tools">
       <button type="button" data-open="kit"><img src={imageBase+'materiales.webp'} width="42" height="32" alt=""/>Materiales</button>
-      <button type="button" data-open="template" aria-label="Plantilla" title="Plantilla"><span class="template-icon" aria-hidden="true"><i></i><i></i></span></button>
-      <button type="button" data-open="measure"><span class="quick-cork" aria-hidden="true"><Cork compact/></span>Mis corchos</button>
+      <button type="button" data-open="template" aria-label="Plantilla" title="Plantilla"><span class="template-icon" aria-hidden="true"><i></i><i></i></span>Plantilla</button>
+      <button type="button" data-open="measure"><span class="quick-cork" aria-hidden="true"><CorkProfileArt/></span>Mis corchos</button>
     </div>
     <div class="step-nav" aria-label="Pasos del montaje">
       <div class="step-label" aria-live="polite" data-count>Paso 1 de {steps.length}</div>
@@ -279,7 +279,7 @@ const steps = [
   .template-icon i {width:10px;height:21px;border:1px dashed #527d65;border-radius:50%;position:relative}
   .template-icon i::after {content:'';position:absolute;left:50%;top:65%;width:3px;height:3px;background:#527d65;border-radius:50%;transform:translate(-50%,-50%)}
   .quick-cork {display:grid;place-items:center;width:34px;height:30px;border-radius:8px;background:#e9dfc9;overflow:hidden}
-  .quick-cork :global(.cork) {width:23px;height:29px}
+  .quick-cork :global(svg) {width:100%;height:100%}
   .quick-tools img {width:34px;height:30px;object-fit:cover;border-radius:8px}
   .quick-tools button,.dialog-heading button {min-height:42px;padding:8px 14px;font-size:.92rem}
   .feet-dialog {width:min(92vw,480px);max-height:85vh;overflow:auto;background:var(--cream);color:#23483f;border:1px solid #d6bd8b;border-radius:22px;padding:18px}
@@ -299,6 +299,11 @@ const steps = [
   .photo-note {display:block;text-align:center;color:#52675c;font-size:.75rem;margin-top:12px}
   .feet-workshop :focus-visible {outline:3px solid #a46522;outline-offset:3px}
   @media(max-width:680px) {
+    .feet-workshop :global(nav.step-dots:not([hidden])) {
+      display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;padding:5px 2px 8px;
+    }
+    .feet-workshop :global(nav.step-dots button[data-jump]) {width:100%;min-width:0;min-height:44px}
+    .feet-workshop :global(nav.step-dots button[data-jump] img) {height:auto;aspect-ratio:3/2;min-height:40px}
     .stage-card {grid-template-columns:1fr;border-radius:20px}
     .stage-photo {height:auto}
     .stage-content {padding:16px}
@@ -306,6 +311,9 @@ const steps = [
     .quick-tools button {flex-direction:column;justify-content:center;gap:3px;padding:5px;font-size:.85rem}
     .quick-tools img,.template-icon,.quick-cork {width:48px;height:32px}
     .stage-controls .primary {flex:1}
+  }
+  @media(max-width:360px) {
+    .feet-workshop :global(nav.step-dots:not([hidden])) {grid-template-columns:repeat(4,minmax(0,1fr))}
   }
   @media(prefers-reduced-motion:reduce) {.feet-workshop * {scroll-behavior:auto!important}}
   .feet-print {display:none}

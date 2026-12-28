@@ -23,6 +23,11 @@ try {
     await ev('localStorage.clear()');await load();
     assert.equal(await ev('document.querySelector("[data-shoe]").textContent'),'21 × 10 × 8 mm');
     assert.equal(await ev('document.documentElement.scrollWidth <= innerWidth'),true,'overflow '+width);
+    const nav=await ev('Array.from(document.querySelectorAll(".step-dots [data-jump]")).map(b=>{const r=b.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height}})');
+    assert.ok(nav.every(b=>b.w>=44 && b.h>=44),'step targets remain tappable');
+    if(width===390) assert.ok(nav.every(b=>Math.abs(b.y-nav[0].y)<1),'all seven steps fit on one row');
+    if(width===320) assert.equal(new Set(nav.map(b=>b.y)).size,2,'small screens use two balanced rows');
+
     await ev('document.querySelectorAll("[data-jump]")[1].click();document.querySelectorAll(".step-help summary")[0].click()');
     assert.equal(await ev('document.querySelectorAll(".step-help")[0].open'),true,'troubleshooting opens');
     await ev('document.querySelectorAll("[data-jump]")[0].click()');
