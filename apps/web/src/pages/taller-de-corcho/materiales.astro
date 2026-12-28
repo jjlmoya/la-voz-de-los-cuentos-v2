@@ -1,4 +1,5 @@
 ---
+import WorkshopBackLink from '../../components/WorkshopBackLink.astro';
 import WorkshopLayout from '../../components/WorkshopLayout.astro';
 import FeltJoinArt from '../../components/FeltJoinArt.astro';
 import CorkArt from '../../components/CorkArt.astro';
@@ -86,5 +87,5 @@ const overcast = [
       <div><h3>{title}</h3><p>{copy}</p><span>Ver guía relacionada</span></div>
     </a>)}</div>
   </section>
-  <a class="back-to-catalog" href="/taller-de-corcho/">Volver al taller</a>
+  <WorkshopBackLink/>
 </WorkshopLayout>

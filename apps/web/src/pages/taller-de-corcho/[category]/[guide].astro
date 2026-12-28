@@ -1,4 +1,5 @@
 ---
+import WorkshopBackLink from '../../../components/WorkshopBackLink.astro';
 import WorkshopLayout from '../../../components/WorkshopLayout.astro';
 import WorkshopGuide from '../../../components/WorkshopGuide.astro';
 import WorkshopMeasurements from '../../../components/WorkshopMeasurements.astro';
@@ -21,7 +22,7 @@ const project = craftProjects.find(item => item.guideId === guide.id);
     <WorkshopMeasurements compact/>
   </details>
   <WorkshopGuide guide={guide}/>
-  <a class="back-to-catalog" href={`/taller-de-corcho/#${category.id === 'ropa' ? 'ropa' : 'proyectos'}`}>Volver al taller</a>
+  <WorkshopBackLink href={`/taller-de-corcho/#${category.id === 'ropa' ? 'ropa' : 'proyectos'}`}/>
   <div slot="print" class="pattern-print" data-pattern-pages aria-hidden="true"></div>
   <script src="../../../scripts/cork-guide.ts"></script>
 </WorkshopLayout>}

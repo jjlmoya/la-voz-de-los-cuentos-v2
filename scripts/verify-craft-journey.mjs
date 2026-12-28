@@ -33,6 +33,7 @@ try {
   for(const width of [320,390,1280]){
     await send('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<600});
     await go('/taller-de-corcho/medidas/');
+    assert.equal(await ev('document.querySelector(".workshop-back a").getAttribute("href")'),'/taller-de-corcho/','workshop return link');
     assert.equal(await ev('document.querySelector("[data-measure-pick=circumference]").getAttribute("aria-pressed")'),'true','contour selected');
     await ev('document.querySelector("[data-measure-pick=bodyHeight]").click()');
     assert.equal(await ev('document.activeElement.name'),'bodyHeight','visual height opens its input');
