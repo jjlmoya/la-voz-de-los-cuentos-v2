@@ -20,8 +20,7 @@ import { prepareCorkPrint, printCorkPattern } from './cork-print';
 
 import { progress } from '../lib/progress';
 import { readGuideJourney, readStoredGuideJourney, completeGuideStep, guideJourneyKey } from '../lib/legacy-journey.mjs';
-import { workshopStorageKey, legacyWorkshopKey, normalizeWorkshop, activeCork, newCorkProfile, updateCorkDimensions } from '../lib/workshop-profiles.mjs';
-import { mountFitReview } from './fit-review';
+import { workshopStorageKey, legacyWorkshopKey, normalizeWorkshop, activeCork, newCorkProfile, updateCorkDimensions, needsCorkFitReview, reviewCorkFit } from '../lib/workshop-profiles.mjs';
 import { saveWorkshopState } from './workshop-storage';
 import { corkMeasureVisual } from '../lib/cork-measure-visual.mjs';
 type GuideId = string;
@@ -178,10 +177,18 @@ if (measureForm) {
     const line = section.querySelector<SVGPathElement>('[data-guide-line]')!;
     const error = section.querySelector<HTMLElement>('[data-guide-error]')!;
     const name = workshopGuides.find(guide => guide.id === id)!.title;
-    const pendingFit = mountFitReview(section.querySelector('[data-fit-review]'), saved, id, () => persist(state));
-    if (pendingFit) section.querySelectorAll<HTMLInputElement | HTMLButtonElement>('[data-guide-form] input, [data-adjust], [data-guide-print], [data-guide-reset], [data-extra-print], [data-brace-print]').forEach(control => { control.disabled = true; });
+    const review = form.querySelector<HTMLElement>('[data-fit-review]')!;
+    const reviewError = form.querySelector<HTMLElement>('[data-fit-review-error]')!;
+    const confirm = form.querySelector<HTMLButtonElement>('[data-fit-confirm]')!;
+    const printButtons = form.querySelectorAll<HTMLButtonElement>('[data-guide-print], [data-extra-print], [data-brace-print]');
+    const pendingFit = () => needsCorkFitReview(saved, id);
 
     function syncFields() {
+      const pending = pendingFit();
+      review.hidden = confirm.hidden = !pending;
+      confirm.disabled = !pending;
+      reviewError.hidden = true;
+      for (const button of printButtons) button.disabled = button.hidden = pending;
       const suggested = defaultsForMeasures();
       if (template === 'wearable') Object.assign(suggested, wearableSuggestions(patternKind, saved.circumference, saved.bodyHeight));
       for (const field of fields) {
@@ -327,7 +334,7 @@ if (measureForm) {
       return fitErrors.length === 0;
     }
     function canPrint() {
-      if (pendingFit) return false;
+      if (pendingFit()) return false;
       if (!measureForm!.reportValidity() || !form.reportValidity()) return false;
       if (render()) return true;
       error.focus();
@@ -336,14 +343,33 @@ if (measureForm) {
 
     form.addEventListener('click', event => {
       const button = (event.target as Element).closest<HTMLButtonElement>('[data-adjust]');
-      if (!button || pendingFit) return;
+      if (!button) return;
       const field = button.closest('.pattern-field')!.querySelector('input')!;
       if (field.disabled) return;
       const value = Number.isFinite(field.valueAsNumber) ? field.valueAsNumber + Number(button.dataset.adjust) : Number(field.min);
       field.value = String(Math.max(Number(field.min), Math.min(Number(field.max), Math.round(value * 10) / 10)));
       field.dispatchEvent(new Event('input', {bubbles:true}));
     });
-    form.addEventListener('submit', event => event.preventDefault());
+    function saveFit(reset: boolean) {
+      const previous = saved.overrides[id];
+      const pending = saved.pendingFits;
+      if (reset) delete saved.overrides[id];
+      reviewCorkFit(saved, id);
+      if (!persist(state)) {
+        if (previous) saved.overrides[id] = previous;
+        saved.pendingFits = pending;
+        reviewError.hidden = false;
+        return;
+      }
+      syncFields();
+      render();
+      if (!reset) form.querySelector<HTMLButtonElement>('[data-guide-print]')!.focus();
+    }
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      if (!pendingFit() || !measureForm!.reportValidity() || !form.reportValidity() || !render()) return;
+      saveFit(false);
+    });
     form.addEventListener('input', event => {
       const field = event.target as HTMLInputElement;
       if (field.name && field.checkValidity()) {
@@ -352,12 +378,7 @@ if (measureForm) {
       }
       render();
     });
-    section.querySelector('[data-guide-reset]')?.addEventListener('click', () => {
-      delete saved.overrides[id];
-      persist(state);
-      syncFields();
-      render();
-    });
+    section.querySelector('[data-guide-reset]')?.addEventListener('click', () => saveFit(true));
     section.querySelector('[data-guide-print]')?.addEventListener('click', () => {
       if (!canPrint()) return;
       printCorkPattern(selectedGuidePattern(template, readValues(), patternKind, faceDesign), name);
@@ -378,7 +399,7 @@ if (measureForm) {
       if (template === 'hand') printCorkPattern(makeWorkshopStrip(current.bandWidth, current.bandHeight), 'Banda de brazos');
     });
     return { section, syncFields, render, prepare() {
-      if (pendingFit) return false;
+      if (pendingFit()) return false;
       if (!render()) return false;
       prepareCorkPrint(selectedGuidePattern(template, readValues(), patternKind, faceDesign), name);
       return true;
@@ -386,6 +407,9 @@ if (measureForm) {
   });
 
   function showSaved(preserveQuery = false) {
+    // A profile updated in another tab invalidates any open print preview.
+    document.querySelector<HTMLDialogElement>('[data-print-dialog][open]')?.close();
+    if (pages) delete pages.dataset.prepared;
     document.dispatchEvent(new CustomEvent('workshop:profile-changed', {detail:saved.id}));
     if (!preserveQuery) faceDesign = normalizeFaceDesign(saved.faceDesign);
     showFaceDesign();

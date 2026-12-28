@@ -79,3 +79,9 @@
   .pattern-dial { flex:1 0 100%; justify-content:space-between; }
   .guide-pattern .guide-actions button { flex-basis:100%; }
 }
+.guide-pattern .pattern-review {
+  background:#fff4cd; border:1px solid #dca552; border-radius:14px; padding:9px 12px;
+  margin:0 0 14px; color:#674113; font-weight:750; line-height:1.35;
+}
+.guide-pattern .guide-actions [data-fit-confirm] svg { color:#b8f5de; }
+.guide-pattern form [hidden] { display:none !important; }

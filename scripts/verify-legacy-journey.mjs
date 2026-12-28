@@ -45,6 +45,36 @@ try {
     assert.deepEqual(dimensions,['13.5','13.5',true]);
     await go('/taller-de-corcho/ropa/pieza-nora-violin/');
     assert.equal(await ev('document.querySelector("[data-guide-form] [name=pieceWidth]").value'),'13.5');
+    const fitState = () => ev(`[
+      document.querySelector('[data-guide-form] [name=pieceWidth]').value,
+      document.querySelector('[data-guide-print]').disabled,
+      document.querySelector('[data-fit-confirm]').getBoundingClientRect().width > 0
+    ]`);
+    const increaseHeight = () => ev(`document.querySelector('[data-measure-adjust=bodyHeight][data-delta="1"]').click()`);
+    await ev(`document.querySelector('.guide-measure-details').open=true`);
+    await increaseHeight();
+    assert.deepEqual(await fitState(), ['13.5',true,true], 'changing height pauses custom printing immediately');
+    await ev('window.dispatchEvent(new Event("beforeprint"))');
+    assert.equal(await ev('document.querySelectorAll("[data-pattern-pages] .pattern-sheet").length'),0);
+    await ev('document.querySelector("[data-cork-add]").click()');
+    assert.deepEqual(await fitState(), ['11',false,false], 'new cork starts without a pending fit');
+    await ev('document.querySelector("[data-cork-card]").click()');
+    assert.deepEqual(await fitState(), ['13.5',true,true], 'review belongs to the original cork');
+    await ev(`document.querySelector('[data-guide-form] [data-adjust="1"]').click();
+      document.querySelector('[data-fit-confirm]').click()`);
+    assert.deepEqual(await fitState(), ['14.5',false,false], 'review keeps the adjusted pattern');
+    await go('/taller-de-corcho/ropa/pieza-nora-violin/');
+    assert.deepEqual(await fitState(), ['14.5',false,false], 'confirmation survives a reload');
+    await ev('document.querySelector("[data-guide-print]").click()');
+    assert.equal(await ev('document.querySelector("[data-print-dialog]").open'),true);
+    await ev('window.dispatchEvent(new StorageEvent("storage",{key:null}))');
+    assert.equal(await ev('document.querySelector("[data-print-dialog]").open'),false,'profile refresh clears stale preview');
+    await increaseHeight();
+    assert.deepEqual(await fitState(), ['14.5',true,true]);
+    await ev('document.querySelector("[data-guide-reset]").click()');
+    assert.deepEqual(await fitState(), ['12',false,false], 'reset fits the new 47 mm height');
+    await ev('localStorage.clear()');
+    await go('/taller-de-corcho/ropa/pieza-nora-violin/');
     await ev('document.querySelector("[data-guide-reset]").click()');
     assert.equal(await ev('document.querySelector("[data-guide-form] [name=pieceWidth]").value'),'11');
     const route='/taller-de-corcho/ropa/pieza-mago/';

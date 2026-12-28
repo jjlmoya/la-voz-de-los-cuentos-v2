@@ -12,7 +12,6 @@ import CorkArt from './CorkArt.astro';
 import FaceOptions from './FaceOptions.astro';
 import FeltSwatchesArt from './FeltSwatchesArt.astro';
 import TextilePaintArt from './TextilePaintArt.astro';
-import FitReview from './FitReview.astro';
 import { wearableFields, wearableSuggestions } from '../lib/wearable-patterns.mjs';
 import { guideFields, workshopMeasurements, selectedGuidePattern, stepMeasures } from '../lib/cork-guides.mjs';
 const { guide } = Astro.props;
@@ -46,13 +45,14 @@ const materials = guide.template === 'wearable' ? wearableMaterialList(guide, {.
     </div>}
     {guide.digital && <a class="workshop-guide-next" href="#plantilla">Plantilla</a>}
   </div>
-  <FitReview/>
   <div class="guide-pattern" id="plantilla">
     <div class="guide-pattern-controls">
       <h2><WorkshopIcon name="ruler"/> Plantilla</h2>
-      <form data-guide-form aria-label={`Medidas de ${guide.title}`}>
+      <form data-guide-form data-fit-review-form aria-label={`Medidas de ${guide.title}`}>
+        <p class="pattern-review" data-fit-review role="status" hidden>Tu corcho cambió. Comprueba las medidas.</p>
         <div class="guide-fields">{fields.map(field => <PatternField field={field} initial={initial} id={id}/>)}</div>
         <div class="guide-actions">
+          <button type="submit" class="guide-print" data-fit-confirm hidden><WorkshopIcon name="check"/>Confirmar</button>
           <button type="button" class="guide-print" data-guide-print aria-label={guide.print}><WorkshopIcon name="print"/>Imprimir</button>
           <button type="button" class="guide-reset" data-guide-reset aria-label="Restablecer medidas" title="Restablecer medidas"><WorkshopIcon name="reset"/>Restablecer</button>
         </div>
@@ -60,6 +60,7 @@ const materials = guide.template === 'wearable' ? wearableMaterialList(guide, {.
           <button type="button" class="guide-reset" data-extra-print><WorkshopIcon name="paper"/>{guide.patternKind === 'glasses' ? 'Banda y patillas' : 'Otras piezas'}</button>
         </div>}
         {guide.template === 'base' && <button type="button" class="guide-reset" data-brace-print>Imprimir dos refuerzos</button>}
+        <p data-fit-review-error class="guide-error" role="alert" hidden>No se pudo guardar. Prueba otra vez.</p>
         <p data-guide-error class="guide-error" role="status" tabindex="-1"></p>
         {guide.template === 'base' && <p data-guide-warning class="guide-warning" role="status"></p>}
       </form>
