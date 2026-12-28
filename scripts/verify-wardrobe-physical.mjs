@@ -134,6 +134,12 @@ try {
       assert.notEqual(await ev('document.querySelector('+JSON.stringify(selector)+').getAttribute("d")'),before,slug + ' · pieza adaptable');
       await ev('document.querySelector("[data-guide-reset]").click()');
     }
+    await go('/taller-de-corcho/ropa/pieza-estrella/','[data-bow-art]');
+    assert.equal(await ev('Array.from(document.querySelectorAll("[data-bow-art]")).every(svg=>!!svg.querySelector(":scope > use, :scope > g:not(defs), :scope > path[d]"))'),true,'lazo · escenas');
+    const starBefore=await ev('document.querySelector("[data-bow-part=star]").getAttribute("d")');
+    await ev('(()=>{const input=document.querySelector("[data-guide-form] [name=garmentHeight]");input.value=String(Number(input.value)+3);input.dispatchEvent(new Event("input",{bubbles:true}));})()');
+    assert.notEqual(await ev('document.querySelector("[data-bow-part=star]").getAttribute("d")'),starBefore,'lazo · estrella adaptable');
+    await ev('document.querySelector("[data-guide-reset]").click()');
     for (const [slug,filter] of [
       ['calzado-azul','190deg'],['calzado-verde','115deg'],['calzado-rojo','-26deg'],['7452ad','95deg']
     ]) {

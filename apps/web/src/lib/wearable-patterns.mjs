@@ -165,7 +165,14 @@ export function wearableExtraPattern(kind, values) {
         path:'M2 2H'+(w+2)+'V8H2Z M2 13h'+len+'v5H2Z M2 21h'+len+'v5H2Z',
         guide:'',labels:[]};
     }
-    return {width:w+4,canvasHeight:10,path:'M2 2H'+(w+2)+'V8H2Z',guide:'',labels:[]};
+    const r=Math.max(2,Math.min(8,(Number(values.garmentHeight)||10)*.28));
+    const x=r+2,y=r+12;
+    const star=Array.from({length:10},(_,i)=>{
+      const a=-Math.PI/2+i*Math.PI/5,d=i%2?r*.42:r;
+      return (i?'L':'M')+(x+Math.cos(a)*d).toFixed(2)+' '+(y+Math.sin(a)*d).toFixed(2);
+    }).join(' ')+'Z';
+    return {width:Math.max(w+4,2*r+4),canvasHeight:2*r+16,path:'M2 2H'+(w+2)+'V8H2Z '+star,
+      guide:'M5 2V8 M'+(w-1)+' 2V8',labels:[]};
   }
   if (kind === 'pinafore') {
     const strap=pinaforeParts(values)[3], w=strap.width, len=strap.height;

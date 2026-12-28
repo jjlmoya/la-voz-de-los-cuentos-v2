@@ -202,6 +202,8 @@ Los sombreros de paja y de Carlota usan `StrawHatArt.astro`. Cada escena tiene s
 
 La chistera y el sombrero de explorador usan `StructuredHatArt.astro` y `structuredHatParts`. El patrón de la chistera se imprime en dos partes. La cinta naranja se corta con las medidas indicadas. El sombrero de explorador incluye las marcas del solape y del borde doblado.
 
+El lazo usa `BowArt.astro` y `bowParts`. Las piezas adicionales incluyen la banda y la estrella. Los pasos muestran el fruncido, la costura y el cierre. `node --test scripts/bow-pattern.test.mjs` comprueba la estrella y las medidas.
+
 `wearable-materials.mjs` calcula el tamaño del fieltro y el número de hojas a partir del patrón. Las cantidades de colores y herramientas dependen del tipo de prenda. Al editar una medida, la ficha actualiza la lista. La búsqueda del catálogo incluye los materiales calculados.
 
 `node --test scripts/wearable-materials.test.mjs` comprueba la lista para dos tamaños de corcho. `node scripts/verify-legacy-journey.mjs` comprueba la actualización y el restablecimiento desde la interfaz.

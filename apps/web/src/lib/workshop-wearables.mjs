@@ -56,13 +56,21 @@ export const wearableRecipes = recipes.map(([slot,value,file,title,kind,detail,f
   const slug = 'pieza-' + (slot === 'shoes' ? 'calzado-' : '') + value.replace('#','').replace(/[^a-z0-9-]/g,'-');
   return {
     id: 'ropa-' + slot + '-' + value.replace('#',''), categoryId:'ropa', slug,
-    template:'wearable', patternKind:kind, art:'wearable', fieldSet:'wearable', measureSet:kind === 'top-hat' ? 'structured-top' : kind === 'feather-hat' ? 'structured-feather' : ['shoe','boots'].includes(kind) ? 'footwear' : ['violin','shovel'].includes(kind) ? 'hand-accessory' : kind === 'glasses' ? 'glasses' : value === 'sombrero-carlota' ? 'brim-carlota' : ['pinafore','jacket','dress','cape','vest','shorts','scarf','cone','brim'].includes(kind) ? kind : 'wearable',
+    template:'wearable', patternKind:kind, art:'wearable', fieldSet:'wearable', measureSet:kind === 'bow' ? 'bow' : kind === 'top-hat' ? 'structured-top' : kind === 'feather-hat' ? 'structured-feather' : ['shoe','boots'].includes(kind) ? 'footwear' : ['violin','shovel'].includes(kind) ? 'hand-accessory' : kind === 'glasses' ? 'glasses' : value === 'sombrero-carlota' ? 'brim-carlota' : ['pinafore','jacket','dress','cape','vest','shorts','scarf','cone','brim'].includes(kind) ? kind : 'wearable',
     number:String(index + 1).padStart(2,'0'), category:slot === 'shoes' ? 'Calzado' : 'Ropa',
     hatStyle:kind === 'brim' ? (value === 'sombrero-carlota' ? 'carlota' : 'daisy') : undefined,
     dressMotif:kind === 'dress' ? (value === 'luna' ? 'moon' : 'flower') : undefined,
     title, color: kind === 'dress' ? (value === 'luna' ? '#633985' : '#276d74') : (slot === 'shoes' ? shoeColors[value] : undefined) ?? rewardColors[value] ?? ({luna:'#8766a5',mago:'#7555a4',panuelo:'#d69a37',paja:'#d0a04c','sombrero-carlota':'#d0a04c',jardin:'#b96538',estrella:'#c95f4c',gafas:'#615344','nora-violin':'#876042','pala-corteza':'#855b3b','capa-carlota':'#647e2e','chaleco-tupi':'#505253'}[value] ?? '#438c7b'), description:kind === 'jacket' ? 'Una chaqueta violeta de fieltro con dos delanteros abiertos, espalda y mangas cosidas.' : 'Versión de manualidades de «' + title + '» del armario digital.',
     digital:wardrobeThumbnail(slot,file), slot, value, materials:specialMaterials[kind] ?? materials,
-    steps:kind === 'top-hat' ? [
+    steps:kind === 'bow' ? [
+      ['measure','Mide el lazo y la banda','Mide el ancho y alto del lazo. Rodea el corcho con papel a la altura elegida y marca el cierre de la banda.'],
+      ['prepare','Prepara las tres piezas','Imprime el lazo y las piezas adicionales al 100 %. Comprueba la línea de 20 mm. Calca el lazo y la banda en fieltro coral y la estrella en amarillo.'],
+      ['cut','Recorta el fieltro','Corta el contorno del lazo, la banda y los cinco picos de la estrella. Una persona adulta ayuda con los picos pequeños.'],
+      ['gather','Frunce el centro','Junta un poco el centro del lazo con dos puntadas. Una persona adulta maneja la aguja. Deja abiertas las dos alas.'],
+      ['band','Cose el lazo a la banda','Pon el centro del lazo sobre la banda plana. Cose el centro con varias puntadas sin atravesar el corcho.'],
+      ['star','Añade la estrella','Coloca la estrella amarilla sobre el centro fruncido. Una persona adulta cose dos puntadas pequeñas en el centro.'],
+      ['assemble','Ajusta el cierre','Rodea el corcho con la banda y marca el solape detrás. Retírala y cose el cierre. Vuelve a colocar el lazo sin apretar.'],
+    ] : kind === 'top-hat' ? [
       ['measure','Mide la chistera','Rodea la cabeza con papel. Mide el alto de la copa y cuánto sobresale el ala. Prueba el hueco de papel sobre el corcho.'],
       ['prepare','Prepara el ala, la copa y la tapa','Imprime el ala y las piezas adicionales al 100 %. Comprueba la línea de 20 mm. Calca el aro, la tira de la copa y la tapa en fieltro.'],
       ['cut','Recorta las tres piezas','Recorta el borde exterior y el hueco del ala. Una persona adulta ayuda con el hueco. Corta la tira y el círculo de la tapa.'],

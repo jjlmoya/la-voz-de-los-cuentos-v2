@@ -1,0 +1,101 @@
+---
+import { bowParts } from '../lib/bow-parts.mjs';
+import { wearableSuggestions } from '../lib/wearable-patterns.mjs';
+const { scene = 'result', uid } = Astro.props;
+const parts=bowParts(wearableSuggestions('bow',75,45));
+const byKey=Object.fromEntries(parts.map(part=>[part.key,part]));
+const id=(name:string)=>uid+'-'+name;
+const ref=(name:string)=>'#'+id(name);
+const fill=(name:string)=>'url(#'+id(name)+')';
+const flat=(key:string,x:number,y:number,w:number,h:number)=>({key,x,y,w,h,part:byKey[key]});
+const descriptions:Record<string,string> = {
+  measure:'Medir el lazo y la banda de papel sobre el corcho',
+  prepare:'Patrones del lazo, la banda y la estrella', cut:'Recortar las piezas de fieltro',
+  gather:'Fruncir el centro del lazo', band:'Coser el lazo a la banda',
+  star:'Coser la estrella amarilla al centro', assemble:'Lazo sobre la banda ajustada al corcho',
+  result:'Lazo de estrella terminado',
+};
+---
+<svg class="cork-art" viewBox="0 0 360 224" role="img" aria-label={descriptions[scene] ?? descriptions.result} data-bow-art>
+  <defs>
+    <linearGradient id={id('felt')} x2=".8" y2="1"><stop stop-color="#df8068"/><stop offset="1" stop-color="#af4939"/></linearGradient>
+    <linearGradient id={id('cork')}><stop stop-color="#a36a40"/><stop offset=".45" stop-color="#edbf83"/><stop offset="1" stop-color="#a46a42"/></linearGradient>
+    <pattern id={id('weave')} width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 5 5 0M3 6 6 3" stroke="#fff1cd" stroke-width=".8" opacity=".3"/></pattern>
+    <pattern id={id('dots')} width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#839c9a" opacity=".23"/></pattern>
+    {parts.map(part=><>
+      <path id={id('part-'+part.key)} data-bow-part={part.key} d={part.path}/>
+      <path id={id('guide-'+part.key)} data-bow-guide={part.key} d={part.guide}/>
+    </>)}
+    <symbol id={id('cork-body')} viewBox="0 0 100 140">
+      <path d="M12 17Q50 2 88 17v102q-38 17-76 0Z" fill={fill('cork')} stroke="#805332" stroke-width="2"/>
+      <ellipse cx="50" cy="17" rx="38" ry="12" fill="#eac08b" stroke="#805332" stroke-width="2"/>
+      <path d="m22 37 7 3m40-6 6 2m-42 33 8 2m22 13 7-2m-41 22 5 2" stroke="#855632" opacity=".4" stroke-width="2" stroke-linecap="round"/>
+      <g fill="#4a4937"><ellipse cx="35" cy="52" rx="4" ry="5"/><ellipse cx="69" cy="52" rx="4" ry="5"/></g>
+      <path d="M41 70q11 11 22 0" fill="none" stroke="#824b39" stroke-width="2.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id={id('plain')} viewBox="0 0 120 65">
+      <path d="M54 23Q29 3 6 9v43q25 5 48-15m12-14Q91 3 114 9v43q-25 5-48-15" fill={fill('felt')} stroke="#96483a" stroke-width="2"/>
+      <path d="M8 10q20 13 45 18M112 10q-20 13-45 18M8 51q20-13 45-18m59 18q-20-13-45-18" fill="none" stroke="#f1a08a" stroke-width="1.5"/>
+      <path d="M52 22q8 6 16 0v18q-8-6-16 0Z" fill="#bd5c49" stroke="#96483a" stroke-width="1.5"/>
+    </symbol>
+    <symbol id={id('finished')} viewBox="0 0 120 65">
+      <use href={ref('plain')} width="120" height="65"/>
+      <path d="m60 14 4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1Z" fill="#e4ab37" stroke="#a56b26" stroke-width="1.5"/>
+    </symbol>
+  </defs>
+  <rect x="1" y="1" width="358" height="222" rx="16" fill="#f3f1e7"/>
+  <rect x="1" y="1" width="358" height="222" rx="16" fill={fill('dots')}/>
+  <path d="M22 193h316" stroke="#b7c1af" stroke-width="1.5"/>
+  {scene==='measure' && <>
+    <use href={ref('cork-body')} x="48" y="20" width="125" height="171"/>
+    <path d="M65 48q46-14 92 0v13q-45-14-92 0Z" fill="#fff3d4" stroke="#a18b68" stroke-width="1.5"/>
+    <g transform="rotate(-10 260 129)">
+      <rect x="198" y="116" width="130" height="24" rx="3" fill="#e5c080" stroke="#947248" stroke-width="1.5"/>
+      {Array.from({length:20},(_,i)=><path d={'M'+(204+i*6)+' 116v'+(i%5===0?13:6)} stroke="#785c3d" stroke-width="1"/>)}
+    </g>
+    <path d="M197 62h127m-127-5v10m127-10v10" fill="none" stroke="#36776a" stroke-width="2"/>
+  </>}
+  {(scene==='prepare'||scene==='cut') && <>
+    <path d="m25 26 295 3 14 148-307 5Z" fill={scene==='cut'?'#d47760':'#fff8e4'} stroke="#a18b68" stroke-width="1.5"/>
+    {[
+      flat('bow',34,42,128,100),flat('band',172,41,131,27),flat('star',187,90,64,70)
+    ].map(({key,x,y,w,h,part},i)=><>
+      <svg x={x} y={y} width={w} height={h} viewBox={part.viewBox} data-bow-view={key}>
+        <use href={ref('part-'+key)} fill={scene==='cut'?(key==='star'?'#e4ab37':fill('felt')):'none'} stroke="#806a48" stroke-width=".8"/>
+        <use href={ref('guide-'+key)} fill="none" stroke="#806a48" stroke-width=".6" stroke-dasharray="1.5 1"/>
+      </svg>
+      {scene==='prepare' && <text x={x+2} y={y+10} fill="#285d56" font-size="10" font-weight="700">{['Lazo','Banda','Estrella'][i]}</text>}
+    </>)}
+    {scene==='cut' && <g transform="translate(255 122) rotate(-18)">
+      <path d="M20 20 73 0 29 28 72 39 22 31Z" fill="#d6dddb" stroke="#647a78" stroke-width="2"/>
+      <ellipse cx="13" cy="13" rx="10" ry="7" fill="none" stroke="#398477" stroke-width="5"/>
+      <ellipse cx="13" cy="35" rx="10" ry="7" fill="none" stroke="#398477" stroke-width="5"/>
+    </g>}
+  </>}
+  {scene==='gather' && <>
+    <path d="M26 56q43-25 102 12l18 13 19-13q50-36 104-12v88q-52 20-104-15l-19-14-18 14q-57 35-102 15Z" fill={fill('felt')} stroke="#96483a" stroke-width="2"/>
+    <path d="M133 73q12 18 2 50m12-43q-7 17 2 38m10-43q-9 18-3 46" fill="none" stroke="#f1a08a" stroke-width="2"/>
+    <path d="m143 86 13 7m-13 8 13 7m-13 8 13 7m-3-31 34-32" stroke="#f9dfae" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="m166 81 24-23" stroke="#687c7a" stroke-width="2.5" stroke-linecap="round"/>
+  </>}
+  {(scene==='band'||scene==='star') && <>
+    <path d="M25 92q75-14 147 0v24q-73-14-147 0Z" fill={fill('felt')} stroke="#96483a" stroke-width="2"/>
+    <use href={ref(scene==='band'?'plain':'finished')} x="40" y="42" width="119" height="69"/>
+    <rect x="196" y="31" width="136" height="140" rx="12" fill="#fff8e4" stroke="#d3c5a5"/>
+    {scene==='band' ? <>
+      <path d="M210 92q54-12 108 0v24q-55-12-108 0Z" fill={fill('felt')} stroke="#96483a" stroke-width="1.5"/>
+      <path d="M248 65q17 10 32 0v64q-15-10-32 0Z" fill="#c35a45" stroke="#96483a" stroke-width="1.5"/>
+      <path d="m254 82 20 8m-20 3 20 8m-20 3 20 8" stroke="#f9dfae" stroke-width="2.5"/>
+    </> : <>
+      <path d="M211 66q28-16 53 5 26-21 52-5v65q-28 15-52-6-27 21-53 6Z" fill={fill('felt')} stroke="#96483a" stroke-width="1.5"/>
+      <path d="m264 66 8 17 18 2-13 13 4 18-17-9-16 9 3-18-13-13 18-2Z" fill="#e4ab37" stroke="#a56b26" stroke-width="1.5"/>
+      <path d="m255 90 18 9m-18 0 17 9" stroke="#f9dfae" stroke-width="2" stroke-linecap="round"/>
+    </>}
+  </>}
+  {(scene==='assemble'||scene==='result') && <>
+    <ellipse cx="180" cy="191" rx="64" ry="5" fill="#56695b" opacity=".16"/>
+    <use href={ref('cork-body')} x="119" y="19" width="122" height="174"/>
+    <path d="M135 51q45 14 90 0v13q-45 15-90 0Z" fill={fill('felt')} stroke="#96483a" stroke-width="1.5"/>
+    <use href={ref('finished')} x="173" y="36" width="66" height="36"/>
+  </>}
+</svg>
