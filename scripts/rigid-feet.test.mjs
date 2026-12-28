@@ -25,3 +25,20 @@ test('does not present a cutting plan outside the construction range', () => {
     assert.equal(rigidFeetSize(circumference,height), null);
   }
 });
+
+test('keeps the feet and the 3 mm holes inside the supported cork base', () => {
+  for (let tenths = 566; tenths <= 942; tenths++) {
+    const circumference = tenths / 10;
+    const size = rigidFeetSize(circumference, 45);
+    if (!size) continue;
+    const radius = circumference / (2 * Math.PI);
+    const holeRadius = size.dowelDiameter / 2;
+    assert.ok(size.holeSpacing / 2 + holeRadius < radius);
+    assert.ok(2 * size.shoeWidth + size.gap < 2 * radius);
+    // At 65% of the shoe length the elliptical outline must fit the hole.
+    const localWidth = size.shoeWidth * Math.sqrt(1 - (2 * .65 - 1) ** 2);
+    assert.ok(localWidth > size.dowelDiameter);
+    assert.ok(size.shoeHeight - size.insertion >= 3);
+    assert.equal(size.dowelLength, size.visibleLeg + 2 * size.insertion);
+  }
+});
