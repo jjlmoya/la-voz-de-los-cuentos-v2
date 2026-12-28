@@ -1,4 +1,5 @@
 ---
+import WorkshopIcon from './WorkshopIcon.astro';
 import { projectImage, projectImageSrcset } from '../lib/craft-projects.mjs';
 import { wardrobeImage, wardrobeTintClass } from '../lib/wardrobe-images.mjs';
 import { guideHref } from '../lib/workshop-catalog.mjs';
@@ -26,10 +27,19 @@ if (frame) {
             <img class={wardrobeTintClass(guide.slot, guide.value)} {...artImage} sizes="(max-width:640px) 150px, (max-width:900px) 240px, 250px"
               alt="" loading="lazy" decoding="async"/>
           </div>}
-      <span class="workshop-category-progress" data-category-resume hidden></span>
     </div>
     <div class="workshop-category-label">
       <h3>{title}</h3>
+      <span class="workshop-category-progress" hidden>
+        <svg aria-hidden="true" viewBox="0 0 36 36" width="32" height="32" fill="none" stroke-linejoin="round">
+          <circle cx="18" cy="18" r="15" fill="#fffdf3" stroke="#b1c9ba" stroke-width="3"/>
+          <circle class="workshop-progress-ring" cx="18" cy="18" r="15" pathLength="100" stroke="#187465" stroke-width="3.5" stroke-linecap="round" transform="rotate(-90 18 18)"/>
+          <path class="workshop-bookmark" d="M13 11h10v15l-5-4-5 4Z" fill="#57bfaa" stroke="#185747" stroke-width="1.7"/>
+          <path class="workshop-earned" d="m18 7 3.4 7 7.6 1-5.5 5.4 1.3 7.6-6.8-3.6-6.8 3.6 1.3-7.6L7 15l7.6-1Z" fill="#ffc34e" stroke="#985619" stroke-width="1.7"/>
+        </svg>
+        <WorkshopIcon name="ruler"/>
+        <span data-category-resume></span>
+      </span>
     </div>
   </a>
 </article>

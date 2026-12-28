@@ -1,7 +1,7 @@
 import { mountPatternDials } from './pattern-dial';
 import { craftProjects, craftStorageKey, normalizeBaseChecks, baseReady, normalizeJourney, journeyForFit, journeyNeedsFitReview, finishAction, upgradeCraftJourneys, projectImage, projectImageSrcset } from '../lib/craft-projects.mjs';
 import { progress } from '../lib/progress';
-import { workshopStorageKey, legacyWorkshopKey, normalizeWorkshop, activeCork } from '../lib/workshop-profiles.mjs';
+import { workshopStorageKey, legacyWorkshopKey, normalizeWorkshop, activeCork, needsCorkFitReview } from '../lib/workshop-profiles.mjs';
 import { guideJourneyKey, readStoredGuideJourney } from '../lib/legacy-journey.mjs';
 import { workshopGuides, workshopMeasurements, selectedGuidePattern, makeWorkshopStrip } from '../lib/cork-guides.mjs';
 import { wearableSuggestions } from '../lib/wearable-patterns.mjs';
@@ -37,6 +37,17 @@ function saveWorkshop() {
   if (!saved) storageAvailable = false;
   return saved;
 }
+function showCardProgress(tile: HTMLElement, started: boolean, completed: number, total: number, review = false) {
+  const badge = tile.querySelector<HTMLElement>('.workshop-category-progress')!;
+  const label = badge.querySelector<HTMLElement>('[data-category-resume]')!;
+  const done = completed === total;
+  badge.hidden = !started && !review;
+  badge.classList.toggle('needs-review', review);
+  badge.classList.toggle('is-complete', done);
+  label.textContent = review ? 'Revisar medidas' : done ? 'Ver resultado' : 'Continuar';
+  badge.title = label.textContent;
+  badge.querySelector('.workshop-progress-ring')!.setAttribute('stroke-dasharray', (100 * completed / total) + ' 100');
+}
 function updateCards() {
   const latestCork = activeCork(loadWorkshop());
   const latest = upgradeCraftJourneys(readJson(craftStorageKey + ':' + latestCork.id));
@@ -44,17 +55,19 @@ function updateCards() {
     const project = craftProjects.find(p => p.id === tile.dataset.categoryTile);
     if (!project) return;
     const state = journeyForFit(latest[project.id], project, latestCork.fitRevision);
-    const resume = tile.querySelector<HTMLElement>('[data-category-resume]')!;
-    resume.hidden = !state.completed.length && state.current < 0;
-    resume.textContent = state.completed.length === project.steps.length ? 'Ver resultado' : 'Continuar';
+    const started = state.materials.length > 0 || state.completed.length > 0 || state.current >= 0;
+    showCardProgress(tile, started, state.completed.length, project.steps.length, needsCorkFitReview(latestCork, project.guideId));
   });
   document.querySelectorAll<HTMLElement>('[data-home-guide]').forEach(tile => {
     const guide = workshopGuides.find(item => item.id === tile.dataset.homeGuide);
-    const resume = tile.querySelector<HTMLElement>('[data-category-resume]');
-    if (!guide || !resume) return;
+    if (!guide) return;
     const state = readStoredGuideJourney(readJson(guideJourneyKey(latestCork.id, guide.id)), guide.steps.length, guide.id);
-    resume.hidden = !state.completed.length && state.current === 0;
-    resume.textContent = state.completed.length === guide.steps.length ? 'Ver resultado' : 'Continuar';
+    const started = state.completed.length > 0 || state.current > 0;
+    const review = needsCorkFitReview(latestCork, guide.id);
+    showCardProgress(tile, started, state.completed.length, guide.steps.length, review);
+    const link = tile.querySelector<HTMLAnchorElement>('.workshop-category-link')!;
+    const base = link.getAttribute('href')!.split('#')[0];
+    link.setAttribute('href', base + (review ? '#plantilla' : started ? '#pasos' : ''));
   });
 }
 updateCards();

@@ -92,7 +92,24 @@ try {
     assert.equal(await ev('document.querySelector("[data-material-label]").textContent'), originalFelt, 'Felt size resets');
     await ev('document.querySelectorAll("[data-step-select]")[2].click();document.querySelector("[data-step-next]").click()');
     assert.equal(await ev('document.querySelector("[data-step-status]").textContent.includes("1 hecho")'),true);
-    await go(route);
+    await send('Page.navigate',{url:origin+'/taller-de-corcho/'});
+    const card = '[data-home-guide=ropa-hat-mago]';
+    for(let i=0;i<100;i++){
+      if(await ev(`document.querySelector('${card} a')?.hash === '#pasos'`)) break;
+      await sleep(100);
+    }
+    assert.equal(await ev(`document.querySelector('${card} a').hash`),'#pasos','return directly to assembly');
+    assert.equal(await ev(`document.querySelector('${card} .workshop-progress-ring').getAttribute('stroke-dasharray')`),'12.5 100','one of eight steps');
+    await ev(`document.querySelector('${card} a').click()`);
+    for(let i=0;i<100;i++){
+      if(await ev('location.hash === "#pasos" && document.readyState === "complete" && !!document.querySelector(".steps-interactive")')) break;
+      await sleep(100);
+    }
+    await sleep(250);
+    assert.equal(await ev(`(() => {
+      const r=document.querySelector('[data-step-index="3"]').getBoundingClientRect();
+      return r.height > 0 && r.top >= 0 && r.top < innerHeight;
+    })()`),true,'saved step is in view');
     assert.equal(await ev('document.querySelector("[data-step-status]").textContent.includes("Paso 4")'),true);
     assert.equal(await ev('document.querySelectorAll(".step-done").length'),1);
     assert.equal(await ev('document.querySelector("[data-step-progress]").getAttribute("aria-valuenow")'),'1','progress reflects completed steps');
@@ -117,7 +134,18 @@ try {
       await sleep(100);
     }
     assert.ok(homeReady,'La portada muestra el progreso de la guía');
-    await ev('localStorage.clear()');
+    assert.equal(await ev(`document.querySelector('${card} .is-complete .workshop-earned').getBoundingClientRect().width > 0`),true,'completion star');
+    await ev(`localStorage.setItem('lvc:v1:guest:taller:corchos:v2',JSON.stringify({
+      activeId:'primer-corcho', profiles:[{id:'primer-corcho',pendingFits:['ropa-hat-mago'],
+        overrides:{'ropa-hat-mago':{pieceWidth:140}}}]
+    })); dispatchEvent(new StorageEvent('storage',{key:'lvc:v1:guest:taller:corchos:v2'}))`);
+    assert.deepEqual(await ev(`[
+      document.querySelector('${card} a').hash,
+      document.querySelector('${card} [data-category-resume]').textContent,
+      document.querySelector('${card} .needs-review .workshop-icon').getBoundingClientRect().width > 0
+    ]`),['#plantilla','Revisar medidas',true],'pending adjustments take priority over a finished journey');
+    await ev('localStorage.clear();dispatchEvent(new StorageEvent("storage",{key:null}))');
+    assert.equal(await ev(`document.querySelector('${card} a').hash`),'','fresh guide opens at the top');
     console.log('Guías del catálogo · '+width+' px');
   }
 } finally {ws?.close();browser.kill();await sleep(300);try{rmSync(dir,{recursive:true,force:true})}catch{}}
