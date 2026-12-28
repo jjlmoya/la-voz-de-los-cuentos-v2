@@ -7,6 +7,23 @@ import {wardrobeBasics} from '../apps/web/src/lib/wardrobe-pieces.mjs';
 import {wearableHref} from '../apps/web/src/lib/workshop-wearables.mjs';
 import {faceShapes,faceTones} from '../apps/web/src/lib/face-designs.mjs';
 import {wardrobe} from '../apps/web/src/lib/wardrobe.ts';
+import {workshopRoutes} from '../apps/web/src/lib/workshop-catalog.mjs';
+import {craftProjects} from '../apps/web/src/lib/craft-projects.mjs';
+import {wardrobeImageManifest} from '../apps/web/src/lib/wardrobe-image-manifest.mjs';
+import {wardrobeTintClass} from '../apps/web/src/lib/wardrobe-images.mjs';
+for (const {guide} of workshopRoutes()) {
+  if (!guide.digital) continue;
+  assert.ok(existsSync('apps/web/public' + guide.digital), guide.id + ' · imagen del armario');
+  const image = wardrobeImageManifest[guide.digital];
+  assert.ok(image, guide.id + ' · imagen optimizada');
+  for (const size of [160,320]) {
+    assert.ok(existsSync('apps/web/public/armario/thumbs/' + size + '/' + guide.digital.slice('/armario/'.length)),
+      guide.id + ' · miniatura ' + size);
+  }
+}
+assert.equal(craftProjects.find(project => project.id === 'peto').digital,
+  workshopRoutes().find(({guide}) => guide.id === 'ropa-coat-jardin').guide.digital, 'peto del armario');
+for (const color of ['azul','verde','rojo']) assert.ok(wardrobeTintClass('shoes',color).includes('wardrobe-tint-' + color));
 const chrome=process.env.CHROME_BIN || ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome','/usr/bin/google-chrome','/usr/bin/chromium'].find(existsSync);
 if(!chrome) throw Error('Define CHROME_BIN.');
 const dir=mkdtempSync(join(tmpdir(),'craft-test-'));
@@ -74,6 +91,14 @@ try {
     }
     await ev('document.querySelector("[data-category=scene]").click()');
     assert.equal(await ev('document.querySelector("[data-physical-guide]").hidden'),true,'scenes have no physical pattern');
+    for (const [slug,filter] of [
+      ['calzado-azul','190deg'],['calzado-verde','115deg'],['calzado-rojo','-26deg'],['7452ad','95deg']
+    ]) {
+      await go('/taller-de-corcho/ropa/pieza-' + slug + '/','.digital-reference img');
+      assert.ok(await ev('getComputedStyle(document.querySelector(".digital-reference img")).filter.includes(' + JSON.stringify(filter) + ')'),
+        slug + ' · color del armario');
+      assert.equal(await ev('document.querySelector(".digital-reference img").decode().then(()=>true)'),true,slug + ' · imagen cargada');
+    }
     await ev('localStorage.clear()');
     console.log('Armario y guías físicas · '+width+' px');
   }

@@ -1,7 +1,7 @@
 ---
 import PrintPreviewControls from './PrintPreviewControls.astro';
 import { wearableMaterialList } from '../lib/wearable-materials.mjs';
-import { wardrobeImage } from '../lib/wardrobe-images.mjs';
+import { wardrobeImage, wardrobeTintClass } from '../lib/wardrobe-images.mjs';
 import CorkArt from './CorkArt.astro';
 import WearableArt from './WearableArt.astro';
 import FaceOptions from './FaceOptions.astro';
@@ -35,7 +35,7 @@ const materials = guide.template === 'wearable' ? wearableMaterialList(guide, {.
       <p class="guide-description">{guide.description}</p>
       <a class="guide-start" href="#pasos">Ir a los pasos <svg class="inline-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10m-4-4 4 4 4-4"/></svg></a>
     </div>
-    <div class:list={["guide-result", { "has-digital": guide.digital }]}>{guide.digital && <figure class="digital-reference"><img class:list={{'violet-asset':guide.digitalTint}} {...wardrobeImage(guide.digital, 240)} decoding="async" alt={`Pieza digital de ${guide.title}`}/><figcaption>Armario digital</figcaption></figure>}
+    <div class:list={["guide-result", { "has-digital": guide.digital }]}>{guide.digital && <figure class="digital-reference"><img class={wardrobeTintClass(guide.slot, guide.value)} {...wardrobeImage(guide.digital, 240)} decoding="async" alt={`Pieza digital de ${guide.title}`}/><figcaption>Armario digital</figcaption></figure>}
       <figure class="physical-reference">
         {guide.template === 'hand' ? <ArmsArt scene="result" uid={`result-${id}`}/> : guide.patternKind === 'dress' ? <DressArt color={guide.color} motif={guide.dressMotif} scene="result" uid={`result-${id}`}/> : guide.patternKind === 'jacket' ? <JacketArt color={guide.color} scene="result" uid={`result-${id}`}/> : guide.patternKind === 'cone' ? <WizardHatArt scene="result" uid={`result-${id}`}/> : guide.patternKind === 'scarf' ? <ScarfArt scene="result" uid={`result-${id}`}/> : guide.patternKind === 'shorts' ? <ShortsArt scene="result" uid={`result-${id}`}/> : guide.patternKind === 'vest' ? <VestArt scene="result" uid={`result-${id}`}/> : guide.patternKind === 'cape' ? <LeafCapeArt color={guide.color} scene="result" uid={`result-${id}`}/> : guide.patternKind === 'pinafore' ? <PinaforeArt color={guide.color} scene="result" uid={`result-${id}`}/> : guide.template === 'wearable' ? <WearableArt color={guide.color} kind={guide.patternKind} scene="result" uid={`result-${id}`}/> : guide.template === 'face' ? <PaintedFaceArt scene="result" uid={`result-${id}`} live/> : <CorkArt guide={guide.art} scene="result" uid={`result-${id}`}/>}
         {guide.digital && <figcaption>Hecho a mano</figcaption>}

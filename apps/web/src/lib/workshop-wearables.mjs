@@ -61,7 +61,7 @@ export const wearableRecipes = recipes.map(([slot,value,file,title,kind,detail,f
     hatStyle:kind === 'brim' ? (value === 'sombrero-carlota' ? 'carlota' : 'daisy') : undefined,
     dressMotif:kind === 'dress' ? (value === 'luna' ? 'moon' : 'flower') : undefined,
     title, color: kind === 'dress' ? (value === 'luna' ? '#633985' : '#276d74') : (slot === 'shoes' ? shoeColors[value] : undefined) ?? rewardColors[value] ?? ({luna:'#8766a5',mago:'#7555a4',panuelo:'#d69a37',paja:'#d0a04c',jardin:'#b96538',estrella:'#c95f4c',gafas:'#615344','capa-carlota':'#647e2e','chaleco-tupi':'#505253'}[value] ?? '#438c7b'), description:kind === 'jacket' ? 'Una chaqueta violeta de fieltro con dos delanteros abiertos, espalda y mangas cosidas.' : 'Versión de manualidades de «' + title + '» del armario digital.',
-    digital:wardrobeThumbnail(slot,file), digitalTint:value === '#7452ad', slot, value, materials:specialMaterials[kind] ?? materials,
+    digital:wardrobeThumbnail(slot,file), slot, value, materials:specialMaterials[kind] ?? materials,
     steps:kind === 'brim' ? [
       ['measure','Mide la cabeza y el ala','Rodea la parte alta del corcho con papel. Mide cuánto sobresale el ala y el alto de la copa. Prueba el hueco de papel sobre el corcho.'],
       ['prepare','Prepara las piezas','Imprime al 100 % y comprueba la línea de 20 mm. Calca A seis veces, B dos veces en fieltro y una en cartón, y C una vez. D contiene flores grandes y pequeñas, E centros y F hojas.'],

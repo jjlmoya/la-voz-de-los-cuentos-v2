@@ -1,5 +1,12 @@
 import {wardrobeImageManifest} from './wardrobe-image-manifest.mjs';
 
+// Match the filters used by the digital cork and its wardrobe buttons.
+export function wardrobeTintClass(slot, value) {
+  if (slot === 'coat' && value === '#7452ad') return 'wardrobe-tint wardrobe-tint-violet';
+  if (slot === 'shoes' && ['azul','verde','rojo'].includes(value)) return 'wardrobe-tint wardrobe-tint-' + value;
+  return '';
+}
+
 export function wardrobeImage(path, displayWidth = 120) {
   const entry = wardrobeImageManifest[path];
   if (!entry) return {src:path};
