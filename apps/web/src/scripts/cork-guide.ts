@@ -221,6 +221,11 @@ if (measureForm) {
       }
       const pattern = selectedGuidePattern(template, current, patternKind, faceDesign);
       svg.querySelector('[data-guide-decoration]')?.setAttribute('d', pattern.decoration ?? '');
+      const hero = section.querySelector<SVGSVGElement>('[data-hero-pattern]');
+      hero?.setAttribute('viewBox', `0 0 ${pattern.width} ${pattern.canvasHeight}`);
+      hero?.querySelector('[data-hero-path]')?.setAttribute('d', pattern.path);
+      hero?.querySelector('[data-hero-line]')?.setAttribute('d', pattern.guide ?? '');
+      hero?.querySelector('[data-hero-decoration]')?.setAttribute('d', pattern.decoration ?? '');
       svg.setAttribute('viewBox', `0 0 ${pattern.width} ${pattern.canvasHeight}`);
       path.setAttribute('d', pattern.path);
       line.setAttribute('d', 'guide' in pattern ? pattern.guide : '');
@@ -435,7 +440,11 @@ for (const section of document.querySelectorAll<HTMLElement>('.guide-steps')) {
     navigation.hidden = controls.hidden = showAll;
     all.textContent = showAll ? 'Ver un paso cada vez' : 'Ver todos los pasos';
     all.setAttribute('aria-pressed',String(showAll));
-    if (start) start.textContent = journey.completed.length ? 'Continuar paso a paso' : 'Ir a los pasos';
+    if (start?.hasAttribute('data-guide-resume')) {
+      const started = journey.completed.length > 0 || journey.current > 0;
+      start.textContent = started ? (done ? 'Ver montaje' : 'Continuar montaje') : 'Preparar materiales';
+      start.href = started ? '#pasos' : '#materiales';
+    } else if (start) start.textContent = journey.completed.length ? 'Continuar paso a paso' : 'Ir a los pasos';
   }
   function moveTo(nextIndex:number, focus = false) {
     index = Math.max(0, Math.min(steps.length-1,nextIndex));

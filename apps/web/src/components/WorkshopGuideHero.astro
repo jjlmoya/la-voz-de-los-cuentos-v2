@@ -1,0 +1,43 @@
+---
+import { wardrobeImage, wardrobeTintClass } from '../lib/wardrobe-images.mjs';
+import { workshopTileFraming } from '../lib/workshop-tile-framing.mjs';
+import '../styles/workshop-guide-hero.css';
+const { guide, pattern } = Astro.props;
+const frame = workshopTileFraming[guide.digital];
+const { sizes: _sizes, ...image } = wardrobeImage(guide.digital, 320);
+let frameStyle = '';
+if (frame) {
+  const [width, height, left, top, boxWidth, boxHeight] = frame;
+  const displayWidth = Math.min(84, 78 * boxWidth / boxHeight / 1.5);
+  frameStyle = `width:${displayWidth}%;aspect-ratio:${boxWidth}/${boxHeight};--image-width:${width / boxWidth * 100}%;--image-left:${-left / boxWidth * 100}%;--image-top:${-top / boxHeight * 100}%`;
+}
+---
+<header class="workshop-guide-hero">
+  <div class="workshop-guide-intro">
+    <p class="workshop-guide-category">{guide.category}</p>
+    <h1 id={`title-${guide.id}`}>{guide.title}</h1>
+    <a class="guide-start workshop-guide-action" href="#materiales" data-guide-resume>Preparar materiales</a>
+  </div>
+  <div class="workshop-guide-art-pair">
+    <figure>
+      <div class="workshop-guide-digital">
+        <div class:list={['workshop-guide-digital-frame', { 'is-unframed': !frame }]} style={frameStyle}>
+          <img class={wardrobeTintClass(guide.slot, guide.value)} {...image}
+            sizes="(max-width:640px) 160px, 250px" alt="" decoding="async" loading="eager"/>
+        </div>
+      </div>
+      <figcaption>Armario digital</figcaption>
+    </figure>
+    <figure>
+      <div class="workshop-guide-pattern">
+        <svg data-hero-pattern viewBox={`0 0 ${pattern.width} ${pattern.canvasHeight}`}
+          role="img" aria-label={`Vista del patrón de ${guide.title}`}>
+          <path data-hero-path d={pattern.path} fill="#e1c897" fill-rule="evenodd" stroke="#745c36" stroke-width=".6" stroke-linejoin="round"/>
+          <path data-hero-line d={pattern.guide ?? ''} fill="none" stroke="#745c36" stroke-width=".4" stroke-dasharray={guide.patternKind === 'shorts' ? 'none' : '1.5 1.5'}/>
+          <path data-hero-decoration d={pattern.decoration ?? ''} fill="none" stroke="#a04436" stroke-width=".45" stroke-dasharray=".7 .7"/>
+        </svg>
+      </div>
+      <figcaption>Patrón para recortar</figcaption>
+    </figure>
+  </div>
+</header>

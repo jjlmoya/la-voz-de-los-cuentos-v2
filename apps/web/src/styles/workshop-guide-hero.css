@@ -1,0 +1,81 @@
+.workshop-guide-hero {
+  display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); align-items:center;
+  gap:clamp(16px,3vw,36px); padding:clamp(14px,2.5vw,28px);
+  border:1px solid #c9d8c8; border-radius:20px; background:#edf3e8;
+}
+.workshop-guide-category {
+  margin:0 0 5px; color:#49635b; font:800 .78rem/1.3 var(--font-ui,system-ui,sans-serif);
+  letter-spacing:.08em; text-transform:uppercase;
+}
+.workshop-guide-intro h1 {
+  margin:0; color:#24443e; font:650 clamp(2rem,4vw,3.5rem)/1.07 var(--font-display,Georgia,serif); letter-spacing:-.04em;
+}
+.workshop-guide-action, .workshop-guide-next {
+  display:inline-flex; align-items:center; justify-content:center; min-height:44px;
+  padding:9px 15px; border:1px solid #356f61; border-radius:12px;
+  background:#316e60; color:#fffaf0 !important; text-decoration:none;
+  font:800 .94rem/1.3 var(--font-ui,system-ui,sans-serif);
+}
+.workshop-guide-intro .workshop-guide-action { margin-top:14px; text-decoration:none; }
+.workshop-guide-art-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.workshop-guide-art-pair figure { margin:0; min-width:0; overflow:hidden; border:1px solid #c6d6c7; border-radius:14px; background:#fffaf0; }
+.workshop-guide-digital, .workshop-guide-pattern {
+  display:grid; place-items:center; aspect-ratio:3/2; overflow:hidden;
+}
+.workshop-guide-digital { background:radial-gradient(ellipse at 45% 35%,#f8eaca,#e8d8ba); }
+.workshop-guide-digital-frame { position:relative; overflow:hidden; }
+.workshop-guide-digital-frame img {
+  position:absolute; width:var(--image-width); height:auto; left:var(--image-left); top:var(--image-top);
+}
+.workshop-guide-digital-frame.is-unframed { width:84%; height:78%; }
+.workshop-guide-digital-frame.is-unframed img { position:static; width:100%; height:100%; object-fit:contain; }
+.workshop-guide-pattern { background:#f6edda; }
+.workshop-guide-pattern svg { width:84%; height:76%; overflow:visible; }
+.workshop-guide-art-pair figcaption {
+  padding:8px 7px; color:#38554a; text-align:center;
+  font:800 .8rem/1.3 var(--font-ui,system-ui,sans-serif);
+}
+.guide-section .guide-materials, .guide-section #plantilla, .guide-section #pasos { scroll-margin-top:16px; }
+.guide-section .workshop-guide-next { margin-top:12px; }
+.workshop-guide-action:focus-visible, .workshop-guide-next:focus-visible {
+  outline:3px solid #a34a15; outline-offset:3px;
+}
+@media (hover:hover) {
+  .workshop-guide-action:hover, .workshop-guide-next:hover { background:#24584c; }
+}
+@media (max-width:760px) {
+  .workshop-guide-hero { grid-template-columns:1fr; gap:12px; }
+  .workshop-guide-intro .workshop-guide-action { margin-top:9px; }
+}
+@media (max-width:380px) {
+  .workshop-guide-hero { padding:12px; }
+  .workshop-guide-art-pair { gap:7px; }
+  .workshop-guide-art-pair figcaption { font-size:.73rem; }
+}
+.guide-section .steps-interactive .step-navigation {
+  display:flex; flex-wrap:wrap; gap:7px; margin:0 0 12px;
+}
+.guide-section .steps-interactive .step-navigation button {
+  position:relative; display:grid; place-items:center; width:44px; height:44px;
+  min-height:44px; padding:0; border-radius:12px; text-align:center;
+}
+.guide-section .steps-interactive .step-navigation button span {
+  width:29px; height:29px; flex:none; border-radius:50%;
+}
+.guide-section .steps-interactive .step-navigation button small {
+  position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden;
+  clip-path:inset(50%); white-space:nowrap; border:0;
+}
+.guide-section .steps-interactive .step-navigation button.step-done { background:#e2eee2; }
+.guide-section .steps-interactive .step-navigation button[aria-current] {
+  border-color:#39766b; background:#e2eee2; box-shadow:inset 0 0 0 1px #39766b;
+}
+.guide-section .steps-interactive .step-navigation button[aria-current] span { background:#285d56; color:#fffaf0; }
+.guide-section .steps-interactive .step-navigation button:focus-visible {
+  outline:3px solid #a34a15; outline-offset:2px;
+}
+.guide-section .steps-interactive .step-navigation[hidden] { display:none !important; }
+@media (max-width:640px) {
+  .guide-section .steps-interactive .step-controls { flex-wrap:wrap; }
+  .guide-section .steps-interactive .step-controls [data-step-status] { order:-1; flex:1 0 100%; }
+}

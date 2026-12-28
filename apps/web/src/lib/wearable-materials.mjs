@@ -52,3 +52,15 @@ export function wearableMaterialList(guide, values) {
   const noThread = kind === 'shovel';
   return [felt, ...extras, paper, scissors, ...(noThread ? [] : [thread])];
 }
+
+// Swatches follow the same colors as the material list, including separate trims.
+export function wearableFeltColors(guide, index) {
+  if (index === 0) return [guide.color || '#438c7b'];
+  const extras = {
+    cone:['#e4ab37'],
+    brim:guide.hatStyle === 'carlota' ? ['#d97862','#e8a4b4','#64834c'] : ['#efe0a5','#e4ab37','#64834c'],
+    vest:['#aaa9a5','#efe0a5'], cape:['#efe0a5'], bow:['#e4ab37'],
+    'feather-hat':['#efe0a5'],
+  };
+  return extras[guide.patternKind] ?? [guide.color || '#438c7b'];
+}
