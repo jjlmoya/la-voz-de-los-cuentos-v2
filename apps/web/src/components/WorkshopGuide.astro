@@ -33,7 +33,7 @@ const materials = guide.template === 'wearable' ? wearableMaterialList(guide, {.
       <p class="guide-eyebrow"><span>{guide.number}</span> {guide.category}</p>
       <h1 id={`title-${id}`}>{guide.title}</h1>
       <p class="guide-description">{guide.description}</p>
-      <a class="guide-start" href="#pasos">Ir a los pasos <svg class="inline-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10m-4-4 4 4 4-4"/></svg></a>
+      <a class="guide-start" href="#pasos">Ir a los pasos</a>
     </div>
     <div class:list={["guide-result", { "has-digital": guide.digital }]}>{guide.digital && <figure class="digital-reference"><img class={wardrobeTintClass(guide.slot, guide.value)} {...wardrobeImage(guide.digital, 240)} decoding="async" alt={`Pieza digital de ${guide.title}`}/><figcaption>Armario digital</figcaption></figure>}
       <figure class="physical-reference">
@@ -104,7 +104,7 @@ const materials = guide.template === 'wearable' ? wearableMaterialList(guide, {.
       <button type="button" class="guide-reset" data-step-prev>Anterior</button>
       <span data-step-status role="status" aria-live="polite"></span>
       <button type="button" class="guide-print" data-step-next>Siguiente</button>
-      <a class="guide-start" data-step-finish href={`/taller-de-corcho/${guide.categoryId}/`} hidden>Volver al catálogo</a>
+      <a class="guide-start" data-step-finish href={`/taller-de-corcho/#${guide.categoryId === 'ropa' ? 'ropa' : 'proyectos'}`} hidden>Volver al taller</a>
     </div>
   </div>
   <p class="guide-safety">{['crown','wearable','skirt','pinafore','cape','hand'].includes(guide.template) ? 'La aguja la maneja una persona adulta. Retira los útiles al terminar.' : guide.template === 'base' ? 'Pide ayuda adulta para cortar el cartón grueso.' : 'Usa tijeras infantiles y pide ayuda adulta cuando sea necesario.'}</p>

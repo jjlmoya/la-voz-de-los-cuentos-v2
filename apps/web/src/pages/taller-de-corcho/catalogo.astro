@@ -7,8 +7,6 @@
     <script is:inline>
       // Static hosting cannot read the query string when building this page.
       const target = new URL('/taller-de-corcho/', location.origin);
-      target.search = location.search;
-      if (target.searchParams.has('q')) target.hash = 'buscar';
       location.replace(target.href);
     </script>
     <meta http-equiv="refresh" content="0;url=/taller-de-corcho/"/>

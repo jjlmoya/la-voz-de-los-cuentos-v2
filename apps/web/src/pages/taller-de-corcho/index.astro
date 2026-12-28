@@ -1,28 +1,42 @@
 ---
 import CraftLayout from '../../components/CraftLayout.astro';
-import CraftProjectCard from '../../components/CraftProjectCard.astro';
-import WorkshopSearch from '../../components/WorkshopSearch.astro';
-import { craftProjects, projectImage, projectImageSrcset } from '../../lib/craft-projects.mjs';
+import Cork from '../../components/Cork.astro';
+import WorkshopHomeTile from '../../components/WorkshopHomeTile.astro';
+import { craftProjects, projectImage } from '../../lib/craft-projects.mjs';
+import { workshopGuides } from '../../lib/cork-guides.mjs';
+import '../../styles/workshop-home.css';
+const clothingProject = craftProjects.find(project => project.categoryId === 'ropa');
+const otherProjects = craftProjects.filter(project => project.categoryId !== 'ropa');
+const clothes = workshopGuides.filter(guide => guide.categoryId === 'ropa' && guide.id !== clothingProject?.guideId);
 ---
-<CraftLayout title="Taller de corchos">
-  <div class="craft-home" data-craft-home>
-    <header class="craft-intro">
-      <div class="craft-intro-copy">
-        <p class="craft-eyebrow">Manos a la obra</p>
-        <h1>Tu taller de corchos</h1>
-        <p>Elige una pieza y hazla con tus manos, paso a paso.</p>
-        <a class="craft-intro-action" href="#proyectos">Elegir proyecto <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15m-6-6 6 6 6-6"/></svg></a>
-      </div>
-      <figure class="craft-intro-photo">
-        <img src={projectImage('peto-1',480)} srcset={projectImageSrcset('peto-1')} sizes="(max-width:640px) 100vw, 45vw" width="762" height="506" alt="Fieltro, hilo y patrones de papel para hacer el peto" fetchpriority="high"/>
-        <figcaption>Materiales del peto de jardín</figcaption>
-      </figure>
+<CraftLayout title="Taller de corchos" home description="Tutoriales visuales para crear muñecos de corcho.">
+  <div class="workshop-home" data-craft-home>
+    <header class="workshop-home-header">
+      <h1>Taller de corchos</h1>
+      <nav class="workshop-home-tools" aria-label="Herramientas del taller">
+        <a href="/taller-de-corcho/materiales/" class="workshop-tool">
+          <img src={projectImage('peto-1',160)} alt="" width="44" height="44"/>
+          <span>Materiales</span>
+        </a>
+        <a href="/taller-de-corcho/medidas/" class="workshop-tool">
+          <span class="workshop-tool-cork"><Cork compact/></span>
+          <span>Mis corchos</span>
+        </a>
+      </nav>
     </header>
-    <section id="proyectos" aria-label="Elige tu proyecto" class="craft-grid">
-      {craftProjects.map((project, index) => <CraftProjectCard project={project} eager={index < 2}/>)}
+    <section class="workshop-home-section" id="ropa" aria-labelledby="ropa-title">
+      <h2 id="ropa-title">Ropa</h2>
+      <div class="workshop-categories">
+        {clothingProject && <WorkshopHomeTile project={clothingProject} eager/>}
+        {clothes.map(guide => <WorkshopHomeTile guide={guide}/>)}
+      </div>
     </section>
-    <div class="craft-home-note"><p>Tu progreso se guarda en este dispositivo.</p></div>
-    <WorkshopSearch/>
+    <section class="workshop-home-section" id="proyectos" aria-labelledby="proyectos-title">
+      <h2 id="proyectos-title">Caras y piezas</h2>
+      <div class="workshop-categories">
+        {otherProjects.map(project => <WorkshopHomeTile project={project}/>)}
+      </div>
+    </section>
   </div>
   <script src="../../scripts/craft-journey.ts"></script>
 </CraftLayout>

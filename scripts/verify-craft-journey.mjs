@@ -3,6 +3,8 @@ import {existsSync,mkdtempSync,readFileSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import assert from 'node:assert/strict';
+import { workshopGuides } from '../apps/web/src/lib/cork-guides.mjs';
+import { guideHref } from '../apps/web/src/lib/workshop-catalog.mjs';
 const chrome=process.env.CHROME_BIN || ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome','/usr/bin/google-chrome','/usr/bin/chromium'].find(existsSync);
 if(!chrome) throw Error('Define CHROME_BIN.');
 const dir=mkdtempSync(join(tmpdir(),'craft-test-'));
@@ -55,38 +57,36 @@ try {
     await go('/taller-de-corcho/');
     assert.equal(await ev('document.querySelector(".profile-link [data-cork] [id] image").getAttribute("href")'),'/armario/thumbs/160/corcho.webp','compact header cork');
     assert.equal(await ev('Array.from(document.querySelectorAll(".profile-link [data-cork] image[href]")).every(e=>e.getAttribute("href").startsWith("/armario/thumbs/160/"))'),true,'compact header clothing');
-    assert.equal(await ev('document.querySelectorAll("[data-project-card]").length'),4);
-    assert.equal(await ev('!!document.querySelector("a[href*=\\"/taller-de-corcho/catalogo/\\"]")'),false,'single workshop home');
-    assert.equal(await ev('document.querySelectorAll("[data-search-item]:not([hidden])").length'),0,'search starts empty');
-    await ev(`(()=>{const input=document.querySelector('[data-workshop-query]');input.value='sombrero';input.dispatchEvent(new Event('input',{bubbles:true}));})()`);
-    assert.ok(await ev('document.querySelectorAll("[data-search-item]:not([hidden])").length > 0'),'search finds pieces');
-    assert.equal(await ev('new URL(location.href).searchParams.get("q")'),'sombrero','search URL');
-    await ev(`(()=>{const input=document.querySelector('[data-workshop-query]');input.value='';input.dispatchEvent(new Event('input',{bubbles:true}));})()`);
-    assert.equal(await ev('document.querySelectorAll("[data-search-item]:not([hidden])").length'),0,'clear search');
+    const clothes = workshopGuides.filter(guide => guide.categoryId === 'ropa');
+    const expectedClothingLinks = clothes.map(guide => guideHref(guide.id)).sort();
+    assert.deepEqual(await ev('Array.from(document.querySelectorAll("#ropa .workshop-category-link"), a => a.getAttribute("href")).sort()'), expectedClothingLinks, 'all clothing opens directly from the home');
+    assert.equal(await ev('document.querySelectorAll("[data-category-tile]").length'),4,'four photographed projects');
+    assert.equal(await ev('Array.from(document.querySelectorAll(".workshop-category-tile")).every(e=>e.getBoundingClientRect().width>0 && e.getBoundingClientRect().height>0)'),true,'all cards visible');
+    assert.equal(await ev('Array.from(document.querySelectorAll(".workshop-category-picture")).every(e=>{const r=e.getBoundingClientRect();return Math.abs(r.width/r.height-1.5)<0.02})'),true,'uniform image ratio');
+    assert.equal(await ev('document.querySelectorAll(".workshop-home .workshop-more, .workshop-home [href*=mas-guias], .workshop-home .step-number").length'),0,'no intermediate catalogs or step labels');
+    assert.equal(await ev('document.querySelectorAll(".workshop-home input[type=search], [data-workshop-query], [data-catalog-search]").length'),0,'no search');
+    assert.equal(await ev('Array.from(document.querySelectorAll(".workshop-category-link img")).every(img=>img.srcset.length > 0)'),true,'responsive images');
+    assert.equal(await ev('Array.from(document.querySelectorAll(".workshop-category-link")).every(link=>link.getAttribute("href").split("/").filter(Boolean).length===3)'),true,'direct project access');
     await send('Page.navigate',{url:origin+'/taller-de-corcho/catalogo/?q=sombrero'});
     let redirected=false;
     for(let i=0;i<100;i++){
-      redirected=await ev('location.pathname === "/taller-de-corcho/" && location.search === "?q=sombrero" && location.hash === "#buscar" && !!document.querySelector("[data-workshop-query]")');
+      redirected=await ev('location.pathname === "/taller-de-corcho/" && location.search === "" && !!document.querySelector(".workshop-home")');
       if(redirected) break;
       await sleep(100);
     }
-    assert.ok(redirected,'old catalog redirects and preserves search');
-    assert.equal(await ev('document.querySelector("[data-workshop-query]").value'),'sombrero','restored search');
+    assert.ok(redirected,'old catalog returns to the single home');
     await go('/taller-de-corcho/');
     assert.equal(await ev('getComputedStyle(document.querySelector(".backpack-toggle")).position'), 'relative', 'backpack stays clear of projects');
-    assert.equal(await ev('document.querySelector(".craft-intro-action").getAttribute("href")'), '#proyectos');
-    assert.equal(await ev('Array.from(document.querySelectorAll("[data-project-card] img")).every(img=>img.srcset.includes("480w"))'),true);
     await ev(`localStorage.setItem('lvc:v1:guest:taller:recorridos:v1:primer-corcho',
       JSON.stringify({peto:{revision:3,completed:[0,1],current:2}}));
       dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true}));`);
-    assert.equal(await ev('document.querySelector("[data-project-card=peto] [data-card-progress]").textContent'), '2 de 13 pasos', 'restored card progress');
+    assert.equal(await ev('document.querySelector("[data-category-tile=peto] [data-category-resume]").textContent'), 'Continuar', 'restored home progress');
+    assert.equal(await ev('document.querySelector("[data-category-tile=peto] .workshop-category-link").getAttribute("href")'),'/taller-de-corcho/ropa/pieza-jardin/','resume opens project');
     await ev("localStorage.removeItem('lvc:v1:guest:taller:recorridos:v1:primer-corcho');dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true}));");
-    for (const [category,project] of [['ropa','peto'],['caras','cara'],['extremidades','brazos'],['bases','base']]) {
-      await go('/taller-de-corcho/' + category + '/');
-      assert.equal(await ev('document.querySelector(".craft-section-nav [aria-current=page]").getAttribute("href")'), '/taller-de-corcho/' + category + '/', 'active category');
-      assert.equal(await ev('document.querySelectorAll("[data-project-card]").length'), 1, 'featured category');
-      assert.equal(await ev('document.querySelector("[data-project-card]").dataset.projectCard'), project, 'featured project');
-      assert.equal(await ev('document.documentElement.scrollWidth > innerWidth + 1'), false, 'category overflow');
+    for (const category of ['ropa','caras','extremidades','bases']) {
+      const response = await fetch(origin + '/taller-de-corcho/' + category + '/', {redirect:'manual'});
+      assert.equal(response.status, 302, 'old category redirects');
+      assert.ok(response.headers.get('location').startsWith('/taller-de-corcho/#'), 'single home destination');
     }
     if (width === 390) {
       for (const [contour,expected] of [[75,'done'],[82,'2']]) {

@@ -21,7 +21,7 @@ const project = craftProjects.find(item => item.guideId === guide.id);
     <WorkshopMeasurements compact/>
   </details>
   <WorkshopGuide guide={guide}/>
-  <a class="back-to-catalog" href={`/taller-de-corcho/${category.id}/`}>Volver al catálogo de {category.title.toLowerCase()}</a>
+  <a class="back-to-catalog" href={`/taller-de-corcho/#${category.id === 'ropa' ? 'ropa' : 'proyectos'}`}>Volver al taller</a>
   <div slot="print" class="pattern-print" data-pattern-pages aria-hidden="true"></div>
   <script src="../../../scripts/cork-guide.ts"></script>
 </WorkshopLayout>}

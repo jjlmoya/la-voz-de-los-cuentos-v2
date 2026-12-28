@@ -1,27 +1,9 @@
 ---
-import WorkshopLayout from '../../../components/WorkshopLayout.astro';
-import CraftProjectCard from '../../../components/CraftProjectCard.astro';
-import CatalogBrowser from '../../../components/CatalogBrowser.astro';
-import { workshopCategories, guidesInCategory } from '../../../lib/workshop-catalog.mjs';
-import { craftProjects } from '../../../lib/craft-projects.mjs';
+import { workshopCategories } from '../../../lib/workshop-catalog.mjs';
 export function getStaticPaths() {
   return workshopCategories.map(category => ({ params: { category: category.id }, props: { category } }));
 }
 const { category } = Astro.props;
-const featured = craftProjects.filter(project => project.categoryId === category.id);
-const excludeIds = featured.map(project => project.guideId);
-const hasMore = guidesInCategory(category.id).some(guide => !excludeIds.includes(guide.id));
+// Keep old bookmarks working while sending readers to the single workshop index.
+return Astro.redirect('/taller-de-corcho/#' + (category.id === 'ropa' ? 'ropa' : 'proyectos'), 302);
 ---
-<WorkshopLayout title={`${category.title} · Taller de corchos`} description={category.description} category={category}>
-  <header class="category-heading">
-    <div><p class="workshop-kicker">Taller de corchos</p><h1>{category.title}</h1><p>{category.description}</p></div>
-  </header>
-  {featured.length > 0 && <section class="craft-shell craft-category-feature" data-craft-home aria-label="Proyecto paso a paso">
-    {featured.map(project => <CraftProjectCard project={project} eager featured/>)}
-  </section>}
-  {hasMore && <details class="category-more-guides">
-    <summary>Más guías de {category.title.toLowerCase()}</summary>
-    <CatalogBrowser category={category} excludeIds={excludeIds}/>
-  </details>}
-  <script src="../../../scripts/craft-journey.ts"></script>
-</WorkshopLayout>

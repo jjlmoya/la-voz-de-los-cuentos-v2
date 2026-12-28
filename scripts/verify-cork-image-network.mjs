@@ -53,12 +53,12 @@ try {
   await send('Network.setCacheDisabled',{cacheDisabled:true});
   for (const width of [390,1280]) {
     await send('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<600});
-    for (const path of ['/taller-de-corcho/','/taller-de-corcho/ropa/','/taller-de-corcho/ropa/pieza-jardin/','/taller-de-corcho/bases/base-de-carton/']) {
+    for (const path of ['/taller-de-corcho/','/taller-de-corcho/ropa/corona/','/taller-de-corcho/ropa/pieza-jardin/','/taller-de-corcho/bases/base-de-carton/']) {
       images.clear();
       await send('Page.navigate',{url:origin+path});
       let ready=false;
       for (let i=0;i<100;i++) {
-        ready=await evaluate('location.pathname === '+JSON.stringify(path)+' && document.readyState === "complete" && !!document.querySelector(".craft-shell")');
+        ready=await evaluate('location.pathname === '+JSON.stringify(path)+' && document.readyState === "complete" && !!document.querySelector(".craft-shell, .workshop-shell")');
         if (ready) break;
         await sleep(100);
       }

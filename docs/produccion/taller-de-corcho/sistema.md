@@ -8,7 +8,7 @@ Para añadir una pieza, registra su categoría, valor, archivo, nombre, tipo de 
 
 Los fondos del armario son escenarios digitales y quedan fuera de las prendas físicas. Los ojos enlazan a la guía de pintura sobre corcho. Las recompensas del armario conservan sus condiciones de desbloqueo.
 
-La única portada es `/taller-de-corcho/`. Muestra los cuatro proyectos iniciales y permite buscar por nombre, categoría, material y términos de uso. La búsqueda aparece al escribir y se guarda en la URL. Cada categoría reúne sus demás guías. Sin JavaScript siguen disponibles las categorías y sus fichas. La antigua ruta `/taller-de-corcho/catalogo/` redirige a la portada para conservar los marcadores.
+La única portada es `/taller-de-corcho/`. Todas las prendas aparecen en la sección Ropa y cada tarjeta abre directamente su tutorial. Caras y piezas reúne los otros proyectos. Las tarjetas comparten proporción de imagen y muestran el estado Continuar cuando corresponde. Materiales y Mis corchos quedan junto al título. Las antiguas rutas de catálogo y categoría redirigen a la portada.
 
 `npm run qa:wardrobe` recorre las opciones del armario en móvil y escritorio. Comprueba los enlaces de prendas, calzado y combinaciones de ojos. También verifica la respuesta del preview para las rutas físicas de las piezas y recompensas.
 
@@ -182,7 +182,7 @@ En el primer paso del peto, `pinaforePlacement` propone las alturas del borde de
 
 ## Navegación compartida
 
-`WorkshopNavigation.astro` se usa en las fichas y en la portada única del taller. Cada sección destaca su proyecto inicial. Las demás prendas quedan en «Más guías» de su categoría y se encuentran también con la búsqueda de la portada. Las tarjetas destacadas comparten `CraftProjectCard.astro` y recuperan el progreso del corcho activo al volver desde el historial.
+`WorkshopNavigation.astro` muestra el acceso al taller y las herramientas. `WorkshopHomeTile.astro` presenta todas las prendas y los proyectos con enlaces directos y una proporción de imagen de 3:2. Las tarjetas recuperan el progreso del corcho activo al volver desde el historial.
 
 Las marcas sobre las fotografías se definen en `craft-step-marks.mjs` en coordenadas de 480 × 320. Revisa cada trazado sobre la fotografía y en la ampliación. En el bolsillo del peto, la línea verde sigue los lados y la base. La amarilla señala el borde que queda abierto. En los tirantes se marcan los puntos de unión.
 

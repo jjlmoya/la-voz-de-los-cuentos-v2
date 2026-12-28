@@ -4,9 +4,9 @@ import { workshopGuides } from './cork-guides.mjs';
 
 export const workshopCategories = [
   { id: 'ropa', title: 'Ropa', description: 'Prendas de fieltro y sus patrones.', cover: 'crown' },
-  { id: 'extremidades', title: 'Extremidades', description: 'Brazos, manos y futuras piezas del cuerpo.', cover: 'arms' },
+  { id: 'extremidades', title: 'Brazos y manos', description: 'Brazos de cordón con manos de fieltro.', cover: 'arms' },
   { id: 'caras', title: 'Caras', description: 'Expresiones y formas de decorar la cara.', cover: 'face' },
-  { id: 'bases', title: 'Soportes', description: 'Plataformas y sujeciones rígidas para mantener el corcho de pie.', cover: 'base' },
+  { id: 'bases', title: 'Bases', description: 'Plataformas y sujeciones rígidas para mantener el corcho de pie.', cover: 'base' },
 ];
 
 export function guidesInCategory(categoryId) {

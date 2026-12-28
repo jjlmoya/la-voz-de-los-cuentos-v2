@@ -1,22 +1,12 @@
 ---
 import WorkshopNavigation from './WorkshopNavigation.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
-import { categoryHref } from '../lib/workshop-catalog.mjs';
 import '../styles/cork-workshop.css';
-const { title, description, category, guide, section = 'catalog' } = Astro.props;
-const root = '/taller-de-corcho/';
+const { title, description } = Astro.props;
 ---
 <SiteLayout title={title} description={description}>
   <div class="workshop-shell">
     <WorkshopNavigation/>
-    {section !== 'home' && <nav class="workshop-breadcrumb" aria-label="Ruta del taller">
-      <a href={root}>Taller de corchos</a>
-      {category && <><span aria-hidden="true">/</span><a href={categoryHref(category.id)}>{category.title}</a></>}
-      {guide && <><span aria-hidden="true">/</span><span aria-current="page">{guide.title}</span></>}
-      {section === 'measures' && <><span aria-hidden="true">/</span><span aria-current="page">Mis medidas</span></>}
-      {section === 'materials' && <><span aria-hidden="true">/</span><span aria-current="page">Materiales</span></>}
-      {section === 'all' && <><span aria-hidden="true">/</span><span aria-current="page">Catálogo completo</span></>}
-    </nav>}
     <div class="cork-workshop"><slot/></div>
   <slot name="print"/>
   </div>

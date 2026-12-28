@@ -1,7 +1,8 @@
 import { craftProjects, craftStorageKey, normalizeBaseChecks, baseReady, normalizeJourney, journeyForFit, journeyNeedsFitReview, finishAction, upgradeCraftJourneys, projectImage, projectImageSrcset } from '../lib/craft-projects.mjs';
 import { progress } from '../lib/progress';
 import { workshopStorageKey, legacyWorkshopKey, normalizeWorkshop, activeCork } from '../lib/workshop-profiles.mjs';
-import { workshopMeasurements, selectedGuidePattern, makeWorkshopStrip } from '../lib/cork-guides.mjs';
+import { guideJourneyKey, readGuideJourney } from '../lib/legacy-journey.mjs';
+import { workshopGuides, workshopMeasurements, selectedGuidePattern, makeWorkshopStrip } from '../lib/cork-guides.mjs';
 import { wearableSuggestions } from '../lib/wearable-patterns.mjs';
 import { braceDimensions, collarLength, supportSuggestions, supportFit, supportPlacement } from '../lib/support-geometry.mjs';
 import { faceDesignFromQuery, normalizeFaceDesign, facePaintGeometry, faceTones, faceShapes } from '../lib/face-designs.mjs';
@@ -32,19 +33,26 @@ function save() {
 function updateCards() {
   const latestCork = activeCork(loadWorkshop());
   const latest = upgradeCraftJourneys(readJson(craftStorageKey + ':' + latestCork.id));
-  document.querySelectorAll<HTMLElement>('[data-project-card]').forEach(card => {
-    const project = craftProjects.find(p => p.id === card.dataset.projectCard);
+  document.querySelectorAll<HTMLElement>('[data-category-tile]').forEach(tile => {
+    const project = craftProjects.find(p => p.id === tile.dataset.categoryTile);
     if (!project) return;
     const state = journeyForFit(latest[project.id], project, latestCork.fitRevision);
-    const count = state.completed.length, total = project.steps.length;
-    card.querySelector<HTMLElement>('[data-card-progress]')!.textContent = count + ' de ' + total + ' pasos';
-    card.querySelector<HTMLElement>('[data-card-bar]')!.style.width = (count / total * 100) + '%';
-    card.querySelector<HTMLElement>('[data-card-action]')!.innerHTML =
-      (count === total ? 'Ver resultado' : count || state.current >= 0 ? 'Continuar' : 'Empezar') + ' <b aria-hidden="true">›</b>';
+    const resume = tile.querySelector<HTMLElement>('[data-category-resume]')!;
+    resume.hidden = !state.completed.length && state.current < 0;
+    resume.textContent = state.completed.length === project.steps.length ? 'Ver resultado' : 'Continuar';
+  });
+  document.querySelectorAll<HTMLElement>('[data-home-guide]').forEach(tile => {
+    const guide = workshopGuides.find(item => item.id === tile.dataset.homeGuide);
+    const resume = tile.querySelector<HTMLElement>('[data-category-resume]');
+    if (!guide || !resume) return;
+    const state = readGuideJourney(readJson(guideJourneyKey(latestCork.id, guide.id)), guide.steps.length);
+    resume.hidden = !state.completed.length && state.current === 0;
+    resume.textContent = state.completed.length === guide.steps.length ? 'Ver resultado' : 'Continuar';
   });
 }
 updateCards();
 window.addEventListener('pageshow', event => { if (event.persisted) updateCards(); });
+window.addEventListener('storage', updateCards);
 const player = document.querySelector<HTMLElement>('[data-craft-player]');
 if (player) {
   const project = craftProjects.find(p => p.id === player.dataset.projectId)!;

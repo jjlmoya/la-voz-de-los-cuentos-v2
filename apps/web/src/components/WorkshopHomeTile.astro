@@ -1,0 +1,25 @@
+---
+import { projectImage, projectImageSrcset } from '../lib/craft-projects.mjs';
+import { wardrobeImage, wardrobeTintClass } from '../lib/wardrobe-images.mjs';
+import { guideHref } from '../lib/workshop-catalog.mjs';
+const { project, guide, eager = false } = Astro.props;
+const title = project?.title ?? guide.title;
+const href = project?.href ?? guideHref(guide.id);
+const { sizes: _sizes, ...artImage } = guide?.digital ? wardrobeImage(guide.digital, 320) : {};
+---
+<article class="workshop-category-tile" data-category-tile={project?.id} data-home-guide={guide?.id}>
+  <a class="workshop-category-link" href={href}>
+    <div class:list={['workshop-category-picture', { 'workshop-digital-picture': !project }]}>
+      {project
+        ? <img src={projectImage(project.cover,480)} srcset={projectImageSrcset(project.cover)}
+            sizes="(max-width:640px) 46vw, (max-width:900px) 46vw, 250px" width="750" height="500"
+            alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : undefined}/>
+        : <img class={wardrobeTintClass(guide.slot, guide.value)} {...artImage} sizes="(max-width:640px) 150px, (max-width:900px) 240px, 250px"
+              alt="" loading="lazy" decoding="async"/>}
+      <span class="workshop-category-progress" data-category-resume hidden></span>
+    </div>
+    <div class="workshop-category-label">
+      <h3>{title}</h3>
+    </div>
+  </a>
+</article>

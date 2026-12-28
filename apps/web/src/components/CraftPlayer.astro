@@ -14,7 +14,6 @@ const {project} = Astro.props;
 const materialsImage = project.id === 'peto' ? 'peto-1' : project.id + '-1';
 ---
 <article class="craft-player" data-craft-player data-project-id={project.id}>
-  <a class="craft-back" href="/taller-de-corcho/"><span aria-hidden="true">‹</span> Todos los proyectos</a>
   <header class="craft-player-heading">
     <div><p class="craft-eyebrow">{project.category}</p><h1>{project.title}</h1></div>
     <a class="craft-measures-link" href="/taller-de-corcho/medidas/" data-active-cork>Mis medidas </a>
@@ -126,8 +125,8 @@ const materialsImage = project.id === 'peto' ? 'peto-1' : project.id + '-1';
         </details>
       </fieldset>}
       <div class="craft-step-actions">
-        <button type="button" class="craft-secondary" data-back><span aria-hidden="true">‹</span> Atrás</button>
-        <button type="button" class="craft-primary" data-next>{index === project.steps.length-1 ? 'Terminar' : 'Hecho, siguiente'} <span aria-hidden="true">›</span></button>
+        <button type="button" class="craft-secondary" data-back>Atrás</button>
+        <button type="button" class="craft-primary" data-next>{index === project.steps.length-1 ? 'Terminar' : 'Hecho, siguiente'}</button>
       </div>
     </div>
   </div>)}
