@@ -23,13 +23,18 @@ try {
   async function go(path) {
     const url = new URL(path, origin);
     await send('Page.navigate',{url:url.href});
-    for(let i=0;i<100;i++){if(await ev('location.pathname === '+JSON.stringify(url.pathname)+' && location.search === '+JSON.stringify(url.search)+' && document.readyState === "complete" && !!document.querySelector(".craft-shell")')) {await sleep(200);return;}await sleep(100)}
+    for(let i=0;i<100;i++){if(await ev('location.pathname === '+JSON.stringify(url.pathname)+' && location.search === '+JSON.stringify(url.search)+' && document.readyState === "complete" && !!document.querySelector(".craft-shell, .measure-panel")')) {await sleep(200);return;}await sleep(100)}
     throw Error('No cargó '+path);
   }
   await send('Page.enable');await send('Runtime.enable');
   const projects=[['ropa/pieza-jardin/',11],['caras/cara-pintada/',4],['extremidades/brazos-con-manos/',7],['bases/base-de-carton/',9]];
   for(const width of [390,1280]){
     await send('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<600});
+    await go('/taller-de-corcho/medidas/');
+    await ev('document.querySelector(".measure-help").open=true');
+    assert.equal(await ev('document.querySelectorAll(".measure-help li").length'),3,'measurement steps');
+    assert.equal(await ev('document.querySelector(".measure-art img").decode().then(()=>document.querySelector(".measure-art img").naturalWidth>0)'),true,'measurement photo');
+    assert.equal(await ev('document.documentElement.scrollWidth > innerWidth + 1'),false,'measurement overflow');
     await go('/taller-de-corcho/');
     assert.equal(await ev('document.querySelectorAll("[data-project-card]").length'),4);
     assert.equal(await ev('Array.from(document.querySelectorAll("[data-project-card] img")).every(img=>img.srcset.includes("480w"))'),true);

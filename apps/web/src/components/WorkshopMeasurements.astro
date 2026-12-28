@@ -1,9 +1,12 @@
 ---
-import CorkArt from './CorkArt.astro';
+import { projectImage, projectImageSrcset } from '../lib/craft-projects.mjs';
 const { compact = false } = Astro.props;
 ---
 <section class:list={['measure-panel', { 'measure-compact': compact }]} aria-labelledby="measure-title">
-  {!compact && <div class="measure-art"><CorkArt guide="crown" scene="measure" uid="global-measure"/></div>}
+  {!compact && <figure class="measure-art">
+    <img src={projectImage('base-medida-1',480)} srcset={projectImageSrcset('base-medida-1')} sizes="(max-width:760px) 90vw, 35vw" alt="Una tira de papel rodea la parte inferior del corcho" width="762" height="506" decoding="async"/>
+    <figcaption>Rodea el corcho con papel</figcaption>
+  </figure>}
   <div class="measure-copy">
     <p class="workshop-kicker">Mi colección</p>
     {compact ? <h2 id="measure-title">El corcho de esta guía</h2> : <h1 id="measure-title">Mis corchos y medidas</h1>}
@@ -23,6 +26,30 @@ const { compact = false } = Astro.props;
       <label>Contorno <span>mm</span><input name="circumference" type="number" min="20" max="400" step="0.1" value="75" required/></label>
       <label>Altura <span>mm</span><input name="bodyHeight" type="number" min="10" max="250" step="0.1" value="45" required/></label>
     </form>
+    <details class="measure-help">
+      <summary>Cómo medir mi corcho</summary>
+      <ol>
+        <li>
+          <img src={projectImage('base-medida-1',480)} srcset={projectImageSrcset('base-medida-1')} sizes="(max-width:760px) 80vw, 260px" alt="" width="762" height="506" loading="lazy" decoding="async"/>
+          <span>Rodea el corcho con una tira de papel y marca donde se juntan los extremos.</span>
+        </li>
+        <li>
+          <img src={projectImage('base-medida-4',480)} srcset={projectImageSrcset('base-medida-4')} sizes="(max-width:760px) 80vw, 260px" alt="" width="762" height="506" loading="lazy" decoding="async"/>
+          <span>Estira el papel. Mide desde el cero hasta la marca y escribe el contorno en mm.</span>
+        </li>
+        <li>
+          <div class="measure-height-visual" aria-hidden="true">
+            <img src={projectImage('cara-1',480)} alt="" width="762" height="506" loading="lazy" decoding="async"/>
+            <svg viewBox="260 140 190 250" preserveAspectRatio="none">
+              <rect x="413" y="154" width="27" height="222" rx="3" fill="#eac783" stroke="#674a2d" stroke-width="1.5"/>
+              {Array.from({length:23}, (_,i) => <path d={`M413 ${154+i*10}h${i%5 === 0 ? 14 : 8}`} stroke="#674a2d" stroke-width="1.5"/>)}
+              <path d="M398 154h14 M398 376h14" stroke="#fff9dc" stroke-width="3"/>
+            </svg>
+          </div>
+          <span>Apoya la regla junto al corcho. Mide desde la base hasta arriba y escribe la altura en mm.</span>
+        </li>
+      </ol>
+    </details>
     <p class="measure-error" data-measure-error role="status"></p>
     <p class="measure-note" data-cork-status role="status">Los cambios se guardan en este dispositivo. Ajusta cada pieza si el corcho se estrecha.</p>
   </div>

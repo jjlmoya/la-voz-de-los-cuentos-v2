@@ -464,3 +464,20 @@ svg[data-face-expression="dormida"] [data-eye-shape] { display:none; }
 .step-navigation button.step-done span::after { content:""; width:5px; height:5px; border-radius:50%; background:#387861; margin-left:3px }
 .guide-card-copy .catalog-card-progress { color:#285d56; font-size:.8rem; font-weight:750; text-transform:none; letter-spacing:normal }
 .guide-card-copy .catalog-card-progress[hidden] { display:none }
+
+.measure-art { margin: 0; overflow: hidden; border-radius: 12px; background: #fffaf0; border: 1px solid #c9d8c8; }
+.measure-art img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.measure-art figcaption { padding: 9px 13px; font: 800 .85rem/1.3 var(--font-ui); color: #285d56; }
+.measure-help { margin-top: 14px; }
+.measure-help summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; color: #285d56; text-decoration: underline; text-underline-offset: 3px; font: 800 .9rem/1.3 var(--font-ui); }
+.measure-help ol { display: grid; gap: 12px; padding-left: 24px; margin: 6px 0 0; }
+.measure-help li { padding-left: 3px; color: #294b44; font: 700 .9rem/1.4 var(--font-ui); }
+.measure-help li img { display: block; width: min(100%, 260px); height: auto; border-radius: 9px; margin: 4px 0 6px; }
+@media (max-width: 760px) {
+  .measure-art { display: block; }
+  .measure-art img { max-height: 190px; object-fit: cover; }
+  .measure-compact .measure-art { display: none; }
+}
+.measure-height-visual { position: relative; overflow: hidden; width: min(100%, 150px); aspect-ratio: 190 / 250; border-radius: 9px; margin: 4px 0 6px; }
+.measure-height-visual img { position: absolute; width: 401.053% !important; max-width: none; left: -136.842%; top: -56%; margin: 0 !important; border-radius: 0 !important; }
+.measure-height-visual svg { position: absolute; inset: 0; width: 100%; height: 100%; }
