@@ -1,5 +1,6 @@
 ---
 const { preview = false } = Astro.props;
+const Assembly = preview ? 'details' : 'div';
 ---
 <div class:list={['rigid-template', { 'rigid-template-preview': preview }]}>
   <div class="template-part">
@@ -17,6 +18,15 @@ const { preview = false } = Astro.props;
     </div>
     <small>Marca los dos centros.</small>
   </div>
+  <Assembly class="template-assembly-part">
+    {preview ? <summary>Así encajan</summary> : <strong>Así encajan · vista superior</strong>}
+    <div class="template-assembly" role="img" aria-label="Las puntas miran hacia el mismo lado. Los centros de los talones coinciden con los agujeros del corcho.">
+      <div class="assembly-shoes">
+        <div class="template-shoe"><i></i></div><div class="template-shoe"><i></i></div>
+      </div>
+      <div class="assembly-cork"><div class="template-holes"><i></i><i></i></div></div>
+    </div>
+  </Assembly>
 </div>
 <style is:global>
   .rigid-template {
@@ -40,6 +50,28 @@ const { preview = false } = Astro.props;
     border:.3mm solid currentColor;border-radius:50%;
   }
   .rigid-template .template-holes {position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);gap:calc(var(--hole-s) - var(--hole-d))}
+  .rigid-template .template-assembly-part {flex-basis:100%}
+  .rigid-template .template-assembly-part > :is(summary,strong) {font-weight:800}
+  .rigid-template .template-assembly-part > summary {cursor:pointer;min-height:44px;display:list-item;align-content:center}
+  .rigid-template .template-assembly {
+    --front:max(calc(var(--shoe-l) * .65),calc(var(--cork-d) / 2));
+    --back:max(calc(var(--shoe-l) * .35),calc(var(--cork-d) / 2));
+    --pair-gap:calc(var(--hole-s) - var(--shoe-w));
+    position:relative;width:max(var(--cork-d),calc(var(--shoe-w) * 2 + var(--pair-gap)));
+    height:calc(var(--front) + var(--back));margin:3mm 0;
+  }
+  .rigid-template .assembly-shoes {
+    position:absolute;display:flex;gap:var(--pair-gap);left:50%;
+    top:calc(var(--front) - var(--shoe-l) * .65);transform:translateX(-50%);
+  }
+  .rigid-template .assembly-cork {
+    box-sizing:border-box;position:absolute;left:50%;top:calc(var(--front) - var(--cork-d) / 2);
+    transform:translateX(-50%);width:var(--cork-d);height:var(--cork-d);
+    border:.3mm dashed currentColor;border-radius:50%;
+  }
+  .rigid-template .assembly-cork .template-holes {gap:calc(var(--hole-s) - var(--hole-d))}
+  .rigid-template-preview .template-assembly {margin:8px 0}
+  .rigid-template-preview .assembly-cork {border:2px dashed #326b61;background:#d3e6d933}
   .rigid-template-preview {
     --shoe-w:calc(var(--shoe-width, 10mm) * 1.5);--shoe-l:calc(var(--shoe-length, 21mm) * 1.5);
     --cork-d:calc(var(--diameter, 24mm) * 1.5);--hole-s:calc(var(--spacing, 11mm) * 1.5);--hole-d:4.5mm;

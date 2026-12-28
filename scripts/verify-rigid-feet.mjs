@@ -30,7 +30,10 @@ try {
 
     await ev('document.querySelector("[data-open=template]").click()');
     assert.equal(await ev('document.querySelector("[data-dialog=template]").open'),true);
-    assert.equal(await ev('document.querySelectorAll("[data-dialog=template] .template-shoe").length'),2);
+    assert.equal(await ev('document.querySelectorAll("[data-dialog=template] .template-shoes .template-shoe").length'),2);
+    await ev('document.querySelector("[data-dialog=template] .template-assembly-part summary").click()');
+    const alignment=await ev('(()=>{const box=s=>{const r=document.querySelector("[data-dialog=template] "+s).getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2]};return [1,2].map(n=>[box(".assembly-shoes .template-shoe:nth-child("+n+") i"),box(".assembly-cork .template-holes i:nth-child("+n+")")])})()');
+    for (const [shoe,hole] of alignment) assert.ok(Math.hypot(shoe[0]-hole[0],shoe[1]-hole[1])<2,'assembly centers align');
     await send('Emulation.setEmulatedMedia',{media:'print'});
     const printed=await ev('(()=>{const q=s=>document.querySelector(s).getBoundingClientRect();return {square:q(".print-square").width,cork:q(".feet-print .template-cork").width,shoe:q(".feet-print .template-shoe").height}})()');
     assert.ok(Math.abs(printed.square-20*96/25.4)<1,'20 mm calibration square');
