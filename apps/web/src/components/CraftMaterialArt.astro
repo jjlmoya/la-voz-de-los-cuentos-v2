@@ -1,5 +1,5 @@
 ---
-const { kind, uid } = Astro.props;
+const { kind, uid, project } = Astro.props;
 const shade = 'material-shade-' + uid;
 const felt = 'material-felt-' + uid;
 ---
@@ -34,29 +34,23 @@ const felt = 'material-felt-' + uid;
     <path d="M32 9c-3 0-3 5-2 8l2 36 2-36c1-3 1-8-2-8Z" fill="#cbd3cc"/>
     <path d="M32 11v5" stroke="#596461"/><path d="M32 13c-16-9-21 1-13 8" stroke="#c58f48" stroke-width="1.5"/>
   </g>}
-  {kind === 'tools' && <g>
-    <path d="m17 48 32-35 3 3-32 35Z" fill="#d0a15e" stroke="#91633b"/>
-    <path d="m31 35 17-22-9 21-7 7-5-4Z" fill="#c1c6bb" stroke="#65716a"/>
-    <g fill="none" stroke="#a16b35" stroke-width="3"><ellipse cx="21" cy="43" rx="6" ry="8" transform="rotate(35 21 43)"/><ellipse cx="29" cy="49" rx="6" ry="7" transform="rotate(35 29 49)"/></g>
-  </g>}
   {kind === 'pattern' && <g transform="rotate(-8 32 32)">
     <path d="M15 12h32v39H15Z" fill="#f7f0db" stroke="#a79370"/>
-    <path d="m23 20 4-2 3 6h5l3-6 4 2-2 8 2 15H21l2-15Z" fill="#e6d9bb" stroke="#8d7b5d" stroke-width="1.2"/>
-    <path d="M24 34h15" stroke="#8d7b5d" stroke-dasharray="2 2"/>
-  </g>}
-  {kind === 'paper-pencil' && <g>
-    <path d="M12 25h34v23H12Z" fill="#f7efdb" stroke="#ac9a7b"/>
-    <path d="m24 50 22-38 4 2-22 38-5 3Z" fill="#d9a64a" stroke="#96672d"/>
-    <path d="m23 55 1-5 4 2Z" fill="#514237"/>
+    {project === 'brazos' ? <g stroke="#856649" fill="#eee0bf">
+      <rect x="20" y="18" width="9" height="15" rx="4"/><rect x="33" y="18" width="9" height="15" rx="4"/>
+      <rect x="18" y="37" width="26" height="7"/>
+    </g> : project === 'base' ? <ellipse cx="31" cy="31" rx="13" ry="15" fill="#eee0bf" stroke="#856649"/> : <>
+      <path d="m23 20 4-2 3 6h5l3-6 4 2-2 8 2 15H21l2-15Z" fill="#e6d9bb" stroke="#8d7b5d" stroke-width="1.2"/>
+      <path d="M24 34h15" stroke="#8d7b5d" stroke-dasharray="2 2"/>
+    </>}
   </g>}
   {kind === 'pencil' && <g transform="rotate(32 32 32)">
     <path d="M29 12h6v32l-3 9-3-9Z" fill="#d9a64a" stroke="#96672d"/>
     <path d="M31 16v27" stroke="#f6d67e"/><path d="m29 44 3 9 3-9Z" fill="#dfbc85"/><path d="m30 49 2 4 2-4Z" fill="#514237"/>
   </g>}
-  {kind === 'measure' && <g>
+  {kind === 'ruler' && <g>
     <path d="m11 37 37-18 4 8-37 18Z" fill="#e1bd78" stroke="#966b38"/>
     <path d="m18 35 2 4m4-7 2 4m4-7 2 4m4-7 2 4m4-7 2 4" stroke="#79562e"/>
-    <path d="m21 48 22-36 4 2-22 37-5 3Z" fill="#d9a64a" stroke="#96672d"/>
   </g>}
   {kind === 'paper' && <g transform="rotate(-8 32 32)">
     <path d="M14 23h36v23H14Z" fill="#f7efdb" stroke="#ac9a7b"/>

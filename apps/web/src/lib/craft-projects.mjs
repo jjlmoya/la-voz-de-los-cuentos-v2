@@ -1,17 +1,17 @@
 import {craftImageManifest} from './craft-image-manifest.mjs';
 import {wardrobeThumbnail} from './wardrobe-pieces.mjs';
 export const craftMaterialIcons = {
-  peto:['cork','felt-blue','markers','thread','needle','tools','pattern','paper-pencil','buttons'],
+  peto:['cork','felt-blue','markers','thread','needle','scissors','pattern','paper','buttons','ruler','pencil'],
   cara:['cork','pencil','paint','brush','cloth'],
-  brazos:['felt-coral','felt-teal','cord','thread','tools'],
-  base:['card','card-flex','tape','measure','pattern','scissors','paper'],
+  brazos:['felt-coral','felt-teal','cord','thread','scissors','needle','ruler','pencil','pattern','paper'],
+  base:['card','card-flex','tape','ruler','pattern','scissors','paper','pencil'],
 };
 // The four introductory projects. Each image shows the action beside it.
 export const craftProjects = [
   {
     id:'peto', categoryId:'ropa', category:'Ropa', title:'Peto de jardín', href:'/taller-de-corcho/ropa/pieza-jardin/',
     cover:'peto-union-4', digital:wardrobeThumbnail('coat','peto'), guideId:'ropa-coat-jardin', template:'wearable', kind:'pinafore',
-    materials:['1 corcho medido','1 pieza de fieltro azul vaquero de 15 × 15 cm','3 rotuladores textiles finos no tóxicos, amarillo, marrón y verde','1 m de hilo crema','1 aguja de coser','1 tijera y 1 regla','1 plantilla a medida','1 tira de papel y 1 lápiz','2 botones de madera natural de 5 mm con agujeros'],
+    materials:['1 corcho medido','1 pieza de fieltro azul vaquero de 15 × 15 cm','3 rotuladores textiles finos no tóxicos, amarillo, marrón y verde','1 m de hilo crema','1 aguja de coser','1 tijera','1 plantilla','1 tira de papel','2 botones de madera natural de 5 mm con agujeros','1 regla','1 lápiz'],
     steps:[
       ['peto-tirante-papel-v2','Marca el tirante en papel',"Pon un extremo del papel donde irá la parte alta del peto. Pásalo sobre el corcho hasta la cintura de atrás y marca los dos extremos."],
       ['peto-tirante-regla','Mide el papel',"Estira el papel y mide entre las marcas. Escribe los milímetros. La plantilla añade 3 mm en cada extremo para coser."],
@@ -42,7 +42,7 @@ export const craftProjects = [
   {
     id:'brazos', categoryId:'extremidades', category:'Extremidades', title:'Brazos con manos', href:'/taller-de-corcho/extremidades/brazos-con-manos/',
     cover:'brazos-4', guideId:'arms', template:'hand',
-    materials:['1 pieza de fieltro coral de 10 × 10 cm para las manos','1 tira de fieltro verde azulado de 15 × 3 cm para la banda','2 trozos iguales de cordón de algodón verde azulado de 2 mm','1 m de hilo crema y 1 aguja','1 tijera, 1 regla, 1 lápiz, 1 tira de papel y 1 plantilla a medida'],
+    materials:['1 pieza de fieltro coral de 10 × 10 cm para las manos','1 tira de fieltro verde azulado de 15 × 3 cm para la banda','2 trozos iguales de cordón de algodón verde azulado de 2 mm','1 m de hilo crema','1 tijera','1 aguja','1 regla','1 lápiz','1 plantilla','1 tira de papel'],
     steps:[
       ['brazos-marca-banda','Marca el contorno','Rodea el corcho con papel a la altura de los brazos. Marca dónde se juntan los extremos.'],
       ['brazos-mide-banda','Mide la banda','Estira el papel. Mide entre las marcas y escribe los milímetros. La plantilla añadirá el solape para cerrar.'],
@@ -58,7 +58,7 @@ export const craftProjects = [
   {
     id:'base', categoryId:'bases', category:'Soporte', title:'Base rígida de cartón', href:'/taller-de-corcho/bases/base-de-carton/',
     cover:'base-4', guideId:'base', template:'base',
-    materials:['1 trozo de cartón rígido marrón de 20 × 20 cm','1 tira de cartón flexible marrón de 20 × 5 cm','1 rollo de cinta de papel','1 regla y 1 lápiz','1 plantilla a medida','1 tijera para que la use una persona adulta','1 tira de papel'],
+    materials:['1 trozo de cartón rígido marrón de 20 × 20 cm','1 tira de cartón flexible marrón de 20 × 5 cm','1 rollo de cinta de papel','1 regla','1 plantilla','1 tijera para que la use una persona adulta','1 tira de papel','1 lápiz'],
     steps:[
       ['base-medida-1','Rodea la parte baja','Pasa una tira de papel alrededor de la base del corcho.'],
       ['base-medida-4','Mide el contorno','Marca el solape. Estira el papel y escribe los milímetros hasta la marca.'],
@@ -160,6 +160,18 @@ export function upgradeCraftJourneys(raw) {
     result.peto = {...peto, revision:4,
       completed:completed.flatMap(n => n === 9 ? [9,10,11] : n === 10 ? [12] : [n]),
       current:Number.isInteger(peto.current) && peto.current > 9 ? peto.current+2 : peto.current};
+  }
+  // Previously one tick covered several tools. Keep their old indices and append the new ones.
+  for (const [id, groups] of Object.entries({
+    peto:{5:[9],7:[10]}, brazos:{3:[5],4:[6,7,8,9]}, base:{3:[7]},
+  })) {
+    const journey = result[id];
+    if (!Array.isArray(journey?.materials) || journey.materialRevision === 2) continue;
+    const materials = new Set(journey.materials);
+    for (const [index, extras] of Object.entries(groups)) {
+      if (materials.has(Number(index))) extras.forEach(extra => materials.add(extra));
+    }
+    result[id] = {...journey, materials:[...materials], materialRevision:2};
   }
   return result;
 }

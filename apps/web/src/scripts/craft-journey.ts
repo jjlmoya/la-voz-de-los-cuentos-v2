@@ -178,7 +178,7 @@ if (player) {
     setStepsExpanded(showSteps.getAttribute('aria-expanded') !== 'true');
   });
   function persist() {
-    stored = {...stored, [project.id]:{...state, fitRevision:cork.fitRevision, ...(project.id === 'peto' ? {revision:4} : project.id === 'brazos' ? {revision:3, ...(previousArms ? {previousArms} : {})} : project.id === 'base' ? {revision:2, baseChecks} : {})}};
+    stored = {...stored, [project.id]:{...state, materialRevision:2, fitRevision:cork.fitRevision, ...(project.id === 'peto' ? {revision:4} : project.id === 'brazos' ? {revision:3, ...(previousArms ? {previousArms} : {})} : project.id === 'base' ? {revision:2, baseChecks} : {})}};
     save();
   }
   function render(focus = false) {
@@ -444,12 +444,22 @@ if (player) {
     printCorkPattern(petoDecoration(values), 'Guía de dibujo del girasol');
   });
   if (picker) {
-    const main = selectedGuidePattern(project.template, values, project.kind);
     const size = (n:number) => Math.ceil((n + 10) / 10);
     const materials = player.querySelectorAll<HTMLElement>('[data-material-text]');
+    function updatePetoMaterials() {
+      const pattern = selectedGuidePattern(project.template, values, project.kind);
+      const paper = Math.max(2 * cork.bodyHeight + cork.circumference / Math.PI, strapPaperLength(values.strapLength));
+      materials[1].textContent = '1 pieza de fieltro azul vaquero · ' + size(pattern.width) + ' × ' + size(pattern.canvasHeight) + ' cm';
+      materials[7].textContent = '1 tira de papel · ' + size(paper) + ' cm de largo y ' + Math.max(10, Math.ceil(values.strapWidth)) + ' mm de ancho';
+    }
+    function updateArmMaterials() {
+      materials[0].textContent = '1 pieza de fieltro coral · ' + size(values.handWidth * 2 + 8) + ' × ' + size(values.handHeight * 2 + 8) + ' cm';
+      materials[1].textContent = '1 tira de fieltro verde azulado · ' + size(values.bandWidth) + ' × ' + size(values.bandHeight) + ' cm';
+      materials[2].textContent = '2 cordones de algodón verde azulado de 2 mm · ' + (values.armLength + 6) + ' mm cada uno';
+      materials[9].textContent = '1 tira de papel · ' + Math.ceil((values.armBandCircumference + 20) / 10) + ' cm';
+    }
     if (project.id === 'peto') {
-      materials[1].textContent = '1 pieza de fieltro azul vaquero de al menos ' + size(main.width) + ' × ' + size(main.canvasHeight) + ' cm';
-      materials[7].textContent = '1 tira de papel de al menos ' + size(2 * cork.bodyHeight + cork.circumference / Math.PI) + ' cm de largo y ' + Math.max(10, Math.ceil(values.strapWidth)) + ' mm de ancho, 1 lápiz';
+      updatePetoMaterials();
       const placement = pinaforePlacement(values, cork.bodyHeight);
       fitsPeto = placement.fits;
       player.querySelector<HTMLButtonElement>('[data-stage="0"] [data-next]')!.disabled = !fitsPeto;
@@ -483,17 +493,7 @@ if (player) {
         jump.querySelector<HTMLImageElement>('img')!.dataset.thumbSrc = projectImage('peto-tirantes-plano',160);
       }
     }
-    if (project.id === 'brazos') {
-      materials[0].textContent = '1 pieza de fieltro coral de al menos ' + size(values.handWidth * 2 + 8) + ' × ' + size(values.handHeight * 2 + 8) + ' cm';
-      materials[1].textContent = '1 tira de fieltro verde azulado de al menos ' + size(values.bandWidth) + ' × ' + size(values.bandHeight) + ' cm';
-      materials[2].textContent = '2 cordones de algodón verde azulado de 2 mm, de ' + (values.armLength + 6) + ' mm de largo cada uno';
-      materials[4].textContent = '1 tijera, 1 regla, 1 lápiz, 1 tira de papel de al menos ' + Math.ceil((cork.circumference+20)/10) + ' cm y 1 plantilla a medida';
-    }
-    if (project.id === 'base') {
-      materials[0].textContent = '1 cartón rígido marrón de al menos ' + size(values.baseWidth * 2) + ' × ' + size(values.baseDepth + 30) + ' cm';
-      materials[1].textContent = '1 tira de cartón flexible marrón de al menos ' + size(values.collarWidth) + ' × ' + size(values.collarHeight) + ' cm';
-      materials[6].textContent = '1 tira de papel de al menos ' + size(cork.circumference + 20) + ' cm';
-    }
+    if (project.id === 'brazos') updateArmMaterials();
     picker.querySelector<HTMLElement>('[data-pattern-measures]')!.textContent =
       'Para ' + cork.name + ' · contorno ' + cork.circumference + ' mm · altura ' + cork.bodyHeight + ' mm.';
     let open = player.querySelector<HTMLButtonElement>('[data-open-pattern]')!;
@@ -527,6 +527,7 @@ if (player) {
       const saved = cork.overrides[project.guideId];
       if (!saved || saved[key] === undefined) return;
       delete saved[key];
+      if (key === 'armBandCircumference') delete saved.bandWidth;
       invalidateCutting(); saveWorkshop();
     }
     const prompt = picker.querySelector<HTMLElement>('[data-measure-prompt]');
@@ -558,7 +559,7 @@ if (player) {
         if (fitsStraps && values.strapWidth !== strapWidth.valueAsNumber) {
           values.strapWidth = strapWidth.valueAsNumber;
           cork.overrides[project.guideId] = {...cork.overrides[project.guideId], strapWidth:values.strapWidth};
-          invalidateCutting(); saveWorkshop(); render();
+          updatePetoMaterials(); invalidateCutting(); saveWorkshop(); render();
         }
         updatePrintAccess();
       });
@@ -610,9 +611,7 @@ if (player) {
       cork.overrides[project.guideId] = {...cork.overrides[project.guideId], strapLength:length};
       Object.assign(values, {strapLength:length});
       updatePrintAccess();
-      const updated = selectedGuidePattern(project.template, values, project.kind);
-      const size = (n:number) => Math.ceil((n + 10) / 10);
-      materials[1].textContent = '1 pieza de fieltro azul vaquero de al menos ' + size(updated.width) + ' × ' + size(updated.canvasHeight) + ' cm';
+      updatePetoMaterials();
       saveWorkshop();
     });
     armMeasure?.addEventListener('input', () => {
@@ -622,8 +621,7 @@ if (player) {
       if (values.armBandCircumference !== circumference || values.bandWidth !== bandWidth) invalidateCutting();
       Object.assign(values, {armBandCircumference:circumference, bandWidth});
       cork.overrides[project.guideId] = {...cork.overrides[project.guideId], armBandCircumference:circumference, bandWidth};
-      materials[1].textContent = '1 tira de fieltro verde azulado de al menos ' + Math.ceil((bandWidth+10)/10) + ' × ' + Math.ceil((values.bandHeight+10)/10) + ' cm';
-      materials[4].textContent = '1 tijera, 1 regla, 1 lápiz, 1 tira de papel de al menos ' + Math.ceil((circumference+20)/10) + ' cm y 1 plantilla a medida';
+      updateArmMaterials();
       saveWorkshop(); updatePrintAccess();
     });
     player.querySelector('[data-arm-reset-size]')?.addEventListener('click', () => {
@@ -659,7 +657,9 @@ if (player) {
       player.querySelector<HTMLButtonElement>('[data-stage="1"] [data-next]')!.disabled = pendingFit || fit.errors.length > 0;
       updatePrintAccess();
       if (fit.errors.length) picker!.querySelectorAll<HTMLButtonElement>('[data-print-part]').forEach(button => { button.disabled = true; });
-      materials[0].textContent = '1 cartón rígido marrón de al menos ' + Math.ceil((values.baseWidth * 2 + 10) / 10) + ' × ' + Math.ceil((values.baseDepth + 40) / 10) + ' cm';
+      materials[0].textContent = '1 cartón rígido marrón · ' + size(values.baseWidth * 2) + ' × ' + size(values.baseDepth + 30) + ' cm';
+      materials[1].textContent = '1 tira de cartón flexible marrón · ' + size(values.collarWidth) + ' × ' + size(values.collarHeight) + ' cm';
+      materials[6].textContent = '1 tira de papel · ' + size(values.baseCircumference + 20) + ' cm';
     }
     function onBaseSizeInput() {
       if (!baseWidth || !baseDepth || !baseWidth.validity.valid || !baseDepth.validity.valid) {
@@ -694,8 +694,6 @@ if (player) {
       updatePrintAccess();
       if (fit.errors.length) mainButton.disabled = true;
       updateBaseSize();
-      materials[0].textContent = '1 cartón rígido marrón de al menos ' + Math.ceil((values.baseWidth * 2 + 10) / 10) + ' × ' + Math.ceil((values.baseDepth + 40) / 10) + ' cm';
-      materials[1].textContent = '1 tira de cartón flexible marrón de al menos ' + Math.ceil((values.collarWidth + 10) / 10) + ' × ' + Math.ceil((values.collarHeight + 10) / 10) + ' cm';
       saveWorkshop();
     });
     picker.querySelector('[data-picker-close]')?.addEventListener('click', () => picker.close());

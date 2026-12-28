@@ -93,10 +93,18 @@
 .craft-stage-copy h2:focus { outline:none }
 .craft-hint,.craft-instruction { color:var(--muted); margin:0 0 16px; line-height:1.5 }
 .craft-instruction { font-size:clamp(1.05rem,1.7vw,1.25rem) }
-.craft-material-list { list-style:none; margin:0 0 14px; padding:0; display:grid; gap:6px }
+.craft-material-list { grid-template-columns:repeat(2,minmax(0,1fr)); list-style:none; margin:0 0 14px; padding:0; display:grid; gap:6px }
 .craft-material-list label:has(input:checked) span { color:var(--muted); text-decoration:line-through }
 .craft-material-list label { cursor:pointer; line-height:1.35; font-size:.95rem; display:grid; grid-template-columns:46px minmax(0,1fr) 22px; align-items:center; gap:9px; min-height:51px; padding:4px 8px 4px 4px; background:#fffaf0; border:1px solid var(--line); border-radius:11px; }
 .craft-material-art { display:block; width:46px; height:46px; border-radius:8px; background:linear-gradient(145deg,#f2e6cf,#e9dbc0); }
+.craft-material-list [data-material-text] { text-wrap:pretty; }
+.craft-material-list li:not(.compact-tool) { grid-column:1/-1 }
+.craft-material-list .compact-tool label { height:100%; grid-template-columns:36px minmax(0,1fr) 22px; gap:5px; font-size:.9rem; padding-right:5px }
+.compact-tool .craft-material-art { width:36px; height:36px }
+@media(max-width:365px) {
+  .craft-material-list .compact-tool label { grid-template-columns:30px minmax(0,1fr) 22px; gap:3px; font-size:.82rem }
+  .compact-tool .craft-material-art { width:30px; height:30px }
+}
 .craft-material-list label:has(input:checked) { background:#e9f1e5; border-color:#a9c5a5; }
 .craft-material-progress { display:grid; gap:5px; margin:-6px 0 12px; color:var(--green); font-size:.86rem; font-weight:800; }
 .craft-print-link { border:1px solid var(--line); border-radius:10px; background:#edf2e8; color:var(--deep); padding:10px; margin:0 0 12px; cursor:pointer; font-weight:750; text-align:left }

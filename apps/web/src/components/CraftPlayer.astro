@@ -15,6 +15,7 @@ import SupportPlacementArt from './SupportPlacementArt.astro';
 import FaceOptions from './FaceOptions.astro';
 import '../styles/cork-workshop.css';
 const {project} = Astro.props;
+const compactTools = {peto:[3,4,5,6,9,10], brazos:[3,4,5,6,7,8], base:[3,4]};
 const materialsImage = project.id === 'peto' ? 'peto-1' : project.id + '-1';
 ---
 <article class="craft-player" data-craft-player data-project-id={project.id}>
@@ -46,8 +47,8 @@ const materialsImage = project.id === 'peto' ? 'peto-1' : project.id + '-1';
       </div>
       {project.digital && <details class="craft-digital"><summary>Modelo digital</summary><img {...wardrobeImage(project.digital, 100)} alt={`${project.title} del armario digital`} width="100" height="100" decoding="async"/></details>}
       <ul class="craft-material-list">
-        {project.materials.map((material,index) => <li><label>
-          <CraftMaterialArt kind={craftMaterialIcons[project.id][index]} uid={project.id + '-' + index}/>
+        {project.materials.map((material,index) => <li class:list={[{ 'compact-tool':compactTools[project.id]?.includes(index) }]}><label>
+          <CraftMaterialArt project={project.id} kind={craftMaterialIcons[project.id][index]} uid={project.id + '-' + index}/>
           <span data-material-text={index}>{material}</span>
           <input type="checkbox" data-material={index}/>
         </label></li>)}

@@ -241,6 +241,7 @@ try {
         assert.match(await ev(selector(stage(3) + ' [data-step-copy]') + '.textContent'), /Corta 2 cordones de [0-9.,]+ mm/);
         await ev('(()=>{const e=document.querySelector("[data-arm-band-measure]");e.value="";e.dispatchEvent(new Event("input",{bubbles:true}));})()');
         assert.equal(await ev(selector(stage(1) + ' [data-next]') + '.disabled'),true,'missing band measure blocks progress');
+        assert.equal(await ev('JSON.parse(localStorage.getItem("lvc:v1:guest:taller:corchos:v2")).profiles[0].overrides.arms.bandWidth === undefined'),true,'clearing the paper measurement clears the cut length');
         await ev(selector(stage(1) + ' [data-open-pattern]') + '.click()');
         assert.equal(await ev('document.querySelector("[data-print-part=main]").disabled'),true,'missing band measure blocks printing');
         await ev('document.querySelector("[data-picker-close]").click()');
@@ -445,6 +446,16 @@ try {
     assert.deepEqual(await ev(`(()=>{const p=JSON.parse(localStorage.getItem('lvc:v1:guest:taller:corchos:v2')).profiles[0];
       return [p.overrides.base === undefined,p.pendingFits,p.overrides.arms.bandWidth]})()`),[true,['crown'],84],'reset affects only the current piece');
     assert.equal(await ev('document.querySelector("[data-base-measure]").value'),'','reset asks for a real contour again');
+    await go('/taller-de-corcho/extremidades/brazos-con-manos/');
+    await ev(`document.querySelector('[data-material="4"]').click();
+      const input=document.querySelector('[data-arm-band-measure]');
+      input.value='120'; input.dispatchEvent(new Event('input',{bubbles:true}))`);
+    const paperLabel = `document.querySelector('[data-material-text="9"]').textContent`;
+    assert.match(await ev(paperLabel), /14 cm/,'paper follows actual arm contour');
+    await go('/taller-de-corcho/extremidades/brazos-con-manos/');
+    assert.match(await ev(paperLabel), /14 cm/,'paper length survives reload');
+    assert.deepEqual(await ev(`[4,6,7,8,9].map(n => document.querySelector('[data-material="'+n+'"]').checked)`),
+      [true,false,false,false,false],'marking scissors leaves the other tools independent');
     await ev(`localStorage.setItem('lvc:v1:guest:taller:corchos:v2',JSON.stringify({
       activeId:'grande',profiles:[{id:'grande',name:'Grande',circumference:400,bodyHeight:100,fitRevision:0,overrides:{}}]
     }))`);

@@ -132,17 +132,21 @@ Para comprobar rutas, navegación y ancho de pantalla ejecuta `npm run qa:respon
 
 ## Recorrido infantil destacado
 
-La portada ofrece cuatro proyectos iniciales. Cada proyecto abre su propio recorrido con materiales, una acción ilustrada por pantalla, navegación por pasos y resultado final. Las guías anteriores siguen disponibles desde el catálogo.
+La portada ofrece cuatro proyectos iniciales. Cada proyecto abre su propio recorrido con materiales, una acción ilustrada por pantalla, navegación por pasos y resultado final. Todas las guías ilustradas se abren también desde esa misma portada.
 
 `craft-projects.mjs` contiene las fichas, sus imágenes y las instrucciones. Las fotografías ilustrativas están en `public/taller-corcho/projects`. Para incorporar un proyecto, prepara primero las imágenes de cada acción, comprueba los materiales y registra el identificador de su guía y su ruta. La ficha debe usar la misma medida y el mismo patrón que la impresión.
 
 `craft-journey.ts` guarda los materiales marcados, el paso actual y los pasos completados en el perfil del lector y del corcho activo. Volver a una pantalla conserva el avance. Reiniciar requiere confirmación. Los proyectos mantienen estados independientes. Los pasos se desbloquean en orden.
 
+Cada herramienta se marca por separado. Los índices de la lista de materiales se guardan en el dispositivo. Para desdoblar una casilla, conserva su índice para el primer útil, añade los demás al final y migra los índices antiguos en `upgradeCraftJourneys`. La revisión `materialRevision` evita que al volver se marquen otra vez los útiles que se hayan desmarcado.
+
+Al revisar el peto se introduce la longitud del papel y se guarda el largo de corte, con 3 mm en cada extremo. `cut-length.ts` comparte el cálculo y la tira ilustrada entre la revisión y el tutorial. El largo de la banda de los brazos se deriva del contorno medido. Al borrar el contorno se descarta también esa longitud. La lista de materiales usa la medida local de la banda o la base aunque difiera del contorno general del corcho.
+
 El peto azul enlaza al modelo digital. Su girasol se pinta con tres rotuladores textiles. La guía de dibujo en `peto-decoration.mjs` se ajusta al bolsillo. La plantilla principal se calcula con las medidas del corcho. Los materiales se recalculan para el tamaño elegido.
 
 ## Verificación del recorrido
 
-Con el servidor de desarrollo abierto, ejecutar `node scripts/verify-craft-journey.mjs`. La prueba usa Chrome sin interfaz y comprueba cuatro recorridos en 390 y 1280 píxeles, la impresión, la recarga, las casillas de materiales y el reinicio. `npm run build`, `npm run qa:print` y `npm run qa:responsive` cubren el resto de las comprobaciones automatizadas.
+Con el servidor de desarrollo abierto, ejecutar `node scripts/verify-craft-journey.mjs`. La prueba usa Chrome sin interfaz y comprueba cuatro recorridos en 320, 390 y 1280 píxeles, la impresión, la recarga, las casillas de materiales y el reinicio. `npm run build`, `npm run qa:print` y `npm run qa:responsive` cubren el resto de las comprobaciones automatizadas.
 
 Las imágenes son referencias visuales generadas. Queda pendiente comprobar las muestras físicas con corchos de varios tamaños y observar a familias siguiendo las instrucciones. Las personas adultas deben manejar las agujas y los cortes difíciles.
 

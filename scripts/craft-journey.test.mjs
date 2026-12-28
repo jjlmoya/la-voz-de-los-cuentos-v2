@@ -111,3 +111,15 @@ test('base checks accept only the three distinct observations', async () => {
   assert.equal(baseReady(['estable','sujeta','apoya']), true);
   assert.equal(baseReady(null), false);
 });
+
+test('splitting old tool groups keeps the ticks once and allows independent changes', async () => {
+  const {upgradeCraftJourneys} = await import('../apps/web/src/lib/craft-projects.mjs');
+  const saved = upgradeCraftJourneys({
+    peto:{revision:4,materials:[5,7]}, brazos:{revision:3,materials:[3,4]}, base:{revision:2,materials:[3]},
+  });
+  assert.deepEqual(saved.peto.materials,[5,7,9,10]);
+  assert.deepEqual(saved.brazos.materials,[3,4,5,6,7,8,9]);
+  assert.deepEqual(saved.base.materials,[3,7]);
+  saved.brazos.materials = [4];
+  assert.deepEqual(upgradeCraftJourneys(saved),saved);
+});
