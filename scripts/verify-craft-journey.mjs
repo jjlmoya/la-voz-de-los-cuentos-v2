@@ -31,6 +31,11 @@ try {
   for(const width of [390,1280]){
     await send('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<600});
     await go('/taller-de-corcho/medidas/');
+    const originalShape=await ev('document.querySelector("[data-cork-side]").getAttribute("d")');
+    await ev(`(()=>{const input=document.querySelector('[name=circumference]');input.value='110';input.dispatchEvent(new Event('input',{bubbles:true}));})()`);
+    assert.notEqual(await ev('document.querySelector("[data-cork-side]").getAttribute("d")'),originalShape,'live cork shape');
+    assert.equal(await ev('document.querySelector("[data-visual-circumference]").textContent'),'110 mm','live circumference');
+    await ev('localStorage.clear()');
     await ev('document.querySelector(".measure-help").open=true');
     assert.equal(await ev('document.querySelectorAll(".measure-help li").length'),3,'measurement steps');
     assert.equal(await ev('document.querySelector(".measure-art img").decode().then(()=>document.querySelector(".measure-art img").naturalWidth>0)'),true,'measurement photo');

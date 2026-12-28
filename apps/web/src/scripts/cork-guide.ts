@@ -20,6 +20,7 @@ import { progress } from '../lib/progress';
 import { readGuideJourney, completeGuideStep, guideJourneyKey } from '../lib/legacy-journey.mjs';
 import { workshopStorageKey, legacyWorkshopKey, normalizeWorkshop, activeCork, newCorkProfile, updateCorkDimensions } from '../lib/workshop-profiles.mjs';
 import { mountFitReview } from './fit-review';
+import { corkMeasureVisual } from '../lib/cork-measure-visual.mjs';
 type GuideId = string;
 type Values = ReturnType<typeof workshopMeasurements> & { circumference: number; bodyHeight: number };
 function load() {
@@ -66,6 +67,26 @@ if (measureForm) {
   const bodyHeight = measureForm.elements.namedItem('bodyHeight') as HTMLInputElement;
   const measureError = document.querySelector<HTMLElement>('[data-measure-error]')!;
   const pages = document.querySelector<HTMLElement>('[data-pattern-pages]');
+  function showCorkVisual() {
+    const visual=document.querySelector<HTMLElement>('[data-measure-visual]');
+    if (!visual) return;
+    const shape=corkMeasureVisual(saved.circumference,saved.bodyHeight);
+    for (const selector of ['[data-cork-side]','[data-cork-grain]']) visual.querySelector(selector)?.setAttribute('d',shape.side);
+    const set = (selector:string, attrs:Record<string,number|string>) => {
+      const element=visual.querySelector(selector);
+      for (const [key,value] of Object.entries(attrs)) element?.setAttribute(key,String(value));
+    };
+    set('[data-cork-top]',{cx:shape.cx,cy:shape.top,rx:shape.rx,ry:shape.ry});
+    set('[data-cork-contour]',{cx:shape.cx,cy:shape.contourY,rx:shape.rx,ry:shape.ry});
+    set('[data-cork-shadow]',{cy:shape.bottom+shape.ry+2,rx:shape.rx+5});
+    set('[data-cork-height]',{d:shape.heightMark});
+    set('[data-cork-width]',{d:shape.widthMark});
+    const format = (n:number) => new Intl.NumberFormat('es',{maximumFractionDigits:1}).format(n) + ' mm';
+    for (const [selector,value] of [['[data-visual-height]',saved.bodyHeight],['[data-visual-diameter]',shape.diameter],['[data-visual-circumference]',saved.circumference]] as const) {
+      const element=visual.querySelector(selector);
+      if (element) element.textContent=format(value);
+    }
+  }
 
   function defaultsForMeasures(): Values {
     const { circumference: c, bodyHeight: h } = saved;
@@ -227,6 +248,7 @@ if (measureForm) {
     nameInput.value = saved.name;
     circumference.value = String(saved.circumference);
     bodyHeight.value = String(saved.bodyHeight);
+    showCorkVisual();
     document.querySelectorAll<HTMLElement>('[data-measure-summary]').forEach(element => {
       element.textContent = saved.name + " · " + saved.circumference + " × " + saved.bodyHeight + " mm";
     });
@@ -258,6 +280,7 @@ if (measureForm) {
     measureError.textContent = '';
     saved.name = nameInput.value.trim() || saved.name;
     const changed = updateCorkDimensions(saved, circumference.valueAsNumber, bodyHeight.valueAsNumber);
+    showCorkVisual();
     persist(state);
     select.selectedOptions[0].textContent = saved.name;
     document.querySelectorAll<HTMLElement>('[data-measure-summary]').forEach(element => {

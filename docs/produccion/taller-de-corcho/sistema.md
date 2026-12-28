@@ -16,6 +16,8 @@ El catálogo completo está en `/taller-de-corcho/catalogo/`. Busca por nombre, 
 
 Al cambiar el contorno o la altura aumenta la revisión de medidas del corcho. Los recorridos de ese corcho vuelven a empezar y conservan la lista de materiales. Los ajustes manuales se conservan y se señalan para revisión. La impresión queda deshabilitada hasta confirmar las medidas de cada pieza.
 
+`cork-measure-visual.mjs` dibuja una vista proporcional en la colección de corchos. El diámetro se estima dividiendo el contorno por π, con una sección circular aproximada. La vista se actualiza al editar las medidas y al cambiar de corcho.
+
 ## Caras
 
 `face-designs.mjs` reúne formas, colores y expresiones. El enlace desde el armario transmite la forma y el color elegidos. La guía permite combinarlos y muestra cómo pintar los rasgos directamente en el corcho. La guía impresa sirve para practicar las proporciones. Las líneas discontinuas señalan los rasgos.

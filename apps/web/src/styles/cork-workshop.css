@@ -468,6 +468,13 @@ svg[data-face-expression="dormida"] [data-eye-shape] { display:none; }
 .measure-art { margin: 0; overflow: hidden; border-radius: 12px; background: #fffaf0; border: 1px solid #c9d8c8; }
 .measure-art img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
 .measure-art figcaption { padding: 9px 13px; font: 800 .85rem/1.3 var(--font-ui); color: #285d56; }
+.measure-visual { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); align-items:center; gap:8px; max-width:440px; margin:14px 0 0; padding:8px; border:1px solid #c9d8c8; border-radius:12px; background:#fffaf0; }
+.measure-visual svg { display:block; width:100%; height:auto; border-radius:8px; background:radial-gradient(ellipse at 42% 42%,#faf0da,#ece0c8); }
+.measure-visual figcaption { display:grid; gap:5px; font:700 .8rem/1.3 var(--font-ui); color:#294b44; }
+.measure-visual figcaption strong { font-size:.9rem; }
+.measure-visual figcaption span { display:grid; gap:1px; border-left:3px solid #275f54; padding-left:6px; }
+.measure-visual figcaption .measure-visual-width { border-color:#92601f; }
+.measure-visual figcaption .measure-visual-contour { border-left-style:dashed; }
 .measure-help { margin-top: 14px; }
 .measure-help summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; color: #285d56; text-decoration: underline; text-underline-offset: 3px; font: 800 .9rem/1.3 var(--font-ui); }
 .measure-help ol { display: grid; gap: 12px; padding-left: 24px; margin: 6px 0 0; }

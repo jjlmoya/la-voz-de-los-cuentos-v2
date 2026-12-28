@@ -1,5 +1,6 @@
 ---
 import { projectImage, projectImageSrcset } from '../lib/craft-projects.mjs';
+import CorkMeasureVisual from './CorkMeasureVisual.astro';
 const { compact = false } = Astro.props;
 ---
 <section class:list={['measure-panel', { 'measure-compact': compact }]} aria-labelledby="measure-title">
@@ -26,6 +27,7 @@ const { compact = false } = Astro.props;
       <label>Contorno <span>mm</span><input name="circumference" type="number" min="20" max="400" step="0.1" value="75" required/></label>
       <label>Altura <span>mm</span><input name="bodyHeight" type="number" min="10" max="250" step="0.1" value="45" required/></label>
     </form>
+    {!compact && <CorkMeasureVisual/>}
     <details class="measure-help">
       <summary>Cómo medir mi corcho</summary>
       <ol>
