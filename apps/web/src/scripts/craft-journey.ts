@@ -1,4 +1,4 @@
-import { craftProjects, craftStorageKey, normalizeBaseChecks, baseReady, normalizeJourney, journeyForFit, journeyNeedsFitReview, finishAction, upgradeCraftJourneys, projectImage } from '../lib/craft-projects.mjs';
+import { craftProjects, craftStorageKey, normalizeBaseChecks, baseReady, normalizeJourney, journeyForFit, journeyNeedsFitReview, finishAction, upgradeCraftJourneys, projectImage, projectImageSrcset } from '../lib/craft-projects.mjs';
 import { progress } from '../lib/progress';
 import { workshopStorageKey, legacyWorkshopKey, normalizeWorkshop, activeCork } from '../lib/workshop-profiles.mjs';
 import { workshopMeasurements, selectedGuidePattern, makeWorkshopStrip } from '../lib/cork-guides.mjs';
@@ -148,7 +148,7 @@ if (player) {
     setStepsExpanded(showSteps.getAttribute('aria-expanded') !== 'true');
   });
   function persist() {
-    stored = {...stored, [project.id]:{...state, fitRevision:cork.fitRevision, ...(project.id === 'peto' ? {revision:3} : ['base','brazos'].includes(project.id) ? {revision:2, ...(project.id === 'base' ? {baseChecks} : {})} : {})}};
+    stored = {...stored, [project.id]:{...state, fitRevision:cork.fitRevision, ...(project.id === 'peto' ? {revision:4} : ['base','brazos'].includes(project.id) ? {revision:2, ...(project.id === 'base' ? {baseChecks} : {})} : {})}};
     save();
   }
   function render(focus = false) {
@@ -350,8 +350,23 @@ if (player) {
         materials[3].textContent = '1 m de hilo crema';
       } else {
         materials[8].closest('li')!.hidden = true;
-        player.querySelector<HTMLElement>('[data-step-copy="9"]')!.textContent =
-          'Marca dónde llegan los dos D. Retira la ropa. Una persona adulta cose los extremos. Pinta dos círculos amarillos delante.';
+        const stage = player.querySelector<HTMLElement>('[data-stage="11"]')!;
+        stage.querySelector<HTMLElement>('[data-stage-heading]')!.textContent = 'Comprueba los tirantes';
+        stage.querySelector<HTMLElement>('[data-step-copy]')!.textContent =
+          'En este tamaño no caben botones. Comprueba que las cuatro uniones están cosidas.';
+        const image = stage.querySelector<HTMLImageElement>('.craft-stage-image img')!;
+        image.dataset.craftSrc = projectImage('peto-tirantes-plano',480);
+        image.dataset.craftSrcset = projectImageSrcset('peto-tirantes-plano');
+        image.alt = 'Cose los tirantes delante';
+        const zoom = stage.querySelector<HTMLElement>('[data-zoom-photo]')!;
+        zoom.dataset.zoomSrc = projectImage('peto-tirantes-plano');
+        zoom.dataset.zoomTitle = 'Cose los tirantes delante';
+        zoom.setAttribute('aria-label','Ampliar foto · Cose los tirantes delante');
+        stage.querySelectorAll('[data-step-marks], [data-mark-toggle], [data-mark-legend]').forEach(element => element.setAttribute('hidden',''));
+        const jump = player.querySelector<HTMLElement>('[data-jump="11"]')!;
+        jump.setAttribute('aria-label','Paso 12 · Comprueba los tirantes');
+        jump.querySelector<HTMLElement>('.craft-step-name')!.textContent = 'Comprueba los tirantes';
+        jump.querySelector<HTMLImageElement>('img')!.dataset.thumbSrc = projectImage('peto-tirantes-plano',160);
       }
     }
     if (project.id === 'brazos') {

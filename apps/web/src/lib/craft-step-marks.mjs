@@ -17,6 +17,14 @@ export const craftStepMarks = {
     action:'Cose los tirantes aquí',
     paths:['M178 157 L196 153','M285 153 L305 153'],
   },
+  'peto-tirantes-espalda': {
+    action:'Cose los extremos a la cintura',
+    paths:['M73 221 L115 221','M304 219 L349 219'],
+  },
+  'peto-boton': {
+    action:'Pasa el hilo por los agujeros',
+    paths:['M211 149 L236 149'],
+  },
   'brazos-banda-costura': {
     action:'Cose los cordones aquí',
     paths:['M116 112 L134 112 M116 125 L134 125','M314 111 L334 111 M314 125 L334 125'],

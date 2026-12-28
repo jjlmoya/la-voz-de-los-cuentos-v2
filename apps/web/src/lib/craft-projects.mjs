@@ -22,7 +22,9 @@ export const craftProjects = [
       ['peto-bolsillo-v2','Cose el bolsillo',"Cuando se seque la pintura, coloca el bolsillo sobre el peto. Cose los lados y la base. Deja libre el borde de arriba."],
       ['peto-union-v2','Une el peto',"Pon 3 mm del borde inferior del peto sobre el centro del cuerpo. Una persona adulta cose la unión."],
       ['peto-cierre-v2','Cierra la cintura',"Rodea el corcho con el cuerpo del peto. Marca el solape detrás. Retira la ropa y cose el cierre."],
-      ['peto-tirantes-plano','Añade los tirantes',"Marca dónde llegan los tirantes. Retira la ropa. Una persona adulta cose los cuatro extremos y los dos botones delanteros."],
+      ['peto-tirantes-plano','Cose los tirantes delante',"Marca dónde llegan los tirantes detrás con el peto sobre el corcho. Retira la ropa. Una persona adulta cose los dos extremos delanteros al peto."],
+      ['peto-tirantes-espalda','Cose los tirantes detrás',"Pon cada extremo libre sobre la cintura trasera, en su marca. Una persona adulta cose los dos extremos con varias puntadas."],
+      ['peto-boton','Añade los botones',"Una persona adulta cose un botón sobre cada unión delantera. Pasa el hilo por los agujeros y el fieltro. Remata por detrás."],
       ['peto-union-4','Prueba el peto','Desliza la prenda sobre el corcho. Comprueba que el bolsillo y los tirantes quedan delante.'],
     ],
   },
@@ -130,7 +132,7 @@ export function upgradeCraftJourneys(raw) {
       current:Number.isInteger(arms.current) && arms.current >= 0 ? currentMap[arms.current] ?? -1 : -1};
   }
   let old = result.peto;
-  if (old && old.revision !== 2 && old.revision !== 3) {
+  if (old && old.revision !== 2 && old.revision !== 3 && old.revision !== 4) {
     const completed = Array.isArray(old.completed) ? old.completed.filter(n => Number.isInteger(n) && n >= 0 && n < 8) : [];
     const started = completed.includes(0);
     old = {...old, revision:2, completed:started ? [0,1,...completed.map(n => n+2)] : [],
@@ -140,6 +142,13 @@ export function upgradeCraftJourneys(raw) {
     const completed = Array.isArray(old.completed) ? old.completed.filter(n => Number.isInteger(n) && n >= 0 && n < 10) : [];
     const expanded = completed.flatMap(n => n === 4 ? [4,5] : [n > 4 ? n+1 : n]);
     result.peto = {...old, revision:3, completed:expanded, current:Number.isInteger(old.current) && old.current > 4 ? old.current+1 : old.current};
+  }
+  const peto = result.peto;
+  if (peto?.revision === 3) {
+    const completed = Array.isArray(peto.completed) ? peto.completed.filter(n => Number.isInteger(n) && n >= 0 && n < 11) : [];
+    result.peto = {...peto, revision:4,
+      completed:completed.flatMap(n => n === 9 ? [9,10,11] : n === 10 ? [12] : [n]),
+      current:Number.isInteger(peto.current) && peto.current > 9 ? peto.current+2 : peto.current};
   }
   return result;
 }

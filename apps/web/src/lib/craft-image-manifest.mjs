@@ -90,6 +90,20 @@ export const craftImageManifest = {
     "w160": 160,
     "w480": 480
   },
+  "peto-tirantes-espalda": {
+    "width": 900,
+    "height": 600,
+    "hash": "74f46fe5d388741e098a3394f05269e64b308fd7b001a4f40983b9fdbc2e0953",
+    "w160": 160,
+    "w480": 480
+  },
+  "peto-boton": {
+    "width": 900,
+    "height": 600,
+    "hash": "c2855c2bed2c5b119ce4b485b2f26ff1a4f4df1e950c858c7dad2dbc1f91014a",
+    "w160": 160,
+    "w480": 480
+  },
   "cara-1": {
     "width": 762,
     "height": 506,

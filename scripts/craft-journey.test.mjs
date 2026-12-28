@@ -87,6 +87,21 @@ test('older arm journeys preserve cutting, sewing and assembly progress', async 
   assert.equal(done.brazos.completed.length,7);
 });
 
+test('pinafore journeys preserve completed strap work when sewing steps expand', async () => {
+  const {upgradeCraftJourneys}=await import('../apps/web/src/lib/craft-projects.mjs');
+  const migrate=(completed,current)=>upgradeCraftJourneys({peto:{revision:3,completed,current,materials:[0]}});
+  const inProgress=migrate([0,1,2,3,4,5,6,7,8],9);
+  assert.equal(inProgress.peto.current,9);
+  assert.equal(inProgress.peto.completed.length,9);
+  const finishedStraps=migrate([0,1,2,3,4,5,6,7,8,9],10);
+  assert.deepEqual(finishedStraps.peto.completed,Array.from({length:12},(_,i)=>i));
+  assert.equal(finishedStraps.peto.current,12);
+  const done=migrate(Array.from({length:11},(_,i)=>i),11);
+  assert.equal(done.peto.current,13);
+  assert.deepEqual(done.peto.completed,Array.from({length:13},(_,i)=>i));
+  assert.deepEqual(upgradeCraftJourneys(done),done);
+});
+
 test('base checks accept only the three distinct observations', async () => {
   const {normalizeBaseChecks, baseReady} = await import('../apps/web/src/lib/craft-projects.mjs');
   assert.deepEqual(normalizeBaseChecks(['apoya','apoya','unknown','estable']), ['apoya','estable']);

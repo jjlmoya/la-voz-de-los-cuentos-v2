@@ -27,7 +27,7 @@ try {
     throw Error('No cargó '+path);
   }
   await send('Page.enable');await send('Runtime.enable');
-  const projects=[['ropa/pieza-jardin/',11],['caras/cara-pintada/',4],['extremidades/brazos-con-manos/',7],['bases/base-de-carton/',9]];
+  const projects=[['ropa/pieza-jardin/',13],['caras/cara-pintada/',4],['extremidades/brazos-con-manos/',7],['bases/base-de-carton/',9]];
   for(const width of [320,390,1280]){
     await send('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<600});
     await go('/taller-de-corcho/medidas/');
@@ -79,7 +79,7 @@ try {
     await ev(`localStorage.setItem('lvc:v1:guest:taller:recorridos:v1:primer-corcho',
       JSON.stringify({peto:{revision:3,completed:[0,1],current:2}}));
       dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true}));`);
-    assert.equal(await ev('document.querySelector("[data-project-card=peto] [data-card-progress]").textContent'), '2 de 11 pasos', 'restored card progress');
+    assert.equal(await ev('document.querySelector("[data-project-card=peto] [data-card-progress]").textContent'), '2 de 13 pasos', 'restored card progress');
     await ev("localStorage.removeItem('lvc:v1:guest:taller:recorridos:v1:primer-corcho');dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true}));");
     for (const [category,project] of [['ropa','peto'],['caras','cara'],['extremidades','brazos'],['bases','base']]) {
       await go('/taller-de-corcho/' + category + '/');
@@ -173,7 +173,7 @@ try {
       assert.equal(await ev(selector('[data-material]') + '.checked'),true,'materials '+route);
       await ev(selector('[data-stage=materials] [data-next]') + '.click()');
       for(let i=first+1;i<total;i++){
-        if (route.startsWith('ropa/') && [2,6,7,9].includes(i)) {
+        if (route.startsWith('ropa/') && [2,6,7,9,10,11].includes(i)) {
           assert.equal(await ev('!!document.querySelector("[data-stage]:not([hidden]) [data-step-marks]")'),true,
             'marcas de corte y costura del peto · paso ' + (i+1));
         }
