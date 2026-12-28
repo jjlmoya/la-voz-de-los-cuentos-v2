@@ -8,7 +8,7 @@ Para añadir una pieza, registra su categoría, valor, archivo, nombre, tipo de 
 
 Los fondos del armario son escenarios digitales y quedan fuera de las prendas físicas. Los ojos enlazan a la guía de pintura sobre corcho. Las recompensas del armario conservan sus condiciones de desbloqueo.
 
-El catálogo completo está en `/taller-de-corcho/catalogo/`. Busca por nombre, categoría, material y términos de uso definidos en `workshop-catalog.mjs`. Los filtros, la búsqueda y la cantidad de resultados mostrados se guardan en la URL. Sin JavaScript se muestran todas las fichas y los enlaces de categoría siguen funcionando.
+La única portada es `/taller-de-corcho/`. Muestra los cuatro proyectos iniciales y permite buscar por nombre, categoría, material y términos de uso. La búsqueda aparece al escribir y se guarda en la URL. Cada categoría reúne sus demás guías. Sin JavaScript siguen disponibles las categorías y sus fichas. La antigua ruta `/taller-de-corcho/catalogo/` redirige a la portada para conservar los marcadores.
 
 `npm run qa:wardrobe` recorre las opciones del armario en móvil y escritorio. Comprueba los enlaces de prendas, calzado y combinaciones de ojos. También verifica la respuesta del preview para las rutas físicas de las piezas y recompensas.
 

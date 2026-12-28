@@ -1,9 +1,9 @@
 ---
 import WorkshopCard from './WorkshopCard.astro';
-import { workshopCategories, workshopRoutes, guideHref } from '../lib/workshop-catalog.mjs';
+import { workshopRoutes, guideHref } from '../lib/workshop-catalog.mjs';
 const { category, excludeIds = [] } = Astro.props;
 const routes = workshopRoutes().filter(route => (!category || route.category.id === category.id) && !excludeIds.includes(route.guide.id));
-const searchable = !category || routes.length > 5;
+const searchable = routes.length > 5;
 ---
 <section class="catalog-browser" data-catalog-browser data-catalog-scope={category?.id ?? ''} aria-labelledby="catalog-title">
   <div class="catalog-toolbar">
@@ -12,17 +12,13 @@ const searchable = !category || routes.length > 5;
       <input type="search" data-catalog-search placeholder="Corona, fieltro, gafas…" autocomplete="off" maxlength="100"/>
     </label>}
   </div>
-  {!category && <nav class="catalog-filters" aria-label="Filtrar por categoría">
-    <a href="/taller-de-corcho/catalogo/" data-catalog-filter="" aria-current="true">Todas</a>
-    {workshopCategories.map(item => <a href={`/taller-de-corcho/${item.id}/`} data-catalog-filter={item.id}>{item.title}</a>)}
-  </nav>}
   <p class="catalog-result-count" data-catalog-count role="status">{routes.length} {routes.length === 1 ? 'tutorial' : 'tutoriales'}</p>
   <div class="guide-cards catalog-grid" data-catalog-grid>
     {routes.map(({guide,category:group}) => <WorkshopCard guide={guide} href={guideHref(guide.id)} category={group.title} uid={`catalog-${guide.id}`}/>)}
   </div>
   <div class="catalog-empty" data-catalog-empty hidden>
     <p>No encontramos piezas con esa búsqueda.</p>
-    <button type="button" class="guide-reset" data-catalog-clear>Limpiar búsqueda y filtros</button>
+    <button type="button" class="guide-reset" data-catalog-clear>Limpiar búsqueda</button>
   </div>
   <button type="button" class="guide-reset catalog-more" data-catalog-more hidden>Mostrar más tutoriales</button>
 </section>

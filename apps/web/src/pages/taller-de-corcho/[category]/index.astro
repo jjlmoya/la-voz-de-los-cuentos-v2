@@ -23,6 +23,5 @@ const hasMore = guidesInCategory(category.id).some(guide => !excludeIds.includes
     <summary>Más guías de {category.title.toLowerCase()}</summary>
     <CatalogBrowser category={category} excludeIds={excludeIds}/>
   </details>}
-  <a class="back-to-catalog" href="/taller-de-corcho/catalogo/">Buscar en todo el catálogo</a>
   <script src="../../../scripts/craft-journey.ts"></script>
 </WorkshopLayout>

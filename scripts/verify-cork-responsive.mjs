@@ -48,7 +48,7 @@ try {
   }
   await send('Page.enable'); await send('Runtime.enable');
   const routes = [
-    '/taller-de-corcho/','/taller-de-corcho/catalogo/','/taller-de-corcho/medidas/','/taller-de-corcho/materiales/',
+    '/taller-de-corcho/','/taller-de-corcho/medidas/','/taller-de-corcho/materiales/',
     '/taller-de-corcho/ropa/pieza-33847e/','/taller-de-corcho/ropa/pieza-luna/',
     '/taller-de-corcho/ropa/pieza-mago/','/taller-de-corcho/ropa/pieza-panuelo/','/taller-de-corcho/ropa/pieza-rey-calzones/','/taller-de-corcho/ropa/pieza-chaleco-tupi/','/taller-de-corcho/ropa/pieza-capa-carlota/','/taller-de-corcho/ropa/corona/','/taller-de-corcho/ropa/pieza-jardin/','/taller-de-corcho/ropa/pieza-7452ad/',
     '/taller-de-corcho/caras/cara-pintada/','/taller-de-corcho/bases/base-de-carton/',

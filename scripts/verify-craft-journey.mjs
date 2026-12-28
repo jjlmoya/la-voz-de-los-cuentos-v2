@@ -44,6 +44,23 @@ try {
     assert.equal(await ev('document.querySelector(".profile-link [data-cork] [id] image").getAttribute("href")'),'/armario/thumbs/160/corcho.webp','compact header cork');
     assert.equal(await ev('Array.from(document.querySelectorAll(".profile-link [data-cork] image[href]")).every(e=>e.getAttribute("href").startsWith("/armario/thumbs/160/"))'),true,'compact header clothing');
     assert.equal(await ev('document.querySelectorAll("[data-project-card]").length'),4);
+    assert.equal(await ev('!!document.querySelector("a[href*=\\"/taller-de-corcho/catalogo/\\"]")'),false,'single workshop home');
+    assert.equal(await ev('document.querySelectorAll("[data-search-item]:not([hidden])").length'),0,'search starts empty');
+    await ev(`(()=>{const input=document.querySelector('[data-workshop-query]');input.value='sombrero';input.dispatchEvent(new Event('input',{bubbles:true}));})()`);
+    assert.ok(await ev('document.querySelectorAll("[data-search-item]:not([hidden])").length > 0'),'search finds pieces');
+    assert.equal(await ev('new URL(location.href).searchParams.get("q")'),'sombrero','search URL');
+    await ev(`(()=>{const input=document.querySelector('[data-workshop-query]');input.value='';input.dispatchEvent(new Event('input',{bubbles:true}));})()`);
+    assert.equal(await ev('document.querySelectorAll("[data-search-item]:not([hidden])").length'),0,'clear search');
+    await send('Page.navigate',{url:origin+'/taller-de-corcho/catalogo/?q=sombrero'});
+    let redirected=false;
+    for(let i=0;i<100;i++){
+      redirected=await ev('location.pathname === "/taller-de-corcho/" && location.search === "?q=sombrero" && location.hash === "#buscar" && !!document.querySelector("[data-workshop-query]")');
+      if(redirected) break;
+      await sleep(100);
+    }
+    assert.ok(redirected,'old catalog redirects and preserves search');
+    assert.equal(await ev('document.querySelector("[data-workshop-query]").value'),'sombrero','restored search');
+    await go('/taller-de-corcho/');
     assert.equal(await ev('getComputedStyle(document.querySelector(".backpack-toggle")).position'), 'relative', 'backpack stays clear of projects');
     assert.equal(await ev('document.querySelector(".craft-intro-action").getAttribute("href")'), '#proyectos');
     assert.equal(await ev('Array.from(document.querySelectorAll("[data-project-card] img")).every(img=>img.srcset.includes("480w"))'),true);

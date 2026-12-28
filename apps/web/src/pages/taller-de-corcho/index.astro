@@ -1,6 +1,7 @@
 ---
 import CraftLayout from '../../components/CraftLayout.astro';
 import CraftProjectCard from '../../components/CraftProjectCard.astro';
+import WorkshopSearch from '../../components/WorkshopSearch.astro';
 import { craftProjects, projectImage, projectImageSrcset } from '../../lib/craft-projects.mjs';
 ---
 <CraftLayout title="Taller de corchos">
@@ -21,7 +22,7 @@ import { craftProjects, projectImage, projectImageSrcset } from '../../lib/craft
       {craftProjects.map((project, index) => <CraftProjectCard project={project} eager={index < 2}/>)}
     </section>
     <div class="craft-home-note"><p>Tu progreso se guarda en este dispositivo.</p></div>
-    <a class="craft-archive" href="/taller-de-corcho/catalogo/">Más guías del taller</a>
+    <WorkshopSearch/>
   </div>
   <script src="../../scripts/craft-journey.ts"></script>
 </CraftLayout>

@@ -1,0 +1,62 @@
+---
+import { workshopRoutes, guideSearchText } from '../lib/workshop-catalog.mjs';
+const routes = workshopRoutes();
+---
+<section id="buscar" class="workshop-search" data-workshop-search hidden aria-label="Buscar una pieza">
+  <label for="workshop-query">Buscar una pieza</label>
+  <input id="workshop-query" type="search" placeholder="Por ejemplo, sombrero" maxlength="100" autocomplete="off" data-workshop-query/>
+  <p data-search-status role="status" hidden></p>
+  <ul data-search-results hidden>
+    {routes.map(({guide, category, href}) => <li data-search-item data-search={guideSearchText(guide)} hidden>
+      <a href={href}>{guide.title} <small>{category.title}</small></a>
+    </li>)}
+  </ul>
+</section>
+<script>
+  import { matchesCatalogSearch } from '../lib/workshop-catalog.mjs';
+  const section = document.querySelector<HTMLElement>('[data-workshop-search]');
+  if (section) {
+    const input = section.querySelector<HTMLInputElement>('[data-workshop-query]')!;
+    const status = section.querySelector<HTMLElement>('[data-search-status]')!;
+    const results = section.querySelector<HTMLElement>('[data-search-results]')!;
+    const items = [...section.querySelectorAll<HTMLElement>('[data-search-item]')];
+    function renderSearch() {
+      const query = input.value.trim();
+      let count = 0;
+      for (const item of items) {
+        const match = !!query && matchesCatalogSearch(item.dataset.search ?? '', query);
+        item.hidden = !match;
+        if (match) count++;
+      }
+      results.hidden = !query || count === 0;
+      status.hidden = !query;
+      status.textContent = count ? count + (count === 1 ? ' pieza encontrada' : ' piezas encontradas') : 'No encontramos esa pieza. Prueba otro nombre.';
+    }
+    function readSearch() {
+      input.value = (new URL(location.href).searchParams.get('q') ?? '').slice(0, 100);
+      renderSearch();
+    }
+    input.addEventListener('input', () => {
+      const url = new URL(location.href);
+      if (input.value.trim()) url.searchParams.set('q', input.value.trim());
+      else url.searchParams.delete('q');
+      url.searchParams.delete('categoria');
+      url.searchParams.delete('pagina');
+      history.replaceState(history.state, '', url);
+      renderSearch();
+    });
+    window.addEventListener('popstate', readSearch);
+    readSearch();
+    section.hidden = false;
+  }
+</script>
+<style>
+  .workshop-search { margin:20px 0 0; padding:16px; border:1px solid var(--line); border-radius:14px; background:var(--paper); max-width:540px; }
+  label { display:block; font-weight:800; margin-bottom:8px; }
+  input { width:100%; min-height:44px; padding:10px 12px; border:1px solid #9aafa0; border-radius:9px; color:var(--ink); background:white; }
+  p { color:var(--muted); font-size:.9rem; margin:10px 0 0; }
+  ul { list-style:none; padding:0; margin:8px 0 0; }
+  li + li { border-top:1px solid var(--line); }
+  a { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:10px 2px; min-height:44px; font-weight:700; color:var(--green); }
+  small { font-weight:500; color:var(--muted); }
+</style>

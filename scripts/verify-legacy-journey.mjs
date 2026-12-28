@@ -58,14 +58,15 @@ try {
       await ev('document.querySelectorAll("[data-step-select]")['+i+'].click();document.querySelector("[data-step-next]").click()');
     }
     assert.equal(await ev('!document.querySelector("[data-step-finish]").hidden'),true);
-    await send('Page.navigate',{url:origin+'/taller-de-corcho/catalogo/'});
+    await send('Page.navigate',{url:origin+'/taller-de-corcho/ropa/'});
     let catalogReady=false;
     for(let i=0;i<100;i++){
-      catalogReady=await ev('location.pathname === "/taller-de-corcho/catalogo/" && document.readyState === "complete" && !!document.querySelector("[data-card-journey]:not([hidden])")');
+      catalogReady=await ev('location.pathname === "/taller-de-corcho/ropa/" && document.readyState === "complete" && !!document.querySelector("[data-card-journey]:not([hidden])")');
       if(catalogReady) break;
       await sleep(100);
     }
     assert.ok(catalogReady,'El catálogo muestra el progreso');
+    await ev('document.querySelector(".category-more-guides summary").click()');
     assert.equal(await ev('document.querySelector("[data-guide-id=ropa-hat-mago] [data-card-journey-action]").textContent'), 'Ver resultado');
     await ev('localStorage.clear()');
     console.log('Guías del catálogo · '+width+' px');
