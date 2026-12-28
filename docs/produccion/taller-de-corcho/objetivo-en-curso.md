@@ -5,7 +5,7 @@ Convertir el taller en una sección infantil de calidad visual excepcional. Cada
 ## Experiencia
 
 - [x] Navegación independiente para ropa, extremidades, caras y soportes. Acceso desde el encabezado, el pie y el armario digital.
-- [x] Catálogo con imágenes del armario, búsqueda y enlaces a las fichas físicas.
+- [x] Una portada con todas las tarjetas visibles por categoría. Cada imagen abre directamente su guía física.
 - [x] Fichas con materiales ilustrados, medidas, patrones imprimibles y un paso visual cada vez.
 - [x] Varios corchos con nombre, medidas editables y ajustes independientes por pieza. La ayuda visual muestra cómo medir el contorno y la altura.
 - [x] Caras pintadas sobre el corcho y ejemplos de expresión.
@@ -14,7 +14,9 @@ Convertir el taller en una sección infantil de calidad visual excepcional. Cada
 
 ## Prioridad actual
 
-La portada y la navegación destacan un proyecto por categoría. Cada sección abre su proyecto visual y mantiene accesibles las guías adicionales. Cada recorrido muestra una acción ilustrada, materiales con cantidades y colores, y progreso guardado por corcho. El peto incluye referencia al armario digital y plantilla del girasol. Mantener el catálogo anterior accesible y ampliar los proyectos después de revisar su fabricación real.
+Pulir los cuatro proyectos de referencia antes de ampliar el catálogo. El peto, la cara pintada, los brazos y la base deben poder seguirse con una acción por pantalla. Mantener las fotografías, usar iconos con etiquetas cortas y mostrar cantidades y colores junto a cada material. Evitar el buscador y las páginas intermedias de categoría.
+
+Las medidas del corcho sirven de referencia. Los pasos de ajuste piden medir la pieza real y muestran el margen de corte por separado. Comprobar que un niño puede distinguir ambas longitudes, encontrar su siguiente paso y recuperar su proyecto al cambiar de corcho.
 
 ## Ciclo de revisión
 

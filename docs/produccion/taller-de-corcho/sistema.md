@@ -18,7 +18,11 @@ La prueba compara las imágenes de referencia de cada guía con el modelo del ar
 
 `workshop-profiles.mjs` normaliza la colección de corchos y migra las medidas anteriores. Se guarda el corcho activo, la cara elegida y los ajustes de cada guía en el almacenamiento del perfil del lector. Cada guía propone medidas iniciales y permite corregirlas. Las dimensiones se expresan en milímetros. Los tirantes, las patillas, las bandas y las copas tienen medidas propias cuando la pieza las necesita.
 
-Al cambiar el contorno o la altura aumenta la revisión de medidas del corcho. Los recorridos de ese corcho vuelven a empezar y conservan la lista de materiales. Los ajustes manuales se conservan y se señalan para revisión. La impresión queda deshabilitada hasta confirmar las medidas de cada pieza.
+Al cambiar el contorno o la altura, aumenta la revisión de medidas del corcho. Los proyectos fotográficos reinician los pasos y conservan la lista de materiales. Las guías ilustradas guardan el progreso por corcho y pieza. Si hay ajustes manuales, revisa las medidas en la propia plantilla. «Confirmar» guarda el ajuste y «Restablecer» recalcula la propuesta para el tamaño actual. Cambiar de perfil actualiza el permiso de impresión y cierra cualquier vista previa anterior.
+
+`PatternField.astro` presenta el nombre, la unidad y los controles táctiles. `mountPatternDials` emite el mismo evento de entrada que el teclado. En los pasos de medición, el campo empieza vacío hasta que se introduce el valor real. La tira de color muestra la longitud de corte. El amarillo representa los márgenes de los dos extremos del tirante o el solape de la banda y del collar. Por ejemplo, 67 mm de papel dan un tirante de 73 mm, una banda de 75 mm o un collar de 75 mm.
+
+Comprueba los cambios de perfil con `node scripts/verify-legacy-journey.mjs`. Para probar la longitud de corte, los ajustes, la recuperación del progreso y el bloqueo de impresión, usa `node scripts/verify-craft-journey.mjs`.
 
 `cork-measure-visual.mjs` dibuja una vista proporcional en la colección de corchos. El diámetro se estima dividiendo el contorno por π, con una sección circular aproximada. La vista se actualiza al editar las medidas y al cambiar de corcho.
 
