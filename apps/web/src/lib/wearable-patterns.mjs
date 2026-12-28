@@ -123,6 +123,10 @@ export function makeWearablePattern(kind, values) {
     const maxX=Math.max(...points.map(v=>v[0])), maxY=Math.max(...points.map(v=>v[1]));
     width=maxX-minX+4; canvasHeight=maxY-minY+4;
     path=points.map(([x,y],i)=>(i?'L':'M')+(x-minX+2).toFixed(2)+' '+(y-minY+2).toFixed(2)).join(' ')+' Z';
+    const at=(a,r)=>[(r*Math.sin(a)-minX+2).toFixed(2),(r*Math.cos(a)-minY+2).toFixed(2)].join(' ');
+    const seam=-angle/2+Math.min(5,w*.08)/slant;
+    const fold=Array.from({length:81},(_,i)=>at(-angle/2+angle*i/80,Math.max(1,slant-2)));
+    guide='M'+at(seam,slant*.12)+' L'+at(seam,slant*.98)+' '+fold.map((pt,i)=>(i?'L':'M')+pt).join(' ');
   } else if (kind === 'top-hat') {
     const r=w/(2*Math.PI), outer=r+h, c=outer+2;
     width=canvasHeight=2*outer+4;

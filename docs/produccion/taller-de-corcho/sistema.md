@@ -200,6 +200,8 @@ Los zapatos y las botas usan `FootwearArt.astro`. El par se calca en espejo. Las
 
 Los sombreros de paja y de Carlota usan `StrawHatArt.astro`. Cada escena tiene su dibujo de bordado, copa, ala, cinta o adornos. Las piezas planas proceden de `strawParts` y se actualizan al editar las medidas. La prueba de navegador recorre ambas guías y comprueba que cada escena contiene una ilustración.
 
+La chistera y el sombrero de explorador usan `StructuredHatArt.astro` y `structuredHatParts`. El patrón de la chistera se imprime en dos partes. La cinta naranja se corta con las medidas indicadas. El sombrero de explorador incluye las marcas del solape y del borde doblado.
+
 `wearable-materials.mjs` calcula el tamaño del fieltro y el número de hojas a partir del patrón. Las cantidades de colores y herramientas dependen del tipo de prenda. Al editar una medida, la ficha actualiza la lista. La búsqueda del catálogo incluye los materiales calculados.
 
 `node --test scripts/wearable-materials.test.mjs` comprueba la lista para dos tamaños de corcho. `node scripts/verify-legacy-journey.mjs` comprueba la actualización y el restablecimiento desde la interfaz.

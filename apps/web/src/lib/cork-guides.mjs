@@ -111,6 +111,8 @@ export const stepMeasures = {
   wearable: [[], [], [], []],
   'hand-accessory': [[['pieceWidth','Ancho'],['garmentHeight','Largo']], [], [], [], [], [], []],
   footwear: [[['pieceWidth','Largo'],['garmentHeight','Alto']], [], [], [], [], [], []],
+  'structured-top': [[['pieceWidth','Contorno'],['garmentHeight','Ancho del ala'],['capHeight','Alto de la copa']], [], [], [], [], [], []],
+  'structured-feather': [[['pieceWidth','Contorno'],['garmentHeight','Alto'],['featherLength','Largo de la pluma']], [], [], [], [], [], []],
   glasses: [[], [], [], [], [], []],
   brim: [
     [['pieceWidth','Contorno de cabeza'],['garmentHeight','Ancho del ala'],['capHeight','Alto de la copa']],

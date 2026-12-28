@@ -125,6 +125,15 @@ try {
       assert.notEqual(await ev('document.querySelector("[data-straw-outline=gore]").getAttribute("d")'),before,slug + ' · copa adaptable');
       await ev('document.querySelector("[data-guide-reset]").click()');
     }
+    for (const [slug,field,part] of [['copa','capHeight','crown'],['pluma','featherLength','feather']]) {
+      await go('/taller-de-corcho/ropa/pieza-' + slug + '/','[data-structured-hat]');
+      assert.equal(await ev('Array.from(document.querySelectorAll("[data-structured-hat]")).every(svg=>!!svg.querySelector("[data-structured-scene] path, [data-structured-scene] use, [data-structured-scene] ellipse"))'),true,slug + ' · escenas ilustradas');
+      const selector='[data-structured-part=' + part + ']';
+      const before=await ev('document.querySelector('+JSON.stringify(selector)+').getAttribute("d")');
+      await ev('(()=>{const input=document.querySelector("[data-guide-form] [name='+field+']");input.value=String(Number(input.value)+3);input.dispatchEvent(new Event("input",{bubbles:true}));})()');
+      assert.notEqual(await ev('document.querySelector('+JSON.stringify(selector)+').getAttribute("d")'),before,slug + ' · pieza adaptable');
+      await ev('document.querySelector("[data-guide-reset]").click()');
+    }
     for (const [slug,filter] of [
       ['calzado-azul','190deg'],['calzado-verde','115deg'],['calzado-rojo','-26deg'],['7452ad','95deg']
     ]) {

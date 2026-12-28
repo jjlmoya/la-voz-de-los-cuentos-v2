@@ -56,13 +56,29 @@ export const wearableRecipes = recipes.map(([slot,value,file,title,kind,detail,f
   const slug = 'pieza-' + (slot === 'shoes' ? 'calzado-' : '') + value.replace('#','').replace(/[^a-z0-9-]/g,'-');
   return {
     id: 'ropa-' + slot + '-' + value.replace('#',''), categoryId:'ropa', slug,
-    template:'wearable', patternKind:kind, art:'wearable', fieldSet:'wearable', measureSet:['shoe','boots'].includes(kind) ? 'footwear' : ['violin','shovel'].includes(kind) ? 'hand-accessory' : kind === 'glasses' ? 'glasses' : value === 'sombrero-carlota' ? 'brim-carlota' : ['pinafore','jacket','dress','cape','vest','shorts','scarf','cone','brim'].includes(kind) ? kind : 'wearable',
+    template:'wearable', patternKind:kind, art:'wearable', fieldSet:'wearable', measureSet:kind === 'top-hat' ? 'structured-top' : kind === 'feather-hat' ? 'structured-feather' : ['shoe','boots'].includes(kind) ? 'footwear' : ['violin','shovel'].includes(kind) ? 'hand-accessory' : kind === 'glasses' ? 'glasses' : value === 'sombrero-carlota' ? 'brim-carlota' : ['pinafore','jacket','dress','cape','vest','shorts','scarf','cone','brim'].includes(kind) ? kind : 'wearable',
     number:String(index + 1).padStart(2,'0'), category:slot === 'shoes' ? 'Calzado' : 'Ropa',
     hatStyle:kind === 'brim' ? (value === 'sombrero-carlota' ? 'carlota' : 'daisy') : undefined,
     dressMotif:kind === 'dress' ? (value === 'luna' ? 'moon' : 'flower') : undefined,
     title, color: kind === 'dress' ? (value === 'luna' ? '#633985' : '#276d74') : (slot === 'shoes' ? shoeColors[value] : undefined) ?? rewardColors[value] ?? ({luna:'#8766a5',mago:'#7555a4',panuelo:'#d69a37',paja:'#d0a04c','sombrero-carlota':'#d0a04c',jardin:'#b96538',estrella:'#c95f4c',gafas:'#615344','nora-violin':'#876042','pala-corteza':'#855b3b','capa-carlota':'#647e2e','chaleco-tupi':'#505253'}[value] ?? '#438c7b'), description:kind === 'jacket' ? 'Una chaqueta violeta de fieltro con dos delanteros abiertos, espalda y mangas cosidas.' : 'Versión de manualidades de «' + title + '» del armario digital.',
     digital:wardrobeThumbnail(slot,file), slot, value, materials:specialMaterials[kind] ?? materials,
-    steps:['shoe','boots'].includes(kind) ? [
+    steps:kind === 'top-hat' ? [
+      ['measure','Mide la chistera','Rodea la cabeza con papel. Mide el alto de la copa y cuánto sobresale el ala. Prueba el hueco de papel sobre el corcho.'],
+      ['prepare','Prepara el ala, la copa y la tapa','Imprime el ala y las piezas adicionales al 100 %. Comprueba la línea de 20 mm. Calca el aro, la tira de la copa y la tapa en fieltro.'],
+      ['cut','Recorta las tres piezas','Recorta el borde exterior y el hueco del ala. Una persona adulta ayuda con el hueco. Corta la tira y el círculo de la tapa.'],
+      ['crown','Cierra la copa','Enrolla la tira y solapa los extremos. Una persona adulta cose el solape con puntadas pequeñas. Cose la tapa al borde superior.'],
+      ['brim','Une la copa y el ala','Coloca el borde inferior de la copa sobre el hueco del ala. Una persona adulta cose todo el contorno con sobrehilado.'],
+      ['band','Coloca la cinta naranja','Rodea la base de la copa con la tira naranja. Solapa los extremos y cose la cinta al fieltro con puntadas pequeñas.'],
+      ['assemble','Prueba la chistera','Colócala sobre el corcho. El ala debe quedar horizontal y la copa debe descansar sin apretar. Ajusta la costura fuera del corcho si hace falta.'],
+    ] : kind === 'feather-hat' ? [
+      ['measure','Mide el sombrero','Rodea la cabeza con papel. Mide el alto hasta la punta y el largo de la pluma. Prueba el papel sobre el corcho.'],
+      ['prepare','Prepara el sombrero y la pluma','Imprime el patrón y las piezas adicionales al 100 %. Comprueba la línea de 20 mm. Calca el sombrero en verde y la pluma en naranja.'],
+      ['cut','Recorta el fieltro','Corta los bordes continuos. Copia la línea central de la pluma y las marcas del solape en el revés.'],
+      ['crown','Cierra la punta','Enrolla el sombrero hasta solapar los lados. Una persona adulta cose la unión desde la punta hasta la base. Deja abierto el borde inferior.'],
+      ['brim','Dobla el borde','Levanta un poco el borde inferior hacia fuera. Una persona adulta lo sujeta con puntadas cortas de hilo verde claro.'],
+      ['feather','Cose la pluma','Borda la línea central de la pluma. Pon su base detrás del borde doblado y cose ambas capas con ayuda adulta.'],
+      ['assemble','Prueba el sombrero','Deslízalo sobre el corcho. La punta queda arriba y la pluma a un lado. Comprueba que descansa sin apretar.'],
+    ] : ['shoe','boots'].includes(kind) ? [
       ['measure',kind === 'boots' ? 'Mide la bota' : 'Mide el zapato','Mide el largo y el alto que caben junto al corcho sobre la base. Deja espacio para que la base siga apoyada en la mesa.'],
       ['prepare','Prepara el par','Imprime al 100 % y comprueba la línea de 20 mm. Calca la silueta en fieltro. Gira el papel y calca la otra en espejo.'],
       ['cut','Recorta las dos piezas','Corta los bordes continuos. Copia las marcas de la suela y borda una línea corta con ayuda adulta.'],

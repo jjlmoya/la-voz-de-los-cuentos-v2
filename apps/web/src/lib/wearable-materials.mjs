@@ -1,5 +1,6 @@
 import {patternTiles} from './cork-patterns.mjs';
 import {makeWearablePattern, wearableExtraPattern} from './wearable-patterns.mjs';
+import {structuredHatParts} from './structured-hat-parts.mjs';
 
 const fabricColors = {
   '#33847e':'verde azulado', luna:'violeta', '#7452ad':'violeta',
@@ -34,6 +35,7 @@ export function wearableMaterialList(guide, values) {
     cape:'crema', cone:'dorado', brim:'color miel', 'top-hat':'dorado', 'feather-hat':'verde claro',
     bow:'crema', glasses:'marrón', violin:'crema', shoe:'del color del fieltro', boots:'crema',
   }[kind] ?? 'crema')];
+  const ribbon = kind === 'top-hat' ? structuredHatParts(kind, values).find(part => part.key === 'ribbon') : null;
   const extras = {
     dress:[], jacket:[],
     pinafore:[['pen','3 rotuladores textiles no tóxicos, amarillo, marrón y verde']],
@@ -47,7 +49,8 @@ export function wearableMaterialList(guide, values) {
     glasses:[], violin:[],
     shovel:[['card','1 retal de cartón fino para 2 siluetas'],['tape','1 rollo de cinta de papel']],
     violin:[['thread','30 cm de hilo marrón oscuro para el puente']],
-    'top-hat':[], 'feather-hat':[['felt','1 retal de fieltro crema para la pluma']],
+    'top-hat':ribbon ? [['felt','1 tira de fieltro naranja de al menos ' + Math.ceil(ribbon.width) + ' × ' + Math.ceil(ribbon.height) + ' mm']] : [],
+    'feather-hat':[['felt','1 retal de fieltro naranja para la pluma']],
     shoe:[['paper','1 tira de papel para 2 pestañas de 6 × 4 mm'],['tape','1 rollo de cinta de papel para fijar las pestañas']],
     boots:[['paper','1 tira de papel para 2 pestañas de 6 × 4 mm'],['tape','1 rollo de cinta de papel para fijar las pestañas']],
   }[kind] ?? [];
@@ -61,7 +64,7 @@ export function wearableFeltColors(guide, index) {
     cone:['#e4ab37'],
     brim:guide.hatStyle === 'carlota' ? ['#d97862','#e8a4b4','#64834c'] : ['#efe0a5','#e4ab37','#64834c'],
     vest:['#aaa9a5','#efe0a5'], cape:['#efe0a5'], bow:['#e4ab37'],
-    'feather-hat':['#efe0a5'],
+    'feather-hat':['#d58a36'], 'top-hat':['#d17a42'],
   };
   return extras[guide.patternKind] ?? [guide.color || '#438c7b'];
 }

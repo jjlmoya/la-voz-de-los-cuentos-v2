@@ -8,6 +8,7 @@ import { pinaforeFit } from '../lib/pinafore-pattern.mjs';
 import { armFit } from '../lib/arm-pattern.mjs';
 import { jacketFit } from '../lib/jacket-pattern.mjs';
 import { strawFit, strawParts } from '../lib/straw-hat-pattern.mjs';
+import { structuredHatParts } from '../lib/structured-hat-parts.mjs';
 import { wizardFit } from '../lib/wizard-hat-pattern.mjs';
 import { scarfFit } from '../lib/scarf-pattern.mjs';
 import { shortsFit } from '../lib/shorts-pattern.mjs';
@@ -239,6 +240,19 @@ if (measureForm) {
         });
       }
       const pattern = selectedGuidePattern(template, current, patternKind, faceDesign);
+      if (patternKind === 'top-hat' || patternKind === 'feather-hat') {
+        const parts = new Map(structuredHatParts(patternKind, current).map(part => [part.key, part]));
+        section.querySelectorAll<SVGSVGElement>('[data-structured-hat]').forEach(art => {
+          art.querySelectorAll<SVGPathElement>('[data-structured-part], [data-structured-guide]').forEach(path => {
+            const part = parts.get(path.dataset.structuredPart ?? path.dataset.structuredGuide);
+            if (part) path.setAttribute('d', path.hasAttribute('data-structured-part') ? part.path : part.guide);
+          });
+          art.querySelectorAll<SVGSVGElement>('[data-structured-view]').forEach(view => {
+            const part = parts.get(view.dataset.structuredView);
+            if (part) view.setAttribute('viewBox', `0 0 ${part.width} ${part.height}`);
+          });
+        });
+      }
       if (patternKind === 'brim') {
         const parts = new Map(strawParts(current).map(part => [part.key, part]));
         section.querySelectorAll<SVGSVGElement>('[data-straw-art]').forEach(art => {
