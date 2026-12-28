@@ -113,6 +113,7 @@ if (player) {
   photoDialog.querySelector('[data-photo-close]')?.addEventListener('click', () => photoDialog.close());
   photoDialog.addEventListener('click', event => { if (event.target === photoDialog) photoDialog.close(); });
   photoDialog.addEventListener('close', () => {
+    if (photoDialog.open) return;
     photoContent.replaceChildren();
     photoTrigger?.focus();
     photoTrigger = null;

@@ -134,6 +134,9 @@ try {
           assert.equal(await ev('document.querySelector("[data-stage]:not([hidden]) [data-step-marks]").hasAttribute("hidden")'),true,'hide marks');
           await ev('document.querySelector("[data-stage]:not([hidden]) [data-mark-toggle]").click();document.querySelector("[data-stage]:not([hidden]) [data-zoom-photo]").click()');
           assert.equal(await ev('!!document.querySelector("[data-photo-content] .craft-marked-photo [data-step-marks]")'),true,'zoom retains marks '+width+' '+route+' '+i);
+          await ev('document.querySelector("[data-photo-close]").click();document.querySelector("[data-stage]:not([hidden]) [data-zoom-photo]").click();');
+          await sleep(50);
+          assert.equal(await ev('document.querySelector("[data-photo-dialog]").open && !!document.querySelector("[data-photo-content] .craft-marked-photo")'),true,'reopened zoom stays visible');
           await ev('document.querySelector("[data-photo-close]").click()');
         }
         if((route.startsWith('ropa/') || route.startsWith('bases/')) && i === 1) await ev('(()=>{const e=document.querySelector("[data-strap-measure], [data-base-measure]");e.value="67";e.dispatchEvent(new Event("input",{bubbles:true}));})()');
