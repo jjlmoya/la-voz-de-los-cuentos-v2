@@ -43,6 +43,7 @@ try {
     await go('/taller-de-corcho/');
     await go('/taller-de-corcho/ropa/pieza-jardin/');
     await ev('document.querySelector("[data-stage=materials] [data-material]").click();document.querySelector("[data-felt-help]").click()');
+    assert.ok(await ev('document.querySelector("[data-material-count]").textContent.startsWith("1 de ")'),'material progress updates');
     assert.equal(await ev('document.querySelector("[data-felt-help-dialog]").open'),true,'sewing help opens');
     assert.equal(await ev('document.querySelector("[data-felt-prev]").disabled'),true,'first sewing step');
     await ev('document.querySelector("[data-felt-next]").click();document.querySelector("[data-felt-next]").click();document.querySelector("[data-felt-prev]").click()');

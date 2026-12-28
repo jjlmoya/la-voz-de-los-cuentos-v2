@@ -175,6 +175,13 @@ if (player) {
     player.querySelectorAll<HTMLInputElement>('[data-material]').forEach(input => {
       input.checked = state.materials.includes(Number(input.dataset.material));
     });
+    const visibleMaterials = [...player.querySelectorAll<HTMLInputElement>('[data-material]')]
+      .filter(input => !input.closest('li')?.hidden);
+    const readyMaterials = visibleMaterials.filter(input => input.checked).length;
+    player.querySelector<HTMLElement>('[data-material-count]')!.textContent =
+      readyMaterials + ' de ' + visibleMaterials.length + ' materiales listos';
+    player.querySelector<HTMLElement>('[data-material-bar]')!.style.width =
+      (visibleMaterials.length ? readyMaterials / visibleMaterials.length * 100 : 0) + '%';
     if (project.id === 'base') {
       player.querySelectorAll<HTMLInputElement>('[data-base-check]').forEach(input => {
         input.checked = baseChecks.includes(input.dataset.baseCheck!);
