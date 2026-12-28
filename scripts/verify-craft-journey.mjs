@@ -219,6 +219,8 @@ try {
         }
         if((route.startsWith('ropa/') || route.startsWith('bases/')) && i === 1) await ev('(()=>{const e=document.querySelector("[data-strap-measure], [data-base-measure]");e.value="67";e.dispatchEvent(new Event("input",{bubbles:true}));})()');
         if(route.startsWith('bases/') && i === 1) {
+          assert.equal(await ev(selector(stage(i) + ' [data-support-braces]') + '.children.length'),2,'two rear brace marks');
+          const originalView = await ev(selector(stage(i) + ' [data-support-placement] svg') + '.getAttribute("viewBox")');
           await ev('(()=>{const e=document.querySelector("[data-base-measure]");e.value="";e.dispatchEvent(new Event("input",{bubbles:true}));})()');
           assert.equal(await ev(selector(stage(i) + ' [data-next]') + '.disabled'),true,'cleared base measurement blocks progress');
           await ev(selector(stage(i) + ' [data-open-pattern]') + '.click()');
@@ -232,6 +234,10 @@ try {
           assert.equal(await ev(selector(stage(i) + ' [data-next]') + '.disabled'),true,'small platform blocked');
           await ev('(()=>{const e=document.querySelector("[data-base-width]");e.value="80";e.dispatchEvent(new Event("input",{bubbles:true}));})()');
           assert.equal(await ev(selector(stage(i) + ' [data-next]') + '.disabled'),false,'adjusted platform fits');
+          assert.notEqual(await ev(selector(stage(i) + ' [data-support-placement] svg') + '.getAttribute("viewBox")'),originalView,'placement follows platform size');
+          await ev(selector(stage(i) + ' [data-open-pattern]') + '.click();document.querySelector("[data-print-part=main]").click()');
+          assert.equal(await ev('document.querySelector("[data-print-preview] .pattern-legend").textContent.includes("Copia el círculo")'),true,'printed placement legend');
+          await ev('document.querySelector("[data-print-close]").click()');
           await go('/taller-de-corcho/'+route);
           assert.equal(await ev('document.querySelector("[data-base-width]").value'),'80','platform width persists');
           assert.equal(await ev('!' + selector(stage(i)) + '.hidden'),true,'resume sizing');

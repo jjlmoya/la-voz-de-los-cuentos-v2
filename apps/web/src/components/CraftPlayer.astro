@@ -8,6 +8,7 @@ import CraftStepMarks from './CraftStepMarks.astro';
 import CraftMarkLegend from './CraftMarkLegend.astro';
 import FeltSewingHelp from './FeltSewingHelp.astro';
 import PrintPreviewControls from './PrintPreviewControls.astro';
+import SupportPlacementArt from './SupportPlacementArt.astro';
 import '../styles/cork-workshop.css';
 const {project} = Astro.props;
 const materialsImage = project.id === 'peto' ? 'peto-1' : project.id + '-1';
@@ -79,6 +80,7 @@ const materialsImage = project.id === 'peto' ? 'peto-1' : project.id + '-1';
       {((project.id === 'peto' && [6,7,8,9,10,11].includes(index)) || (project.id === 'brazos' && [2,3,5].includes(index))) &&
         <button class="craft-secondary craft-felt-help" type="button" data-felt-help>Ver cómo coser</button>}
       {project.id === 'cara' && index === 1 && <p class="craft-hint" data-face-spacing></p>}
+      {project.id === 'base' && [1,7].includes(index) && <SupportPlacementArt/>}
       {project.id === 'peto' && index === 1 && <div class="craft-strap-field"><label>Medida del papel en mm <input type="number" min="5" max="694" step="0.1" data-strap-measure required placeholder="Escribe la medida" aria-describedby="peto-measure-error"/></label><small>La plantilla añadirá 6 mm para las costuras.</small>
         <p id="peto-measure-error" data-measure-error role="status" hidden></p>
         <details data-strap-width-details><summary>Ajustar el ancho de los tirantes</summary>

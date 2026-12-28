@@ -33,6 +33,7 @@ export function corkPrintMarkup(pattern, name) {
       ${pattern.kind === 'vest' ? '<p class="pattern-legend">A y B Delanteros · C Espalda · D Bolsillos ×2 · E Presillas ×2 · F Cierre ×1. Corta los bordes continuos. Las rayas indican las uniones.</p>' : ''}
       ${pattern.kind === 'leaf-cape' ? '<p class="pattern-legend">A Capa ×1 · B Hoja grande ×4 · C Hoja pequeña ×8. Corta los bordes continuos. Las rayas indican la colocación y el cierre.</p>' : ''}
       ${pattern.kind === 'flower-guide' ? '<p class="pattern-legend">Guía de dibujo. La línea discontinua muestra el bolsillo. Alinea sus bordes y copia la flor y la hoja. No recortes la flor.</p>' : ''}
+      ${pattern.kind === 'support-platform' ? '<p class="pattern-legend">Corta el óvalo por el borde continuo. Copia el círculo y las dos rayas en la capa superior. El círculo sitúa el aro. Las rayas van hacia atrás y señalan los refuerzos.</p>' : ''}
       ${pattern.kind === 'pinafore' ? '<p class="pattern-legend">A Cuerpo · B Peto · C Bolsillo · D Tirantes. Corta dos D. Las líneas discontinuas indican las uniones.</p>' : ''}
       ${pattern.kind === 'arms' ? '<p class="pattern-legend">A Mano izquierda ×2 · B Mano derecha ×2 · C Banda ×1. Las rayas señalan las uniones y el solape de la banda.</p>' : ''}
       ${pattern.kind === 'crown' ? '<p class="pattern-legend">Corta el borde continuo. Superpón los extremos hasta que coincidan las dos rayas y cose por ellas.</p>' : ''}

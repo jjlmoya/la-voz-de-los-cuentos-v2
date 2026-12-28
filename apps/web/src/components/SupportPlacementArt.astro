@@ -1,0 +1,18 @@
+---
+import { supportPlacement, supportSuggestions } from '../lib/support-geometry.mjs';
+const values = supportSuggestions(75,45);
+const {cx,cy,radius,braces} = supportPlacement(values);
+---
+<figure class="support-placement" data-support-placement>
+  <figcaption>Colocación sobre la plataforma</figcaption>
+  <span>Detrás</span>
+  <svg viewBox={`0 0 ${values.baseWidth+4} ${values.baseDepth+4}`} role="img" aria-label="Vista desde arriba. El círculo sitúa el aro y las dos líneas señalan los refuerzos.">
+    <ellipse data-support-oval cx={cx} cy={cy} rx={values.baseWidth/2} ry={values.baseDepth/2} fill="#dfc39b" stroke="#805b38" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+    <circle data-support-circle cx={cx} cy={cy} r={radius} fill="#eaf3e9" stroke="#27685b" stroke-width="2" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/>
+    <g data-support-braces stroke="#9b4c22" stroke-width="3" stroke-linecap="round">
+      {braces.map(b => <line x1={b.x} x2={b.x} y1={b.startY} y2={b.endY} vector-effect="non-scaling-stroke"/>)}
+    </g>
+  </svg>
+  <span>Delante</span>
+  <small><b>Aro</b> <b>Refuerzos</b></small>
+</figure>

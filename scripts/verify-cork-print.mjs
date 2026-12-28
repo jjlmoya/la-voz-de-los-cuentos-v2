@@ -15,6 +15,7 @@ import { jacketPattern } from '../apps/web/src/lib/jacket-pattern.mjs';
 import { makeArmPattern } from '../apps/web/src/lib/arm-pattern.mjs';
 import { workshopMeasurements } from '../apps/web/src/lib/cork-guides.mjs';
 import { makeDetailPattern } from '../apps/web/src/lib/cork-details.mjs';
+import { supportPlatformPattern, supportSuggestions } from '../apps/web/src/lib/support-geometry.mjs';
 import { corkPrintMarkup } from '../apps/web/src/lib/cork-print.mjs';
 import { makeWearablePattern, wearableSuggestions } from '../apps/web/src/lib/wearable-patterns.mjs';
 
@@ -59,6 +60,7 @@ try {
   ['brazos', makeArmPattern({...workshopMeasurements(96,58,14), circumference:96})],
     ['capa', leafCapePattern(wearableSuggestions('cape',400,250))],
     ['base', makeDetailPattern('base', 76, 80)],
+    ['base-con-marcas', supportPlatformPattern(supportSuggestions(96,58))],
     ['peto', makeWearablePattern('pinafore', wearableSuggestions('pinafore', 96, 58))],
     ['vista-abierta', makeDetailPattern('base', 76, 80), true],
   ];

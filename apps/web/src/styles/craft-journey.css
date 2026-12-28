@@ -187,6 +187,13 @@
 .craft-strap-width-art { display:block; width:180px; max-width:100%; margin:0 0 6px; background:#e9eee5; border-radius:8px }
 .craft-strap-field [data-strap-width-error] { margin:0; color:#843c20; font-weight:750 }
 .craft-strap-field [data-measure-error] { margin:0; color:#843c20; font-weight:750 }
+.support-placement { margin:0 0 16px; padding:12px; border:1px solid var(--line); border-radius:12px; background:#f6f1e7; display:grid; justify-items:center; gap:4px; color:var(--ink) }
+.support-placement figcaption { font-weight:800 }
+.support-placement > span { font-size:.8rem; font-weight:750 }
+.support-placement svg { display:block; width:100%; height:150px }
+.support-placement small { display:flex; align-items:center; gap:6px; flex-wrap:wrap }
+.support-placement small b:first-child::before,.support-placement small b:last-of-type::before { content:''; display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:4px; background:#27685b }
+.support-placement small b:last-of-type::before { background:#9b4c22 }
 .craft-placement { margin:0 0 16px; padding:11px 13px; border:1px solid var(--line); border-radius:12px; background:#edf2e8 }
 .craft-placement small { color:var(--muted) }
 .craft-placement > div { display:flex; flex-wrap:wrap; gap:8px; margin-top:5px }

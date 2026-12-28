@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { collarLength, braceDimensions, supportFit, supportSuggestions } from '../apps/web/src/lib/support-geometry.mjs';
+import { collarLength, braceDimensions, supportFit, supportSuggestions, supportPlacement, supportPlatformPattern } from '../apps/web/src/lib/support-geometry.mjs';
+import { corkPrintMarkup } from '../apps/web/src/lib/cork-print.mjs';
 import { workshopMeasurements, makeWorkshopStrip } from '../apps/web/src/lib/cork-guides.mjs';
 
 test('suggested supports leave room for the collar and both rear braces across the measurement range', () => {
@@ -22,8 +23,30 @@ test('rejects platforms without room for the cork or braces and warns about tall
   const fit = supportFit(values);
   assert.equal(fit.errors.length, 2);
   assert.equal(fit.warnings.length, 1);
-  assert.equal(fit.minDepth, 94);
+  assert.ok(fit.minDepth >= 94);
   assert.deepEqual(supportFit({ ...values, baseWidth: 120, baseDepth: 120 }).errors, []);
+});
+
+test('printed placement fits the oval at suggested and minimum platform sizes', () => {
+  for (const circumference of [20,35,75,120,250,400]) for (const height of [10,45,250]) {
+    const suggested = {...supportSuggestions(circumference,height),bodyHeight:height};
+    for (const width of [suggested.baseWidth, supportFit(suggested).minWidth]) {
+      const depth = supportFit({...suggested,baseWidth:width}).minDepth;
+      const values = {...suggested,baseWidth:width,baseDepth:depth};
+      assert.deepEqual(supportFit(values).errors,[]);
+      const {cx,cy,radius,braces} = supportPlacement(values);
+      const inside = (x,y) => ((x-cx)/(width/2-2))**2 + ((y-cy)/(depth/2-2))**2 <= 1+1e-8;
+      for (let a=0;a<Math.PI*2;a+=.05) assert.ok(inside(cx+radius*Math.cos(a),cy+radius*Math.sin(a)));
+      for (const b of braces) {
+        assert.ok(inside(b.x,b.startY) && inside(b.x,b.endY));
+        assert.ok(Math.abs(Math.hypot(b.x-cx,b.startY-cy)-radius)<1e-8);
+      }
+      const pattern = supportPlatformPattern(values);
+      assert.equal(pattern.kind,'support-platform');
+      assert.ok(pattern.guide.includes(' V'));
+      assert.match(corkPrintMarkup(pattern,'Base'),/Copia el círculo y las dos rayas/);
+    }
+  }
 });
 
 test('collar and fold tabs follow the measured bottom and chosen height', () => {

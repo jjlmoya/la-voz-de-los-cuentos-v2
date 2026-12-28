@@ -2,7 +2,7 @@ import { makeCorkPattern, craftSuggestions } from './cork-patterns.mjs';
 import { detailSizes, makeDetailPattern } from './cork-details.mjs';
 import { wearableRecipes } from './workshop-wearables.mjs';
 import { makeWearablePattern } from './wearable-patterns.mjs';
-import { supportSuggestions } from './support-geometry.mjs';
+import { supportSuggestions, supportPlatformPattern } from './support-geometry.mjs';
 import { makeArmPattern } from './arm-pattern.mjs';
 
 export const workshopGuides = [
@@ -79,7 +79,7 @@ export function guidePrintPattern(guide, circumference, bodyHeight, crownHeight)
   const sizes = detailSizes(circumference, bodyHeight);
   if (guide === 'crown') return makeCorkPattern('crown', { circumference, bodyHeight, height: crownHeight });
   if (guide === 'face') return makeDetailPattern('face', sizes.face.width, sizes.face.height);
-  if (guide === 'base') return makeDetailPattern('base', sizes.base.width, sizes.base.height);
+  if (guide === 'base') return supportPlatformPattern(supportSuggestions(circumference, bodyHeight));
   return makeArmPattern({ ...workshopMeasurements(circumference, bodyHeight, crownHeight), circumference });
 }
 
@@ -101,7 +101,7 @@ export function selectedGuidePattern(template, values, patternKind, faceDesign) 
     });
   }
   if (template === 'face') return makeDetailPattern('face', values.faceWidth, values.faceHeight, faceDesign);
-  if (template === 'base') return makeDetailPattern('base', values.baseWidth, values.baseDepth);
+  if (template === 'base') return supportPlatformPattern(values);
   if (template === 'hand') return makeArmPattern(values);
   throw new Error(`Plantilla desconocida: ${template}`);
 }

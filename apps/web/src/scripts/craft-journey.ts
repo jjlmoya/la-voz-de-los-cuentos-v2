@@ -3,7 +3,7 @@ import { progress } from '../lib/progress';
 import { workshopStorageKey, legacyWorkshopKey, normalizeWorkshop, activeCork } from '../lib/workshop-profiles.mjs';
 import { workshopMeasurements, selectedGuidePattern, makeWorkshopStrip } from '../lib/cork-guides.mjs';
 import { wearableSuggestions } from '../lib/wearable-patterns.mjs';
-import { braceDimensions, collarLength, supportSuggestions, supportFit } from '../lib/support-geometry.mjs';
+import { braceDimensions, collarLength, supportSuggestions, supportFit, supportPlacement } from '../lib/support-geometry.mjs';
 import { faceDesignFromQuery, normalizeFaceDesign, facePaintGeometry, faceTones, faceShapes } from '../lib/face-designs.mjs';
 import { petoDecoration } from '../lib/peto-decoration.mjs';
 import { pinaforeParts, pinaforePlacement, maxPinaforeStrapWidth } from '../lib/pinafore-pattern.mjs';
@@ -497,6 +497,18 @@ if (player) {
       if (!baseWidth || !baseDepth || !baseError) return;
       baseWidth.value = String(values.baseWidth);
       baseDepth.value = String(values.baseDepth);
+      const placement = supportPlacement(values);
+      player!.querySelectorAll<HTMLElement>('[data-support-placement]').forEach(figure => {
+        figure.querySelector('svg')!.setAttribute('viewBox','0 0 '+(values.baseWidth+4)+' '+(values.baseDepth+4));
+        const oval = figure.querySelector('[data-support-oval]')!;
+        for (const [key,value] of Object.entries({cx:placement.cx,cy:placement.cy,rx:values.baseWidth/2,ry:values.baseDepth/2})) oval.setAttribute(key,String(value));
+        const circle = figure.querySelector('[data-support-circle]')!;
+        for (const [key,value] of Object.entries({cx:placement.cx,cy:placement.cy,r:placement.radius})) circle.setAttribute(key,String(value));
+        figure.querySelectorAll('[data-support-braces] line').forEach((line,index) => {
+          const b = placement.braces[index];
+          for (const [key,value] of Object.entries({x1:b.x,x2:b.x,y1:b.startY,y2:b.endY})) line.setAttribute(key,String(value));
+        });
+      });
       const fit = supportFit(values);
       baseError.textContent = [...fit.errors, ...fit.warnings].join(' ');
       player.querySelector<HTMLButtonElement>('[data-stage="1"] [data-next]')!.disabled = pendingFit || fit.errors.length > 0;
