@@ -154,21 +154,21 @@ const steps = [
     prev.hidden=step===0;
     text('[data-count]',step===6?'Montaje terminado':'Paso '+(step+1)+' de 6');
     dots.replaceChildren();
-    stages.forEach((_,i)=>{
+    stages.forEach((stage,i)=>{
       const b=document.createElement('button');
-      b.type='button'; b.textContent=String(i+1);
-      b.setAttribute('aria-label','Paso '+(i+1));
+      b.type='button';
+      const source=stage.querySelector('img')!;
+      const photo=document.createElement('img');
+      photo.src=source.src; photo.alt=''; photo.width=64; photo.height=44;
+      const number=document.createElement('span'); number.textContent=String(i+1);
+      b.append(photo,number);
+      b.setAttribute('aria-label','Paso '+(i+1)+' · '+stage.querySelector('h2')!.textContent);
       b.dataset.state=i===step?'current':i<furthest?'done':'next';
       if(i===step)b.setAttribute('aria-current','step');
       b.disabled=i>furthest || !size;
       b.onclick=()=>go(i);
       dots.append(b);
     });
-    if(move) {
-      const card=step===6?find('[data-finished]'):stages[step];
-      card.querySelector<HTMLElement>('h2')?.focus({preventScroll:true});
-      root.querySelector('.step-nav')?.scrollIntoView({block:'start',behavior:'smooth'});
-    }
   }
   function go(i:number) {step=Math.max(0,Math.min(6,i));furthest=Math.max(furthest,step);save();render(true);}
   find('[data-print]').onclick=()=>{
@@ -220,11 +220,12 @@ const steps = [
   .result-button img {width:64px;height:48px;object-fit:cover;border-radius:10px}
   .step-nav {margin:12px 0;scroll-margin-top:12px}
   .step-label {font-weight:800;font-size:1rem;margin-bottom:6px}
-  .step-dots {display:flex;gap:8px}
-  .step-dots :global(button) {width:44px;height:44px;border-radius:50%;border:1px solid #c6b488;background:#f5e6c6;font-size:1.05rem}
-  .step-dots :global(button)[data-state=current] {background:var(--green);border-color:var(--green);color:white;box-shadow:0 0 0 3px #c4dfcc}
-  .step-dots :global(button)[data-state=done] {background:#c9e6d3;border-color:#76a78d}
-  .step-dots :global(button):disabled {cursor:default}
+  .step-dots {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;max-width:620px}
+  .step-dots :global(button) {display:flex;align-items:center;gap:6px;min-width:0;padding:4px;border-radius:12px;border:1px solid #c6b488;background:#f5e6c6;font-size:1rem}
+  .step-dots :global(img) {width:clamp(28px,5vw,64px);height:44px;object-fit:cover;border-radius:8px}
+  .step-dots :global(button[data-state=current]) {background:var(--green);border-color:var(--green);color:white;box-shadow:0 0 0 2px #c4dfcc}
+  .step-dots :global(button[data-state=done]) {background:#c9e6d3;border-color:#76a78d}
+  .step-dots :global(button:disabled) {cursor:default}
   .stage-card {display:grid;grid-template-columns:1.35fr 1fr;border:1px solid #d6bd8b;border-radius:26px;overflow:hidden;background:var(--cream);box-shadow:0 5px 0 #e4d1aa}
   .stage-photo {width:100%;height:100%;min-height:0;aspect-ratio:3/2;object-fit:cover;display:block}
   .stage-content {padding:clamp(20px,3vw,34px);align-self:center}
@@ -260,8 +261,12 @@ const steps = [
     .stage-card {grid-template-columns:1fr;border-radius:20px}
     .stage-photo {height:auto}
     .stage-content {padding:16px}
+    .quick-tools {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+    .quick-tools button {flex-direction:column;justify-content:center;gap:3px;padding:5px;font-size:.85rem}
+    .quick-tools img {width:48px;height:32px}
     .step-dots {gap:6px}
-    .step-dots :global(button) {width:42px;height:42px}
+    .step-dots :global(button) {display:grid;justify-items:center;gap:2px;padding:3px;font-size:.8rem}
+    .step-dots :global(img) {width:100%;height:auto;aspect-ratio:3/2}
     .stage-controls .primary {flex:1}
   }
   @media(prefers-reduced-motion:reduce) {.feet-workshop * {scroll-behavior:auto!important}}
