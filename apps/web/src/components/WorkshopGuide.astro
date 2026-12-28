@@ -1,5 +1,6 @@
 ---
 import { crownMaterialList } from '../lib/cork-patterns.mjs';
+import { workshopHomeHref } from '../lib/workshop-catalog.mjs';
 import PrintPreviewControls from './PrintPreviewControls.astro';
 import WorkshopGuideHero from './WorkshopGuideHero.astro';
 import WorkshopPieceArt from './WorkshopPieceArt.astro';
@@ -101,7 +102,7 @@ const materials = guide.template === 'wearable' ? wearableMaterialList(guide, {.
     <div class="step-controls" data-step-controls hidden>
       <button type="button" class="guide-reset" data-step-prev>Anterior</button>
       <button type="button" class="guide-print" data-step-next>Siguiente</button>
-      <a class="guide-start" data-step-finish href={`/taller-de-corcho/#${guide.categoryId === 'ropa' ? 'ropa' : 'proyectos'}`} hidden>Volver al taller</a>
+      <a class="guide-start" data-step-finish href={workshopHomeHref(guide.categoryId)} hidden>Volver al taller</a>
     </div>
   </div>
   <p class="guide-safety">{['crown','wearable','skirt','pinafore','cape','hand'].includes(guide.template) ? 'La aguja la maneja una persona adulta. Retira los útiles al terminar.' : guide.template === 'base' ? 'Pide ayuda adulta para cortar el cartón grueso.' : 'Usa tijeras infantiles y pide ayuda adulta cuando sea necesario.'}</p>

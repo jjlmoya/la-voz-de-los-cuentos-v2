@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { workshopCategories, workshopRoutes, guidesInCategory, guideHref } from '../apps/web/src/lib/workshop-catalog.mjs';
+import { workshopCategories, workshopRoutes, guidesInCategory, guideHref, workshopHomeHref } from '../apps/web/src/lib/workshop-catalog.mjs';
 import { workshopGuides, workshopMeasurements, selectedGuidePattern, guideFields, stepMeasures, makeWorkshopStrip } from '../apps/web/src/lib/cork-guides.mjs';
 import { corkPrintMarkup } from '../apps/web/src/lib/cork-print.mjs';
 
@@ -18,6 +18,7 @@ test('workshop catalog has unique routes and every guide belongs to a category',
     assert.equal(stepMeasures[route.guide.measureSet].length, route.guide.steps.length);
   }
   assert.equal(guideHref('missing'), undefined);
+  for (const category of workshopCategories) assert.equal(workshopHomeHref(category.id), '/taller-de-corcho/#' + category.id);
 });
 
 test('each guide produces a printable pattern from the measured cork', () => {

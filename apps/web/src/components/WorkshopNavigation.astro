@@ -1,5 +1,5 @@
 ---
-import { workshopCategories, categoryHref } from '../lib/workshop-catalog.mjs';
+import { workshopCategories, categoryHref, workshopHomeHref } from '../lib/workshop-catalog.mjs';
 const path = Astro.url.pathname.replace(/\/$/, '') + '/';
 const root = '/taller-de-corcho/';
 const category = workshopCategories.find(item => path.startsWith(categoryHref(item.id)));
@@ -8,7 +8,7 @@ const tools = [{title:'Materiales',href:root+'materiales/'},{title:'Mis corchos'
 <nav class="craft-section-nav" aria-label="Secciones del taller">
   <div class="craft-nav-location">
     <a href={root} aria-current={path === root ? 'page' : undefined}>Taller</a>
-    {category && <a href={root + (category.id === 'ropa' ? '#ropa' : '#proyectos')}>{category.title}</a>}
+    {category && <a href={workshopHomeHref(category.id)}>{category.title}</a>}
   </div>
   <div class="craft-nav-tools">
     {tools.map(tool => <a href={tool.href} aria-current={path === tool.href ? 'page' : undefined}>{tool.title}</a>)}

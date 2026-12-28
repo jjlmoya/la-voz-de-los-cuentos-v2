@@ -8,7 +8,7 @@ Para añadir una pieza, registra su categoría, valor, archivo, nombre, tipo de 
 
 Los fondos del armario son escenarios digitales y quedan fuera de las prendas físicas. Los ojos enlazan a la guía de pintura sobre corcho. Las recompensas del armario conservan sus condiciones de desbloqueo.
 
-La única portada es `/taller-de-corcho/`. Todas las prendas aparecen en la sección Ropa y cada tarjeta abre directamente su tutorial. Caras y piezas reúne los otros proyectos. Las tarjetas comparten proporción de imagen y muestran el estado Continuar cuando corresponde. Materiales y Mis corchos quedan junto al título. Las antiguas rutas de catálogo y categoría redirigen a la portada.
+La única portada es `/taller-de-corcho/`. Ropa, Caras, Extremidades y Bases tienen sus propias secciones en la portada. Todas las tarjetas abren directamente su tutorial, comparten proporción de imagen y muestran el estado Continuar cuando corresponde. Materiales y Mis corchos quedan junto al título. Las antiguas rutas de catálogo y categoría redirigen a la sección correspondiente de la portada.
 
 `npm run qa:wardrobe` recorre las opciones del armario en móvil y escritorio. Comprueba los enlaces de prendas, calzado y combinaciones de ojos. También verifica la respuesta del preview para las rutas físicas de las piezas y recompensas.
 

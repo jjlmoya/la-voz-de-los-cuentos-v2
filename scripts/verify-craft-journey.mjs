@@ -80,6 +80,11 @@ try {
     const expectedClothingLinks = clothes.map(guide => guideHref(guide.id)).sort();
     assert.deepEqual(await ev('Array.from(document.querySelectorAll("#ropa .workshop-category-link"), a => a.getAttribute("href")).sort()'), expectedClothingLinks, 'all clothing opens directly from the home');
     assert.equal(await ev('document.querySelectorAll("[data-category-tile]").length'),4,'four photographed projects');
+    for (const [category,project] of [['caras','cara'],['extremidades','brazos'],['bases','base']]) {
+      assert.equal(await ev(`!!document.querySelector('#${category} h2') && document.querySelectorAll('#${category} [data-category-tile="${project}"]').length === 1`),true,'separate category '+category);
+      const response=await fetch(origin+'/taller-de-corcho/'+category+'/',{redirect:'manual'});
+      assert.equal(response.headers.get('location'),'/taller-de-corcho/#'+category,'category returns to its section');
+    }
     assert.equal(await ev('Array.from(document.querySelectorAll(".workshop-category-tile")).every(e=>e.getBoundingClientRect().width>0 && e.getBoundingClientRect().height>0)'),true,'all cards visible');
     assert.equal(await ev('Array.from(document.querySelectorAll(".workshop-category-picture")).every(e=>{const r=e.getBoundingClientRect();return Math.abs(r.width/r.height-1.5)<0.02})'),true,'uniform image ratio');
     assert.equal(await ev('document.querySelectorAll(".workshop-home .workshop-more, .workshop-home [href*=mas-guias], .workshop-home .step-number").length'),0,'no intermediate catalogs or step labels');

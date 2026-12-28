@@ -4,8 +4,8 @@ import { workshopGuides } from './cork-guides.mjs';
 
 export const workshopCategories = [
   { id: 'ropa', title: 'Ropa', description: 'Prendas de fieltro y sus patrones.', cover: 'crown' },
-  { id: 'extremidades', title: 'Brazos y manos', description: 'Brazos de cordón con manos de fieltro.', cover: 'arms' },
   { id: 'caras', title: 'Caras', description: 'Expresiones y formas de decorar la cara.', cover: 'face' },
+  { id: 'extremidades', title: 'Extremidades', description: 'Brazos de cordón con manos de fieltro.', cover: 'arms' },
   { id: 'bases', title: 'Bases', description: 'Plataformas y sujeciones rígidas para mantener el corcho de pie.', cover: 'base' },
 ];
 
@@ -20,6 +20,10 @@ export function guideHref(guideId) {
 
 export function categoryHref(categoryId) {
   return `/taller-de-corcho/${categoryId}/`;
+}
+
+export function workshopHomeHref(categoryId) {
+  return '/taller-de-corcho/#' + (workshopCategories.some(category => category.id === categoryId) ? categoryId : 'proyectos');
 }
 
 export function workshopRoutes() {

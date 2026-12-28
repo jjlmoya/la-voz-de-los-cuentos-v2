@@ -1,9 +1,9 @@
 ---
-import { workshopCategories } from '../../../lib/workshop-catalog.mjs';
+import { workshopCategories, workshopHomeHref } from '../../../lib/workshop-catalog.mjs';
 export function getStaticPaths() {
   return workshopCategories.map(category => ({ params: { category: category.id }, props: { category } }));
 }
 const { category } = Astro.props;
 // Keep old bookmarks working while sending readers to the single workshop index.
-return Astro.redirect('/taller-de-corcho/#' + (category.id === 'ropa' ? 'ropa' : 'proyectos'), 302);
+return Astro.redirect(workshopHomeHref(category.id), 302);
 ---

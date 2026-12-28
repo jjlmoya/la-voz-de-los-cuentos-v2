@@ -5,7 +5,7 @@ import WorkshopGuide from '../../../components/WorkshopGuide.astro';
 import WorkshopMeasurements from '../../../components/WorkshopMeasurements.astro';
 import CraftLayout from '../../../components/CraftLayout.astro';
 import CraftPlayer from '../../../components/CraftPlayer.astro';
-import { workshopRoutes } from '../../../lib/workshop-catalog.mjs';
+import { workshopRoutes, workshopHomeHref } from '../../../lib/workshop-catalog.mjs';
 import { craftProjects } from '../../../lib/craft-projects.mjs';
 export function getStaticPaths() {
   return workshopRoutes().map(({ category, guide, slug }) => ({
@@ -22,7 +22,7 @@ const project = craftProjects.find(item => item.guideId === guide.id);
     <WorkshopMeasurements compact/>
   </details>
   <WorkshopGuide guide={guide}/>
-  <WorkshopBackLink href={`/taller-de-corcho/#${category.id === 'ropa' ? 'ropa' : 'proyectos'}`}/>
+  <WorkshopBackLink href={workshopHomeHref(category.id)}/>
   <div slot="print" class="pattern-print" data-pattern-pages aria-hidden="true"></div>
   <script src="../../../scripts/cork-guide.ts"></script>
 </WorkshopLayout>}

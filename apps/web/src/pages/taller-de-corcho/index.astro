@@ -4,10 +4,12 @@ import Cork from '../../components/Cork.astro';
 import WorkshopHomeTile from '../../components/WorkshopHomeTile.astro';
 import { craftProjects, projectImage } from '../../lib/craft-projects.mjs';
 import { workshopGuides } from '../../lib/cork-guides.mjs';
+import { workshopCategories } from '../../lib/workshop-catalog.mjs';
 import '../../styles/workshop-home.css';
 const clothingProject = craftProjects.find(project => project.categoryId === 'ropa');
 const otherProjects = craftProjects.filter(project => project.categoryId !== 'ropa');
 const clothes = workshopGuides.filter(guide => guide.categoryId === 'ropa' && guide.id !== clothingProject?.guideId);
+const otherGuides = workshopGuides.filter(guide => guide.categoryId !== 'ropa' && !otherProjects.some(project => project.guideId === guide.id));
 ---
 <CraftLayout title="Taller de corchos" home description="Tutoriales visuales para crear muñecos de corcho.">
   <div class="workshop-home" data-craft-home>
@@ -31,12 +33,18 @@ const clothes = workshopGuides.filter(guide => guide.categoryId === 'ropa' && gu
         {clothes.map(guide => <WorkshopHomeTile guide={guide}/>)}
       </div>
     </section>
-    <section class="workshop-home-section" id="proyectos" aria-labelledby="proyectos-title">
-      <h2 id="proyectos-title">Caras y piezas</h2>
-      <div class="workshop-categories">
-        {otherProjects.map(project => <WorkshopHomeTile project={project}/>)}
-      </div>
-    </section>
+    <div class="workshop-project-sections" id="proyectos">
+      {workshopCategories.filter(category => category.id !== 'ropa').map(category => {
+        const projects = otherProjects.filter(project => project.categoryId === category.id);
+        const guides = otherGuides.filter(guide => guide.categoryId === category.id);
+        return (projects.length > 0 || guides.length > 0) && <section class="workshop-project-section" id={category.id} aria-labelledby={`${category.id}-title`}>
+          <h2 id={`${category.id}-title`}>{category.title}</h2>
+          <div class="workshop-categories">{projects.map(project => <WorkshopHomeTile project={project}/>)}
+            {guides.map(guide => <WorkshopHomeTile guide={guide}/>)}
+          </div>
+        </section>;
+      })}
+    </div>
   </div>
   <script src="../../scripts/craft-journey.ts"></script>
 </CraftLayout>
