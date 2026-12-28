@@ -1,0 +1,34 @@
+---
+import CraftLayout from '../../../components/CraftLayout.astro';
+const folder = '/taller-corcho/manos/';
+const steps = [
+  ['prepara','Forma los dos pulgares','Una persona adulta mezcla la masilla siguiendo el envase. Haz dos óvalos de 9 × 6 mm y 4 mm de grosor. Pellizca una esquina de cada óvalo para sacar el pulgar. Pon las dos manos juntas con los pulgares hacia dentro.'],
+  ['pega','Marca los dedos','Presiona dos rayas cortas sobre el extremo redondo con un palillo romo. Deja los dedos unidos y redondea el borde con el dedo.'],
+  ['apoya','Atrapa el cordón','Haz una ranura de 4 mm desde la muñeca, en la cara de atrás. Abre un poco las fibras de la punta del cordón, métela en la ranura y cierra la masilla alrededor. Deja endurecer las manos planas según el envase.'],
+  ['resultado','Comprueba las muñecas','Cuando la masilla esté dura, tira con suavidad de cada cordón. Si no se mueve, cose los extremos libres a la banda de fieltro. Una persona adulta hace la costura.'],
+];
+---
+<CraftLayout title="Manos moldeadas">
+  <article class="hand-guide">
+    <h1>Manos moldeadas</h1>
+    <p>Para dos manos, prepara masilla epoxi marrón, dos trozos de cordón de algodón de 2 mm, un palillo romo y papel de horno.</p>
+    {steps.map(([image,title,instruction]) => <section>
+      <img src={folder+image+'.webp'} width="600" height="400" loading="lazy" alt=""/>
+      <div><h2>{title}</h2><p>{instruction}</p></div>
+    </section>)}
+    <p class="note">Imágenes generadas como referencia de montaje.</p>
+    <a href="/taller-de-corcho/extremidades/brazos-con-manos/">Ver cómo coser la banda</a>
+  </article>
+</CraftLayout>
+<style>
+  .hand-guide { max-width:1000px; margin:auto }
+  h1,h2 { font-family:var(--font-display,Georgia,serif); line-height:1.1; margin:0 0 10px }
+  h1 { font-size:clamp(2rem,5vw,3.8rem); margin-top:24px }
+  p { line-height:1.5 }
+  section { display:grid; grid-template-columns:1fr 1fr; align-items:center; overflow:hidden; border:1px solid #d5c6a9; border-radius:20px; margin:16px 0; background:#fffaf0 }
+  section div { padding:clamp(16px,4vw,36px) }
+  img { display:block; width:100%; height:auto; aspect-ratio:3/2; object-fit:cover }
+  a { display:inline-grid; place-items:center; min-height:46px; padding:8px 18px; border-radius:14px; background:#236e5c; color:white !important; text-decoration:none; font-weight:800 }
+  .note { font-size:.8rem }
+  @media(max-width:650px) { section { grid-template-columns:1fr } }
+</style>

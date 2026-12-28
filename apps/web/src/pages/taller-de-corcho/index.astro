@@ -55,6 +55,12 @@ const otherGuides = workshopGuides.filter(guide => guide.categoryId !== 'ropa' &
                 <div class="workshop-category-label"><h3>Pies rígidos</h3></div>
               </a>
             </article>}
+            {category.id === 'extremidades' && <article class="workshop-category-tile">
+              <a class="workshop-category-link" href="/taller-de-corcho/extremidades/manos-moldeadas/">
+                <div class="workshop-category-picture"><img src="/taller-corcho/manos/resultado.webp" srcset="/taller-corcho/manos/resultado-300.webp 300w, /taller-corcho/manos/resultado.webp 600w" sizes="(max-width:900px) 46vw, 250px" width="600" height="400" loading="lazy" alt=""/></div>
+                <div class="workshop-category-label"><h3>Manos moldeadas</h3></div>
+              </a>
+            </article>}
             {projects.map(project => <WorkshopHomeTile project={project}/>)}
             {guides.map(guide => <WorkshopHomeTile guide={guide}/>)}
           </div>
