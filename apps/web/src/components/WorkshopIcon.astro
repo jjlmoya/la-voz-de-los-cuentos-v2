@@ -14,4 +14,6 @@ const { name } = Astro.props;
   {name === 'paper' && <><path d="M5 8h17v20H5z" fill="#94d5bf"/><path d="M10 4h12l5 5v15H10z" fill="#fffbec"/><path d="M21 4v6h6M14 15h9m-9 4h6"/></>}
   {name === 'sew' && <><path d="M5 25C-1 15 18 30 16 18S24 9 24 9" stroke="#bc5346"/><path d="M8 22 22 5q6-5 5 2Z" fill="#fff"/><path d="m22 10 2-2"/></>}
   {name === 'check' && <path d="m6 16 7 7L26 9" stroke-width="4"/>}
+  {name === 'grid' && <>{[4,17].map(x => [4,17].map(y => <rect x={x} y={y} width="10" height="10" rx="3" fill={x===y ? '#ffd376' : '#92decb'}/>))}</>}
+  {name === 'star' && <path d="M16 3 20 11 29 12 22 19 24 28 16 24 8 28 10 19 3 12 12 11Z" fill="#ffcf62" stroke="#985415"/>}
 </svg>

@@ -1,6 +1,7 @@
 ---
 import { projectImage, projectImageSrcset, craftMaterialIcons } from '../lib/craft-projects.mjs';
 import { wardrobeImage } from '../lib/wardrobe-images.mjs';
+import WorkshopIcon from './WorkshopIcon.astro';
 import CraftPhotoZoom from './CraftPhotoZoom.astro';
 import CraftMaterialArt from './CraftMaterialArt.astro';
 import FitReview from './FitReview.astro';
@@ -21,27 +22,27 @@ const materialsImage = project.id === 'peto' ? 'peto-1' : project.id + '-1';
   </header>
   <FitReview/>
   <div class="craft-journey" aria-label="Tu recorrido">
-    <div class="craft-journey-label"><strong data-journey-label>Prepara tus materiales</strong><span data-journey-count>0 de {project.steps.length} pasos</span></div>
+    <div class="craft-journey-label"><strong data-journey-label>Tu progreso</strong><span data-journey-count>0 de {project.steps.length} pasos</span></div>
     <div class="craft-journey-track" role="progressbar" aria-label="Pasos completados" aria-valuemin="0" aria-valuemax={project.steps.length} aria-valuenow="0"><i data-journey-bar></i></div>
     <nav class="craft-steps" id="craft-step-list" aria-label="Pasos del proyecto">
       <button type="button" data-jump="-1" aria-label="Materiales" aria-current="step"><img src={projectImage(materialsImage,160)} alt="" width="160" height="106"/><span class="craft-step-number" aria-hidden="true">M</span><span class="craft-step-name">Materiales</span></button>
       {project.steps.map(([art,title], index) => <button type="button" data-jump={index} aria-label={`Paso ${index+1} · ${title}`} disabled><img data-thumb-src={projectImage(art,160)} alt="" width="160" height="106" decoding="async"/><span class="craft-step-number" aria-hidden="true">{index+1}</span><span class="craft-step-name">{title}</span></button>)}
     </nav>
-    <button class="craft-show-steps" type="button" data-show-steps aria-controls="craft-step-list" aria-expanded="false">Ver todos los pasos</button>
+    <button class="craft-show-steps" type="button" data-show-steps aria-controls="craft-step-list" aria-expanded="false" aria-label="Todos los pasos"><WorkshopIcon name="grid"/><span>Pasos</span></button>
   </div>
   <p class="craft-fit-notice" data-fit-notice role="status" hidden>Las medidas del corcho cambiaron. Revisa el ajuste y repite los pasos de esta pieza.</p>
   <div class="craft-stage" data-stage="materials">
     <div class="craft-stage-image"><img src={projectImage(materialsImage,480)} srcset={projectImageSrcset(materialsImage)} sizes="(max-width:640px) 100vw, (max-width:900px) 48vw, 610px" alt={`Materiales para ${project.title}`} width="750" height="500" fetchpriority="high"/><CraftPhotoZoom art={materialsImage} title="Materiales"/></div>
     <div class="craft-stage-copy">
-      <p class="craft-eyebrow">Antes de empezar</p>
-      <h2 tabindex="-1" data-stage-heading>Prepara tus materiales</h2>
-      <p class="craft-hint">Marca lo que ya tienes.</p>
+      <div class="craft-material-title">
+        <h2 tabindex="-1" data-stage-heading>Materiales</h2>
+        <span data-material-count role="status" aria-live="polite"></span>
+      </div>
       {project.id === 'cara' && <details class="craft-face-options"><summary>Cambiar cara</summary><FaceOptions compact/></details>}
       <div class="craft-material-progress">
-        <span data-material-count role="status" aria-live="polite"></span>
         <span class="craft-progress-track" aria-hidden="true"><i data-material-bar></i></span>
       </div>
-      {project.digital && <details class="craft-digital"><summary>Ver el modelo digital</summary><img {...wardrobeImage(project.digital, 100)} alt={`${project.title} del armario digital`} width="100" height="100" decoding="async"/></details>}
+      {project.digital && <details class="craft-digital"><summary>Modelo digital</summary><img {...wardrobeImage(project.digital, 100)} alt={`${project.title} del armario digital`} width="100" height="100" decoding="async"/></details>}
       <ul class="craft-material-list">
         {project.materials.map((material,index) => <li><label>
           <CraftMaterialArt kind={craftMaterialIcons[project.id][index]} uid={project.id + '-' + index}/>
@@ -49,9 +50,11 @@ const materialsImage = project.id === 'peto' ? 'peto-1' : project.id + '-1';
           <input type="checkbox" data-material={index}/>
         </label></li>)}
       </ul>
-      {['peto','brazos'].includes(project.id) && <button class="craft-secondary craft-felt-help" type="button" data-felt-help>¿Cómo coser el fieltro?</button>}
-      <button class="craft-print-link" type="button" data-open-pattern><span>{project.id === 'cara' ? 'Guía de dibujo a medida' : 'Plantilla a medida'}</span></button>
-      <button class="craft-primary" type="button" data-next>Empezar </button>
+      <div class="craft-tools">
+        {['peto','brazos'].includes(project.id) && <button class="craft-secondary craft-felt-help" type="button" data-felt-help aria-label="Coser el fieltro"><WorkshopIcon name="sew"/>Coser</button>}
+        <button class="craft-print-link" type="button" data-open-pattern><WorkshopIcon name="paper"/>{project.id === 'cara' ? 'Dibujo' : 'Plantilla'}</button>
+      </div>
+      <button class="craft-primary" type="button" data-next><WorkshopIcon name="star"/><span>Empezar</span></button>
     </div>
   </div>
   {project.steps.map(([art,title,copy],index) => <div class="craft-stage" data-stage={index} hidden>
@@ -65,7 +68,6 @@ const materialsImage = project.id === 'peto' ? 'peto-1' : project.id + '-1';
       <CraftPhotoZoom art={art} title={title}/>
     </div>
     <div class="craft-stage-copy">
-      <p class="craft-eyebrow">Paso {index+1} de {project.steps.length}</p>
       <h2 tabindex="-1" data-stage-heading>{title}</h2>
       <CraftMarkLegend art={art}/>
       <p class="craft-instruction" data-step-copy={index}>{copy}</p>
@@ -75,18 +77,18 @@ const materialsImage = project.id === 'peto' ? 'peto-1' : project.id + '-1';
       </div>}
       {project.id === 'peto' && index === 0 && <p class="craft-hint" data-placement-warning hidden>Este peto necesita un corcho más alto. <a href="/taller-de-corcho/medidas/">Elegir otro corcho</a></p>}
       {(['peto','base','brazos'].includes(project.id) && index === 2) &&
-        <button class="craft-print-link" type="button" data-open-pattern>Ver plantillas</button>}
-      {project.id === 'cara' && index === 1 && <button class="craft-print-link" type="button" data-open-pattern>Ver guía de dibujo</button>}
-      {project.id === 'peto' && index === 3 && <button class="craft-print-link" type="button" data-flower-guide>Ver guía del girasol</button>}
+        <button class="craft-print-link" type="button" data-open-pattern><WorkshopIcon name="paper"/>Plantilla</button>}
+      {project.id === 'cara' && index === 1 && <button class="craft-print-link" type="button" data-open-pattern>Dibujo</button>}
+      {project.id === 'peto' && index === 3 && <button class="craft-print-link" type="button" data-flower-guide>Girasol</button>}
       {((project.id === 'peto' && [6,7,8,9,10,11].includes(index)) || (project.id === 'brazos' && [4,5,7].includes(index))) &&
-        <button class="craft-secondary craft-felt-help" type="button" data-felt-help>Ver cómo coser</button>}
+        <button class="craft-secondary craft-felt-help" type="button" data-felt-help><WorkshopIcon name="sew"/>Coser</button>}
       {project.id === 'cara' && index === 1 && <p class="craft-hint" data-face-spacing></p>}
       {project.id === 'brazos' && index === 1 && <div class="craft-strap-field">
         <label>Contorno de la banda en mm <input type="number" min="20" max="400" step="0.1" data-arm-band-measure required placeholder="Escribe la medida" aria-describedby="arms-measure-error"/></label>
         <p id="arms-measure-error" data-measure-error role="status" hidden></p>
-        <div data-arm-fit-warning hidden><p data-arm-fit-error role="status"></p><button class="craft-secondary" type="button" data-arm-reset-size>Restablecer tamaño de manos y banda</button></div>
+        <div data-arm-fit-warning hidden><p data-arm-fit-error role="status"></p><button class="craft-secondary" type="button" data-arm-reset-size>Restablecer</button></div>
         <small>La plantilla añadirá el solape para cerrar.</small>
-        <button type="button" class="craft-print-link" data-open-pattern>Ver plantilla a medida</button>
+        <button type="button" class="craft-print-link" data-open-pattern><WorkshopIcon name="paper"/>Plantilla</button>
       </div>}
       {project.id === 'base' && [1,7].includes(index) && <SupportPlacementArt/>}
       {project.id === 'peto' && index === 1 && <div class="craft-strap-field"><label>Medida del papel en mm <input type="number" min="5" max="694" step="0.1" data-strap-measure required placeholder="Escribe la medida" aria-describedby="peto-measure-error"/></label><small>La plantilla añadirá 6 mm para las costuras.</small>
@@ -100,13 +102,13 @@ const materialsImage = project.id === 'peto' ? 'peto-1' : project.id + '-1';
           <small data-strap-width-limit></small>
         </details>
         <p data-strap-width-error role="status" hidden></p>
-        <button type="button" class="craft-print-link" data-open-pattern>Ver plantilla a medida</button>
+        <button type="button" class="craft-print-link" data-open-pattern><WorkshopIcon name="paper"/>Plantilla</button>
       </div>}
       {project.id === 'base' && index === 1 && <div class="craft-strap-field">
         <label>Contorno de la base en mm <input type="number" min="20" max="400" step="0.1" data-base-measure required placeholder="Escribe la medida" aria-describedby="base-measure-error"/></label>
         <p id="base-measure-error" data-measure-error role="status" hidden></p>
         <small>La plantilla ajustará el collar y la plataforma.</small>
-        <button type="button" class="craft-print-link" data-open-pattern>Ver plantillas</button>
+        <button type="button" class="craft-print-link" data-open-pattern><WorkshopIcon name="paper"/>Plantilla</button>
         <details class="base-size-controls" data-base-size-controls>
           <summary>Ajustar tamaño de la plataforma</summary>
           <label>Ancho en mm <input type="number" min="5" max="700" step="0.1" data-base-width required/></label>
@@ -122,25 +124,24 @@ const materialsImage = project.id === 'peto' ? 'peto-1' : project.id + '-1';
         <label><input type="checkbox" data-base-check="estable"/> No se vuelca con un toque suave</label>
         <details><summary>Necesita un ajuste</summary>
           <p>Si se mueve dentro del aro, vuelve a medir y ajusta el solape. Si se vuelca, amplía la plataforma y revisa los refuerzos con una persona adulta. Repite las tres comprobaciones.</p>
-          <button type="button" class="craft-secondary" data-base-adjust>Revisar medidas</button>
-          <button type="button" class="craft-secondary" data-base-recheck>Repetir comprobaciones</button>
+          <button type="button" class="craft-secondary" data-base-adjust>Medidas</button>
+          <button type="button" class="craft-secondary" data-base-recheck>Comprobar</button>
         </details>
       </fieldset>}
       <div class="craft-step-actions">
         <button type="button" class="craft-secondary" data-back>Atrás</button>
-        <button type="button" class="craft-primary" data-next>{index === project.steps.length-1 ? 'Terminar' : 'Hecho, siguiente'}</button>
+        <button type="button" class="craft-primary" data-next><WorkshopIcon name="check"/>{index === project.steps.length-1 ? 'Terminar' : 'Hecho'}</button>
       </div>
     </div>
   </div>)}
   <div class="craft-stage" data-stage="done" hidden>
     <div class="craft-stage-image"><img data-craft-src={projectImage(project.cover,480)} data-craft-srcset={projectImageSrcset(project.cover)} sizes="(max-width:640px) 100vw, 610px" alt={`${project.title} terminado`} width="750" height="500" decoding="async"/><CraftPhotoZoom art={project.cover} title="Resultado"/></div>
     <div class="craft-stage-copy">
-      <p class="craft-eyebrow"> Proyecto terminado</p>
       <h2 tabindex="-1" data-stage-heading>¡Lo has conseguido!</h2>
       <p class="craft-instruction">Tu pieza está lista. ¿Qué hacemos ahora?</p>
-      <a class="craft-primary" href="/taller-de-corcho/">Elegir otro proyecto </a>
-      <button class="craft-secondary" type="button" data-restart>Repetir proyecto</button>
-      <div class="craft-confirm" data-restart-confirm hidden><p>¿Empezar de nuevo?</p><button class="craft-secondary" type="button" data-restart-yes>Sí, reiniciar</button><button class="craft-secondary" type="button" data-restart-no>Cancelar</button></div>
+      <a class="craft-primary" href="/taller-de-corcho/">Taller</a>
+      <button class="craft-secondary" type="button" data-restart>Repetir</button>
+      <div class="craft-confirm" data-restart-confirm hidden><p>¿Empezar de nuevo?</p><button class="craft-secondary" type="button" data-restart-yes>Reiniciar</button><button class="craft-secondary" type="button" data-restart-no>Cancelar</button></div>
     </div>
   </div>
   <p class="craft-save-note" role="status" data-save-status>Tu progreso se guarda en este dispositivo.</p>
@@ -156,11 +157,11 @@ const materialsImage = project.id === 'peto' ? 'peto-1' : project.id + '-1';
     <p>Imprime al 100 %. Comprueba la línea de 20 mm con una regla.</p>
     {project.id === 'cara' && <p>Usa la hoja como referencia. Pinta directamente sobre el corcho.</p>}
     {project.id === 'base' && <p>Prepara las tres plantillas antes de recortar.</p>}
-    {['peto','base','brazos'].includes(project.id) && <div data-measure-prompt>{project.id === 'base' ? <p>Mide primero el contorno inferior del corcho.</p> : project.id === 'brazos' ? <p>Mide primero el contorno a la altura de los brazos.</p> : <p>Mide primero el papel para ajustar los tirantes.</p>}<button class="craft-secondary" type="button" data-measure-go>{project.id === 'base' ? 'Medir la base' : project.id === 'brazos' ? 'Medir la banda' : 'Medir tirantes'}</button></div>}
+    {['peto','base','brazos'].includes(project.id) && <div data-measure-prompt>{project.id === 'base' ? <p>Mide primero el contorno inferior del corcho.</p> : project.id === 'brazos' ? <p>Mide primero el contorno a la altura de los brazos.</p> : <p>Mide primero el papel para ajustar los tirantes.</p>}<button class="craft-secondary" type="button" data-measure-go><WorkshopIcon name="ruler"/>Medir</button></div>}
     <div class="craft-pattern-options">
-      <button class="craft-primary" type="button" data-print-part="main">Ver plantilla</button>
-      {project.id === 'peto' && <button class="craft-secondary" type="button" data-print-part="flower">Ver girasol</button>}
-      {project.id === 'base' && <><button class="craft-secondary" type="button" data-print-part="collar">Ver collar</button><button class="craft-secondary" type="button" data-print-part="braces">Ver refuerzos</button></>}
+      <button class="craft-primary" type="button" data-print-part="main">Plantilla</button>
+      {project.id === 'peto' && <button class="craft-secondary" type="button" data-print-part="flower">Girasol</button>}
+      {project.id === 'base' && <><button class="craft-secondary" type="button" data-print-part="collar">Collar</button><button class="craft-secondary" type="button" data-print-part="braces">Refuerzos</button></>}
     </div>
     <a href="/taller-de-corcho/medidas/">Editar medidas del corcho </a>
   </dialog>}
@@ -170,6 +171,6 @@ const materialsImage = project.id === 'peto' ? 'peto-1' : project.id + '-1';
     <p class="print-sheet-count" data-print-count role="status"></p>
     <PrintPreviewControls/>
     <div class="print-dialog-pages" data-print-preview></div>
-    <div class="print-dialog-actions"><button type="button" class="guide-print" data-print-confirm>Imprimir hojas</button></div>
+    <div class="print-dialog-actions"><button type="button" class="guide-print" data-print-confirm>Imprimir</button></div>
   </dialog>
 </article>

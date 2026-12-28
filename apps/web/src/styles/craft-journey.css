@@ -42,8 +42,8 @@
 .craft-back { display:inline-flex; gap:8px; align-items:center; color:var(--green) !important; min-height:40px }
 .craft-player-heading { display:flex; align-items:end; justify-content:space-between; gap:16px; margin:10px 0 22px }
 .craft-player-heading h1 { font-size:clamp(2.2rem,4.7vw,3.8rem) }
-.craft-journey { background:var(--paper); border:1px solid var(--line); border-radius:18px; padding:17px 20px; margin-bottom:16px; scroll-margin-top:12px }
-.craft-journey-label { display:flex; justify-content:space-between; gap:10px; align-items:center; margin-bottom:9px }
+.craft-journey { background:var(--paper); border:1px solid var(--line); border-radius:18px; display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:5px 12px; padding:10px 20px; margin-bottom:16px; scroll-margin-top:12px }
+.craft-journey-label { display:flex; justify-content:space-between; flex-wrap:wrap; gap:2px 8px; align-items:center }
 .craft-journey-label span { color:var(--muted); font-size:.85rem }
 .craft-journey-track { height:8px }
 .craft-fit-notice { margin:0 0 12px; padding:10px 14px; border:1px solid #d5b875; border-radius:11px; background:#fff1cf; color:#68451e; line-height:1.4; }
@@ -57,7 +57,7 @@
 .craft-steps button.is-done .craft-step-number { background:#245c51; color:white }
 .craft-steps button[aria-current] { border-color:var(--deep); box-shadow:0 0 0 2px #a9c5a5 }
 .craft-steps button[aria-current] .craft-step-number { background:var(--deep); color:white }
-.craft-show-steps { border:0; background:none; color:var(--green); padding:4px 0; min-height:36px; font-size:.88rem; font-weight:750; text-decoration:underline; text-underline-offset:3px; cursor:pointer }
+.craft-show-steps { grid-area:1/2; display:flex; align-items:center; gap:5px; background:#fff3ce; border:1px solid #dcb669; border-radius:20px; padding:6px 12px; min-height:44px; font-size:.88rem; font-weight:750; cursor:pointer; color:var(--deep) }
 .craft-steps.is-expanded { display:grid; grid-template-columns:repeat(auto-fill,minmax(125px,1fr)); gap:10px; overflow:visible }
 .craft-steps.is-expanded button { height:auto; min-width:0; text-align:left; display:flex; flex-direction:column; align-items:stretch }
 .craft-steps.is-expanded button img { height:auto; aspect-ratio:3/2 }
@@ -93,15 +93,11 @@
 .craft-stage-copy h2:focus { outline:none }
 .craft-hint,.craft-instruction { color:var(--muted); margin:0 0 16px; line-height:1.5 }
 .craft-instruction { font-size:clamp(1.05rem,1.7vw,1.25rem) }
-.craft-material-list { list-style:none; margin:0 0 14px; padding:0; display:grid; gap:3px }
-.craft-material-list label { display:flex; align-items:start; gap:9px; padding:6px 0; cursor:pointer; line-height:1.35; font-size:.95rem }
-.craft-material-list input { accent-color:var(--green); width:20px; height:20px; flex:none; margin:0 }
+.craft-material-list { list-style:none; margin:0 0 14px; padding:0; display:grid; gap:6px }
 .craft-material-list label:has(input:checked) span { color:var(--muted); text-decoration:line-through }
-.craft-material-list { gap:6px; }
-.craft-material-list label { display:grid; grid-template-columns:46px minmax(0,1fr) 22px; align-items:center; gap:9px; min-height:51px; padding:4px 8px 4px 4px; background:#fffaf0; border:1px solid var(--line); border-radius:11px; }
+.craft-material-list label { cursor:pointer; line-height:1.35; font-size:.95rem; display:grid; grid-template-columns:46px minmax(0,1fr) 22px; align-items:center; gap:9px; min-height:51px; padding:4px 8px 4px 4px; background:#fffaf0; border:1px solid var(--line); border-radius:11px; }
 .craft-material-art { display:block; width:46px; height:46px; border-radius:8px; background:linear-gradient(145deg,#f2e6cf,#e9dbc0); }
 .craft-material-list label:has(input:checked) { background:#e9f1e5; border-color:#a9c5a5; }
-.craft-material-list input { width:22px; height:22px; cursor:pointer; }
 .craft-material-progress { display:grid; gap:5px; margin:-6px 0 12px; color:var(--green); font-size:.86rem; font-weight:800; }
 .craft-print-link { border:1px solid var(--line); border-radius:10px; background:#edf2e8; color:var(--deep); padding:10px; margin:0 0 12px; cursor:pointer; font-weight:750; text-align:left }
 .craft-primary { min-height:48px; justify-content:center; font-size:1rem }
@@ -145,7 +141,7 @@
   .craft-journey.is-compact [data-journey-count] { display:none; }
   .craft-journey.is-compact .craft-journey-track { grid-column:1 / -1; grid-row:2; height:6px; }
   .craft-journey.is-compact .craft-steps { grid-column:1 / -1; grid-row:3; margin-top:1px; }
-  .craft-journey.is-compact .craft-show-steps { grid-column:2; grid-row:1; min-height:36px; font-size:.78rem; }
+  .craft-journey.is-compact .craft-show-steps { font-size:.78rem; }
   .craft-steps { gap:7px; margin-top:5px }
   .craft-steps button { flex-basis:62px; height:46px }
   .craft-steps.is-expanded { grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px }
@@ -254,3 +250,21 @@ body:has(.craft-shell) .backpack-toggle { position:relative; right:auto; bottom:
 .craft-face-thumb img, .craft-face-thumb svg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
 .craft-steps.is-expanded button:has(.craft-face-thumb) { padding-top:66.6667%; }
 .craft-steps.is-expanded .craft-face-thumb { inset:0 0 auto; aspect-ratio:3/2; }
+
+/* Controles comunes a las cuatro guías fotográficas */
+.craft-journey-track,.craft-steps { grid-column:1/-1 }
+.craft-journey .craft-show-steps[aria-expanded=true] { background:#cff3e8; border-color:#64af9e }
+.craft-material-title { display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; margin-bottom:16px }
+.craft-material-title h2 { margin:0; font-size:clamp(1.55rem,3vw,2rem) }
+.craft-material-title span { font-size:.9rem; font-weight:800; border-radius:22px; background:#c9f0e2; padding:5px 10px }
+.craft-material-list input { width:22px; height:22px; margin:0; cursor:pointer; appearance:none; display:grid; place-items:center; background:white; border:2px solid #739687; border-radius:50% }
+.craft-material-list input:checked { background:var(--green); border-color:var(--green) }
+.craft-material-list input:checked::before { content:""; width:10px; height:5px; border:solid white; border-width:0 0 3px 3px; transform:translateY(-1px) rotate(-45deg) }
+@media (forced-colors:active) { .craft-material-list input { appearance:auto } }
+.craft-tools { display:flex; gap:10px; margin-bottom:14px }
+.craft-player :is(.craft-secondary,.craft-print-link,.craft-primary) { display:inline-flex; align-items:center; justify-content:center; gap:6px; border-radius:18px; min-height:48px; padding:8px 12px; font-weight:800 }
+.craft-player .craft-tools button { flex:1; margin:0; padding-inline:5px; font-size:.95rem }
+.craft-player .craft-felt-help { background:#ffe2d8; border-color:#dd9986; box-shadow:0 3px #dd9986 }
+.craft-player .craft-print-link { background:#ffedc5; border-color:#d6a049; box-shadow:0 3px #d6a049 }
+.craft-player .craft-primary { background:#237664; box-shadow:0 4px #154c41 }
+.craft-player :is(.craft-primary,.craft-print-link,.craft-felt-help):enabled:active { transform:translateY(3px); box-shadow:none }

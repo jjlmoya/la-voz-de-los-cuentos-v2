@@ -154,7 +154,8 @@ if (player) {
   }
   function setStepsExpanded(expanded:boolean) {
     showSteps.setAttribute('aria-expanded', String(expanded));
-    showSteps.textContent = expanded ? 'Ocultar lista' : 'Ver todos los pasos';
+    showSteps.querySelector('span')!.textContent = expanded ? 'Cerrar' : 'Pasos';
+    showSteps.setAttribute('aria-label', expanded ? 'Cerrar lista de pasos' : 'Pasos del proyecto');
     stepList.classList.toggle('is-expanded', expanded);
     if (!expanded) revealCurrentStep();
   }
@@ -175,7 +176,7 @@ if (player) {
       if (!el.hidden) loadStageImages(el);
     }
     count.textContent = state.completed.length + ' de ' + total + ' pasos';
-    label.textContent = stage === 'materials' ? 'Prepara tus materiales' : stage === 'done' ? 'Proyecto terminado' : 'Paso ' + (state.current + 1) + ' de ' + total;
+    label.textContent = stage === 'materials' ? 'Tu progreso' : stage === 'done' ? 'Proyecto terminado' : 'Paso ' + (state.current + 1) + ' de ' + total;
     bar.style.width = (state.completed.length / total * 100) + '%';
     bar.parentElement?.setAttribute('aria-valuenow', String(state.completed.length));
     for (const button of jumps) {
@@ -194,7 +195,7 @@ if (player) {
       .filter(input => !input.closest('li')?.hidden);
     const readyMaterials = visibleMaterials.filter(input => input.checked).length;
     player.querySelector<HTMLElement>('[data-material-count]')!.textContent =
-      readyMaterials + ' de ' + visibleMaterials.length + ' materiales listos';
+      readyMaterials + ' de ' + visibleMaterials.length;
     player.querySelector<HTMLElement>('[data-material-bar]')!.style.width =
       (visibleMaterials.length ? readyMaterials / visibleMaterials.length * 100 : 0) + '%';
     if (project.id === 'base') {
@@ -205,7 +206,7 @@ if (player) {
     }
     if (pendingFit) player.querySelectorAll<HTMLButtonElement>('[data-next]').forEach(button => { button.disabled = true; });
     const start = player.querySelector<HTMLButtonElement>('[data-stage="materials"] [data-next]')!;
-    start.innerHTML = (state.completed.length ? 'Continuar' : 'Empezar') + ' ';
+    start.querySelector('span')!.textContent = state.completed.length ? 'Continuar' : 'Empezar';
     status.textContent = storageAvailable ? 'Progreso guardado en este dispositivo.' : 'No se pudo guardar el progreso en este dispositivo.';
     if (focus) {
       setStepsExpanded(false);
