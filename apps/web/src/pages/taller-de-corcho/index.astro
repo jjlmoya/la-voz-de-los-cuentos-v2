@@ -1,9 +1,9 @@
 ---
 import CraftLayout from '../../components/CraftLayout.astro';
 import WorkshopCategoryArt from '../../components/WorkshopCategoryArt.astro';
-import Cork from '../../components/Cork.astro';
+import WorkshopTools from '../../components/WorkshopTools.astro';
 import WorkshopHomeTile from '../../components/WorkshopHomeTile.astro';
-import { craftProjects, projectImage } from '../../lib/craft-projects.mjs';
+import { craftProjects } from '../../lib/craft-projects.mjs';
 import { workshopGuides } from '../../lib/cork-guides.mjs';
 import { workshopCategories } from '../../lib/workshop-catalog.mjs';
 import '../../styles/workshop-home.css';
@@ -20,14 +20,7 @@ const otherGuides = workshopGuides.filter(guide => guide.categoryId !== 'ropa' &
     <header class="workshop-home-header">
       <h1>Taller de corchos</h1>
       <nav class="workshop-home-tools" aria-label="Herramientas del taller">
-        <a href="/taller-de-corcho/materiales/" class="workshop-tool">
-          <img src={projectImage('peto-1',160)} alt="" width="44" height="44"/>
-          <span>Materiales</span>
-        </a>
-        <a href="/taller-de-corcho/medidas/" class="workshop-tool">
-          <span class="workshop-tool-cork"><Cork compact/></span>
-          <span>Mis corchos</span>
-        </a>
+        <WorkshopTools/>
       </nav>
     </header>
     <nav class="workshop-shortcuts" aria-label="Secciones del taller">

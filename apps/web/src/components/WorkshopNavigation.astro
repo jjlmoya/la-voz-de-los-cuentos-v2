@@ -1,9 +1,9 @@
 ---
+import WorkshopTools from './WorkshopTools.astro';
 import { workshopCategories, categoryHref, workshopHomeHref } from '../lib/workshop-catalog.mjs';
 const path = Astro.url.pathname.replace(/\/$/, '') + '/';
 const root = '/taller-de-corcho/';
 const category = workshopCategories.find(item => path.startsWith(categoryHref(item.id)));
-const tools = [{title:'Materiales',href:root+'materiales/'},{title:'Mis corchos',href:root+'medidas/'}];
 ---
 <nav class="craft-section-nav" aria-label="Secciones del taller">
   <div class="craft-nav-location">
@@ -11,18 +11,18 @@ const tools = [{title:'Materiales',href:root+'materiales/'},{title:'Mis corchos'
     {category && <a href={workshopHomeHref(category.id)}>{category.title}</a>}
   </div>
   <div class="craft-nav-tools">
-    {tools.map(tool => <a href={tool.href} aria-current={path === tool.href ? 'page' : undefined}>{tool.title}</a>)}
+    <WorkshopTools/>
   </div>
 </nav>
 <style>
   .craft-section-nav, .craft-nav-location, .craft-nav-tools { display:flex; align-items:center; flex-wrap:wrap; gap:6px; }
   .craft-section-nav { justify-content:space-between; gap:8px; padding:6px 0 12px; border-bottom:1px solid #cbd9ce; }
-  .craft-section-nav a { display:inline-flex; justify-content:center; align-items:center; min-height:40px; padding:7px 12px; border:1px solid #cbd9ce; border-radius:11px; background:#fffcf4; color:#36534d; text-decoration:none; font:800 .9rem/1.3 var(--font-ui,system-ui,sans-serif); }
-  .craft-section-nav a:hover, .craft-section-nav a[aria-current] { background:#dceade; color:#214e46; }
-  .craft-section-nav a:focus-visible { outline:3px solid #34796d; outline-offset:2px; }
+  .craft-nav-location a { display:inline-flex; justify-content:center; align-items:center; min-height:40px; padding:7px 12px; border:1px solid #cbd9ce; border-radius:11px; background:#fffcf4; color:#36534d; text-decoration:none; font:800 .9rem/1.3 var(--font-ui,system-ui,sans-serif); }
+  .craft-nav-location a:hover, .craft-nav-location a[aria-current] { background:#dceade; color:#214e46; }
+  .craft-nav-location a:focus-visible { outline:3px solid #34796d; outline-offset:2px; }
   @media(max-width:640px) {
     .craft-section-nav { gap:6px; padding:4px 0 9px; }
-    .craft-section-nav a { min-height:38px; padding:6px 9px; font-size:.8rem; }
+    .craft-nav-location a { min-height:38px; padding:6px 9px; font-size:.8rem; }
   }
   @media print { .craft-section-nav { display:none !important; } }
 </style>

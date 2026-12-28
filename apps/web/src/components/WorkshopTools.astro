@@ -1,0 +1,26 @@
+---
+import Cork from './Cork.astro';
+import { projectImage } from '../lib/craft-projects.mjs';
+const path = Astro.url.pathname;
+---
+  <a href="/taller-de-corcho/materiales/" class="workshop-tool" aria-current={path === "/taller-de-corcho/materiales/" ? "page" : undefined}>
+    <img src={projectImage('peto-1',160)} alt="" width="44" height="44"/>
+    <span>Materiales</span>
+  </a>
+  <a href="/taller-de-corcho/medidas/" class="workshop-tool" aria-current={path === "/taller-de-corcho/medidas/" ? "page" : undefined}>
+    <span class="workshop-tool-cork"><Cork compact/></span>
+    <span>Mis corchos</span>
+  </a>
+<style>
+.workshop-tool { display:inline-flex; align-items:center; gap:8px; min-height:46px; padding:4px 12px 4px 5px; background:#fffaf0; border:1px solid #c9d6c9; border-radius:14px; color:#24443e !important; text-decoration:none; font-size:.92rem; font-weight:800; }
+.workshop-tool img { display:block; width:36px; height:36px; object-fit:cover; border-radius:9px; }
+.workshop-tool-cork { display:grid; place-items:center; width:36px; height:36px; border-radius:9px; background:#e9dfc9; overflow:hidden; }
+.workshop-tool-cork :global(.cork) { width:27px; height:34px; }
+.workshop-tool:hover,.workshop-tool[aria-current] {background:#e5efdf}
+.workshop-tool:focus-visible {outline:3px solid #a34a15;outline-offset:2px}
+@media (max-width:640px) {
+  .workshop-tool { min-height:46px; padding:3px 10px 3px 4px; font-size:.84rem; border-radius:12px; gap:6px; }
+  .workshop-tool img, .workshop-tool-cork { width:30px; height:30px; }
+  .workshop-tool-cork :global(.cork) { width:22px; height:28px; }
+ }
+</style>
