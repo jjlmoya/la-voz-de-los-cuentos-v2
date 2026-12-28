@@ -24,7 +24,7 @@ export const craftProjects = [
       ['peto-cose-cintura','Borda la cintura',"Con la falda abierta sobre la mesa, cose una fila de puntadas pequeñas de hilo crema siguiendo la curva superior. Remata el hilo por detrás."],
       ['peto-cose-bajo','Borda el bajo',"Con la falda aún sobre la mesa, cose otra fila de puntadas crema siguiendo el borde inferior largo y curvo. Remata por detrás."],
       ['peto-cose-tira','Cose la tira y los botones',"Cose el solape marcado. Lleva la única tira C por los lados y la espalda. Cose su centro a la cintura trasera y sus extremos delante. Añade un botón de dos agujeros en cada extremo con hilo crema."],
-      ['peto-union-4','Prueba el peto','Desliza la prenda sobre el corcho. La falda rodea el cuerpo y cubre el bajo. Las manos se preparan en la guía de brazos.'],
+      ['peto-union-4','Prueba el peto','Desliza la prenda sobre el corcho. La falda rodea el cuerpo y cubre el bajo.'],
     ],
   },
   {

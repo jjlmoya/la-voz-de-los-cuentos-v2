@@ -87,6 +87,8 @@ const materialsImage = project.id === 'peto' ? 'peto-1' : project.id + '-1';
       <h2 tabindex="-1" data-stage-heading>{title}</h2>
       <CraftMarkLegend art={art}/>
       <p class="craft-instruction" data-step-copy={index}>{copy}</p>
+      {project.id === 'peto' && index === project.steps.length - 1 &&
+        <p class="craft-instruction">Las manos se preparan en <a href="/taller-de-corcho/extremidades/brazos-con-manos/">Brazos con manos</a>.</p>}
       {project.id === 'peto' && index === 0 && <div class="craft-placement" data-placement hidden>
         <small>Desde la base del corcho</small>
         <div><span>Delante <b data-placement-front></b></span><span>Detrás <b data-placement-back></b></span></div>
