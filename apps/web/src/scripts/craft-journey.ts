@@ -1,3 +1,4 @@
+import { mountPatternDials } from './pattern-dial';
 import { craftProjects, craftStorageKey, normalizeBaseChecks, baseReady, normalizeJourney, journeyForFit, journeyNeedsFitReview, finishAction, upgradeCraftJourneys, projectImage, projectImageSrcset } from '../lib/craft-projects.mjs';
 import { progress } from '../lib/progress';
 import { workshopStorageKey, legacyWorkshopKey, normalizeWorkshop, activeCork } from '../lib/workshop-profiles.mjs';
@@ -486,6 +487,8 @@ if (player) {
     const measure = player.querySelector<HTMLInputElement>('[data-strap-measure]');
     const baseMeasure = player.querySelector<HTMLInputElement>('[data-base-measure]');
     const armMeasure = player.querySelector<HTMLInputElement>('[data-arm-band-measure]');
+    mountPatternDials(player);
+    const cutLength = player.querySelector<HTMLElement>('[data-cut-length]');
     const savedLength = cork.overrides[project.guideId]?.strapLength;
     const savedBase = cork.overrides[project.guideId]?.baseCircumference;
     const savedArm = cork.overrides[project.guideId]?.armBandCircumference;
@@ -521,7 +524,7 @@ if (player) {
       strapWidth.max = String(max);
       strapWidth.value = String(values.strapWidth);
       player.querySelector<HTMLElement>('[data-strap-width-limit]')!.textContent =
-        'Entre 2 y ' + max + ' mm para que quepan sobre el peto.';
+        'De 2 a ' + max.toLocaleString('es') + ' mm';
       function checkWidth() {
         fitsStraps = strapWidth!.validity.valid && Number.isFinite(strapWidth!.valueAsNumber);
         const thickness = Math.max(4, Math.min(36, 36 * (Number(strapWidth!.value) || 2) / max));
@@ -549,6 +552,19 @@ if (player) {
     function updatePrintAccess() {
       const currentMeasure = project.id === 'base' ? baseMeasure : project.id === 'brazos' ? armMeasure : measure;
       const measureValid = !!currentMeasure && currentMeasure.validity.valid && Number.isFinite(currentMeasure.valueAsNumber);
+      if (cutLength) {
+        cutLength.hidden = !measureValid;
+        if (measureValid) {
+          const mm = currentMeasure!.valueAsNumber;
+          const length = project.id === 'base' ? collarLength(mm) : project.id === 'brazos' ? armBandLength(mm) : mm + 6;
+          const piece = project.id === 'base' ? 'Collar' : project.id === 'brazos' ? 'Banda' : 'Tirante';
+          const margin = (length - mm) * 100 / length;
+          cutLength.style.setProperty('--left', (project.id === 'peto' ? margin / 2 : 0) + '%');
+          cutLength.style.setProperty('--right', (project.id === 'peto' ? margin / 2 : margin) + '%');
+          cutLength.style.setProperty('--strip', project.id === 'peto' ? '#355c89' : project.id === 'base' ? '#96653a' : '#237664');
+          cutLength.textContent = piece + ' · ' + length.toLocaleString('es', {maximumFractionDigits:1}) + ' mm';
+        }
+      }
       const platformValid = project.id !== 'base' || (
         [...player!.querySelectorAll<HTMLInputElement>('[data-base-width], [data-base-depth]')].every(input => input.validity.valid) &&
         supportFit(values).errors.length === 0);
@@ -561,7 +577,9 @@ if (player) {
           player!.querySelector<HTMLElement>('[data-arm-fit-error]')!.textContent = armErrors.join(' ');
         }
         prompt.querySelector('p')!.textContent = !fitsPeto ? 'Este peto necesita un corcho más alto.' : !fitsStraps ? 'Ajusta el ancho de los tirantes antes de imprimir.' : !platformValid ? 'Revisa el tamaño de la plataforma.' : armErrors.length ? 'Revisa el tamaño de las manos y la banda.' : ready ? 'Puedes revisar la medida antes de imprimir.' : project.id === 'base' ? 'Mide primero el contorno inferior del corcho.' : project.id === 'brazos' ? 'Mide el contorno a la altura de los brazos.' : 'Mide primero el papel para ajustar los tirantes.';
-        prompt.querySelector('button')!.textContent = !fitsPeto ? 'Elegir otro corcho' : !fitsStraps ? 'Ajustar ancho' : !platformValid ? 'Revisar plataforma' : armErrors.length ? 'Revisar tamaños' : ready ? 'Revisar medida' : project.id === 'base' ? 'Medir la base' : project.id === 'brazos' ? 'Medir la banda' : 'Medir tirantes';
+        const measureGo = prompt.querySelector('button')!;
+        measureGo.querySelector('span')!.textContent = !fitsPeto ? 'Corchos' : !fitsStraps || !platformValid || armErrors.length ? 'Ajustar' : ready ? 'Revisar' : 'Medir';
+        measureGo.setAttribute('aria-label', !fitsPeto ? 'Elegir otro corcho' : !fitsStraps ? 'Ajustar ancho' : !platformValid ? 'Revisar plataforma' : armErrors.length ? 'Revisar tamaños' : ready ? 'Revisar medida' : project.id === 'base' ? 'Medir la base' : project.id === 'brazos' ? 'Medir la banda' : 'Medir tirantes');
         mainButton.disabled = !ready || !fitsPeto || !fitsStraps;
         if (project.id === 'base') picker.querySelectorAll<HTMLButtonElement>('[data-print-part]').forEach(button => { button.disabled = !ready; });
         if (project.id === 'brazos') picker.querySelectorAll<HTMLButtonElement>('[data-print-part]').forEach(button => { button.disabled = !ready || armFit(values).length > 0; });

@@ -174,12 +174,30 @@
   }
 }
 
-.craft-strap-field { display:grid; gap:7px; margin:0 0 14px; color:var(--ink) }
-.craft-strap-field label { display:grid; gap:5px; font-weight:750 }
-.craft-strap-field input { width:100%; min-height:44px; border:1px solid var(--line); border-radius:10px; padding:8px 12px; color:var(--ink); background:white }
+.craft-player .craft-strap-field { display:grid; grid-template-columns:minmax(0,1fr); gap:12px; margin:0 0 14px; color:var(--ink) }
+.craft-strap-field label { display:flex; font-weight:750 }
 .craft-strap-field small { color:var(--muted) }
 .craft-strap-field .craft-print-link { margin:0 }
-.craft-strap-field summary { cursor:pointer; font-weight:750; padding:8px 0 }
+.craft-strap-field summary { cursor:pointer; font-weight:800; padding:10px 0; min-height:44px; list-style:none; display:flex; justify-content:space-between }
+.craft-strap-field summary::-webkit-details-marker { display:none }
+.craft-strap-field summary::after { content:'+'; width:26px; height:26px; text-align:center; border-radius:50%; background:#caebde }
+.craft-strap-field details[open] summary::after { content:'−' }
+.craft-strap-field details .pattern-field { margin:6px 0 12px }
+.craft-strap-field .pattern-dial:has(input:placeholder-shown) { width:200px; max-width:100%; }
+.craft-strap-field .pattern-dial:has(input:placeholder-shown) button { display:none }
+.craft-strap-field .pattern-dial:has(input:placeholder-shown) > div { width:100% }
+.craft-strap-field .pattern-dial input:placeholder-shown { width:100%; min-width:0 }
+.craft-strap-field .pattern-dial:has(input:placeholder-shown) { background:#fffbef; border-style:dashed }
+.craft-strap-field .pattern-dial input { min-height:44px; border-bottom:2px dashed var(--edge) }
+.craft-strap-field [data-cut-length]:not([hidden]) {
+  display:flex; align-items:center; gap:12px; font-size:.94rem; font-weight:800;
+}
+.craft-strap-field [data-cut-length]::before {
+  content:""; flex:1; height:18px; border-radius:4px; background:
+    linear-gradient(to right,#e6a544 var(--left),transparent var(--left) calc(100% - var(--right)),#e6a544 0),
+    var(--strip);
+  outline:1px dashed #fff8; outline-offset:-4px;
+}
 .craft-strap-width-art { display:block; width:180px; max-width:100%; margin:0 0 6px; background:#e9eee5; border-radius:8px }
 .craft-strap-field [data-strap-width-error] { margin:0; color:#843c20; font-weight:750 }
 .craft-strap-field [data-measure-error] { margin:0; color:#843c20; font-weight:750 }
@@ -236,8 +254,6 @@ body:has(.craft-shell) .backpack-toggle { position:relative; right:auto; bottom:
 .craft-primary:disabled { opacity:.55; cursor:default; }
 .base-size-controls { border:1px solid var(--line); border-radius:10px; padding:8px 12px; }
 .base-size-controls summary { cursor:pointer; font-weight:750; color:var(--green); min-height:36px; }
-.base-size-controls label { display:flex; align-items:center; justify-content:space-between; gap:8px; margin:6px 0; font-weight:700; }
-.base-size-controls input { width:90px; min-height:40px; padding:5px 8px; border:1px solid var(--line); border-radius:7px; color:var(--ink); background:var(--paper); }
 .base-size-controls p { font-size:.88rem; line-height:1.4; color:var(--muted); }
 [data-base-size-error]:empty { display:none; }
 .craft-face-options { margin:0 0 12px; border:1px solid var(--line); border-radius:12px; background:#edf3e9; }

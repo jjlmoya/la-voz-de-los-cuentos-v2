@@ -1,6 +1,8 @@
 ---
 import { projectImage, projectImageSrcset, craftMaterialIcons } from '../lib/craft-projects.mjs';
 import { wardrobeImage } from '../lib/wardrobe-images.mjs';
+import PatternField from './PatternField.astro';
+import '../styles/pattern-board.css';
 import WorkshopIcon from './WorkshopIcon.astro';
 import CraftPhotoZoom from './CraftPhotoZoom.astro';
 import CraftMaterialArt from './CraftMaterialArt.astro';
@@ -83,36 +85,38 @@ const materialsImage = project.id === 'peto' ? 'peto-1' : project.id + '-1';
       {((project.id === 'peto' && [6,7,8,9,10,11].includes(index)) || (project.id === 'brazos' && [4,5,7].includes(index))) &&
         <button class="craft-secondary craft-felt-help" type="button" data-felt-help><WorkshopIcon name="sew"/>Coser</button>}
       {project.id === 'cara' && index === 1 && <p class="craft-hint" data-face-spacing></p>}
-      {project.id === 'brazos' && index === 1 && <div class="craft-strap-field">
-        <label>Contorno de la banda en mm <input type="number" min="20" max="400" step="0.1" data-arm-band-measure required placeholder="Escribe la medida" aria-describedby="arms-measure-error"/></label>
+      {project.id === 'brazos' && index === 1 && <div class="craft-strap-field guide-fields">
+        <PatternField id="step" field={['arm-band-measure','Contorno',20,400]} inputProps={{'data-arm-band-measure':'', 'aria-describedby':'arms-measure-error', placeholder:'···'}}/>
         <p id="arms-measure-error" data-measure-error role="status" hidden></p>
         <div data-arm-fit-warning hidden><p data-arm-fit-error role="status"></p><button class="craft-secondary" type="button" data-arm-reset-size>Restablecer</button></div>
-        <small>La plantilla añadirá el solape para cerrar.</small>
+        <output data-cut-length hidden></output>
         <button type="button" class="craft-print-link" data-open-pattern><WorkshopIcon name="paper"/>Plantilla</button>
       </div>}
       {project.id === 'base' && [1,7].includes(index) && <SupportPlacementArt/>}
-      {project.id === 'peto' && index === 1 && <div class="craft-strap-field"><label>Medida del papel en mm <input type="number" min="5" max="694" step="0.1" data-strap-measure required placeholder="Escribe la medida" aria-describedby="peto-measure-error"/></label><small>La plantilla añadirá 6 mm para las costuras.</small>
+      {project.id === 'peto' && index === 1 && <div class="craft-strap-field guide-fields">
+        <PatternField id="step" field={['strap-measure','Largo',5,694]} inputProps={{'data-strap-measure':'', 'aria-describedby':'peto-measure-error', placeholder:'···'}}/>
         <p id="peto-measure-error" data-measure-error role="status" hidden></p>
-        <details data-strap-width-details><summary>Ajustar el ancho de los tirantes</summary>
+        <details data-strap-width-details><summary>Tirantes</summary>
           <svg class="craft-strap-width-art" viewBox="0 0 180 56" role="img" aria-label="El ancho se mide entre los dos bordes largos del tirante">
             <rect data-strap-width-shape x="8" y="18" width="125" height="20" rx="2" fill="#355c89"/>
             <path data-strap-width-arrow d="M146 18V38 M141 18H151 M141 38H151" fill="none" stroke="#22695d" stroke-width="2"/>
           </svg>
-          <label>Ancho en mm <input type="number" min="2" max="20" step="0.1" data-strap-width required/></label>
+          <PatternField id="step" field={['strap-width','Ancho',2,20]} inputProps={{'data-strap-width':''}}/>
           <small data-strap-width-limit></small>
         </details>
         <p data-strap-width-error role="status" hidden></p>
+        <output data-cut-length hidden></output>
         <button type="button" class="craft-print-link" data-open-pattern><WorkshopIcon name="paper"/>Plantilla</button>
       </div>}
-      {project.id === 'base' && index === 1 && <div class="craft-strap-field">
-        <label>Contorno de la base en mm <input type="number" min="20" max="400" step="0.1" data-base-measure required placeholder="Escribe la medida" aria-describedby="base-measure-error"/></label>
+      {project.id === 'base' && index === 1 && <div class="craft-strap-field guide-fields">
+        <PatternField id="step" field={['base-measure','Contorno',20,400]} inputProps={{'data-base-measure':'', 'aria-describedby':'base-measure-error', placeholder:'···'}}/>
         <p id="base-measure-error" data-measure-error role="status" hidden></p>
-        <small>La plantilla ajustará el collar y la plataforma.</small>
+        <output data-cut-length hidden></output>
         <button type="button" class="craft-print-link" data-open-pattern><WorkshopIcon name="paper"/>Plantilla</button>
         <details class="base-size-controls" data-base-size-controls>
-          <summary>Ajustar tamaño de la plataforma</summary>
-          <label>Ancho en mm <input type="number" min="5" max="700" step="0.1" data-base-width required/></label>
-          <label>Fondo en mm <input type="number" min="5" max="300" step="0.1" data-base-depth required/></label>
+          <summary>Plataforma</summary>
+          <PatternField id="step" field={['base-width','Ancho',5,700]} inputProps={{'data-base-width':''}}/>
+          <PatternField id="step" field={['base-depth','Fondo',5,300]} inputProps={{'data-base-depth':''}}/>
           <p>Amplía la plataforma si el corcho se vuelca. Deja espacio detrás para los refuerzos.</p>
         </details>
         <p class="craft-hint" data-base-size-error role="status"></p>
@@ -157,7 +161,7 @@ const materialsImage = project.id === 'peto' ? 'peto-1' : project.id + '-1';
     <p>Imprime al 100 %. Comprueba la línea de 20 mm con una regla.</p>
     {project.id === 'cara' && <p>Usa la hoja como referencia. Pinta directamente sobre el corcho.</p>}
     {project.id === 'base' && <p>Prepara las tres plantillas antes de recortar.</p>}
-    {['peto','base','brazos'].includes(project.id) && <div data-measure-prompt>{project.id === 'base' ? <p>Mide primero el contorno inferior del corcho.</p> : project.id === 'brazos' ? <p>Mide primero el contorno a la altura de los brazos.</p> : <p>Mide primero el papel para ajustar los tirantes.</p>}<button class="craft-secondary" type="button" data-measure-go><WorkshopIcon name="ruler"/>Medir</button></div>}
+    {['peto','base','brazos'].includes(project.id) && <div data-measure-prompt>{project.id === 'base' ? <p>Mide primero el contorno inferior del corcho.</p> : project.id === 'brazos' ? <p>Mide primero el contorno a la altura de los brazos.</p> : <p>Mide primero el papel para ajustar los tirantes.</p>}<button class="craft-secondary" type="button" data-measure-go><WorkshopIcon name="ruler"/><span>Medir</span></button></div>}
     <div class="craft-pattern-options">
       <button class="craft-primary" type="button" data-print-part="main">Plantilla</button>
       {project.id === 'peto' && <button class="craft-secondary" type="button" data-print-part="flower">Girasol</button>}

@@ -153,6 +153,7 @@ try {
       assert.equal(await ev('document.querySelector("[data-print-dialog]").open'),true,'corrected template preview');
       await ev('document.querySelector("[data-print-close]").click();localStorage.clear()');
     }
+    const selector = (value) => 'document.querySelector(' + JSON.stringify(value) + ')';
     for(const [route,total] of projects){
       await go('/taller-de-corcho/'+route);
       assert.equal(await ev('document.querySelectorAll("[data-stage][hidden] img[src], [data-stage][hidden] img[srcset]").length'),0,'inactive stage images stay unloaded');
@@ -187,11 +188,19 @@ try {
         await ev('document.querySelector("[data-open-pattern]").click()');
         assert.equal(await ev('document.querySelector("[data-pattern-picker]").open'),true);
         if(route.startsWith('ropa/') || route.startsWith('bases/') || route.startsWith('extremidades/')) {
-          assert.equal(await ev('document.querySelector("[data-measure-go]").textContent'), route.startsWith('bases/') ? 'Medir la base' : route.startsWith('extremidades/') ? 'Medir la banda' : 'Medir tirantes');
+          assert.equal(await ev('document.querySelector("[data-measure-go]").getAttribute("aria-label")'), route.startsWith('bases/') ? 'Medir la base' : route.startsWith('extremidades/') ? 'Medir la banda' : 'Medir tirantes');
           assert.equal(await ev('document.querySelector("[data-print-part=main]").disabled'),true);
           await ev('document.querySelector("[data-measure-go]").click()');
           await ev('document.querySelectorAll("[data-stage]")[1].querySelector("[data-next]").click()');
           await ev('(()=>{const e=document.querySelector("[data-strap-measure], [data-base-measure], [data-arm-band-measure]");e.value="67";e.dispatchEvent(new Event("input",{bubbles:true}));})()');
+          const dial = '[data-stage="1"] .pattern-dial';
+          assert.equal(await ev('document.querySelector("[data-measure-go] svg") !== null'),true,'measure icon survives status changes');
+          await ev(selector(dial + ' [data-adjust="1"]') + '.click()');
+          assert.equal(await ev(selector(dial + ' input') + '.value'),'68','adjust measured length');
+          assert.equal(await ev('document.querySelector("[data-cut-length]").textContent'),
+            route.startsWith('ropa/') ? 'Tirante · 74 mm' : route.startsWith('bases/') ? 'Collar · 76 mm' : 'Banda · 76 mm');
+          await ev(selector(dial + ' [data-adjust="-1"]') + '.click()');
+          assert.equal(await ev(selector(dial + ' input') + '.value'),'67');
           await ev('document.querySelectorAll("[data-jump]")[0].click()');
           await ev('document.querySelector("[data-open-pattern]").click()');
         }
@@ -206,7 +215,6 @@ try {
           await ev('document.querySelector("[data-print-close]").click()');
         }
       }
-      const selector = (value) => 'document.querySelector(' + JSON.stringify(value) + ')';
       const stage = (n) => '[data-stage="' + n + '"]';
       await ev(selector('[data-stage=materials] [data-next]') + '.click()');
       const first = route.startsWith('ropa/') || route.startsWith('bases/') || route.startsWith('extremidades/') ? 1 : 0;

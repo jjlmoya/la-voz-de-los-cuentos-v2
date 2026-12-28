@@ -1,3 +1,4 @@
+import { mountPatternDials } from './pattern-dial';
 import { wearableMaterialList } from '../lib/wearable-materials.mjs';
 import { workshopGuides, workshopMeasurements, selectedGuidePattern, makeWorkshopStrip } from '../lib/cork-guides.mjs';
 import { wearableSuggestions, wearableExtraPattern } from '../lib/wearable-patterns.mjs';
@@ -341,15 +342,7 @@ if (measureForm) {
       return false;
     }
 
-    form.addEventListener('click', event => {
-      const button = (event.target as Element).closest<HTMLButtonElement>('[data-adjust]');
-      if (!button) return;
-      const field = button.closest('.pattern-field')!.querySelector('input')!;
-      if (field.disabled) return;
-      const value = Number.isFinite(field.valueAsNumber) ? field.valueAsNumber + Number(button.dataset.adjust) : Number(field.min);
-      field.value = String(Math.max(Number(field.min), Math.min(Number(field.max), Math.round(value * 10) / 10)));
-      field.dispatchEvent(new Event('input', {bubbles:true}));
-    });
+    mountPatternDials(form);
     function saveFit(reset: boolean) {
       const previous = saved.overrides[id];
       const pending = saved.pendingFits;

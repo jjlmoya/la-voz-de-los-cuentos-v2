@@ -1,10 +1,10 @@
 ---
-const { field, initial, id } = Astro.props;
+const { field, initial = {}, id, inputProps = {} } = Astro.props;
 const [key,label,min,max] = field;
 const profile = id === 'measure';
 const inputId = id + '-' + key;
 const short = label.replace(/^(Ancho|Largo|Alto) (del violín|de la pala|de la pieza|del zapato|de la bota|del lazo)$/, '$1');
-const vertical = /^(Altura|Alto|Largo del violín|Largo de la pala)/.test(label);
+const vertical = /^(Altura|Alto|Fondo|Largo$|Largo del violín|Largo de la pala)/.test(label);
 ---
 <div class="pattern-field" data-axis={vertical ? 'y' : 'x'}>
   <label for={inputId}>
@@ -16,7 +16,7 @@ const vertical = /^(Altura|Alto|Largo del violín|Largo de la pala)/.test(label)
   </label>
   <div class="pattern-dial">
     <button type="button" data-adjust={profile ? undefined : -1} data-measure-adjust={profile ? key : undefined} data-delta="-1" aria-label={'Reducir ' + label.toLowerCase()}>−</button>
-    <div><input id={inputId} type="number" inputmode="decimal" name={key} min={min} max={max} step="0.1" value={initial[key]} aria-label={label + ' en milímetros'} required/><small aria-hidden="true">mm</small></div>
+    <div><input id={inputId} type="number" inputmode="decimal" name={key} min={min} max={max} step="0.1" value={initial[key]} aria-label={label + ' en milímetros'} required {...inputProps}/><small aria-hidden="true">mm</small></div>
     <button type="button" data-adjust={profile ? undefined : 1} data-measure-adjust={profile ? key : undefined} data-delta="1" aria-label={'Aumentar ' + label.toLowerCase()}>+</button>
   </div>
 </div>
