@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { normalizeWorkshop, activeCork, newCorkProfile, updateCorkDimensions, needsCorkFitReview, reviewCorkFit } from '../apps/web/src/lib/workshop-profiles.mjs';
+import { addCorkProfile, corkPresets, normalizeWorkshop, activeCork, newCorkProfile, updateCorkDimensions, needsCorkFitReview, reviewCorkFit } from '../apps/web/src/lib/workshop-profiles.mjs';
 
 test('migrates the old measurements and per-guide overrides', () => {
   const state = normalizeWorkshop(null, {circumference:92,bodyHeight:54,overrides:{crown:{crownHeight:17}}});
@@ -36,4 +36,26 @@ test('changing dimensions preserves adjustments and requests a fresh review', ()
   assert.equal(needsCorkFitReview(restored,'peto'),false);
   updateCorkDimensions(restored,95,50);
   assert.equal(needsCorkFitReview(restored,'peto'),true);
+});
+
+test('standard corks are independent and survive switching and reloading', () => {
+  const state = normalizeWorkshop(null,null);
+  const original = activeCork(state);
+  original.overrides.crown = {height:19};
+  for (const [i,preset] of corkPresets.entries()) {
+    const cork = addCorkProfile(state, 'wine-'+i, preset);
+    assert.equal(cork.circumference,75.4);
+    assert.equal(cork.bodyHeight,[38,44,49][i]);
+    assert.deepEqual(cork.overrides,{});
+    updateCorkDimensions(cork,72,41);
+  }
+  const twin = addCorkProfile(state,'twin',corkPresets[1]);
+  assert.equal(twin.name,'Clásico 2');
+  const loaded = normalizeWorkshop(JSON.parse(JSON.stringify(state)),null);
+  assert.equal(activeCork(loaded).bodyHeight,44);
+  loaded.activeId='wine-1';
+  assert.equal(activeCork(loaded).bodyHeight,41);
+  loaded.activeId=original.id;
+  assert.deepEqual(activeCork(loaded),original);
+  assert.equal(addCorkProfile(loaded,'twin'),null);
 });

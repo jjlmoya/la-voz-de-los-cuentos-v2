@@ -46,3 +46,28 @@ export function normalizeWorkshop(raw, legacy) {
 export function activeCork(state) {
   return state.profiles.find(p => p.id === state.activeId) ?? state.profiles[0];
 }
+
+// Amorim Neutrocork, cylindrical 24 mm stoppers. The editor uses circumference.
+// https://www.amorimcork.com/en/portfolio/d/neutrocork/226/
+export const corkPresets = [
+  {name:'Corto', diameter:24, height:38},
+  {name:'Clásico', diameter:24, height:44},
+  {name:'Largo', diameter:24, height:49},
+];
+
+export function addCorkProfile(state, id, preset) {
+  if (state.profiles.length >= 100 || state.profiles.some(p => p.id === id)) return null;
+  const names = new Set(state.profiles.map(p => p.name.trim().toLocaleLowerCase('es')));
+  const base = preset?.name ?? 'Corcho';
+  let suffix = preset ? 1 : state.profiles.length + 1;
+  let name = suffix === 1 ? base : base + ' ' + suffix;
+  while (names.has(name.toLocaleLowerCase('es'))) name = base + ' ' + (++suffix);
+  const profile = newCorkProfile(id, name);
+  if (preset) {
+    profile.circumference = Math.round(preset.diameter * Math.PI * 10) / 10;
+    profile.bodyHeight = preset.height;
+  }
+  state.profiles.push(profile);
+  state.activeId = id;
+  return profile;
+}
