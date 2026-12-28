@@ -92,6 +92,15 @@ export function normalizeJourney(raw, project) {
   const current = Number.isInteger(raw?.current) && raw.current >= -1 && raw.current <= completed.length ? raw.current : -1;
   return {completed, materials, current};
 }
+export function journeyForFit(raw, project, fitRevision = 0) {
+  if ((raw?.fitRevision ?? 0) !== fitRevision) {
+    return normalizeJourney({materials:raw?.materials}, project);
+  }
+  return normalizeJourney(raw, project);
+}
+export function journeyNeedsFitReview(raw, fitRevision = 0) {
+  return !!raw && (raw.fitRevision ?? 0) !== fitRevision;
+}
 export function finishAction(raw, project) {
   const state = normalizeJourney(raw, project);
   if (state.current < 0) return {...state, current:state.completed.length};

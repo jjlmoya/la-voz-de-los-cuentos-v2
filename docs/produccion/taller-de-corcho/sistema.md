@@ -14,6 +14,8 @@ El catálogo completo está en `/taller-de-corcho/catalogo/`. Busca por nombre, 
 
 `workshop-profiles.mjs` normaliza la colección de corchos y migra las medidas anteriores. Se guarda el corcho activo, la cara elegida y los ajustes de cada guía en el almacenamiento del perfil del lector. Cada guía propone medidas iniciales y permite corregirlas. Las dimensiones se expresan en milímetros. Los tirantes, las patillas, las bandas y las copas tienen medidas propias cuando la pieza las necesita.
 
+Al cambiar el contorno o la altura aumenta la revisión de medidas del corcho. Los recorridos de ese corcho vuelven a empezar y conservan la lista de materiales. Los ajustes manuales se conservan y se señalan para revisión. La impresión queda deshabilitada hasta confirmar las medidas de cada pieza.
+
 ## Caras
 
 `face-designs.mjs` reúne formas, colores y expresiones. El enlace desde el armario transmite la forma y el color elegidos. La guía permite combinarlos y muestra cómo pintar los rasgos directamente en el corcho. La guía impresa sirve para practicar las proporciones. Las líneas discontinuas señalan los rasgos.

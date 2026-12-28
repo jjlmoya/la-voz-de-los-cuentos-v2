@@ -18,7 +18,8 @@ import { prepareCorkPrint, printCorkPattern } from './cork-print';
 
 import { progress } from '../lib/progress';
 import { readGuideJourney, completeGuideStep, guideJourneyKey } from '../lib/legacy-journey.mjs';
-import { workshopStorageKey, legacyWorkshopKey, normalizeWorkshop, activeCork, newCorkProfile } from '../lib/workshop-profiles.mjs';
+import { workshopStorageKey, legacyWorkshopKey, normalizeWorkshop, activeCork, newCorkProfile, updateCorkDimensions } from '../lib/workshop-profiles.mjs';
+import { mountFitReview } from './fit-review';
 type GuideId = string;
 type Values = ReturnType<typeof workshopMeasurements> & { circumference: number; bodyHeight: number };
 function load() {
@@ -82,6 +83,8 @@ if (measureForm) {
     const line = section.querySelector<SVGPathElement>('[data-guide-line]')!;
     const error = section.querySelector<HTMLElement>('[data-guide-error]')!;
     const name = workshopGuides.find(guide => guide.id === id)!.title;
+    const pendingFit = mountFitReview(section.querySelector('[data-fit-review]'), saved, id, () => persist(state));
+    if (pendingFit) section.querySelectorAll<HTMLInputElement | HTMLButtonElement>('[data-guide-form] input, [data-guide-print], [data-guide-reset], [data-extra-print], [data-brace-print]').forEach(control => { control.disabled = true; });
 
     function syncFields() {
       const suggested = defaultsForMeasures();
@@ -159,6 +162,7 @@ if (measureForm) {
       return fitErrors.length === 0;
     }
     function canPrint() {
+      if (pendingFit) return false;
       if (!measureForm!.reportValidity() || !form.reportValidity()) return false;
       if (render()) return true;
       error.focus();
@@ -200,6 +204,7 @@ if (measureForm) {
       if (template === 'hand') printCorkPattern(makeWorkshopStrip(current.bandWidth, current.bandHeight), 'Banda de brazos');
     });
     return { section, syncFields, render, prepare() {
+      if (pendingFit) return false;
       if (!render()) return false;
       prepareCorkPrint(selectedGuidePattern(template, readValues(), patternKind, faceDesign), name);
       return true;
@@ -252,14 +257,13 @@ if (measureForm) {
     }
     measureError.textContent = '';
     saved.name = nameInput.value.trim() || saved.name;
-    saved.circumference = circumference.valueAsNumber;
-    saved.bodyHeight = bodyHeight.valueAsNumber;
+    const changed = updateCorkDimensions(saved, circumference.valueAsNumber, bodyHeight.valueAsNumber);
     persist(state);
     select.selectedOptions[0].textContent = saved.name;
     document.querySelectorAll<HTMLElement>('[data-measure-summary]').forEach(element => {
       element.textContent = saved.name + ' · ' + saved.circumference + ' × ' + saved.bodyHeight + ' mm';
     });
-    status.textContent = 'Medidas guardadas en este dispositivo.';
+    status.textContent = changed ? 'Medidas guardadas. Los recorridos de este corcho deberán revisarse.' : 'Medidas guardadas en este dispositivo.';
     sections.forEach(section => { section.syncFields(); section.render(); });
   });
   deleteButton.addEventListener('click', () => {

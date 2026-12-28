@@ -16,6 +16,7 @@ import PinaforeArt from './PinaforeArt.astro';
 import ArmsArt from './ArmsArt.astro';
 import JacketArt from './JacketArt.astro';
 import DressArt from './DressArt.astro';
+import FitReview from './FitReview.astro';
 import { wearableFields, wearableSuggestions } from '../lib/wearable-patterns.mjs';
 import { guideFields, workshopMeasurements, selectedGuidePattern, stepMeasures } from '../lib/cork-guides.mjs';
 const { guide } = Astro.props;
@@ -47,6 +48,7 @@ const materials = guide.template === 'wearable' ? wearableMaterialList(guide, {.
       {['dress','jacket','vest'].includes(guide.patternKind) && <a class="felt-help-link" href="/taller-de-corcho/materiales/#sobrehilado">Ver puntada de sobrehilado</a>}
     </div>}
   </div>
+  <FitReview/>
   <div class="guide-pattern" id="plantilla">
     <div class="guide-pattern-controls">
       <p class="guide-eyebrow">{guide.template === 'face' ? 'Guía de dibujo' : 'Plantilla a escala'}</p>

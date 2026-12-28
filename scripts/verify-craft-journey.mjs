@@ -202,6 +202,32 @@ try {
     await ev('document.querySelector("[data-open-pattern]").click()');
     assert.equal(await ev('document.querySelector("[data-print-part=main]").disabled'),true,'short cork print disabled');
     await ev('document.querySelector("[data-picker-close]").click()');
+    await ev(`localStorage.setItem('lvc:v1:guest:taller:corchos:v2',JSON.stringify({
+      activeId:'uno',profiles:[{id:'uno',name:'Uno',circumference:75,bodyHeight:45,fitRevision:0,
+      overrides:{'ropa-coat-jardin':{strapLength:72},crown:{crownHeight:14}}}]
+    }));
+    localStorage.setItem('lvc:v1:guest:taller:recorridos:v1:uno',JSON.stringify({
+      peto:{revision:3,fitRevision:0,completed:[0,1],current:2,materials:[0]},
+      cara:{fitRevision:0,completed:[0],current:1,materials:[0]}
+    }));`);
+    await go('/taller-de-corcho/medidas/');
+    await ev(`(()=>{const input=document.querySelector('[name=circumference]');input.value='90';input.dispatchEvent(new Event('input',{bubbles:true}));})()`);
+    await go('/taller-de-corcho/caras/cara-pintada/');
+    assert.equal(await ev('!document.querySelector("[data-fit-notice]").hidden && !document.querySelector("[data-stage=materials] [data-next]").disabled'),true,'restarted journey without manual fit');
+    await go('/taller-de-corcho/ropa/pieza-jardin/');
+    assert.equal(await ev('!document.querySelector("[data-fit-review]").hidden'),true,'changed fit warning');
+    assert.equal(await ev('document.querySelector("[data-stage=materials] [data-next]").disabled && document.querySelector("[data-material]").checked'),true,'reset steps, retain materials');
+    await ev('document.querySelector("[data-open-pattern]").click()');
+    assert.equal(await ev('document.querySelector("[data-print-part=main]").disabled'),true,'stale pattern blocked');
+    await ev('document.querySelector("[data-picker-close]").click()');
+    await go('/taller-de-corcho/ropa/corona/');
+    assert.equal(await ev('!document.querySelector("[data-fit-review]").hidden && document.querySelector("[data-guide-print]").disabled'),true,'legacy fit review');
+    await go('/taller-de-corcho/ropa/pieza-jardin/');
+    await ev(`(()=>{const form=document.querySelector('[data-fit-review-form]');form.querySelector('input').value='80';form.requestSubmit();})()`);
+    await sleep(500);
+    await go('/taller-de-corcho/ropa/pieza-jardin/');
+    assert.equal(await ev('document.querySelector("[data-fit-review]").hidden && !document.querySelector("[data-stage=materials] [data-next]").disabled'),true,'review unlocks project');
+    assert.equal(await ev(`JSON.parse(localStorage.getItem('lvc:v1:guest:taller:corchos:v2')).profiles[0].overrides['ropa-coat-jardin'].strapLength`),80,'review saves adjustment');
     await ev('localStorage.clear()');
     await go('/taller-de-corcho/');
     console.log('Recorridos, impresión y persistencia correctos · '+width+' px');

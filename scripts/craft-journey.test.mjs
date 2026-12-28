@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {existsSync,readFileSync} from 'node:fs';
-import {craftProjects,craftMaterialIcons,normalizeJourney,finishAction,projectImage} from '../apps/web/src/lib/craft-projects.mjs';
+import {craftProjects,craftMaterialIcons,normalizeJourney,journeyForFit,journeyNeedsFitReview,finishAction,projectImage} from '../apps/web/src/lib/craft-projects.mjs';
 import {petoDecoration} from '../apps/web/src/lib/peto-decoration.mjs';
 import {wearableSuggestions} from '../apps/web/src/lib/wearable-patterns.mjs';
 import {corkPrintMarkup} from '../apps/web/src/lib/cork-print.mjs';
@@ -17,6 +17,13 @@ test('every material has a matching illustration',()=>{
     assert.equal(icons.length,project.materials.length,project.id);
     for (const icon of icons) assert.ok(component.includes("kind === '"+icon+"'"),icon);
   }
+});
+test('changing cork size resets steps while keeping the materials checklist', () => {
+  const raw={fitRevision:1,completed:[0,1],current:2,materials:[0,2],baseChecks:['apoya']};
+  assert.equal(journeyNeedsFitReview(raw,2),true);
+  assert.deepEqual(journeyForFit(raw,craftProjects[0],2),{completed:[],current:-1,materials:[0,2]});
+  assert.equal(journeyForFit(raw,craftProjects[0],1).current,2);
+  assert.equal(journeyForFit({completed:[0],current:1},craftProjects[0],0).current,1);
 });
 test('journeys complete in order and recover safely from invalid storage',()=>{
   for(const p of craftProjects){

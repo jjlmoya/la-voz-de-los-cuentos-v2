@@ -1,4 +1,4 @@
-import { craftProjects, craftStorageKey, normalizeBaseChecks, baseReady, normalizeJourney, finishAction, upgradeCraftJourneys, projectImage } from '../lib/craft-projects.mjs';
+import { craftProjects, craftStorageKey, normalizeBaseChecks, baseReady, normalizeJourney, journeyForFit, journeyNeedsFitReview, finishAction, upgradeCraftJourneys, projectImage } from '../lib/craft-projects.mjs';
 import { progress } from '../lib/progress';
 import { workshopStorageKey, legacyWorkshopKey, normalizeWorkshop, activeCork } from '../lib/workshop-profiles.mjs';
 import { workshopMeasurements, selectedGuidePattern, makeWorkshopStrip } from '../lib/cork-guides.mjs';
@@ -8,6 +8,7 @@ import { faceDesignFromQuery, normalizeFaceDesign, facePaintGeometry, faceTones,
 import { petoDecoration } from '../lib/peto-decoration.mjs';
 import { pinaforeParts, pinaforePlacement } from '../lib/pinafore-pattern.mjs';
 import { printCorkPattern } from './cork-print';
+import { mountFitReview } from './fit-review';
 
 function readJson(key:string) {
   try { return JSON.parse(progress.getItem(key) || 'null'); } catch { return null; }
@@ -33,7 +34,7 @@ function updateCards() {
   document.querySelectorAll<HTMLElement>('[data-project-card]').forEach(card => {
     const project = craftProjects.find(p => p.id === card.dataset.projectCard);
     if (!project) return;
-    const state = normalizeJourney(latest[project.id], project);
+    const state = journeyForFit(latest[project.id], project, latestCork.fitRevision);
     const count = state.completed.length, total = project.steps.length;
     card.querySelector<HTMLElement>('[data-card-progress]')!.textContent = count + ' de ' + total + ' pasos';
     card.querySelector<HTMLElement>('[data-card-bar]')!.style.width = (count / total * 100) + '%';
@@ -46,8 +47,11 @@ window.addEventListener('pageshow', event => { if (event.persisted) updateCards(
 const player = document.querySelector<HTMLElement>('[data-craft-player]');
 if (player) {
   const project = craftProjects.find(p => p.id === player.dataset.projectId)!;
-  let state = normalizeJourney(stored[project.id], project);
-  let baseChecks: string[] = normalizeBaseChecks(stored.base?.baseChecks);
+  const pendingFit = mountFitReview(player.querySelector('[data-fit-review]'), cork, project.guideId, () => {
+    try { progress.setItem(workshopStorageKey, JSON.stringify(workshop)); } catch { storageAvailable = false; }
+  });
+  let state = journeyForFit(stored[project.id], project, cork.fitRevision);
+  let baseChecks: string[] = journeyNeedsFitReview(stored.base, cork.fitRevision) ? [] : normalizeBaseChecks(stored.base?.baseChecks);
   const stages = [...player.querySelectorAll<HTMLElement>('[data-stage]')];
   const jumps = [...player.querySelectorAll<HTMLButtonElement>('[data-jump]')];
   const count = player.querySelector<HTMLElement>('[data-journey-count]')!;
@@ -128,10 +132,12 @@ if (player) {
     setStepsExpanded(showSteps.getAttribute('aria-expanded') !== 'true');
   });
   function persist() {
-    stored = {...stored, [project.id]:{...state, ...(project.id === 'peto' ? {revision:3} : ['base','brazos'].includes(project.id) ? {revision:2, ...(project.id === 'base' ? {baseChecks} : {})} : {})}};
+    stored = {...stored, [project.id]:{...state, fitRevision:cork.fitRevision, ...(project.id === 'peto' ? {revision:3} : ['base','brazos'].includes(project.id) ? {revision:2, ...(project.id === 'base' ? {baseChecks} : {})} : {})}};
     save();
   }
   function render(focus = false) {
+    const fitNotice = player.querySelector<HTMLElement>('[data-fit-notice]')!;
+    fitNotice.hidden = pendingFit || !journeyNeedsFitReview(stored[project.id], cork.fitRevision);
     const stage = state.current < 0 ? 'materials' : state.current >= total ? 'done' : String(state.current);
     for (const el of stages) {
       el.hidden = el.dataset.stage !== stage;
@@ -143,7 +149,7 @@ if (player) {
     bar.parentElement?.setAttribute('aria-valuenow', String(state.completed.length));
     for (const button of jumps) {
       const n = Number(button.dataset.jump);
-      button.disabled = n > state.completed.length;
+      button.disabled = n > state.completed.length || (pendingFit && n >= 0);
       button.classList.toggle('is-done', n >= 0 && state.completed.includes(n));
       button.querySelector('.craft-step-number')!.textContent = n >= 0 && state.completed.includes(n) ? '✓' : n < 0 ? 'M' : String(n + 1);
       if ((n === -1 && stage === 'materials') || (n >= 0 && stage === String(n))) button.setAttribute('aria-current','step');
@@ -159,6 +165,7 @@ if (player) {
       });
       player.querySelector<HTMLButtonElement>('[data-stage="' + (total - 1) + '"] [data-next]')!.disabled = !baseReady(baseChecks);
     }
+    if (pendingFit) player.querySelectorAll<HTMLButtonElement>('[data-next]').forEach(button => { button.disabled = true; });
     const start = player.querySelector<HTMLButtonElement>('[data-stage="materials"] [data-next]')!;
     start.innerHTML = (state.completed.length ? 'Continuar' : 'Empezar') + ' ';
     status.textContent = storageAvailable ? 'Progreso guardado en este dispositivo.' : 'No se pudo guardar el progreso en este dispositivo.';
@@ -291,6 +298,7 @@ if (player) {
   const picker = player.querySelector<HTMLDialogElement>('[data-pattern-picker]');
   let fitsPeto = true;
   player.querySelector('[data-flower-guide]')?.addEventListener('click', () => {
+    if (pendingFit) return;
     printCorkPattern(petoDecoration(values), 'Guía de dibujo del girasol');
   });
   if (picker) {
@@ -337,13 +345,14 @@ if (player) {
     const prompt = picker.querySelector<HTMLElement>('[data-measure-prompt]');
     const mainButton = picker.querySelector<HTMLButtonElement>('[data-print-part=main]')!;
     function updatePrintAccess() {
-      const ready = !!(project.id === 'base' ? cork.overrides[project.guideId]?.baseCircumference : cork.overrides[project.guideId]?.strapLength);
+      const ready = !pendingFit && !!(project.id === 'base' ? cork.overrides[project.guideId]?.baseCircumference : cork.overrides[project.guideId]?.strapLength);
       if (prompt) {
         prompt.querySelector('p')!.textContent = !fitsPeto ? 'Este peto necesita un corcho más alto.' : ready ? 'Puedes revisar la medida antes de imprimir.' : project.id === 'base' ? 'Mide primero el contorno inferior del corcho.' : 'Mide primero el papel para ajustar los tirantes.';
         prompt.querySelector('button')!.textContent = !fitsPeto ? 'Elegir otro corcho' : ready ? 'Revisar medida' : project.id === 'base' ? 'Medir la base' : 'Medir tirantes';
         mainButton.disabled = !ready || !fitsPeto;
         if (project.id === 'base') picker.querySelectorAll<HTMLButtonElement>('[data-print-part]').forEach(button => { button.disabled = !ready; });
         if (!fitsPeto) picker.querySelectorAll<HTMLButtonElement>('[data-print-part]').forEach(button => { button.disabled = true; });
+      if (pendingFit) picker.querySelectorAll<HTMLButtonElement>('[data-print-part]').forEach(button => { button.disabled = true; });
       }
     }
     updatePrintAccess();
@@ -372,7 +381,7 @@ if (player) {
       baseDepth.value = String(values.baseDepth);
       const fit = supportFit(values);
       baseError.textContent = [...fit.errors, ...fit.warnings].join(' ');
-      player.querySelector<HTMLButtonElement>('[data-stage="1"] [data-next]')!.disabled = fit.errors.length > 0;
+      player.querySelector<HTMLButtonElement>('[data-stage="1"] [data-next]')!.disabled = pendingFit || fit.errors.length > 0;
       updatePrintAccess();
       if (fit.errors.length) picker!.querySelectorAll<HTMLButtonElement>('[data-print-part]').forEach(button => { button.disabled = true; });
       materials[0].textContent = '1 cartón rígido marrón de al menos ' + Math.ceil((values.baseWidth * 2 + 10) / 10) + ' × ' + Math.ceil((values.baseDepth + 40) / 10) + ' cm';
@@ -419,6 +428,7 @@ if (player) {
     });
     picker.querySelector('[data-picker-close]')?.addEventListener('click', () => picker.close());
     picker.querySelectorAll<HTMLButtonElement>('[data-print-part]').forEach(button => button.addEventListener('click', () => {
+      if (pendingFit) return;
       let pattern = selectedGuidePattern(project.template, values, project.kind, faceDesign);
       if (project.id === 'cara') pattern = {...pattern, path:pattern.guide, guide:'', kind:'face'};
       let title = project.title;
@@ -439,8 +449,8 @@ if (player) {
     if (!event.persisted) return;
     if (JSON.stringify(loadWorkshop()) !== JSON.stringify(workshop)) { location.reload(); return; }
     stored = upgradeCraftJourneys(readJson(key));
-    state = normalizeJourney(stored[project.id], project);
-    baseChecks = normalizeBaseChecks(stored.base?.baseChecks);
+    state = journeyForFit(stored[project.id], project, cork.fitRevision);
+    baseChecks = journeyNeedsFitReview(stored.base, cork.fitRevision) ? [] : normalizeBaseChecks(stored.base?.baseChecks);
     render();
   });
 }
