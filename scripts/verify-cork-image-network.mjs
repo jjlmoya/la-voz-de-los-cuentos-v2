@@ -44,7 +44,7 @@ try {
     socket.send(JSON.stringify({id:n,method,params}));
   });
   const evaluate=async expression => {
-    const result=await send('Runtime.evaluate',{expression,returnByValue:true});
+    const result=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});
     if (result.exceptionDetails) throw Error(result.exceptionDetails.text);
     return result.result.value;
   };
@@ -72,6 +72,11 @@ try {
       const avatar=await evaluate('Array.from(document.querySelectorAll(".profile-link [data-cork] image[href]")).every(image=>image.getAttribute("href").startsWith("/armario/thumbs/160/"))');
       assert.ok(avatar,'Header avatar must use thumbnails');
       console.log(width+' px · '+path+' · '+Math.ceil(bytes/1024)+' KiB · '+rows.length+' imágenes');
+      if (path === '/taller-de-corcho/') {
+        await evaluate('document.querySelector(".footer-scene").scrollIntoView()');
+        for (let i=0;i<50 && !await evaluate('!!document.querySelector(".footer-scene > img")');i++) await sleep(100);
+        assert.ok(await evaluate('document.querySelector(".footer-scene > img").decode().then(() => document.querySelector(".footer-scene > img").naturalWidth > 0)'),'Footer image loads on approach');
+      }
     }
   }
 } finally {

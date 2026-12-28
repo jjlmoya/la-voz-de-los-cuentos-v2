@@ -64,7 +64,10 @@ const links = [{ href: '/', label: 'Inicio' }, { href: '/cuentos/', label: 'Cuen
     {!immersive && <footer class="site-footer" data-footer-parallax>
       <div class="footer-scene" aria-hidden="true">
         <svg class="footer-ground" viewBox="0 0 1440 220" preserveAspectRatio="none"><path d="M0 28C70 43 112 56 184 49S300 18 378 28 514 65 600 51 728 22 808 28 955 62 1032 50 1160 19 1234 27 1360 55 1440 36V220H0Z" /></svg>
-        <Image class="footer-landscape" data-parallax-speed=".24" src={footerLandscape} alt="" widths={[480,800,1280,1920]} sizes="100vw" format="webp" quality={58} loading="lazy" />
+        <template data-footer-image>
+          <Image class="footer-landscape" data-parallax-speed=".24" src={footerLandscape} alt="" widths={[480,800,1280,1920]} sizes="100vw" format="webp" quality={58} decoding="async" />
+        </template>
+        <noscript><Image class="footer-landscape" src={footerLandscape} alt="" widths={[480,800,1280,1920]} sizes="100vw" format="webp" quality={58} loading="lazy" /></noscript>
       </div>
       <div class="footer-afterglow">
         <div class="footer-navigation">
