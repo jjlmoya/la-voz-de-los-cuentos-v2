@@ -22,6 +22,7 @@ const steps = [
     </header>
     <div class="quick-tools">
       <button type="button" data-open="kit"><img src={imageBase+'materiales.webp'} width="42" height="32" alt=""/>Materiales</button>
+      <button type="button" data-open="template"><img src={imageBase+'suela.webp'} width="42" height="32" alt=""/>Plantilla</button>
       <button type="button" data-open="measure"><img src={imageBase+'resultado-300.webp'} width="42" height="32" alt=""/>Mi corcho</button>
     </div>
     <nav class="step-nav" aria-label="Pasos del montaje">
@@ -64,6 +65,12 @@ const steps = [
       </ul>
       <details><summary>Para la persona adulta</summary><p>Regla, lápiz, cinta de papel, taladro con broca de 3 mm, sargento pequeño y paño. Corta dos varillas a la medida con una sierra fina o pide que las corten en la tienda.</p></details>
     </dialog>
+    <dialog data-dialog="template" class="feet-dialog">
+      <div class="dialog-heading"><h2>Plantilla</h2><button type="button" data-close>Cerrar</button></div>
+      <p>Imprime al 100 %. Comprueba con una regla que el cuadrado mide 20 mm. Usa los óvalos como guía sobre el papel de horno.</p>
+      <p class="size-note"><span>Zapatos</span><strong data-template-size></strong></p>
+      <button class="primary" type="button" data-print>Imprimir</button>
+    </dialog>
     <dialog data-dialog="measure" class="feet-dialog">
       <div class="dialog-heading"><h2>Mi corcho</h2><button type="button" data-close>Cerrar</button></div>
       <p data-profile></p>
@@ -81,6 +88,18 @@ const steps = [
     </dialog>
     <small class="photo-note">Imágenes orientativas generadas.</small>
   </article>
+  <div slot="print" class="feet-print">
+    <h1>Pies rígidos</h1>
+    <p>Imprime al 100 %. El cuadrado debe medir 20 × 20 mm.</p>
+    <div class="print-square">20 mm</div>
+    <h2>Zapatos</h2>
+    <p>Coloca el papel de horno encima. Forma los zapatos sobre los óvalos. La punta queda hacia arriba.</p>
+    <div class="print-shoes"><div></div><div></div></div>
+    <h2>Base del corcho</h2>
+    <p>Una persona adulta marca los centros de los agujeros con esta separación.</p>
+    <div class="print-holes"><i></i><i></i></div>
+    <p data-print-spacing></p>
+  </div>
 </CraftLayout>
 <script>
   import { progress } from '../../../lib/progress';
@@ -107,6 +126,7 @@ const steps = [
   function dimensions() {
     size=rigidFeetSize(profile.circumference,profile.bodyHeight);
     find('[data-warning]').hidden=!!size;
+    find<HTMLButtonElement>('[data-open=template]').disabled=!size;
     text('[data-profile]',profile.name);
     if (!size) {
       text('[data-warning]','La guía sirve para corchos de 18 a 30 mm de diámetro y de 25 a 70 mm de alto. Revisa las medidas en Mi corcho.');
@@ -115,6 +135,12 @@ const steps = [
     text('[data-shoe]',size.shoeLength+' × '+size.shoeWidth+' × '+size.shoeHeight+' mm');
     text('[data-dowel]','Ø 3 × '+size.dowelLength+' mm');
     text('[data-spacing]',size.holeSpacing+' mm');
+    text('[data-template-size]',size.shoeLength+' × '+size.shoeWidth+' mm');
+    document.querySelector('[data-print-spacing]')!.textContent=size.holeSpacing+' mm entre centros';
+    const sheet=document.querySelector<HTMLElement>('.feet-print')!;
+    sheet.style.setProperty('--shoe-length',size.shoeLength+'mm');
+    sheet.style.setProperty('--shoe-width',size.shoeWidth+'mm');
+    sheet.style.setProperty('--spacing',size.holeSpacing+'mm');
   }
   const dots=find('[data-dots]');
   const next=find<HTMLButtonElement>('[data-next]');
@@ -145,6 +171,10 @@ const steps = [
     }
   }
   function go(i:number) {step=Math.max(0,Math.min(6,i));furthest=Math.max(furthest,step);save();render(true);}
+  find('[data-print]').onclick=()=>{
+    find<HTMLDialogElement>('[data-dialog=template]').close();
+    window.print();
+  };
   next.onclick=()=>{if(size)go(step+1);};
   prev.onclick=()=>go(step-1);
   find('[data-restart]').onclick=()=>{furthest=0;go(0);};
@@ -235,4 +265,19 @@ const steps = [
     .stage-controls .primary {flex:1}
   }
   @media(prefers-reduced-motion:reduce) {.feet-workshop * {scroll-behavior:auto!important}}
+  .feet-print {display:none}
+  @media print {
+    :global(body:has(.feet-print) > :not(main)),
+    :global(body:has(.feet-print) .craft-shell),
+    :global(body:has(.feet-print)::before) {display:none!important}
+    :global(body:has(.feet-print)), :global(body:has(.feet-print) main) {background:white!important;color:black!important;display:block!important;margin:0!important;padding:0!important}
+    .feet-print {display:block;color:black;background:white;font:12pt/1.4 sans-serif;padding:12mm}
+    .feet-print h1,.feet-print h2 {color:black;font-family:sans-serif;margin:5mm 0}
+    .print-square {box-sizing:border-box;width:20mm;height:20mm;border:.3mm solid black;display:grid;place-items:center}
+    .print-shoes,.print-holes {display:flex;gap:1mm;align-items:center;margin:5mm 0}
+    .print-shoes div {position:relative;box-sizing:border-box;width:var(--shoe-width);height:var(--shoe-length);border:.3mm solid black;border-radius:48% 48% 38% 38%}
+    .print-shoes div::after {content:'';position:absolute;left:50%;top:65%;width:3mm;height:3mm;box-sizing:border-box;border:.3mm solid black;border-radius:50%;transform:translate(-50%,-50%)}
+    .print-holes {gap:calc(var(--spacing) - 3mm)}
+    .print-holes i {box-sizing:border-box;width:3mm;height:3mm;border:.3mm solid black;border-radius:50%}
+  }
 </style>
