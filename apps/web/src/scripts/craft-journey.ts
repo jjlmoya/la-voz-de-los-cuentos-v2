@@ -385,7 +385,34 @@ if (player) {
     let open = player.querySelector<HTMLButtonElement>('[data-open-pattern]')!;
     player.querySelectorAll<HTMLButtonElement>('[data-open-pattern]').forEach(trigger => trigger.addEventListener('click', () => { open = trigger; picker.showModal(); }));
     const measure = player.querySelector<HTMLInputElement>('[data-strap-measure]');
+    const baseMeasure = player.querySelector<HTMLInputElement>('[data-base-measure]');
     const savedLength = cork.overrides[project.guideId]?.strapLength;
+    const savedBase = cork.overrides[project.guideId]?.baseCircumference;
+    if (measure && savedLength) measure.value = String(Math.round((savedLength - 6) * 10) / 10);
+    if (baseMeasure && savedBase) baseMeasure.value = String(savedBase);
+    function showMeasureError(input: HTMLInputElement) {
+      const error = player!.querySelector<HTMLElement>('[data-measure-error]')!;
+      const valid = input.validity.valid && Number.isFinite(input.valueAsNumber);
+      error.hidden = valid;
+      error.textContent = valid ? '' : 'Escribe una medida entre ' + input.min + ' y ' + input.max + ' mm.';
+      input.setAttribute('aria-invalid',String(!valid));
+      updatePrintAccess();
+      return valid;
+    }
+    function invalidateCutting() {
+      state.completed = state.completed.filter((n:number) => n < 2);
+      baseChecks = [];
+      persist();
+    }
+    function saveWorkshop() {
+      try { progress.setItem(workshopStorageKey, JSON.stringify(workshop)); } catch { storageAvailable = false; }
+    }
+    function clearMeasurement(key: 'strapLength' | 'baseCircumference') {
+      const saved = cork.overrides[project.guideId];
+      if (!saved || saved[key] === undefined) return;
+      delete saved[key];
+      invalidateCutting(); saveWorkshop();
+    }
     const prompt = picker.querySelector<HTMLElement>('[data-measure-prompt]');
     const mainButton = picker.querySelector<HTMLButtonElement>('[data-print-part=main]')!;
     const strapWidth = player.querySelector<HTMLInputElement>('[data-strap-width]');
@@ -415,21 +442,29 @@ if (player) {
         if (fitsStraps && values.strapWidth !== strapWidth.valueAsNumber) {
           values.strapWidth = strapWidth.valueAsNumber;
           cork.overrides[project.guideId] = {...cork.overrides[project.guideId], strapWidth:values.strapWidth};
-          state.completed = state.completed.filter((n:number) => n < 2);
-          try { progress.setItem(workshopStorageKey, JSON.stringify(workshop)); } catch { storageAvailable = false; }
-          persist(); render();
+          invalidateCutting(); saveWorkshop(); render();
         }
         updatePrintAccess();
       });
     }
     function updatePrintAccess() {
-      const ready = !pendingFit && !!(project.id === 'base' ? cork.overrides[project.guideId]?.baseCircumference : cork.overrides[project.guideId]?.strapLength);
+      const currentMeasure = project.id === 'base' ? baseMeasure : measure;
+      const measureValid = !!currentMeasure && currentMeasure.validity.valid && Number.isFinite(currentMeasure.valueAsNumber);
+      const platformValid = project.id !== 'base' || (
+        [...player!.querySelectorAll<HTMLInputElement>('[data-base-width], [data-base-depth]')].every(input => input.validity.valid) &&
+        supportFit(values).errors.length === 0);
+      const ready = !pendingFit && measureValid && platformValid &&
+        !!(project.id === 'base' ? cork.overrides[project.guideId]?.baseCircumference : cork.overrides[project.guideId]?.strapLength);
       if (prompt) {
-        prompt.querySelector('p')!.textContent = !fitsPeto ? 'Este peto necesita un corcho más alto.' : !fitsStraps ? 'Ajusta el ancho de los tirantes antes de imprimir.' : ready ? 'Puedes revisar la medida antes de imprimir.' : project.id === 'base' ? 'Mide primero el contorno inferior del corcho.' : 'Mide primero el papel para ajustar los tirantes.';
-        prompt.querySelector('button')!.textContent = !fitsPeto ? 'Elegir otro corcho' : !fitsStraps ? 'Ajustar ancho' : ready ? 'Revisar medida' : project.id === 'base' ? 'Medir la base' : 'Medir tirantes';
+        prompt.querySelector('p')!.textContent = !fitsPeto ? 'Este peto necesita un corcho más alto.' : !fitsStraps ? 'Ajusta el ancho de los tirantes antes de imprimir.' : !platformValid ? 'Revisa el tamaño de la plataforma.' : ready ? 'Puedes revisar la medida antes de imprimir.' : project.id === 'base' ? 'Mide primero el contorno inferior del corcho.' : 'Mide primero el papel para ajustar los tirantes.';
+        prompt.querySelector('button')!.textContent = !fitsPeto ? 'Elegir otro corcho' : !fitsStraps ? 'Ajustar ancho' : !platformValid ? 'Revisar plataforma' : ready ? 'Revisar medida' : project.id === 'base' ? 'Medir la base' : 'Medir tirantes';
         mainButton.disabled = !ready || !fitsPeto || !fitsStraps;
         if (project.id === 'base') picker.querySelectorAll<HTMLButtonElement>('[data-print-part]').forEach(button => { button.disabled = !ready; });
         if (project.id === 'peto') picker.querySelectorAll<HTMLButtonElement>('[data-print-part]').forEach(button => { button.disabled = !fitsPeto || !fitsStraps || (button === mainButton && !ready); });
+        if (project.id === 'base' || project.id === 'peto') {
+          player!.querySelector<HTMLButtonElement>('[data-stage="1"] [data-next]')!.disabled =
+            !ready || !fitsPeto || !fitsStraps;
+        }
       if (pendingFit) picker.querySelectorAll<HTMLButtonElement>('[data-print-part]').forEach(button => { button.disabled = true; });
       }
     }
@@ -443,21 +478,17 @@ if (player) {
         if (state.current === 1) strapWidth?.focus();
       }
     });
-    if (measure && savedLength) measure.value = String(Math.round((savedLength - 6) * 10) / 10);
     measure?.addEventListener('input', () => {
-      if (!measure.validity.valid || !Number.isFinite(measure.valueAsNumber)) return;
+      if (!showMeasureError(measure)) { clearMeasurement('strapLength'); return; }
       const length = Math.round((measure.valueAsNumber + 6) * 10) / 10;
-      if (values.strapLength !== length) {
-        state.completed = state.completed.filter((n:number) => n < 2);
-        persist();
-      }
+      if (values.strapLength !== length) invalidateCutting();
       cork.overrides[project.guideId] = {...cork.overrides[project.guideId], strapLength:length};
       Object.assign(values, {strapLength:length});
       updatePrintAccess();
       const updated = selectedGuidePattern(project.template, values, project.kind);
       const size = (n:number) => Math.ceil((n + 10) / 10);
       materials[1].textContent = '1 pieza de fieltro azul vaquero de al menos ' + size(updated.width) + ' × ' + size(updated.canvasHeight) + ' cm';
-      try { progress.setItem(workshopStorageKey, JSON.stringify(workshop)); } catch { storageAvailable = false; }
+      saveWorkshop();
     });
     const baseWidth = player.querySelector<HTMLInputElement>('[data-base-width]');
     const baseDepth = player.querySelector<HTMLInputElement>('[data-base-depth]');
@@ -477,12 +508,12 @@ if (player) {
       if (!baseWidth || !baseDepth || !baseWidth.validity.valid || !baseDepth.validity.valid) {
         if (baseError) baseError.textContent = 'Revisa el ancho y el fondo de la plataforma.';
         player.querySelector<HTMLButtonElement>('[data-stage="1"] [data-next]')!.disabled = true;
-        picker!.querySelectorAll<HTMLButtonElement>('[data-print-part]').forEach(button => { button.disabled = true; });
+        updatePrintAccess();
         return;
       }
+      if (values.baseWidth !== baseWidth.valueAsNumber || values.baseDepth !== baseDepth.valueAsNumber) invalidateCutting();
       values.baseWidth = baseWidth.valueAsNumber;
       values.baseDepth = baseDepth.valueAsNumber;
-      baseChecks = [];
       cork.overrides[project.guideId] = {...cork.overrides[project.guideId], baseWidth:values.baseWidth, baseDepth:values.baseDepth};
       try { progress.setItem(workshopStorageKey, JSON.stringify(workshop)); } catch { storageAvailable = false; }
       persist(); updateBaseSize();
@@ -490,13 +521,10 @@ if (player) {
     baseWidth?.addEventListener('input', onBaseSizeInput);
     baseDepth?.addEventListener('input', onBaseSizeInput);
     if (project.id === 'base') updateBaseSize();
-    const baseMeasure = player.querySelector<HTMLInputElement>('[data-base-measure]');
-    const savedBase = cork.overrides[project.guideId]?.baseCircumference;
-    if (baseMeasure && savedBase) baseMeasure.value = String(savedBase);
     baseMeasure?.addEventListener('input', () => {
-      if (!baseMeasure.validity.valid || !Number.isFinite(baseMeasure.valueAsNumber)) return;
+      if (!showMeasureError(baseMeasure)) { clearMeasurement('baseCircumference'); return; }
       const circumference = baseMeasure.valueAsNumber;
-      if (baseChecks.length) { baseChecks = []; persist(); }
+      if (values.baseCircumference !== circumference) invalidateCutting();
       const suggested = supportSuggestions(circumference, cork.bodyHeight);
       const old = cork.overrides[project.guideId] ?? {};
       cork.overrides[project.guideId] = {...old, baseCircumference:circumference};

@@ -100,9 +100,18 @@ try {
       await ev('document.querySelector("[data-open-pattern]:not([disabled])").click()');
       assert.equal(await ev('document.querySelector("[data-print-part=main]").disabled'),true,'wide straps block printing');
       await ev('document.querySelector("[data-picker-close]").click();(()=>{const e=document.querySelector("[data-strap-width]");e.value="3";e.dispatchEvent(new Event("input",{bubbles:true}));})()');
-      assert.equal(await ev(`document.querySelector('[data-stage="1"] [data-next]').disabled`),false,'corrected width fits');
+      assert.equal(await ev('document.querySelector("[data-strap-width]").validity.valid'),true,'corrected width fits');
+      assert.equal(await ev(`document.querySelector('[data-stage="1"] [data-next]').disabled`),true,'measurement still required');
       assert.equal(await ev('JSON.parse(localStorage.getItem("lvc:v1:guest:taller:recorridos:v1:primer-corcho")).peto.completed.length'),2,'cutting must be repeated after width change');
       await ev('(()=>{const e=document.querySelector("[data-strap-measure]");e.value="67";e.dispatchEvent(new Event("input",{bubbles:true}));})()');
+      assert.equal(await ev(`document.querySelector('[data-stage="1"] [data-next]').disabled`),false,'valid measurement and width allow progress');
+      await ev('(()=>{const e=document.querySelector("[data-strap-measure]");e.value="";e.dispatchEvent(new Event("input",{bubbles:true}));})()');
+      assert.equal(await ev(`document.querySelector('[data-stage="1"] [data-next]').disabled`),true,'cleared strap measurement blocks progress');
+      await ev(`document.querySelector('[data-stage="1"] [data-open-pattern]').click()`);
+      assert.equal(await ev('document.querySelector("[data-print-part=main]").disabled'),true,'cleared strap measurement blocks stale print');
+      assert.equal(await ev('!JSON.parse(localStorage.getItem("lvc:v1:guest:taller:corchos:v2")).profiles[0].overrides["ropa-coat-jardin"].strapLength'),true,'cleared measurement is not saved');
+      assert.equal(await ev('!document.querySelector("[data-measure-error]").hidden'),true,'measurement error is visible');
+      await ev('document.querySelector("[data-picker-close]").click();(()=>{const e=document.querySelector("[data-strap-measure]");e.value="67";e.dispatchEvent(new Event("input",{bubbles:true}));})()');
       await ev(`document.querySelector('[data-stage="1"] [data-open-pattern]').click()`);
       assert.equal(await ev('document.querySelector("[data-print-part=main]").disabled'),false,'corrected pattern can print');
       await ev('document.querySelector("[data-print-part=main]").click()');
@@ -209,6 +218,14 @@ try {
           await ev('document.querySelector("[data-photo-close]").click()');
         }
         if((route.startsWith('ropa/') || route.startsWith('bases/')) && i === 1) await ev('(()=>{const e=document.querySelector("[data-strap-measure], [data-base-measure]");e.value="67";e.dispatchEvent(new Event("input",{bubbles:true}));})()');
+        if(route.startsWith('bases/') && i === 1) {
+          await ev('(()=>{const e=document.querySelector("[data-base-measure]");e.value="";e.dispatchEvent(new Event("input",{bubbles:true}));})()');
+          assert.equal(await ev(selector(stage(i) + ' [data-next]') + '.disabled'),true,'cleared base measurement blocks progress');
+          await ev(selector(stage(i) + ' [data-open-pattern]') + '.click()');
+          assert.equal(await ev('Array.from(document.querySelectorAll("[data-print-part]")).every(button=>button.disabled)'),true,'cleared base measurement blocks stale print');
+          assert.equal(await ev('!document.querySelector("[data-measure-error]").hidden'),true,'base measurement error is visible');
+          await ev('document.querySelector("[data-picker-close]").click();(()=>{const e=document.querySelector("[data-base-measure]");e.value="67";e.dispatchEvent(new Event("input",{bubbles:true}));})()');
+        }
         if(route.startsWith('bases/') && i === 1) {
           await ev('document.querySelector("[data-base-size-controls]").open=true');
           await ev('(()=>{const e=document.querySelector("[data-base-width]");e.value="5";e.dispatchEvent(new Event("input",{bubbles:true}));})()');

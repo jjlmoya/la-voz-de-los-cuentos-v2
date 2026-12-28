@@ -186,6 +186,8 @@ La prueba `node scripts/verify-craft-journey.mjs` comprueba la sección activa, 
 
 En la medición del peto se puede abrir «Ajustar el ancho de los tirantes». El dibujo indica qué dimensión se modifica. El máximo depende del ancho del peto y se redondea hacia abajo a décimas de milímetro. Si el ancho supera el máximo, se bloquean la impresión y el avance desde la medición. Cambiar el ancho o el largo obliga a repetir el corte y los pasos siguientes.
 
+Al borrar una medida del papel o del contorno de la base se elimina su valor guardado. El recorrido vuelve a dejar pendientes el corte y el montaje. La impresión y el avance quedan bloqueados hasta introducir una medida válida. Los cambios de tamaño de la plataforma también requieren repetir el corte y comprobar la estabilidad.
+
 ## Materiales de las prendas del catálogo
 
 `wearable-materials.mjs` calcula el tamaño del fieltro y el número de hojas a partir del patrón. Las cantidades de colores y herramientas dependen del tipo de prenda. Al editar una medida, la ficha actualiza la lista. La búsqueda del catálogo incluye los materiales calculados.
