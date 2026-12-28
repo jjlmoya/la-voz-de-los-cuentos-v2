@@ -33,6 +33,8 @@ try {
   for(const width of [390,1280]){
     await send('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<600});
     await go('/perfil/','#fitting');
+    await ev('document.querySelector("#profile-tab-armario").click()');
+    assert.equal(await ev('!document.querySelector("#profile-panel-armario").hidden'),true);
     await ev('document.querySelector("[data-category=buttons]").click();document.querySelector("[data-wear=shape][data-piece=esmalte]").click();document.querySelector("[data-wear=buttons][data-piece=azul]").click()');
     const href=await ev('document.querySelector("[data-physical-guide]").getAttribute("href")');
     const target=new URL(href,origin);
@@ -42,6 +44,7 @@ try {
     await go(target.pathname+target.search,'[data-craft-player]');
     assert.equal(await ev('document.querySelectorAll("[data-face-composite]")[2].hidden'),false);
     await go('/perfil/','#fitting');
+    await ev('document.querySelector("#profile-tab-armario").click()');
     await ev('document.querySelector("[data-category=coat]").click();document.querySelector("[data-wear=coat][data-piece=jardin]").click()');
     assert.equal(await ev('document.querySelector("[data-physical-guide]").getAttribute("href")'),'/taller-de-corcho/ropa/pieza-jardin/');
     await ev('localStorage.clear()');

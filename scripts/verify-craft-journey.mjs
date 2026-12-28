@@ -32,8 +32,13 @@ try {
     await send('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<600});
     await go('/taller-de-corcho/');
     assert.equal(await ev('document.querySelectorAll("[data-project-card]").length'),4);
+    assert.equal(await ev('Array.from(document.querySelectorAll("[data-project-card] img")).every(img=>img.srcset.includes("480w"))'),true);
     for(const [route,total] of projects){
       await go('/taller-de-corcho/'+route);
+      const source=await ev('document.querySelector(".craft-steps img").src');
+      assert.match(source,/\/160\//,'thumbnail '+route);
+      const stageSource=await ev('document.querySelector("[data-stage=materials] img").decode().then(()=>document.querySelector("[data-stage=materials] img").currentSrc)');
+      if(width < 600) assert.match(stageSource,/\/480\//,'mobile image '+route);
       const overflow=await ev('document.documentElement.scrollWidth > innerWidth + 1');
       assert.equal(overflow,false,route+' overflow');
       assert.equal(await ev('document.querySelectorAll("[data-stage]:not([hidden])").length'),1);
