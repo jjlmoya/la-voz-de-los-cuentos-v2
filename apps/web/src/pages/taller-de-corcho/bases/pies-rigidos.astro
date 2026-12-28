@@ -114,14 +114,16 @@ const steps = [
   let step = 0, furthest = 0;
   let size = rigidFeetSize(profile.circumference,profile.bodyHeight);
   const key = () => 'taller:rigidos:v3:' + profile.id;
+  const sizeKey = () => profile.circumference + ':' + profile.bodyHeight;
   function restore() {
     try {
       const saved = JSON.parse(progress.getItem(key()) || 'null');
+      if (saved?.size !== sizeKey()) {step=0;furthest=0;return;}
       step = Number.isInteger(saved?.step) ? Math.max(0,Math.min(6,saved.step)) : 0;
       furthest = Number.isInteger(saved?.furthest) ? Math.max(step,Math.min(6,saved.furthest)) : step;
     } catch { step=0; furthest=0; }
   }
-  function save() { try {progress.setItem(key(),JSON.stringify({step,furthest}));} catch {} }
+  function save() { try {progress.setItem(key(),JSON.stringify({step,furthest,size:sizeKey()}));} catch {} }
   function text(s:string,value:string) {find(s).textContent=value;}
   function dimensions() {
     size=rigidFeetSize(profile.circumference,profile.bodyHeight);
