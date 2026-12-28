@@ -11,6 +11,14 @@ const files = [
   'armario/teatro.webp',
   'armario/observatorio.webp',
   'objetos/cuna-de-fresno-en-tocon.webp',
+  'games/king-trousers/poses.webp',
+  'games/king-trousers/vega.webp',
+  'games/king-trousers/duel.webp',
+  'games/king-trousers/finale.webp',
+  'games/king-trousers/cast.webp',
+  'games/king-trousers/river.webp',
+  'games/king-trousers/views.webp',
+  'games/king-trousers/props.webp',
 ];
 const write = process.argv.includes('--write');
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');

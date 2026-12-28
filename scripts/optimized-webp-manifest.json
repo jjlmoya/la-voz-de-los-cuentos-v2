@@ -23,5 +23,45 @@
     "before": 485896,
     "after": 447536,
     "hash": "ecd767de0ac27cacb94c920d4ae594ddcb908bbe0f2693cdb360b6b69383851d"
+  },
+  "games/king-trousers/poses.webp": {
+    "before": 623354,
+    "after": 607892,
+    "hash": "946d1fd97f9065c70a65e508a07795f5634671cdabe30792552ed315ad2a34af"
+  },
+  "games/king-trousers/vega.webp": {
+    "before": 693392,
+    "after": 656498,
+    "hash": "7e8f1bbf630113ab8bb786c1625aec5071b22fd0fa9c28e01769e1ac3e6f9689"
+  },
+  "games/king-trousers/duel.webp": {
+    "before": 226648,
+    "after": 221950,
+    "hash": "938faf78907b9af3e3e1625f1cd543b906f8c6f3230e72f9880c400006936993"
+  },
+  "games/king-trousers/finale.webp": {
+    "before": 454460,
+    "after": 440712,
+    "hash": "15f4279c5d07a5614d706b36c7259e052b58942cb4877d1a54e2a41301654b0d"
+  },
+  "games/king-trousers/cast.webp": {
+    "before": 462008,
+    "after": 452576,
+    "hash": "da30f6acd9a4ae0876f7550908552012f39f63fc831fe312440b2325bd29be1b"
+  },
+  "games/king-trousers/river.webp": {
+    "before": 394128,
+    "after": 379294,
+    "hash": "e9e595e9e1c2bd0c0d182ce409544d65e7e54fc3f98164ba1b9e1369a13a38df"
+  },
+  "games/king-trousers/views.webp": {
+    "before": 489478,
+    "after": 476192,
+    "hash": "cb2cfd689125af7b111ef9baaff1c27e30839a05a1b6aa3d27e0556b8ed159df"
+  },
+  "games/king-trousers/props.webp": {
+    "before": 359186,
+    "after": 349282,
+    "hash": "5cf07eea92f4b6ff6274ded6f05e63420788464672f57c2e5eade4e9f8ed330e"
   }
 }
