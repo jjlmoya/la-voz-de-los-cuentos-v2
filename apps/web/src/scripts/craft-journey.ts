@@ -267,9 +267,6 @@ if (player) {
     }
     state = finishAction(state, project); persist(); render(true);
   }));
-  player.querySelectorAll<HTMLButtonElement>('[data-back]').forEach(button => button.addEventListener('click', () => {
-    state.current = Math.max(-1, state.current - 1); persist(); render(true);
-  }));
   const confirm = player.querySelector<HTMLElement>('[data-restart-confirm]')!;
   player.querySelector('[data-restart]')?.addEventListener('click', () => { confirm.hidden = false; });
   player.querySelector('[data-restart-no]')?.addEventListener('click', () => { confirm.hidden = true; });

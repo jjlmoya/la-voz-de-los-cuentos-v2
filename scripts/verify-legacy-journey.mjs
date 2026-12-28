@@ -91,7 +91,7 @@ try {
     await ev('document.querySelector("[data-guide-reset]").click()');
     assert.equal(await ev('document.querySelector("[data-material-label]").textContent'), originalFelt, 'Felt size resets');
     await ev('document.querySelectorAll("[data-step-select]")[2].click();document.querySelector("[data-step-next]").click()');
-    assert.equal(await ev('document.querySelector("[data-step-status]").textContent.includes("1 hecho")'),true);
+    assert.equal(await ev('document.querySelectorAll(".step-done").length === 1'),true);
     await send('Page.navigate',{url:origin+'/taller-de-corcho/'});
     const card = '[data-home-guide=ropa-hat-mago]';
     for(let i=0;i<100;i++){
@@ -115,9 +115,9 @@ try {
     assert.equal(await ev('document.querySelector("[data-step-progress]").getAttribute("aria-valuenow")'),'1','progress reflects completed steps');
     const original = await ev('document.querySelector("[data-cork-card][aria-pressed=true]").dataset.corkCard');
     await ev('document.querySelector("[data-cork-add]").click()');
-    assert.equal(await ev('document.querySelector("[data-step-status]").textContent.includes("0 hechos")'),true);
+    assert.equal(await ev('document.querySelectorAll(".step-done").length === 0'),true);
     await ev('Array.from(document.querySelectorAll("[data-cork-card]")).find(card=>card.dataset.corkCard==='+JSON.stringify(original)+').click()');
-    assert.equal(await ev('document.querySelector("[data-step-status]").textContent.includes("1 hecho")'),true);
+    assert.equal(await ev('document.querySelectorAll(".step-done").length === 1'),true);
     await ev('document.querySelector("[data-show-all-steps]").click()');
     assert.equal(await ev('document.querySelectorAll("[data-step-index]:not([hidden])").length'),await ev('document.querySelectorAll("[data-step-index]").length'));
     await ev('document.querySelector("[data-show-all-steps]").click()');

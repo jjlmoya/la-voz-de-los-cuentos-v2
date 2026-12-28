@@ -2,7 +2,7 @@
 const { href = '/taller-de-corcho/' } = Astro.props;
 ---
 <div class="workshop-back">
-  <a class="back-to-catalog" href={href}>
+  <a class="back-to-catalog" title="Volver al taller" aria-label="Volver al taller" href={href}>
     <span class="workshop-back-icon" aria-hidden="true">
       <svg viewBox="0 0 32 32" fill="none" focusable="false">
         <path d="M4 13 16 5l12 8M7 12v15h18V12" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
@@ -10,14 +10,14 @@ const { href = '/taller-de-corcho/' } = Astro.props;
         <ellipse cx="16" cy="16" rx="4" ry="1.6" fill="#f3d4a3" stroke="#755333" stroke-width="1.5"/>
       </svg>
     </span>
-    <span>Volver al taller</span>
+
   </a>
 </div>
 <style>
   .workshop-back { max-width:1000px; margin:18px auto 8px; }
   .workshop-back .back-to-catalog {
     display:inline-flex; align-items:center; gap:9px; min-height:48px; margin:0;
-    padding:5px 16px 5px 5px; border:1px solid #b6cbbd; border-radius:14px;
+    padding:5px; border:1px solid #b6cbbd; border-radius:14px;
     background:#edf3e8; color:#244b43; text-decoration:none;
     font:800 .95rem/1.2 var(--font-ui,system-ui,sans-serif);
   }

@@ -1,10 +1,11 @@
 ---
+import WorkshopAction from './WorkshopAction.astro';
 import WorkshopSteps from './WorkshopSteps.astro';
 import WorkshopIcon from './WorkshopIcon.astro';
 import PatternField from './PatternField.astro';
 import '../styles/pattern-board.css';
 import { crownMaterialList } from '../lib/cork-patterns.mjs';
-import { workshopHomeHref } from '../lib/workshop-catalog.mjs';
+
 import PrintPreviewControls from './PrintPreviewControls.astro';
 import WorkshopGuideHero from './WorkshopGuideHero.astro';
 import WorkshopPieceArt from './WorkshopPieceArt.astro';
@@ -40,11 +41,7 @@ const materials = guide.template === 'wearable' ? wearableMaterialList(guide, {.
   <div class="guide-materials" id="materiales">
     <h2>Materiales</h2>
     <ul>{materials.map(([material, label], index) => <li>{guide.template === 'wearable' && material === 'felt' ? <FeltSwatchesArt uid={`mat-${id}-felt-${index}`} colors={wearableFeltColors(guide, index)} label={label}/> : material === 'paint' ? <TextilePaintArt uid={`mat-${id}-paint`}/> : <CorkArt guide={guide.art} scene="material" material={material} uid={`mat-${id}-${material}-${index}`}/>}<span data-material-label={index}>{label}</span></li>)}</ul>
-    {materials.some(([material]) => material === 'felt') && <div class="guide-material-links">
-      <a class="felt-help-link" href="/taller-de-corcho/materiales/#coser"><WorkshopIcon name="sew"/>Coser</a>
-      {['dress','jacket','vest'].includes(guide.patternKind) && <a class="felt-help-link" href="/taller-de-corcho/materiales/#sobrehilado">Sobrehilado</a>}
-    </div>}
-    {guide.digital && <a class="workshop-guide-next" href="#plantilla">Plantilla</a>}
+
   </div>
   <div class="guide-pattern" id="plantilla">
     <div class="guide-pattern-controls">
@@ -54,8 +51,8 @@ const materials = guide.template === 'wearable' ? wearableMaterialList(guide, {.
         <div class="guide-fields">{fields.map(field => <PatternField field={field} initial={initial} id={id}/>)}</div>
         <div class="guide-actions">
           <button type="submit" class="guide-print" data-fit-confirm hidden><WorkshopIcon name="check"/>Confirmar</button>
-          <button type="button" class="guide-print" data-guide-print aria-label={guide.print}><WorkshopIcon name="print"/>Imprimir</button>
-          <button type="button" class="guide-reset" data-guide-reset aria-label="Restablecer medidas" title="Restablecer medidas"><WorkshopIcon name="reset"/>Restablecer</button>
+          <WorkshopAction icon="print" label={guide.print} data-guide-print/>
+          <WorkshopAction icon="reset" label="Restablecer medidas" data-guide-reset/>
         </div>
         {(guide.template === 'base' || ['bow','glasses','pinafore','top-hat','feather-hat'].includes(guide.patternKind)) && <div class="guide-extra-print">
           <button type="button" class="guide-reset" data-extra-print><WorkshopIcon name="paper"/>{guide.patternKind === 'glasses' ? 'Banda y patillas' : 'Otras piezas'}</button>
@@ -90,7 +87,7 @@ const materials = guide.template === 'wearable' ? wearableMaterialList(guide, {.
       {guide.patternKind === 'pinafore' && <p class="pattern-key">A Cuerpo · B Peto · C Bolsillo · D Tirantes</p>}
     </div>
   </div>
-  {guide.digital && <a class="workshop-guide-next" href="#pasos">Montaje</a>}
+
   {guide.template === 'face' && <FaceOptions/>}
   <div class="guide-steps" id="pasos">
     <div class="steps-heading"><div><h2>Montaje</h2><span class="step-progress-label" data-step-status role="status" aria-live="polite"></span></div>
@@ -102,15 +99,17 @@ const materials = guide.template === 'wearable' ? wearableMaterialList(guide, {.
       <WorkshopPieceArt guide={guide} scene={scene} uid={`step-${id}-${index}`}/>
       <div class="guide-step-copy"><p class="step-number">Paso {index + 1}</p><h3 tabindex="-1">{title}</h3><p>{copy}</p>
         {['shoe','boots'].includes(guide.patternKind) && scene === 'attach' && <a class="felt-help-link" href="/taller-de-corcho/bases/base-de-carton/">Soporte rígido de cartón</a>}
+        {materials.some(([material]) => material === 'felt') && (scene === 'sew' || /\b(cose|coser|borda|sobrehila)\b/i.test(title)) &&
+          <a class="sewing-tip" href={'/taller-de-corcho/materiales/' + (/sobrehil/i.test(title) ? '#sobrehilado' : '#coser')} aria-label="Cómo coser el fieltro" title="Cómo coser el fieltro"><WorkshopIcon name="sew"/></a>}
         {(stepMeasures[guide.measureSet]?.[index] ?? []).length > 0 && <div class="step-measures">
           {(stepMeasures[guide.measureSet]?.[index] ?? []).map(([key, label]) => <span>{label} <strong data-step-value={key}>{initial[key as keyof typeof initial] ?? 75}</strong> mm</span>)}
         </div>}
       </div>
     </li>)}</ol>
     <div class="step-controls" data-step-controls hidden>
-      <button type="button" class="guide-reset" data-step-prev>Anterior</button>
-      <button type="button" class="guide-print" data-step-next><span>Siguiente</span></button>
-      <a class="guide-start" data-step-finish href={workshopHomeHref(guide.categoryId)} hidden>Volver al taller</a>
+
+      <button type="button" data-step-next class="step-token"><WorkshopIcon name="star"/><span></span></button>
+      <span data-step-finish role="status" hidden><WorkshopIcon name="star"/> ¡Listo!</span>
     </div>
   </div>
   <p class="guide-safety">{['crown','wearable','skirt','pinafore','cape','hand'].includes(guide.template) ? 'La aguja la maneja una persona adulta. Retira los útiles al terminar.' : guide.template === 'base' ? 'Pide ayuda adulta para cortar el cartón grueso.' : 'Usa tijeras infantiles y pide ayuda adulta cuando sea necesario.'}</p>
@@ -123,6 +122,11 @@ const materials = guide.template === 'wearable' ? wearableMaterialList(guide, {.
     <p class="print-sheet-count" data-print-count role="status"></p>
     <PrintPreviewControls/>
     <div class="print-dialog-pages" data-print-preview></div>
-    <div class="print-dialog-actions"><button type="button" class="guide-print" data-print-confirm>Imprimir</button></div>
+    <div class="print-dialog-actions"><WorkshopAction icon="print" label="Imprimir" data-print-confirm/></div>
   </dialog>
 </section>
+
+<style>
+  .sewing-tip {display:inline-grid;place-items:center;background:#ffedc8;border-radius:14px;width:46px;height:46px}
+  .guide-section .guide-actions {justify-content:center; gap:16px}
+</style>

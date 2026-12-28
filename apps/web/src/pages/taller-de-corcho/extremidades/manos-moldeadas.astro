@@ -1,4 +1,5 @@
 ---
+import WorkshopIcon from '../../../components/WorkshopIcon.astro';
 import WorkshopSteps from '../../../components/WorkshopSteps.astro';
 import CraftLayout from '../../../components/CraftLayout.astro';
 const folder = '/taller-corcho/manos/';
@@ -20,19 +21,17 @@ const steps = [
       <div><h2>{title}</h2><p>{instruction}</p></div>
     </section>)}
     <div class="stage-controls">
-      <button type="button" data-prev>Anterior</button>
-      <button type="button" data-next>Siguiente</button>
+      <button type="button" class="step-token" data-next><WorkshopIcon name="star"/><span></span></button>
     </div>
     <p class="note">Imágenes generadas como referencia de montaje.</p>
     <a href="/taller-de-corcho/extremidades/brazos-con-manos/">Ver cómo coser la banda</a>
   </article>
 </CraftLayout>
 <script>
-  import { bindWorkshopSteps } from '../../../scripts/workshop-steps';
+  import { bindWorkshopSteps, updateStepToken } from '../../../scripts/workshop-steps';
   import { progress } from '../../../lib/progress';
   const root=document.querySelector('.hand-guide')!;
   const steps=[...root.querySelectorAll<HTMLElement>('[data-hand-step]')];
-  const prev=root.querySelector<HTMLButtonElement>('[data-prev]')!;
   const next=root.querySelector<HTMLButtonElement>('[data-next]')!;
   const key='taller:manos:paso';
   let index=0;
@@ -40,12 +39,11 @@ const steps = [
   function show(n:number) {
     index=Number.isInteger(n) && n>=0 && n<steps.length ? n : 0;
     steps.forEach((step,i)=>step.hidden=i!==index);
-    select(index);
-    prev.hidden=index===0;
     next.hidden=index===steps.length-1;
+    updateStepToken(next,index,steps.length);
+    select(index);
     try {progress.setItem(key,String(index));} catch {}
   }
-  prev.onclick=()=>show(index-1);
   next.onclick=()=>show(index+1);
   try {show(Number(progress.getItem(key)));} catch {show(0);}
 </script>

@@ -5,7 +5,7 @@ import { feltQuickSewingSteps } from '../lib/felt-techniques.mjs';
 <dialog class="felt-help-dialog" data-felt-help-dialog aria-labelledby="felt-help-title">
   <header>
     <h2 id="felt-help-title">Coser fieltro</h2>
-    <button type="button" class="craft-secondary" data-felt-close>Volver al proyecto</button>
+    <button type="button" class="craft-secondary" data-felt-close aria-label="Cerrar">×</button>
   </header>
   {feltQuickSewingSteps.map(([scene,title,copy],index) => <section data-felt-step={index} hidden={index !== 0}>
     <FeltJoinArt scene={scene} uid={'craft-felt-help-' + index}/>
@@ -14,9 +14,9 @@ import { feltQuickSewingSteps } from '../lib/felt-techniques.mjs';
     <p>{copy}</p>
   </section>)}
   <footer>
-    <button type="button" class="craft-secondary" data-felt-prev>Anterior</button>
+    <button type="button" class="craft-secondary" data-felt-prev aria-label="Paso anterior">1</button>
     <span data-felt-status role="status"></span>
-    <button type="button" class="craft-primary" data-felt-next>Siguiente</button>
+    <button type="button" class="craft-primary" data-felt-next aria-label="Paso siguiente">2</button>
   </footer>
   <a class="craft-help-adhesive" href="/taller-de-corcho/materiales/#adhesivo">Cómo probar un adhesivo textil</a>
 </dialog>
@@ -32,7 +32,10 @@ import { feltQuickSewingSteps } from '../lib/felt-techniques.mjs';
     function render() {
       steps.forEach((step, i) => { step.hidden = i !== index; });
       prev.disabled = index === 0;
-      next.textContent = index === steps.length - 1 ? 'Listo' : 'Siguiente';
+      prev.hidden = index === 0;
+      prev.textContent = String(index);
+      next.textContent = index === steps.length - 1 ? '✓' : String(index+2);
+      next.setAttribute('aria-label', index === steps.length - 1 ? 'Cerrar' : 'Paso ' + (index+2));
       status.textContent = (index + 1) + ' de ' + steps.length;
     }
     document.querySelectorAll<HTMLElement>('[data-felt-help]').forEach(button => button.addEventListener('click', () => {

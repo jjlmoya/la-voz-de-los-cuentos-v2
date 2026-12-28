@@ -1,0 +1,19 @@
+---
+import WorkshopIcon from './WorkshopIcon.astro';
+const { icon, label, ...attrs } = Astro.props;
+---
+<button type="button" {...attrs} class="workshop-action" aria-label={label} title={label}>
+  <WorkshopIcon name={icon}/>
+</button>
+<style>
+  button.workshop-action[aria-label] {
+    flex:0 0 48px;
+    display:inline-grid; place-items:center; width:48px; height:48px; min-width:48px;
+    padding:0; border-radius:16px; border:1px solid #b6d5cb; background:#e2f5ee;
+    color:#214940; box-shadow:0 3px #a4cbbd; cursor:pointer;
+  }
+  button.workshop-action[data-guide-reset] {background:#fffaf0;border-color:#ecd2bd;box-shadow:0 3px #ecd2bd}
+  button.workshop-action:hover {background:#fff0bd}
+  button.workshop-action:focus-visible {outline:3px solid #32639c;outline-offset:3px}
+  button.workshop-action:disabled {opacity:.5;cursor:default}
+</style>

@@ -1,4 +1,5 @@
 ---
+import WorkshopAction from './WorkshopAction.astro';
 import WorkshopSteps from './WorkshopSteps.astro';
 import { projectImage, projectImageSrcset, craftMaterialIcons } from '../lib/craft-projects.mjs';
 import { wardrobeImage } from '../lib/wardrobe-images.mjs';
@@ -38,6 +39,7 @@ const materialsImage = project.id === 'peto' ? 'peto-1' : project.id + '-1';
       <div class="craft-material-title">
         <h2 tabindex="-1" data-stage-heading>Materiales</h2>
         <span data-material-count role="status" aria-live="polite"></span>
+        <WorkshopAction icon="paper" label={project.id === 'cara' ? 'Dibujo' : 'Plantilla'} data-open-pattern/>
       </div>
       {project.id === 'cara' && <details class="craft-face-options"><summary>Cambiar cara</summary><FaceOptions compact/></details>}
       <div class="craft-material-progress">
@@ -51,10 +53,6 @@ const materialsImage = project.id === 'peto' ? 'peto-1' : project.id + '-1';
           <input type="checkbox" data-material={index}/>
         </label></li>)}
       </ul>
-      <div class="craft-tools">
-        {['peto','brazos'].includes(project.id) && <button class="craft-secondary craft-felt-help" type="button" data-felt-help aria-label="Coser el fieltro"><WorkshopIcon name="sew"/>Coser</button>}
-        <button class="craft-print-link" type="button" data-open-pattern><WorkshopIcon name="paper"/>{project.id === 'cara' ? 'Dibujo' : 'Plantilla'}</button>
-      </div>
       <button class="craft-primary" type="button" data-next><WorkshopIcon name="star"/><span>Empezar</span></button>
     </div>
   </div>
@@ -78,18 +76,18 @@ const materialsImage = project.id === 'peto' ? 'peto-1' : project.id + '-1';
       </div>}
       {project.id === 'peto' && index === 0 && <p class="craft-hint" data-placement-warning hidden>Este peto necesita un corcho más alto. <a href="/taller-de-corcho/medidas/">Elegir otro corcho</a></p>}
       {(['peto','base','brazos'].includes(project.id) && index === 2) &&
-        <button class="craft-print-link" type="button" data-open-pattern><WorkshopIcon name="paper"/>Plantilla</button>}
-      {project.id === 'cara' && index === 1 && <button class="craft-print-link" type="button" data-open-pattern>Dibujo</button>}
+        <WorkshopAction icon="paper" label="Plantilla" data-open-pattern/>}
+      {project.id === 'cara' && index === 1 && <WorkshopAction icon="paper" label="Dibujo" data-open-pattern/>}
       {project.id === 'peto' && index === 3 && <button class="craft-print-link" type="button" data-flower-guide>Girasol</button>}
       {((project.id === 'peto' && [6,7,8,9,10,11].includes(index)) || (project.id === 'brazos' && [4,5,7].includes(index))) &&
-        <button class="craft-secondary craft-felt-help" type="button" data-felt-help><WorkshopIcon name="sew"/>Coser</button>}
+        <WorkshopAction icon="sew" label="Cómo coser el fieltro" data-felt-help/>}
       {project.id === 'cara' && index === 1 && <p class="craft-hint" data-face-spacing></p>}
       {project.id === 'brazos' && index === 1 && <div class="craft-strap-field guide-fields">
         <PatternField id="step" field={['arm-band-measure','Contorno',20,400]} inputProps={{'data-arm-band-measure':'', 'aria-describedby':'arms-measure-error', placeholder:'···'}}/>
         <p id="arms-measure-error" data-measure-error role="status" hidden></p>
         <div data-arm-fit-warning hidden><p data-arm-fit-error role="status"></p><button class="craft-secondary" type="button" data-arm-reset-size>Restablecer</button></div>
         <output data-cut-length hidden></output>
-        <button type="button" class="craft-print-link" data-open-pattern><WorkshopIcon name="paper"/>Plantilla</button>
+        <WorkshopAction icon="paper" label="Plantilla" data-open-pattern/>
       </div>}
       {project.id === 'base' && [1,7].includes(index) && <SupportPlacementArt/>}
       {project.id === 'peto' && index === 1 && <div class="craft-strap-field guide-fields">
@@ -105,13 +103,13 @@ const materialsImage = project.id === 'peto' ? 'peto-1' : project.id + '-1';
         </details>
         <p data-strap-width-error role="status" hidden></p>
         <output data-cut-length hidden></output>
-        <button type="button" class="craft-print-link" data-open-pattern><WorkshopIcon name="paper"/>Plantilla</button>
+        <WorkshopAction icon="paper" label="Plantilla" data-open-pattern/>
       </div>}
       {project.id === 'base' && index === 1 && <div class="craft-strap-field guide-fields">
         <PatternField id="step" field={['base-measure','Contorno',20,400]} inputProps={{'data-base-measure':'', 'aria-describedby':'base-measure-error', placeholder:'···'}}/>
         <p id="base-measure-error" data-measure-error role="status" hidden></p>
         <output data-cut-length hidden></output>
-        <button type="button" class="craft-print-link" data-open-pattern><WorkshopIcon name="paper"/>Plantilla</button>
+        <WorkshopAction icon="paper" label="Plantilla" data-open-pattern/>
         <details class="base-size-controls" data-base-size-controls>
           <summary>Plataforma</summary>
           <PatternField id="step" field={['base-width','Ancho',5,700]} inputProps={{'data-base-width':''}}/>
@@ -132,8 +130,7 @@ const materialsImage = project.id === 'peto' ? 'peto-1' : project.id + '-1';
         </details>
       </fieldset>}
       <div class="craft-step-actions">
-        <button type="button" class="craft-secondary" data-back>Anterior</button>
-        <button type="button" class="craft-primary" data-next>{index === project.steps.length-1 ? 'Terminar' : 'Siguiente'}</button>
+        <button type="button" class="step-token" data-next aria-label={index===project.steps.length-1 ? "Terminar" : "Paso "+(index+2)} title={index===project.steps.length-1 ? "Terminar" : "Paso "+(index+2)}><WorkshopIcon name="star"/><span>{index===project.steps.length-1 ? "" : index+2}</span></button>
       </div>
     </div>
   </div>)}
@@ -174,6 +171,6 @@ const materialsImage = project.id === 'peto' ? 'peto-1' : project.id + '-1';
     <p class="print-sheet-count" data-print-count role="status"></p>
     <PrintPreviewControls/>
     <div class="print-dialog-pages" data-print-preview></div>
-    <div class="print-dialog-actions"><button type="button" class="guide-print" data-print-confirm>Imprimir</button></div>
+    <div class="print-dialog-actions"><WorkshopAction icon="print" label="Imprimir" data-print-confirm/></div>
   </dialog>
 </article>

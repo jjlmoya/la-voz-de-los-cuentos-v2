@@ -1,4 +1,6 @@
 ---
+import WorkshopAction from '../../../components/WorkshopAction.astro';
+import WorkshopIcon from '../../../components/WorkshopIcon.astro';
 import WorkshopSteps from '../../../components/WorkshopSteps.astro';
 import CraftLayout from '../../../components/CraftLayout.astro';
 const imageBase = '/taller-corcho/pies/rigidos/';
@@ -13,7 +15,6 @@ const steps = [
 ---
 <CraftLayout title="Pies rígidos">
   <article class="feet-workshop" data-feet>
-    <a class="back-link" href="/taller-de-corcho/#bases">Bases del taller</a>
     <header class="workshop-title">
       <div><h1>Pies rígidos</h1><p>Vamos a poner tu corcho de pie.</p></div>
       <button class="result-button" type="button" data-open="result">
@@ -23,7 +24,7 @@ const steps = [
     </header>
     <div class="quick-tools">
       <button type="button" data-open="kit"><img src={imageBase+'materiales.webp'} width="42" height="32" alt=""/>Materiales</button>
-      <button type="button" data-open="template"><span class="template-icon" aria-hidden="true"><i></i><i></i></span>Plantilla</button>
+      <button type="button" data-open="template" aria-label="Plantilla" title="Plantilla"><span class="template-icon" aria-hidden="true"><i></i><i></i></span></button>
       <button type="button" data-open="measure"><img src={imageBase+'resultado-300.webp'} width="42" height="32" alt=""/>Mi corcho</button>
     </div>
     <div class="step-nav" aria-label="Pasos del montaje">
@@ -49,8 +50,7 @@ const steps = [
     </div>
     <p class="size-warning" data-warning hidden>Estas medidas están fuera del rango de la guía. Revisa el tamaño con una persona adulta antes de empezar.</p>
     <div class="stage-controls">
-      <button class="secondary" type="button" data-prev>Anterior</button>
-      <button class="primary" type="button" data-next>Siguiente</button>
+      <button type="button" class="step-token" data-next><WorkshopIcon name="star"/><span></span></button>
       <button class="primary" type="button" data-restart hidden>Repetir</button>
     </div>
 
@@ -70,7 +70,7 @@ const steps = [
       <div class="dialog-heading"><h2>Plantilla</h2><button type="button" data-close>Cerrar</button></div>
       <p>Imprime al 100 %. Comprueba con una regla que el cuadrado mide 20 mm. Usa los óvalos como guía sobre el papel de horno.</p>
       <p class="size-note"><span>Zapatos</span><strong data-template-size></strong></p>
-      <button class="primary" type="button" data-print>Imprimir</button>
+      <WorkshopAction icon="print" label="Imprimir" data-print/>
     </dialog>
     <dialog data-dialog="measure" class="feet-dialog">
       <div class="dialog-heading"><h2>Mi corcho</h2><button type="button" data-close>Cerrar</button></div>
@@ -146,17 +146,15 @@ const steps = [
     sheet.style.setProperty('--spacing',size.holeSpacing+'mm');
     sheet.style.setProperty('--diameter',(profile.circumference / Math.PI).toFixed(2)+'mm');
   }
-  import { bindWorkshopSteps } from '../../../scripts/workshop-steps';
+  import { bindWorkshopSteps, updateStepToken } from '../../../scripts/workshop-steps';
   const selectStep=bindWorkshopSteps(root,go);
   const next=find<HTMLButtonElement>('[data-next]');
-  const prev=find<HTMLButtonElement>('[data-prev]');
   function render(move=false) {
     stages.forEach((s,i)=>s.hidden=i!==step);
     find('[data-finished]').hidden=step!==stages.length;
     find('[data-restart]').hidden=step!==stages.length;
     next.hidden=step===stages.length; next.disabled=!size;
-    next.textContent=step===stages.length-1?'Terminar':'Siguiente';
-    prev.hidden=step===0;
+    updateStepToken(next,step,stages.length);
     text('[data-count]',step===stages.length?'Montaje terminado':'Paso '+(step+1)+' de '+stages.length);
     selectStep(step);
     if(move) {
@@ -171,7 +169,6 @@ const steps = [
     window.print();
   };
   next.onclick=()=>{if(size)go(step+1);};
-  prev.onclick=()=>go(step-1);
   find('[data-restart]').onclick=()=>{go(0);};
   root.querySelectorAll<HTMLButtonElement>('[data-open]').forEach(button=>{
     button.onclick=()=>{

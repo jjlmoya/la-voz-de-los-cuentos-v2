@@ -1,4 +1,4 @@
-import { bindWorkshopSteps } from './workshop-steps';
+import { bindWorkshopSteps, updateStepToken } from './workshop-steps';
 import { mountPatternDials } from './pattern-dial';
 import { wearableMaterialList } from '../lib/wearable-materials.mjs';
 import { workshopGuides, workshopMeasurements, selectedGuidePattern, makeWorkshopStrip } from '../lib/cork-guides.mjs';
@@ -514,7 +514,6 @@ for (const section of document.querySelectorAll<HTMLElement>('.guide-steps')) {
   const navigation = section.querySelector<HTMLElement>('[data-step-navigation]')!;
   const controls = section.querySelector<HTMLElement>('[data-step-controls]')!;
   const all = section.querySelector<HTMLButtonElement>('[data-show-all-steps]')!;
-  const previous = section.querySelector<HTMLButtonElement>('[data-step-prev]')!;
   const next = section.querySelector<HTMLButtonElement>('[data-step-next]')!;
   const finish = section.querySelector<HTMLAnchorElement>('[data-step-finish]')!;
   const status = section.querySelector<HTMLElement>('[data-step-status]')!;
@@ -572,15 +571,15 @@ for (const section of document.querySelectorAll<HTMLElement>('.guide-steps')) {
       button.querySelector('span')!.textContent = String(i+1);
       button.setAttribute('aria-label', 'Paso ' + (i+1) + (journey.completed.includes(i) ? ' · Hecho' : '') + ' · ' + (steps[i].querySelector('h3')?.textContent || ''));
     });
-    selectStep(showAll ? -1 : index);
-    previous.disabled = index === 0;
+
     next.hidden = index === steps.length-1 && done;
-    next.querySelector('span')!.textContent = index === steps.length-1 ? 'Terminar' : 'Siguiente';
+    updateStepToken(next,index,steps.length);
     finish.hidden = !(index === steps.length-1 && done);
     status.textContent = 'Paso ' + (index + 1) + ' de ' + steps.length + (canSave ? '' : ' · Sin guardar');
     progressBar.setAttribute('aria-valuenow', String(journey.completed.length));
     progressBar.querySelector<HTMLElement>('span')!.style.width = (journey.completed.length / steps.length * 100) + '%';
     navigation.hidden = controls.hidden = showAll;
+    selectStep(showAll ? -1 : index);
     all.textContent = showAll ? 'Paso a paso' : 'Ver todos';
     all.setAttribute('aria-label', showAll ? 'Ver un paso cada vez' : 'Ver todos los pasos');
     all.setAttribute('aria-pressed',String(showAll));
@@ -600,7 +599,6 @@ for (const section of document.querySelectorAll<HTMLElement>('.guide-steps')) {
     }
   }
   navigation.hidden = controls.hidden = all.hidden = false;
-  previous.addEventListener('click', () => moveTo(index-1, true));
   next.addEventListener('click', () => {
     journey.current = index;
     journey = index === steps.length - 1
