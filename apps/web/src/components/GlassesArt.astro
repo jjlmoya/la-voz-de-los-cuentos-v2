@@ -1,0 +1,99 @@
+---
+import { makeWearablePattern, wearableExtraPattern, wearableSuggestions } from '../lib/wearable-patterns.mjs';
+const { scene = 'result', uid } = Astro.props;
+const values = {circumference:75, bodyHeight:45, ...wearableSuggestions('glasses',75,45)};
+const frame = makeWearablePattern('glasses', values);
+const parts = wearableExtraPattern('glasses', values)!;
+const id = (name:string) => uid + '-' + name;
+const ref = (name:string) => '#' + id(name);
+const fill = (name:string) => 'url(#' + id(name) + ')';
+const place = (w:number,h:number,x:number,y:number,boxW:number,boxH:number) => {
+  const scale = Math.min(boxW/w,boxH/h);
+  return 'translate('+(x+(boxW-w*scale)/2)+' '+(y+(boxH-h*scale)/2)+') scale('+scale+')';
+};
+const descriptions:Record<string,string> = {
+  result:'Gafas marrones sujetas al corcho con una banda trasera',
+  measure:'Medir el frente y los lados del corcho con papel',
+  prepare:'Marco, banda y dos patillas sobre el papel del patrón',
+  cut:'Recortar los huecos interiores y el marco',
+  temples:'Coser una patilla detrás de cada extremo del marco',
+  band:'Unir los extremos de la banda a las patillas por detrás',
+  assemble:'Comprobar que los huecos de las gafas dejan libres los ojos',
+};
+---
+<svg class="cork-art" viewBox="0 0 360 224" role="img" aria-label={descriptions[scene] ?? descriptions.result}>
+  <defs>
+    <linearGradient id={id('wood')}><stop stop-color="#aa7043"/><stop offset=".45" stop-color="#edbb80"/><stop offset="1" stop-color="#a36a40"/></linearGradient>
+    <linearGradient id={id('felt')} x2=".8" y2="1"><stop stop-color="#85684d"/><stop offset="1" stop-color="#514032"/></linearGradient>
+    <pattern id={id('weave')} width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5 5 0" stroke="#dac4a5" stroke-width=".8" opacity=".4"/></pattern>
+    <pattern id={id('grain')} width="19" height="17" patternUnits="userSpaceOnUse"><path d="m2 3 3 1m7 4 3-2m-8 9 3 1" stroke="#81502d" stroke-width="1.5" opacity=".35" stroke-linecap="round"/></pattern>
+    <pattern id={id('dots')} width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#839c9a" opacity=".23"/></pattern>
+    <symbol id={id('body')} viewBox="0 0 100 140">
+      <path d="M12 17Q50 2 88 17v102q-38 17-76 0Z" fill={fill('wood')} stroke="#805332" stroke-width="2"/>
+      <path d="M12 17Q50 2 88 17v102q-38 17-76 0Z" fill={fill('grain')}/>
+      <ellipse cx="50" cy="17" rx="38" ry="12" fill="#eac08b" stroke="#805332" stroke-width="2"/>
+      <g fill="#4a4937"><ellipse cx="33" cy="52" rx="4" ry="5"/><ellipse cx="70" cy="52" rx="4" ry="5"/></g>
+      <path d="M41 70q11 11 22 0" fill="none" stroke="#824b39" stroke-width="2.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id={id('frame')} viewBox={'0 0 '+frame.width+' '+frame.canvasHeight}>
+      <path d={frame.path} fill-rule="evenodd" fill={fill('felt')} stroke="#4b392b" stroke-width=".65"/>
+      <path d={frame.path} fill-rule="evenodd" fill={fill('weave')}/>
+    </symbol>
+    <symbol id={id('parts')} viewBox={'0 0 '+parts.width+' '+parts.canvasHeight}>
+      <path d={parts.path} fill={fill('felt')} stroke="#4b392b" stroke-width=".65"/>
+      <path d={parts.path} fill={fill('weave')}/>
+    </symbol>
+    <symbol id={id('paper')} viewBox="0 0 100 16"><rect x="1" y="1" width="98" height="14" rx="1" fill="#fff3d4" stroke="#a18b68" stroke-width="1.5"/></symbol>
+    <symbol id={id('seam')} viewBox="0 0 60 24">
+      <path d="M2 5h35v15H2Z" fill={fill('felt')} stroke="#4b392b" stroke-width="1"/>
+      <path d="M26 2h32v15H26Z" fill={fill('felt')} stroke="#4b392b" stroke-width="1"/>
+      <path d="M29 5l5 11m0-11 5 11m0-11 5 11" stroke="#ead4aa" stroke-width="1.4" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+  <rect x="1" y="1" width="358" height="222" rx="16" fill="#f3f1e7"/>
+  <rect x="1" y="1" width="358" height="222" rx="16" fill={fill('dots')}/>
+  <path d="M22 193h316" stroke="#b7c1af" stroke-width="1.5"/>
+  {scene === 'measure' && <>
+    <use href={ref('body')} x="46" y="23" width="120" height="169"/>
+    <path d="M61 75q44 17 89 0v12q-45 17-89 0Z" fill="#fff3d4" stroke="#a18b68" stroke-width="1.5"/>
+    <use href={ref('paper')} x="185" y="57" width="133" height="21"/>
+    <use href={ref('frame')} x="0" y="0" width={frame.width} height={frame.canvasHeight} transform={place(frame.width,frame.canvasHeight,183,91,139,70)}/>
+    <text x="252" y="48" text-anchor="middle" fill="#536258" font-size="12">Papel de prueba</text>
+  </>}
+  {scene === 'prepare' && <>
+    <path d="M32 30h296v150H32Z" fill="#fff8e4" stroke="#a18b68" stroke-width="1.5"/>
+    <use href={ref('frame')} x="0" y="0" width={frame.width} height={frame.canvasHeight} transform={place(frame.width,frame.canvasHeight,50,45,260,55)}/>
+    <use href={ref('parts')} x="0" y="0" width={parts.width} height={parts.canvasHeight} transform={place(parts.width,parts.canvasHeight,50,108,260,61)}/>
+    <text x="40" y="50" fill="#536258" font-size="11">A</text><text x="40" y="121" fill="#536258" font-size="11">B</text>
+  </>}
+  {scene === 'cut' && <>
+    <path d="M29 43 283 35 301 160 42 177Z" fill={fill('felt')} stroke="#4b392b" stroke-width="1.5"/>
+    <use href={ref('frame')} x="0" y="0" width={frame.width} height={frame.canvasHeight} transform={place(frame.width,frame.canvasHeight,42,56,236,96)}/>
+    <g transform="translate(229 113) rotate(-23)">
+      <path d="M34 22 84 2 48 28 84 43 33 32Z" fill="#d6dddb" stroke="#647a78" stroke-width="2"/>
+      <ellipse cx="18" cy="12" rx="13" ry="9" fill="none" stroke="#398477" stroke-width="6"/>
+      <ellipse cx="18" cy="40" rx="13" ry="9" fill="none" stroke="#398477" stroke-width="6"/>
+    </g>
+  </>}
+  {scene === 'temples' && <>
+    <use href={ref('frame')} x="0" y="0" width={frame.width} height={frame.canvasHeight} transform={place(frame.width,frame.canvasHeight,32,12,296,88)}/>
+    <rect x="33" y="110" width="294" height="76" rx="10" fill="#fff8e4" stroke="#d3c5a5"/>
+    <use href={ref('seam')} x="54" y="119" width="156" height="62"/>
+    <path d="m218 142 47-17" stroke="#71817b" stroke-width="2" stroke-linecap="round"/>
+    <path d="M230 138q26 20 57 8" fill="none" stroke="#9b6523" stroke-width="1.5"/>
+    <text x="274" y="173" text-anchor="middle" fill="#536258" font-size="11">3 mm</text>
+  </>}
+  {scene === 'band' && <>
+    <use href={ref('body')} x="37" y="26" width="115" height="165"/>
+    <path d="M52 77q45 14 85 0v12q-44 15-85 0Z" fill={fill('felt')} stroke="#4b392b" stroke-width="1.5"/>
+    <rect x="172" y="36" width="154" height="142" rx="10" fill="#fff8e4" stroke="#d3c5a5"/>
+    <use href={ref('seam')} x="185" y="62" width="129" height="52"/>
+    <path d="M201 132h95" stroke="#85684d" stroke-width="7" stroke-linecap="round"/>
+    <text x="249" y="158" text-anchor="middle" fill="#536258" font-size="12">Banda trasera</text>
+  </>}
+  {(scene === 'result' || scene === 'assemble') && <>
+    <ellipse cx="180" cy="190" rx="57" ry="5" fill="#56695b" opacity=".16"/>
+    <use href={ref('body')} x="120" y="23" width="120" height="169"/>
+    <use href={ref('frame')} x="0" y="0" width={frame.width} height={frame.canvasHeight} transform={place(frame.width,frame.canvasHeight,129,69,102,45)}/>
+  </>}
+</svg>

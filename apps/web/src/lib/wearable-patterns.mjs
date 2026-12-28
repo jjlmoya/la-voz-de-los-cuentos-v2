@@ -58,7 +58,12 @@ export function wearableSuggestions(kind, circumference, bodyHeight) {
   }
   if (kind === 'pinafore') result.strapWidth = Math.max(2, Math.min(10, Math.round(circumference * .055 * 10) / 10));
   if (['bow','glasses'].includes(kind)) result.bandLength = Math.round(circumference + Math.min(8, circumference * .12));
-  if (kind === 'glasses') result.templeLength = Math.max(8, Math.round(circumference / Math.PI * .7));
+  if (kind === 'glasses') {
+    result.pieceWidth = Math.max(5, Math.round(circumference * .32));
+    result.garmentHeight = Math.max(5, Math.round(result.pieceWidth * .53));
+    result.templeLength = Math.max(8, Math.round(circumference * .12));
+    result.bandLength = Math.max(5, Math.round(circumference - result.pieceWidth - 2 * result.templeLength + 12));
+  }
   if (kind === 'brim') {
     result.garmentHeight=Math.max(5,Math.min(60,result.garmentHeight));
     result.capHeight=Math.max(8,Math.min(100,Math.round(bodyHeight*.2)));
@@ -77,8 +82,8 @@ export function wearableFields(kind) {
   if (kind === 'pinafore') fields.push(['strapLength','Largo de cada tirante',8,700]);
   if (kind === 'pinafore') fields.push(['strapWidth','Ancho de cada tirante',2,20]);
   if (kind === 'jacket') fields.push(['sleeveLength','Largo de manga desde la sisa',5,150]);
-  if (['bow','glasses'].includes(kind)) fields.push(['bandLength','Largo de la banda con cierre',5,700]);
-  if (kind === 'glasses') fields.push(['templeLength','Largo de cada patilla',8,300]);
+  if (['bow','glasses'].includes(kind)) fields.push(['bandLength',kind === 'glasses' ? 'Largo de banda trasera con uniones' : 'Largo de la banda con cierre',5,700]);
+  if (kind === 'glasses') fields.push(['templeLength','Largo de cada patilla con uniones',8,300]);
   if (kind === 'brim') fields.push(['capHeight','Alto de la copa',8,100]);
   if (kind === 'top-hat') fields.push(['capHeight','Alto de la copa',5,250]);
   if (kind === 'feather-hat') fields.push(['featherLength','Largo de la pluma',8,300]);
@@ -136,7 +141,7 @@ export function makeWearablePattern(kind, values) {
     path='M'+p(.08,0)+' H'+(2+w*.45)+' L'+p(.43,.58)+' Q'+p(.6,.65)+' '+p(.77,.65)+' C'+p(1,.65)+' '+p(1,.8)+' '+p(.99,.88)+' Q'+p(.98,1)+' '+p(.8,1)+' H'+(2+w*.1)+' Q'+p(0,1)+' '+p(0,.84)+'Z';
     guide='M'+p(.07,.16)+' H'+(2+w*.45)+' M'+p(.04,.87)+' Q'+p(.5,.96)+' '+p(.97,.87);
   } else throw new Error('Tipo de pieza desconocido');
-  return { width, canvasHeight, path, guide, labels };
+  return { width, canvasHeight, path, guide, labels, ...(kind === 'glasses' ? {kind:'glasses-frame'} : {}) };
 }
 
 export function wearableExtraPattern(kind, values) {
@@ -147,7 +152,7 @@ export function wearableExtraPattern(kind, values) {
     const w=Math.min(700,Math.max(5,Number(values.bandLength)||c+overlap));
     if (kind === 'glasses') {
       const len=Math.min(300,Math.max(8,Number(values.templeLength)||c/Math.PI*.7));
-      return {width:Math.max(w,len)+4,canvasHeight:28,
+      return {kind:'glasses-parts',width:Math.max(w,len)+4,canvasHeight:28,
         path:'M2 2H'+(w+2)+'V8H2Z M2 13h'+len+'v5H2Z M2 21h'+len+'v5H2Z',
         guide:'',labels:[]};
     }

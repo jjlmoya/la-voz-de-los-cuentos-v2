@@ -56,7 +56,7 @@ export const wearableRecipes = recipes.map(([slot,value,file,title,kind,detail,f
   const slug = 'pieza-' + (slot === 'shoes' ? 'calzado-' : '') + value.replace('#','').replace(/[^a-z0-9-]/g,'-');
   return {
     id: 'ropa-' + slot + '-' + value.replace('#',''), categoryId:'ropa', slug,
-    template:'wearable', patternKind:kind, art:'wearable', fieldSet:'wearable', measureSet:value === 'sombrero-carlota' ? 'brim-carlota' : ['pinafore','jacket','dress','cape','vest','shorts','scarf','cone','brim'].includes(kind) ? kind : 'wearable',
+    template:'wearable', patternKind:kind, art:'wearable', fieldSet:'wearable', measureSet:kind === 'glasses' ? 'glasses' : value === 'sombrero-carlota' ? 'brim-carlota' : ['pinafore','jacket','dress','cape','vest','shorts','scarf','cone','brim'].includes(kind) ? kind : 'wearable',
     number:String(index + 1).padStart(2,'0'), category:slot === 'shoes' ? 'Calzado' : 'Ropa',
     hatStyle:kind === 'brim' ? (value === 'sombrero-carlota' ? 'carlota' : 'daisy') : undefined,
     dressMotif:kind === 'dress' ? (value === 'luna' ? 'moon' : 'flower') : undefined,
@@ -143,6 +143,13 @@ export const wearableRecipes = recipes.map(([slot,value,file,title,kind,detail,f
       ['bib','Une el peto al cuerpo','Coloca los 3 mm inferiores de B sobre el centro delantero de A, entre las dos marcas. Cose esa unión con el fieltro fuera del corcho.'],
       ['wrap','Cierra la cintura','Rodea el corcho con A y lleva los extremos a la espalda. Marca el solape, retira la prenda y cose los extremos. Vuelve a colocarla.'],
       ['assemble','Añade los dos tirantes','Presenta cada D desde la parte alta del peto hasta la cintura trasera. Solapa 3 mm en cada extremo. Una persona adulta cose los cuatro extremos y comprueba que no aprietan.'],
+    ] : kind === 'glasses' ? [
+      ['measure','Mide el frente y los lados','Presenta un marco de papel sobre los ojos del corcho. Marca el ancho y alto que dejan libres los ojos. Mide dos patillas hasta los lados y una banda de papel que una sus extremos por detrás. Añade 3 mm en cada extremo de cada unión. Ajusta las cuatro medidas.'],
+      ['prepare','Prepara el marco y las tiras','Imprime las gafas y las piezas adicionales al 100 %. Comprueba la línea de 20 mm. Calca el marco una vez, la banda una vez y las patillas dos veces en fieltro marrón.'],
+      ['cut','Recorta los huecos','Una persona adulta recorta los dos huecos interiores del marco. Recorta después el borde exterior, las dos patillas y la banda. Conserva los extremos completos.'],
+      ['temples','Cose las patillas','Pon una patilla detrás de cada extremo del marco. Superpón 3 mm. Una persona adulta cose cada unión con varias puntadas de hilo marrón.'],
+      ['band','Añade la banda trasera','Rodea el corcho con las patillas y la banda de papel. Comprueba el largo. Retira las gafas. Solapa 3 mm de cada extremo de la banda sobre una patilla y cose ambas uniones.'],
+      ['assemble','Prueba las gafas','Desliza la banda por la parte alta del corcho y baja el marco hasta los ojos. Comprueba que los huecos quedan libres y que la banda no aprieta. Ajusta las uniones fuera del corcho si hace falta.'],
     ] : [
       ['measure','Mide y ajusta',fitting[kind]],
       ['prepare','Prepara el patrón',kind === 'pinafore' ? 'Imprime el cuerpo, el peto y el bolsillo. Imprime también las piezas adicionales para los dos tirantes. Prueba su largo con papel.' : ['brim','top-hat'].includes(kind) ? 'Imprime el ala. En piezas adicionales encontrarás la tira de la copa y su tapa.' : kind === 'feather-hat' ? 'Imprime el sombrero y la pluma de las piezas adicionales. Comprueba la línea de 20 mm y calca ambas piezas.' : kind === 'jacket' ? 'Imprime al 100 % y comprueba la línea de 20 mm. Calca los dos delanteros, la espalda y dos mangas. Gira una manga para obtener el par.' : kind === 'glasses' ? 'Imprime las gafas y las piezas adicionales. Estas incluyen una banda y dos patillas. Comprueba la línea de 20 mm y calca cada pieza.' : kind === 'bow' ? 'Imprime el patrón y las piezas adicionales para la banda. Calca ambas piezas en el fieltro.' : kind === 'dress' ? 'Imprime al 100 % y comprueba la línea de 20 mm. Calca delantero y espalda una vez cada uno. Calca dos mangas y dos tiras de hombro. Comprueba el largo de las tiras sobre el corcho antes de cortar.' : 'Imprime al 100 % y comprueba la línea de 20 mm. Calca el contorno sobre el fieltro con lápiz suave. Las líneas discontinuas orientan la colocación.'],

@@ -109,6 +109,7 @@ export function selectedGuidePattern(template, values, patternKind, faceDesign) 
 
 export const stepMeasures = {
   wearable: [[], [], [], []],
+  glasses: [[], [], [], [], [], []],
   brim: [
     [['pieceWidth','Contorno de cabeza'],['garmentHeight','Ancho del ala'],['capHeight','Alto de la copa']],
     [], [], [], [], [], [], [], [],

@@ -36,6 +36,8 @@ export function corkPrintMarkup(pattern, name) {
       ${pattern.kind === 'support-platform' ? '<p class="pattern-legend">Corta el óvalo por el borde continuo. Copia el círculo y las dos rayas en la capa superior. El círculo sitúa el aro. Las rayas van hacia atrás y señalan los refuerzos.</p>' : ''}
       ${pattern.kind === 'pinafore' ? '<p class="pattern-legend">A Cuerpo · B Peto · C Bolsillo · D Tirantes. Corta dos D. Las líneas discontinuas indican las uniones.</p>' : ''}
       ${pattern.kind === 'arms' ? '<p class="pattern-legend">A Mano izquierda ×2 · B Mano derecha ×2 · C Banda ×1. Las dos rayas interiores sitúan los brazos. Alinea el extremo de la banda con la raya cercana al final para cerrar.</p>' : ''}
+      ${pattern.kind === 'glasses-frame' ? '<p class="pattern-legend">Marco ×1. Recorta los dos huecos interiores y el borde exterior con ayuda adulta.</p>' : ''}
+      ${pattern.kind === 'glasses-parts' ? '<p class="pattern-legend">Banda trasera ×1 · Patilla ×2. Reserva 3 mm en cada extremo para las uniones.</p>' : ''}
       ${pattern.kind === 'crown' ? '<p class="pattern-legend">Corta el borde continuo. Superpón los extremos hasta que coincidan las rayas verticales y cose por ellas. Pinta el rombo de rojo y borda la línea inferior con hilo dorado cuando aparezca.</p>' : ''}
       ${pattern.kind === 'jacket' ? '<p class="pattern-legend">A y B Delanteros · C Espalda · D Mangas ×2. Corta los bordes continuos. Las rayas señalan los hombros.</p>' : ''}
       ${pattern.kind === 'dress' ? '<p class="pattern-legend">A Delantero · B y C Espalda. Corta los bordes continuos. Las líneas discontinuas indican el bordado y el cierre.</p>' : ''}

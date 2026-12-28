@@ -227,7 +227,7 @@ if (measureForm) {
       const current = readValues();
       if (template === 'wearable') {
         const extra = wearableExtraPattern(patternKind, current);
-        if (extra) printCorkPattern(extra, (patternKind === 'pinafore' ? 'Dos tirantes · ' : 'Piezas adicionales · ') + name);
+        if (extra) printCorkPattern(extra, (patternKind === 'pinafore' ? 'Dos tirantes · ' : patternKind === 'glasses' ? 'Banda y patillas · ' : 'Piezas adicionales · ') + name);
       }
       if (template === 'base') printCorkPattern(makeWorkshopStrip(current.collarWidth, current.collarHeight, true), 'Collar con pestañas');
       if (template === 'hand') printCorkPattern(makeWorkshopStrip(current.bandWidth, current.bandHeight), 'Banda de brazos');
@@ -370,7 +370,7 @@ for (const section of document.querySelectorAll<HTMLElement>('.guide-steps')) {
   const start = section.closest('.guide-section')?.querySelector<HTMLAnchorElement>('.guide-start');
   function saveJourney() {
     journey.current = index;
-    try { progress.setItem(storageKey, JSON.stringify(guideId === 'crown' ? {...journey, revision:2} : journey)); canSave = true; }
+    try { progress.setItem(storageKey, JSON.stringify(['crown','ropa-accessory-gafas'].includes(guideId || '') ? {...journey, revision:2} : journey)); canSave = true; }
     catch { canSave = false; }
   }
   function update() {

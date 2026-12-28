@@ -14,6 +14,11 @@ export const guideJourneyKey = (corkId, guideId) => 'taller:guia:v1:' + corkId +
 
 // The crown gained a decoration step before the seam and final fitting.
 export function readStoredGuideJourney(raw, count, guideId) {
+  if (guideId === 'ropa-accessory-gafas' && raw && raw.revision !== 2) {
+    const old = readGuideJourney(raw, 4);
+    return readGuideJourney({current:old.current === 3 ? 3 : old.current,
+      completed:old.completed.map(index => index === 3 ? 5 : index)}, count);
+  }
   if (guideId !== 'crown' || !raw || raw.revision === 2) return readGuideJourney(raw, count);
   const old = readGuideJourney(raw, 5);
   const newIndex = index => index >= 3 ? index + 1 : index;
