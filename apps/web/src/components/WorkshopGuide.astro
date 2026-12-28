@@ -1,4 +1,5 @@
 ---
+import PrintPreviewControls from './PrintPreviewControls.astro';
 import { wearableMaterialList } from '../lib/wearable-materials.mjs';
 import { wardrobeImage } from '../lib/wardrobe-images.mjs';
 import CorkArt from './CorkArt.astro';
@@ -114,6 +115,7 @@ const materials = guide.template === 'wearable' ? wearableMaterialList(guide, {.
     </div>
     <p>Imprime en A4 al 100 %. Comprueba con una regla que la línea de control mide 20 mm. Si hay varias hojas, alinea las cruces antes de calcar.</p>
     <p class="print-sheet-count" data-print-count role="status"></p>
+    <PrintPreviewControls/>
     <div class="print-dialog-pages" data-print-preview></div>
     <div class="print-dialog-actions"><button type="button" class="guide-print" data-print-confirm>Imprimir hojas</button></div>
   </dialog>

@@ -7,6 +7,7 @@ import FitReview from './FitReview.astro';
 import CraftStepMarks from './CraftStepMarks.astro';
 import CraftMarkLegend from './CraftMarkLegend.astro';
 import FeltSewingHelp from './FeltSewingHelp.astro';
+import PrintPreviewControls from './PrintPreviewControls.astro';
 import '../styles/cork-workshop.css';
 const {project} = Astro.props;
 const materialsImage = project.id === 'peto' ? 'peto-1' : project.id + '-1';
@@ -142,8 +143,9 @@ const materialsImage = project.id === 'peto' ? 'peto-1' : project.id + '-1';
   </dialog>}
   <dialog class="print-dialog" data-print-dialog aria-labelledby="craft-print-title">
     <div class="print-dialog-heading"><h2 id="craft-print-title">Vista de las hojas</h2><button type="button" class="guide-reset" data-print-close>Volver</button></div>
-    <p>Imprime en A4 al 100 %. Alinea las cruces si hay varias hojas.</p>
+    <p>Imprime en A4 al 100 %. Comprueba la línea de 20 mm con una regla.</p>
     <p class="print-sheet-count" data-print-count role="status"></p>
+    <PrintPreviewControls/>
     <div class="print-dialog-pages" data-print-preview></div>
     <div class="print-dialog-actions"><button type="button" class="guide-print" data-print-confirm>Imprimir hojas</button></div>
   </dialog>

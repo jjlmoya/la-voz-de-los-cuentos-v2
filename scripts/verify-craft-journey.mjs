@@ -273,6 +273,19 @@ try {
     await go('/taller-de-corcho/ropa/pieza-jardin/');
     assert.equal(await ev('document.querySelector("[data-fit-review]").hidden && !document.querySelector("[data-stage=materials] [data-next]").disabled'),true,'review unlocks project');
     assert.equal(await ev(`JSON.parse(localStorage.getItem('lvc:v1:guest:taller:corchos:v2')).profiles[0].overrides['ropa-coat-jardin'].strapLength`),80,'review saves adjustment');
+    await ev(`localStorage.setItem('lvc:v1:guest:taller:corchos:v2',JSON.stringify({
+      activeId:'grande',profiles:[{id:'grande',name:'Grande',circumference:400,bodyHeight:100,fitRevision:0,overrides:{}}]
+    }))`);
+    await go('/taller-de-corcho/ropa/corona/');
+    await ev('document.querySelector("[data-guide-print]").click()');
+    assert.ok(await ev('document.querySelectorAll("[data-preview-grid] button").length > 1'),'multi-sheet navigation');
+    const printedViewBox=await ev('document.querySelector("[data-pattern-pages] .pattern-sheet > svg").getAttribute("viewBox")');
+    await ev('document.querySelector("[data-preview-mode-button=sheet]").click();document.querySelectorAll("[data-preview-grid] button")[1].click()');
+    assert.equal(await ev('document.querySelector("[data-print-preview] .pattern-sheet:not([hidden])").dataset.sheetIndex'),'2','select second sheet');
+    assert.equal(await ev('document.querySelector("[data-print-preview] .pattern-sheet:not([hidden]) > svg").getAttribute("viewBox")'),'172 0 180 220','sheet view at print scale');
+    await ev('document.querySelector("[data-preview-mode-button=pieces]").click()');
+    assert.equal(await ev('document.querySelector("[data-pattern-pages] .pattern-sheet > svg").getAttribute("viewBox")'),printedViewBox,'preview leaves print unchanged');
+    await ev('document.querySelector("[data-print-close]").click()');
     await ev('localStorage.clear()');
     await go('/taller-de-corcho/');
     console.log('Recorridos, impresión y persistencia correctos · '+width+' px');

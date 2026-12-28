@@ -55,6 +55,7 @@ try {
   ['vestido', dressPattern({...wearableSuggestions('dress',96,58),dressMotif:'flower'})],
   ['chaqueta', jacketPattern(wearableSuggestions('jacket',96,58))],
   ['corona', makeCorkPattern('crown', {circumference:96,bodyHeight:58,height:17})],
+  ['corona-varias-hojas', makeCorkPattern('crown', {circumference:400,bodyHeight:100,height:30})],
   ['brazos', makeArmPattern({...workshopMeasurements(96,58,14), circumference:96})],
     ['capa', leafCapePattern(wearableSuggestions('cape',400,250))],
     ['base', makeDetailPattern('base', 76, 80)],
@@ -62,6 +63,15 @@ try {
     ['vista-abierta', makeDetailPattern('base', 76, 80), true],
   ];
   for (const [name, pattern, dialogOpen] of cases) {
+    const markup = corkPrintMarkup(pattern, name);
+    if (patternTiles(pattern).length > 1) {
+      assert.ok(markup.includes('Recorta el margen por la línea gris'), name + ' · instrucciones de unión');
+      const tiles = patternTiles(pattern);
+      for (const tile of tiles) {
+        if (tile.column > 0) assert.ok(markup.includes('M' + (tile.x + 4) + ' ' + tile.y + 'v220'), name + ' · corte vertical');
+        if (tile.row > 0) assert.ok(markup.includes('M' + tile.x + ' ' + (tile.y + 4) + 'h180'), name + ' · corte horizontal');
+      }
+    }
     const html = '<!doctype html><html lang="es"><meta charset="utf-8"><style>' + css +
       '</style><body><header>Cabecera web</header><main><div class="workshop-shell">' +
       '<nav class="workshop-nav">Navegación</nav><div class="cork-workshop">Guía' +

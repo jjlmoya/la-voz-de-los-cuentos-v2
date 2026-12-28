@@ -21,6 +21,7 @@
     "qa:clear": "ai-qa-inbox clear",
     "qa:add": "ai-qa-inbox add",
     "qa:print": "node scripts/verify-cork-print.mjs",
+    "qa:print:live": "node scripts/verify-cork-live-print.mjs",
     "qa:responsive": "node scripts/verify-cork-responsive.mjs",
     "qa:images": "node scripts/verify-cork-image-network.mjs",
     "qa:wardrobe": "node scripts/verify-wardrobe-physical.mjs",

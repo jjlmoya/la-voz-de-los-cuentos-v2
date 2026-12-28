@@ -19,12 +19,13 @@ export function corkPrintMarkup(pattern, name) {
   const safeName = name.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
   return tiles.map(tile => {
     const guides = [
-      tile.column > 0 ? `M${tile.x + overlap} ${tile.y}v${height}` : '',
-      tile.row > 0 ? `M${tile.x} ${tile.y + overlap}h${width}` : '',
+      tile.column > 0 ? `M${tile.x + overlap / 2} ${tile.y}v${height}` : '',
+      tile.row > 0 ? `M${tile.x} ${tile.y + overlap / 2}h${width}` : '',
     ].join(' ');
-    return `<section class="pattern-sheet">
+    return `<section class="pattern-sheet" data-sheet-row="${tile.row}" data-sheet-column="${tile.column}" data-sheet-index="${tile.index}">
       <header><strong>${safeName} · Hoja ${tile.index} de ${tiles.length}</strong>
       <span>Fila ${tile.row + 1}, columna ${tile.column + 1}</span></header>
+      ${tiles.length > 1 ? `<p class="pattern-legend">${tile.column > 0 || tile.row > 0 ? 'Recorta el margen por la línea gris del borde y alinea las cruces con la hoja contigua.' : 'Conserva esta hoja como punto de partida.'}</p>` : ''}
       ${pattern.kind === 'straw-hat' ? '<p class="pattern-legend">A Gajos ×6 · B Ala ×2 en fieltro y ×1 en cartón · C Cinta · D Flores · E Centros · F Hojas. G, H e I forman el lazo cuando aparecen. Las rayas indican el bordado y el solape.</p>' : ''}
       ${pattern.kind === 'wizard-hat' ? '<p class="pattern-legend">A Copa ×2 en espejo · B Ala ×2 en fieltro y ×1 en cartón · C Cinta ×1 · D Estrellas en papel. Corta los bordes continuos.</p>' : ''}
       ${pattern.kind === 'scarf' ? '<p class="pattern-legend">A Banda · B y C Extremos · D Nudo. Corta cada pieza una vez. Las rayas indican el bordado y el solape.</p>' : ''}
@@ -41,8 +42,8 @@ export function corkPrintMarkup(pattern, name) {
         <path d="${pattern.path}" fill="none" stroke="#111" stroke-width="${pattern.kind === 'flower-guide' ? '.2' : '.5'}" stroke-linejoin="round"/>
         ${pattern.guide ? `<path d="${pattern.guide}" fill="none" stroke="#666" stroke-width=".35" stroke-dasharray="${pattern.kind === 'shorts' ? '0.6 0.6' : '1.5 1.5'}"/>` : ''}
         ${(pattern.labels ?? []).map(label => `<text x="${label.x}" y="${label.y}" font-size="2.7" text-anchor="middle" fill="#777">${label.text}</text>`).join('')}
-        <path d="${crosses.join(' ')}" fill="none" stroke="#555" stroke-width=".35"/>
-        <path d="${guides}" fill="none" stroke="#888" stroke-width=".3" stroke-dasharray="2 2"/>
+        <path data-registration d="${crosses.join(' ')}" fill="none" stroke="#555" stroke-width=".35"/>
+        <path data-trim d="${guides}" fill="none" stroke="#888" stroke-width=".3" stroke-dasharray="2 2"/>
       </svg>
       <footer><svg xmlns="http://www.w3.org/2000/svg" width="26mm" height="6mm" viewBox="0 0 26 6"><path d="M2 1v4 M2 3h20 M22 1v4" stroke="#111" stroke-width=".4" fill="none"/></svg>
       <span>Esta línea mide 20 mm. Imprime al 100 %. ${pattern.kind === 'face' ? 'Guía de dibujo. Pinta directamente sobre el corcho.' : ''}</span></footer>
