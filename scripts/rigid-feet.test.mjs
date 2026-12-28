@@ -1,0 +1,27 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { rigidFeetSize } from '../apps/web/src/lib/rigid-feet.mjs';
+
+test('sizes the shoes and dowels for a standard wine cork', () => {
+  const size = rigidFeetSize(75, 45);
+  assert.deepEqual(size, { shoeLength:21, shoeWidth:10, shoeHeight:8, visibleLeg:8,
+    dowelLength:18, dowelDiameter:3, insertion:5, gap:1, holeSpacing:11 });
+});
+
+test('scales with the cork and leaves room around both holes', () => {
+  for (const circumference of [57, 65, 75, 85, 94]) {
+    const size = rigidFeetSize(circumference, 45);
+    assert.ok(size);
+    assert.ok(2 * size.shoeWidth + size.gap < circumference / Math.PI);
+    assert.ok(size.shoeHeight - size.insertion >= 3);
+    assert.equal(size.dowelLength - 2 * size.insertion, size.visibleLeg);
+  }
+  assert.notEqual(rigidFeetSize(65,45).shoeLength, rigidFeetSize(90,45).shoeLength);
+  assert.notEqual(rigidFeetSize(75,30).dowelLength, rigidFeetSize(75,60).dowelLength);
+});
+
+test('does not present a cutting plan outside the construction range', () => {
+  for (const [circumference,height] of [[20,45],[100,45],[75,10],[75,100],[NaN,45],[75,Infinity]]) {
+    assert.equal(rigidFeetSize(circumference,height), null);
+  }
+});
