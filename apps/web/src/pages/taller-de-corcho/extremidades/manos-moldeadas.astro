@@ -11,7 +11,8 @@ const steps = [
 <CraftLayout title="Manos moldeadas">
   <article class="hand-guide">
     <h1>Manos moldeadas</h1>
-    <p>Para dos manos, prepara masilla epoxi marrón, dos trozos de cordón de algodón de 2 mm, un palillo romo y papel de horno.</p>
+    <p>Para dos manos, prepara masilla epoxi bicomponente marrón de curado rígido, dos trozos de cordón de algodón de Ø 2 mm, un palillo romo y papel de horno.</p>
+    <p>Busca la masilla en una tienda de modelismo. Una persona adulta mezcla los dos componentes según el envase y deja curar las manos por completo. El cordón de algodón queda flexible en la muñeca.</p>
     {steps.map(([image,title,instruction]) => <section>
       <img src={folder+image+'.webp'} width="600" height="400" loading="lazy" alt=""/>
       <div><h2>{title}</h2><p>{instruction}</p></div>

@@ -3,8 +3,8 @@ import CraftLayout from '../../../components/CraftLayout.astro';
 const images = '/taller-corcho/pies/';
 const steps = [
   ['prepara','Moldea los zapatos','Una persona adulta mezcla la masilla según el envase y hace dos óvalos del mismo tamaño. Presiona cada uno contra el papel de horno hasta dejar una suela plana. Redondea la punta sin levantarla de la mesa.'],
-  ['pega','Coloca las piernas','Una persona adulta hunde un palito justo detrás del centro de cada zapato, dejando 5 mm dentro de la masilla. Pon ambos palitos rectos, a la misma altura, y deja endurecer los zapatos sobre la mesa según el envase.'],
-  ['apoya','Encaja las piernas','Junta los zapatos sobre la mesa dejando 1 mm entre ellos. Apoya el corcho sobre los palitos y marca sus centros. Una persona adulta perfora ahí dos agujeros rectos de 3 mm de ancho y 5 mm de fondo. Prueba en seco. Si las dos suelas apoyan planas, pon una gota de cola en cada agujero, encaja las piernas y deja secar según el envase.'],
+  ['pega','Coloca las piernas','Una persona adulta hunde una de las varillas de haya justo detrás del centro de cada zapato, dejando 5 mm dentro de la masilla. Marca 5 mm en cada varilla antes de insertarla. Pon ambas varillas rectas, a la misma altura, y deja endurecer los zapatos sobre la mesa según el envase.'],
+  ['apoya','Encaja las varillas','Junta los zapatos sobre la mesa dejando 1 mm entre ellos. Apoya el corcho sobre los palitos y marca sus centros. Una persona adulta perfora ahí dos agujeros rectos de 3 mm de ancho y 5 mm de fondo. Prueba en seco. Si las dos suelas apoyan planas, pon una gota de cola en cada agujero, encaja las piernas y deja secar según el envase.'],
 ];
 ---
 <CraftLayout title="Pies rígidos">
@@ -20,11 +20,13 @@ const steps = [
     <section id="montaje">
       <h2>Materiales</h2>
       <ul class="feet-materials">
-        <li>2 palitos redondos de madera de 3 × 18 mm</li>
+        <li>1 varilla redonda de haya lisa de Ø 3 mm, de tienda de modelismo o manualidades</li>
         <li>Cola blanca para madera</li>
         <li>Regla, papel y lápiz</li>
-        <li>Masilla epoxi marrón, papel de horno y broca de 3 mm</li>
+        <li>Masilla epoxi bicomponente marrón de modelismo, papel de horno y broca de Ø 3 mm</li>
       </ul>
+      <p><strong>Piernas.</strong> Corta dos trozos de 18 mm de la misma varilla de haya. Lija los extremos para que queden planos. Cada pierna entra 5 mm en el zapato y 5 mm en el corcho. Quedan 8 mm a la vista.</p>
+      <p><strong>Zapatos.</strong> Usa masilla epoxi bicomponente de curado rígido. Busca en el envase que endurece a temperatura ambiente. Una persona adulta mezcla los dos componentes en la proporción indicada y deja curar la pieza por completo antes de montarla.</p>
       <div class="feet-size">
         <label>Contorno de abajo <input data-feet-contour type="number" inputmode="decimal" min="20" max="400" step="0.1" value="75" required/> mm</label>
         <output data-feet-cut aria-live="polite"></output>
@@ -47,7 +49,7 @@ const steps = [
           <a href="/taller-de-corcho/#bases">Taller</a>
         </div>
       </section>
-      <p class="feet-credit">Imágenes generadas como referencia de montaje.</p>
+      <p class="feet-credit">Primeros planos generados. Para fabricar la pieza, sigue las medidas y usa la misma varilla de haya en ambos zapatos.</p>
     </section>
   </article>
 </CraftLayout>
