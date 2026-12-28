@@ -99,7 +99,13 @@ if (player) {
     image.removeAttribute('loading');
     image.removeAttribute('fetchpriority');
     image.src = composite ? projectImage('cara-lienzo') : button.dataset.zoomSrc!;
-    photoContent.replaceChildren(copy);
+    const marks = holder.querySelector<SVGElement>('[data-step-marks]:not([hidden])');
+    if (marks && !composite) {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'craft-marked-photo';
+      wrapper.append(copy, marks.cloneNode(true));
+      photoContent.replaceChildren(wrapper);
+    } else photoContent.replaceChildren(copy);
     photoDialog.querySelector<HTMLElement>('[data-photo-title]')!.textContent = button.dataset.zoomTitle || 'Foto ampliada';
     photoTrigger = button;
     photoDialog.showModal();
@@ -111,6 +117,15 @@ if (player) {
     photoTrigger?.focus();
     photoTrigger = null;
   });
+  player.querySelectorAll<HTMLButtonElement>('[data-mark-toggle]').forEach(button => button.addEventListener('click', () => {
+    const stage = button.closest('[data-stage]')!;
+    const marks = stage.querySelector<SVGElement>('[data-step-marks]')!;
+    const legend = stage.querySelector<HTMLElement>('[data-mark-legend]');
+    const visible = button.getAttribute('aria-pressed') !== 'true';
+    button.setAttribute('aria-pressed',String(visible));
+    marks.toggleAttribute('hidden',!visible);
+    if (legend) legend.hidden = !visible;
+  }));
   const status = player.querySelector<HTMLElement>('[data-save-status]')!;
   const total = project.steps.length;
   function revealCurrentStep() {
@@ -270,6 +285,7 @@ if (player) {
     const materials = player.querySelectorAll<HTMLElement>('[data-material-text]');
     materials[2].textContent = (gloss ? '3 pinturas' : '2 pinturas') + ' al agua no tóxicas, ' + tone + ', rosa' + (gloss ? ' y blanco' : '');
     const standard = faceDesign.shape === 'round' && faceDesign.tone === 'natural' && faceDesign.expression === 'alegre';
+    if (!standard) player.querySelectorAll('[data-step-marks], [data-mark-toggle], [data-mark-legend]').forEach(element => { element.setAttribute('hidden',''); });
     if (!standard) player.querySelectorAll<HTMLElement>('[data-face-composite]').forEach((composite, index) => {
       const holder = composite.parentElement!;
       holder.querySelector('img')!.hidden = true;
@@ -445,6 +461,7 @@ if (player) {
     }));
   }
   render();
+  player.dataset.craftReady = 'true';
   window.addEventListener('pageshow', event => {
     if (!event.persisted) return;
     if (JSON.stringify(loadWorkshop()) !== JSON.stringify(workshop)) { location.reload(); return; }

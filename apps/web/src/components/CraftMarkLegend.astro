@@ -1,0 +1,9 @@
+---
+import { craftStepMarks } from '../lib/craft-step-marks.mjs';
+const { art } = Astro.props;
+const marks = craftStepMarks[art];
+---
+{marks && <div class="craft-mark-legend" data-mark-legend>
+  <span class="craft-legend-action">{marks.action}</span>
+  {marks.open && <span class="craft-legend-open">{marks.open}</span>}
+</div>}

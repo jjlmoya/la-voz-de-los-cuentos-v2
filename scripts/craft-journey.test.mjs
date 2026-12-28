@@ -5,6 +5,7 @@ import {craftProjects,craftMaterialIcons,normalizeJourney,journeyForFit,journeyN
 import {petoDecoration} from '../apps/web/src/lib/peto-decoration.mjs';
 import {wearableSuggestions} from '../apps/web/src/lib/wearable-patterns.mjs';
 import {corkPrintMarkup} from '../apps/web/src/lib/cork-print.mjs';
+import {craftStepMarks} from '../apps/web/src/lib/craft-step-marks.mjs';
 test('four featured projects have complete local visual steps',()=>{
   assert.equal(craftProjects.length,4);
   for(const p of craftProjects)for(const image of [p.cover,...p.steps.map(s=>s[0])])
@@ -16,6 +17,13 @@ test('every material has a matching illustration',()=>{
     const icons = craftMaterialIcons[project.id];
     assert.equal(icons.length,project.materials.length,project.id);
     for (const icon of icons) assert.ok(component.includes("kind === '"+icon+"'"),icon);
+  }
+});
+test('photo marks refer to real steps and include an action',()=>{
+  const steps=new Set(craftProjects.flatMap(project=>project.steps.map(step=>step[0])));
+  for (const [image,marks] of Object.entries(craftStepMarks)) {
+    assert.ok(steps.has(image),image);
+    assert.ok(marks.action && marks.paths.length,image);
   }
 });
 test('changing cork size resets steps while keeping the materials checklist', () => {

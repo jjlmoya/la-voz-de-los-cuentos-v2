@@ -4,6 +4,8 @@ import { wardrobeImage } from '../lib/wardrobe-images.mjs';
 import CraftPhotoZoom from './CraftPhotoZoom.astro';
 import CraftMaterialArt from './CraftMaterialArt.astro';
 import FitReview from './FitReview.astro';
+import CraftStepMarks from './CraftStepMarks.astro';
+import CraftMarkLegend from './CraftMarkLegend.astro';
 import '../styles/cork-workshop.css';
 const {project} = Astro.props;
 const materialsImage = project.id === 'peto' ? 'peto-1' : project.id + '-1';
@@ -50,11 +52,13 @@ const materialsImage = project.id === 'peto' ? 'peto-1' : project.id + '-1';
         <img data-craft-src={projectImage('cara-lienzo',480)} data-craft-srcset={projectImageSrcset('cara-lienzo')} sizes="(max-width:640px) 100vw, 610px" alt="Referencia de la cara pintada sobre el corcho" width="900" height="600" decoding="async"/>
         <svg viewBox="0 0 900 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" data-face-overlay></svg>
       </div>}
+      <CraftStepMarks art={art}/>
       <CraftPhotoZoom art={art} title={title}/>
     </div>
     <div class="craft-stage-copy">
       <p class="craft-eyebrow">Paso {index+1} de {project.steps.length}</p>
       <h2 tabindex="-1" data-stage-heading>{title}</h2>
+      <CraftMarkLegend art={art}/>
       <p class="craft-instruction" data-step-copy={index}>{copy}</p>
       {project.id === 'peto' && index === 0 && <div class="craft-placement" data-placement hidden>
         <small>Desde la base del corcho</small>

@@ -1,0 +1,13 @@
+---
+import { craftStepMarks } from '../lib/craft-step-marks.mjs';
+const { art } = Astro.props;
+const marks = craftStepMarks[art];
+---
+{marks && <>
+  <svg class="craft-step-marks" data-step-marks viewBox="0 0 480 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g class="craft-mark-halo">{marks.paths.map(path => <path d={path}/>)}</g>
+    <g class="craft-mark-action">{marks.paths.map(path => <path d={path}/>)}</g>
+    {marks.openPaths?.map(path => <><path class="craft-mark-open-halo" d={path}/><path class="craft-mark-open" d={path}/></>)}
+  </svg>
+  <button type="button" class="craft-mark-toggle" data-mark-toggle aria-pressed="true" aria-label="Mostrar marcas de la guía">Marcas</button>
+</>}

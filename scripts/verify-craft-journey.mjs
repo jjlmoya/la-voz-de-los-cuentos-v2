@@ -23,7 +23,7 @@ try {
   async function go(path) {
     const url = new URL(path, origin);
     await send('Page.navigate',{url:url.href});
-    for(let i=0;i<100;i++){if(await ev('location.pathname === '+JSON.stringify(url.pathname)+' && location.search === '+JSON.stringify(url.search)+' && document.readyState === "complete" && !!document.querySelector(".craft-shell, .measure-panel")')) {await sleep(200);return;}await sleep(100)}
+    for(let i=0;i<100;i++){if(await ev('location.pathname === '+JSON.stringify(url.pathname)+' && location.search === '+JSON.stringify(url.search)+' && document.readyState === "complete" && !!document.querySelector(".craft-shell, .measure-panel") && (!document.querySelector("[data-craft-player]") || document.querySelector("[data-craft-player]").dataset.craftReady === "true")')) {await sleep(200);return;}await sleep(100)}
     throw Error('No cargó '+path);
   }
   await send('Page.enable');await send('Runtime.enable');
@@ -129,6 +129,13 @@ try {
       assert.equal(await ev(selector('[data-material]') + '.checked'),true,'materials '+route);
       await ev(selector('[data-stage=materials] [data-next]') + '.click()');
       for(let i=first+1;i<total;i++){
+        if (await ev('!!document.querySelector("[data-stage]:not([hidden]) [data-mark-toggle]")')) {
+          await ev('document.querySelector("[data-stage]:not([hidden]) [data-mark-toggle]").click()');
+          assert.equal(await ev('document.querySelector("[data-stage]:not([hidden]) [data-step-marks]").hasAttribute("hidden")'),true,'hide marks');
+          await ev('document.querySelector("[data-stage]:not([hidden]) [data-mark-toggle]").click();document.querySelector("[data-stage]:not([hidden]) [data-zoom-photo]").click()');
+          assert.equal(await ev('!!document.querySelector("[data-photo-content] .craft-marked-photo [data-step-marks]")'),true,'zoom retains marks '+width+' '+route+' '+i);
+          await ev('document.querySelector("[data-photo-close]").click()');
+        }
         if((route.startsWith('ropa/') || route.startsWith('bases/')) && i === 1) await ev('(()=>{const e=document.querySelector("[data-strap-measure], [data-base-measure]");e.value="67";e.dispatchEvent(new Event("input",{bubbles:true}));})()');
         if(route.startsWith('bases/') && i === 1) {
           await ev('document.querySelector("[data-base-size-controls]").open=true');
@@ -179,6 +186,7 @@ try {
     await go('/taller-de-corcho/caras/cara-pintada/?ojos=esmalte&color=azul&expresion=sorpresa');
     assert.equal(await ev('document.querySelector("h1").textContent'), 'Cara sorpresa');
     assert.equal(await ev('document.querySelectorAll("[data-face-composite]")[2].hidden === false'),true);
+    assert.equal(await ev('Array.from(document.querySelectorAll("[data-step-marks]")).every(e=>e.hasAttribute("hidden"))'),true,'custom face uses its own geometry');
     await ev(`(()=>{document.querySelector('[data-stage=materials] [data-next]').click();for(let i=0;i<2;i++)document.querySelector('[data-stage]:not([hidden]) [data-next]').click();document.querySelector('[data-stage]:not([hidden]) [data-zoom-photo]').click()})()`);
     assert.equal(await ev('!!document.querySelector("[data-photo-content] [data-face-overlay] path")'),true,'custom face zoom');
     await ev('document.querySelector("[data-photo-close]").click()');
