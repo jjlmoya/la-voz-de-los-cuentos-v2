@@ -1,3 +1,4 @@
+import { wearableMaterialList } from '../lib/wearable-materials.mjs';
 import { workshopGuides, workshopMeasurements, selectedGuidePattern, makeWorkshopStrip } from '../lib/cork-guides.mjs';
 import { wearableSuggestions, wearableExtraPattern } from '../lib/wearable-patterns.mjs';
 import { normalizeFaceDesign, faceDesignFromQuery, faceShapes, faceTones, faceExpressions } from '../lib/face-designs.mjs';
@@ -130,6 +131,14 @@ if (measureForm) {
         const key = element.dataset.stepValue as keyof Values;
         if (key in current) element.textContent = String(current[key]);
       });
+      if (template === 'wearable') {
+        const guide = workshopGuides.find(item => item.id === id)!;
+        const materials = wearableMaterialList(guide, current);
+        section.querySelectorAll<HTMLElement>('[data-material-label]').forEach(label => {
+          const material = materials[Number(label.dataset.materialLabel)];
+          if (material) label.textContent = material[1];
+        });
+      }
       const pattern = selectedGuidePattern(template, current, patternKind, faceDesign);
       svg.setAttribute('viewBox', `0 0 ${pattern.width} ${pattern.canvasHeight}`);
       path.setAttribute('d', pattern.path);

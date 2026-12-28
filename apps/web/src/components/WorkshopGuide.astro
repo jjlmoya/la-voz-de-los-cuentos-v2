@@ -1,4 +1,5 @@
 ---
+import { wearableMaterialList } from '../lib/wearable-materials.mjs';
 import { wardrobeImage } from '../lib/wardrobe-images.mjs';
 import CorkArt from './CorkArt.astro';
 import WearableArt from './WearableArt.astro';
@@ -22,6 +23,7 @@ const id = guide.id as string;
 const initial = { ...workshopMeasurements(75, 45, 14), ...(guide.patternKind ? wearableSuggestions(guide.patternKind, 75, 45) : {}) };
 const pattern = selectedGuidePattern(guide.template, { ...initial, circumference: 75, bodyHeight: 45, dressMotif:guide.dressMotif, hatStyle:guide.hatStyle }, guide.patternKind);
 const fields = guide.template === 'wearable' ? wearableFields(guide.patternKind) : guideFields[guide.fieldSet];
+const materials = guide.template === 'wearable' ? wearableMaterialList(guide, {...initial, circumference:75, bodyHeight:45, hatStyle:guide.hatStyle, dressMotif:guide.dressMotif}) : guide.materials;
 ---
 <section class="guide-section" id={id} aria-labelledby={`title-${id}`} data-guide={id} data-template={guide.template} data-pattern-kind={guide.patternKind} data-dress-motif={guide.dressMotif} data-hat-style={guide.hatStyle}>
   <header class="guide-heading">
@@ -39,8 +41,8 @@ const fields = guide.template === 'wearable' ? wearableFields(guide.patternKind)
   </header>
   <div class="guide-materials">
     <h2>Materiales</h2>
-    <ul>{guide.materials.map(([material, label]) => <li>{['cape','vest','shorts','scarf','cone'].includes(guide.patternKind) && material === 'felt' ? <FeltSwatchesArt uid={`mat-${id}-${material}`} colors={guide.patternKind === 'cone' ? ['#553789','#e4ab37'] : guide.patternKind === 'scarf' ? ['#d99a24'] : guide.patternKind === 'shorts' ? ['#efd5a1'] : guide.patternKind === 'vest' ? ['#505253','#aaa9a5','#efe0a5'] : ['#647e2e','#efe0a5']} label={guide.patternKind === 'cone' ? 'Fieltro violeta y dorado' : guide.patternKind === 'scarf' ? 'Fieltro amarillo dorado' : guide.patternKind === 'shorts' ? 'Fieltro crema' : guide.patternKind === 'vest' ? 'Fieltro gris oscuro, gris claro y crema' : 'Fieltro verde y crema'}/> : guide.patternKind === 'shorts' && material === 'paint' ? <TextilePaintArt uid={`mat-${id}-paint`}/> : <CorkArt guide={guide.art} scene="material" material={material} uid={`mat-${id}-${material}`}/>}<span>{label}</span></li>)}</ul>
-    {guide.materials.some(([material]) => material === 'felt') && <div class="guide-material-links">
+    <ul>{materials.map(([material, label], index) => <li>{['cape','vest','shorts','scarf','cone'].includes(guide.patternKind) && material === 'felt' && index === 0 ? <FeltSwatchesArt uid={`mat-${id}-${material}`} colors={guide.patternKind === 'cone' ? ['#553789','#e4ab37'] : guide.patternKind === 'scarf' ? ['#d99a24'] : guide.patternKind === 'shorts' ? ['#efd5a1'] : guide.patternKind === 'vest' ? ['#505253','#aaa9a5','#efe0a5'] : ['#647e2e','#efe0a5']} label={guide.patternKind === 'cone' ? 'Fieltro violeta y dorado' : guide.patternKind === 'scarf' ? 'Fieltro amarillo dorado' : guide.patternKind === 'shorts' ? 'Fieltro crema' : guide.patternKind === 'vest' ? 'Fieltro gris oscuro, gris claro y crema' : 'Fieltro verde y crema'}/> : material === 'paint' ? <TextilePaintArt uid={`mat-${id}-paint`}/> : <CorkArt guide={guide.art} scene="material" material={material} uid={`mat-${id}-${material}-${index}`}/>}<span data-material-label={index}>{label}</span></li>)}</ul>
+    {materials.some(([material]) => material === 'felt') && <div class="guide-material-links">
       <a class="felt-help-link" href="/taller-de-corcho/materiales/#coser">Ver cómo coser y unir el fieltro</a>
       {['dress','jacket','vest'].includes(guide.patternKind) && <a class="felt-help-link" href="/taller-de-corcho/materiales/#sobrehilado">Ver puntada de sobrehilado</a>}
     </div>}
