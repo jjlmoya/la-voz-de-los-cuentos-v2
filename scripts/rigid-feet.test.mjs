@@ -42,3 +42,18 @@ test('keeps the feet and the 3 mm holes inside the supported cork base', () => {
     assert.equal(size.dowelLength, size.visibleLeg + 2 * size.insertion);
   }
 });
+
+test('centred load has a positive conservative support margin across the construction range', async () => {
+  const {rigidFeetSupportMargin} = await import('../apps/web/src/lib/rigid-feet.mjs');
+  assert.equal(rigidFeetSupportMargin(null),null);
+  for (let tenths = 566; tenths <= 942; tenths++) {
+    for (const height of [25, 45, 70]) {
+      const size = rigidFeetSize(tenths / 10,height);
+      if (!size) continue;
+      const margin = rigidFeetSupportMargin(size);
+      assert.ok(margin >= 3, 'centred load stays inside the conservative support rectangle');
+      assert.ok(margin <= size.holeSpacing / 2);
+      assert.ok(margin <= size.shoeLength * .35 + 1e-9);
+    }
+  }
+});

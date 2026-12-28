@@ -68,6 +68,11 @@ const steps = [
         </div>
       </section>
     </div>
+    <details class="support-note">
+      <summary>Sobre el equilibrio</summary>
+      <p>Con el corcho centrado, las dos suelas planas forman la zona de apoyo. El cálculo supone zapatos iguales y una carga centrada. Una corona pesada o una suela curvada pueden hacer que se caiga. Comprueba el muñeco real sobre una mesa plana antes de usarlo.</p>
+      <p data-support-margin></p>
+    </details>
     <p class="size-warning" data-warning hidden>Estas medidas están fuera del rango de la guía. Revisa el tamaño con una persona adulta antes de empezar.</p>
     <div class="stage-controls">
       <button type="button" class="step-token" data-next><WorkshopIcon name="star"/><span></span></button>
@@ -120,7 +125,7 @@ const steps = [
 <script>
   import { progress } from '../../../lib/progress';
   import { workshopStorageKey, normalizeWorkshop, activeCork } from '../../../lib/workshop-profiles.mjs';
-  import { rigidFeetSize } from '../../../lib/rigid-feet.mjs';
+  import { rigidFeetSize, rigidFeetSupportMargin } from '../../../lib/rigid-feet.mjs';
   const root = document.querySelector<HTMLElement>('[data-feet]')!;
   const find = <T extends HTMLElement>(s:string) => root.querySelector<T>(s)!;
   let state = normalizeWorkshop(null,null);
@@ -147,6 +152,7 @@ const steps = [
   function dimensions() {
     size=rigidFeetSize(profile.circumference,profile.bodyHeight);
     find('[data-warning]').hidden=!!size;
+    find('[data-support-margin]').hidden=!size;
     root.querySelectorAll<HTMLElement>('.size-note').forEach(note=>note.hidden=!size);
     find<HTMLButtonElement>('[data-open=template]').disabled=!size;
     root.querySelectorAll<HTMLButtonElement>('[data-jump]').forEach(button=>button.disabled=!size);
@@ -154,6 +160,7 @@ const steps = [
       text('[data-warning]','La guía sirve para corchos de 18 a 30 mm de diámetro y de 25 a 70 mm de alto. Revisa las medidas en Mi corcho.');
       step=0; return;
     }
+    text('[data-support-margin]','Margen geométrico conservador desde el centro · '+new Intl.NumberFormat('es',{maximumFractionDigits:1}).format(rigidFeetSupportMargin(size)!)+' mm. Supone suelas elípticas completamente planas y carga centrada.');
     text('[data-shoe]',size.shoeLength+' × '+size.shoeWidth+' × '+size.shoeHeight+' mm');
     text('[data-dowel]','Ø 3 × '+size.dowelLength+' mm');
     text('[data-kit-cut]','Corta 2 tramos de '+size.dowelLength+' mm.');
@@ -285,6 +292,9 @@ const steps = [
   .feet-dialog form {display:grid;gap:12px}
   .feet-dialog form label {display:grid;gap:4px;font-weight:750}
   .feet-dialog input {font:inherit;min-height:44px;border:1px solid #a68d62;border-radius:10px;background:white;color:#23483f;padding:8px}
+  .support-note {margin:12px 0;color:#31594e}
+  .support-note summary {cursor:pointer;font-size:.9rem;font-weight:750;min-height:44px;align-content:center}
+  .support-note p {font-size:.92rem;line-height:1.45}
   .size-warning {background:#ffe5a7;border-radius:14px;padding:12px}
   .photo-note {display:block;text-align:center;color:#52675c;font-size:.75rem;margin-top:12px}
   .feet-workshop :focus-visible {outline:3px solid #a46522;outline-offset:3px}

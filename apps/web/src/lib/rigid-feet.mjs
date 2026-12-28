@@ -11,3 +11,13 @@ export function rigidFeetSize(circumference, height) {
   return { shoeLength, shoeWidth, shoeHeight: 8, visibleLeg, dowelLength: visibleLeg + 10,
     dowelDiameter: 3, insertion: 5, gap: 1, holeSpacing: shoeWidth + 1 };
 }
+
+// Conservative circle inside the convex hull of two flat elliptical soles.
+// The hole is at 65% of each sole's length, measured from the toe.
+// This assumes an upright, centred load and equal, fully flat soles.
+export function rigidFeetSupportMargin(size) {
+  if (!size) return null;
+  const halfSpacing = size.holeSpacing / 2;
+  const distanceToHeel = size.shoeLength * (1 - .65);
+  return Math.min(halfSpacing, distanceToHeel);
+}
