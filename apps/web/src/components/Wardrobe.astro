@@ -1,16 +1,14 @@
 ---
 import Cork from './Cork.astro';
 import { wardrobe } from '../lib/wardrobe';
+import { wardrobeBasics, wardrobeThumbnail as thumbnail } from '../lib/wardrobe-pieces.mjs';
+import { wearableHref } from '../lib/workshop-wearables.mjs';
+import { faceShapes } from '../lib/face-designs.mjs';
 const clothes = [
-  ['hat','corona','corona','Corona'],
-  ['coat','#33847e','vestido','Vestido bordado'],
-  ['accessory','panuelo','panuelo','Pañuelo'],
-  ['hat','mago','mago','Gorro de mago'],
-  ['coat','luna','luna','Vestido de luna'],
-  ['accessory','estrella','estrella','Lazo de estrella'],
-  ['hat','paja','paja','Sombrero de margarita'],
-  ['coat','jardin','peto','Peto de jardín'],
-  ['accessory','gafas','gafas','Gafas redondas'],
+  ...wardrobeBasics,
+  ...wardrobe.filter(item=>item.condition !== 'mission').map(item=>[
+    item.slot,item.value,item.slot === 'coat' ? 'vestido' : item.value,item.title,undefined,undefined,item.condition,
+  ]),
   ...wardrobe.filter(item=>item.condition === 'mission').map(item=>[
     item.slot,item.value,item.thumbnail,item.title,item.missionId,item.dropId,
   ]),
@@ -22,13 +20,10 @@ for (const [value,name] of colors) {
 clothes.push(['shape','round','boton','Botones redondos'], ['shape','star','boton-estrella','Botones de estrella'], ['shoes','boots','botas','Botas de explorador']);
 clothes.push(['shape','mate','mate','Redondos mate'], ['shape','mate-star','mate-star','Estrellas mate'], ['shape','esmalte','esmalte','Estrellas esmaltadas']);
 clothes.push(['scene','teatro','teatro','Teatro'],['scene','bosque','bosque','Bosque'],['scene','observatorio','observatorio','Observatorio']);
-function thumbnail(slot:string,file:string) {
-  if (file.endsWith('-miniatura')) return '/armario/'+file+'.webp';
-  if (file === 'paja') return '/armario/canotier.webp';
-  if (file === 'violin-delante') return '/armario/violin-delante.webp';
-  if (file === 'calzones-delante') return '/armario/calzones-delante.webp';
-  return '/armario/'+file+(['buttons','shape','shoes','scene'].includes(slot)?'':'-bordado')+'.webp';
-}
+const physicalLinks = Object.fromEntries(clothes.map(([slot,value]) => [slot + ':' + value, wearableHref(slot,value)]).filter(([,href]) => href));
+physicalLinks['buttons:natural'] = '/taller-de-corcho/caras/cara-pintada/';
+physicalLinks['buttons:azul'] = physicalLinks['buttons:verde'] = physicalLinks['buttons:rojo'] = physicalLinks['buttons:natural'];
+for (const shape of Object.keys(faceShapes)) physicalLinks['shape:' + shape] = physicalLinks['buttons:natural'];
 const sections = [
   ['Gorro','hat'],
   ['Vestido','coat'],
@@ -49,6 +44,7 @@ const sections = [
       </svg>
     </button>
   </header>
+  <div class="physical-workshop-link"><a href="/taller-de-corcho/">Taller de corchos</a><a data-physical-guide data-links={JSON.stringify(physicalLinks)} href={wearableHref('coat', '#33847e')}>Hacer la pieza seleccionada</a></div>
   <div class="game">
     <div id="fitting"><Cork/></div>
     <div class="wardrobe-sections">
@@ -66,8 +62,8 @@ const sections = [
             </button>)}
         </div>}
         <div class="pieces" role="group" aria-label={slot === 'buttons' ? 'Color de ojos' : title}>
-          {clothes.filter(([category]) => category === slot).map(([category,value,file,itemTitle,rewardKey,rewardDrop]) =>
-            <button data-wear={category} data-piece={value} data-reward-mission={rewardKey} data-reward-drop={rewardDrop} hidden={!!rewardKey} title={itemTitle} aria-label={itemTitle} aria-pressed="false">
+          {clothes.filter(([category]) => category === slot).map(([category,value,file,itemTitle,rewardKey,rewardDrop,legacy]) =>
+            <button data-wear={category} data-piece={value} data-reward-mission={rewardKey} data-reward-drop={rewardDrop} data-reward-legacy={legacy} hidden={!!rewardKey || !!legacy} title={itemTitle} aria-label={itemTitle} aria-pressed="false">
               <img src={thumbnail(category,file)} alt="" draggable="false" width="120" height="120"/>
             </button>
           )}
@@ -81,6 +77,9 @@ const sections = [
   </footer>
 </div>
 <style>
+  .physical-workshop-link { display:flex; flex-wrap:wrap; gap:8px; margin: 0 0 16px; }
+  .physical-workshop-link [hidden] { display:none; }
+  .physical-workshop-link a { display:inline-flex; align-items:center; min-height:42px; padding:8px 14px; color:var(--journal-heading); background:var(--journal-card); border:1px solid var(--journal-rule); border-radius:20px; font-weight:800; text-decoration:underline; text-underline-offset:3px; }
   .closet { max-width:790px; margin:auto; }
   header,footer { display:flex; align-items:center; gap:9px; }
   header { margin-bottom:18px; }
@@ -119,6 +118,7 @@ const sections = [
   .pieces button[aria-pressed=true] { background:#d5ecdc; border-color:#286357; box-shadow:inset 0 0 0 2px #286357,0 3px 0 #20482f33; }
   .pieces button[aria-pressed=true]:after { content:''; position:absolute; right:3px; bottom:3px; width:18%; aspect-ratio:1; border-radius:50%; background:radial-gradient(circle,#fff 23%,#185650 26%); }
   .pieces img { width:76%; height:76%; object-fit:contain; filter:drop-shadow(1px 3px 1px #67422438); pointer-events:none; }
+  .pieces button[data-piece="#7452ad"] img { filter:hue-rotate(95deg) saturate(.9) drop-shadow(1px 3px 1px #67422438); }
   @media(hover:hover) {
     .pieces button:hover img { transform:scale(1.09) rotate(-5deg); }
   }
@@ -142,6 +142,7 @@ const sections = [
 <script>
   import { paintButton, dress, outfit, outfitKey, portraits, type Outfit } from '../scripts/cork';
   import { progress } from '../lib/progress.ts';
+  import { rewards } from '../lib/wardrobe';
   const stage = document.querySelector<HTMLElement>('#fitting')!;
   const preview = stage.querySelector('svg')!;
   const pieces = [...document.querySelectorAll<HTMLButtonElement>('[data-wear]')];
@@ -154,6 +155,7 @@ const sections = [
       }
       pieces.filter(piece=>piece.dataset.wear===button.dataset.category && piece.dataset.rewardMission && !piece.hidden).forEach(piece=>progress.setItem('cuentos:armario:visto:'+piece.dataset.piece,'1'));
       refreshNewIndicators();
+      show(design, false);
     };
   }
   const undo = document.querySelector<HTMLButtonElement>('#undo-style')!;
@@ -176,6 +178,27 @@ const sections = [
   }
   function show(next:Outfit, animate=true) {
     design = next;
+    const unlocked = new Set(rewards(progress).map(item => item.slot + ':' + item.value));
+    for (const piece of pieces) if (piece.dataset.rewardLegacy) {
+      piece.hidden = !unlocked.has(piece.dataset.wear + ':' + piece.dataset.piece);
+    }
+    const physical = document.querySelector<HTMLAnchorElement>('[data-physical-guide]')!;
+    const category = categories.find(button => button.getAttribute('aria-pressed') === 'true')?.dataset.category;
+    const slot = category === 'buttons' ? 'buttons' : category;
+    const links: Record<string, string> = JSON.parse(physical.dataset.links || '{}');
+    const href = slot ? links[slot + ':' + design[slot as keyof Outfit]] : undefined;
+    physical.hidden = !href;
+    if (href) {
+      const target = new URL(href, location.origin);
+      if (slot === 'buttons' || slot === 'shape') {
+        target.searchParams.set('ojos',design.shape);
+        target.searchParams.set('color',design.buttons);
+      }
+      physical.href = target.pathname + target.search;
+      const selected = pieces.find(piece => piece.dataset.wear === slot && piece.dataset.piece === design[slot as keyof Outfit]);
+      physical.textContent = slot === 'buttons' || slot === 'shape' ? 'Guía física de los ojos' :
+        'Guía física · ' + (selected?.getAttribute('title') || 'Pieza seleccionada');
+    }
     const completed = completedMissions();
     for (const piece of pieces) if (piece.dataset.rewardMission) {
       if (piece.dataset.rewardDrop && progress.getItem('cuentos:armario:drop:'+piece.dataset.rewardDrop)==='1') completed.add(piece.dataset.rewardMission);

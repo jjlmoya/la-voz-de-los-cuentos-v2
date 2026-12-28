@@ -12,12 +12,15 @@ const pieces:Piece[] = [
   ['coat','jardin','jardin',[111,291,402,76],[105,245,414,277]],
   ['hat','paja','paja',[82,-48,460,216],[82,-48,460,216]],
   ['hat','sombrero-carlota','sombrero-carlota',[104,-108,416,202],[104,-108,416,202]],
+  ['hat','copa','copa',[104,-122,416,218],[104,-122,416,218]],
+  ['hat','pluma','pluma',[104,-108,416,202],[104,-108,416,202]],
   ['coat','capa-carlota','capa-carlota',[128,269,368,258],[128,269,368,258]],
   ['coat','chaleco-tupi','chaleco-tupi',[135,258,354,260],[135,258,354,260]],
   ['accessory','pala-corteza','pala-corteza',[478,348,68,124],[478,348,68,124]],
   ['accessory','gafas','gafas',[161,151,308,29],[165,123,300,114]],
   ['coat','luna','luna',[127,291,370,66],[124,266,376,249]],
   ['coat','#33847e','vestido',[127,291,370,66],[124,266,376,249]],
+  ['coat','#7452ad','vestido',[127,291,370,66],[124,266,376,249]],
   ['accessory','nora-violin','violin',[-185,-191,900,900],[-185,-191,900,900]],
   ['accessory','panuelo','panuelo',[174,242,276,60],[170,253,284,171]],
   ['accessory','estrella','estrella',[179,263,266,54],[174,252,276,120]],
@@ -39,7 +42,7 @@ const pieces:Piece[] = [
     {pieces.map(([slot,value,file,[x,y,width,height]]) =>
       <image data-slot={slot} data-value={value}
         clip-path={file === 'violin' ? 'url(#'+id('violin-back')+')' : undefined}
-        data-src={file === 'calzones' ? '/armario/calzones-detras.webp' : file === 'violin' ? '/armario/violin-delante.webp' : file === 'gafas' ? '/armario/patillas.webp' : '/armario/'+file+'-bordado-detras.webp'}
+        data-src={file === 'copa' || file === 'pluma' ? '/armario/'+file+'-detras.webp' : file === 'calzones' ? '/armario/calzones-detras.webp' : file === 'violin' ? '/armario/violin-delante.webp' : file === 'gafas' ? '/armario/patillas.webp' : '/armario/'+file+'-bordado-detras.webp'}
         x={x} y={y} width={width} height={height} preserveAspectRatio="none"
         display="none"/>)}
   </g>
@@ -58,7 +61,7 @@ const pieces:Piece[] = [
   <g data-layer="front">
     {pieces.map(([slot,value,file,,[x,y,width,height]]) =>
       <image data-slot={slot} data-value={value}
-        data-src={file === 'calzones' ? '/armario/calzones-delante.webp' : file === 'violin' ? '/armario/correa-violin.webp' : '/armario/'+(file === 'jardin' ? 'peto' : file)+'-bordado.webp'}
+        data-src={file === 'copa' || file === 'pluma' ? '/armario/'+file+'.webp' : file === 'calzones' ? '/armario/calzones-delante.webp' : file === 'violin' ? '/armario/correa-violin.webp' : '/armario/'+(file === 'jardin' ? 'peto' : file)+'-bordado.webp'}
         clip-path={file === 'jardin' ? 'url(#'+id('bib')+')' : undefined}
         x={x} y={y} width={width} height={height} preserveAspectRatio="none"
         class="contact" display="none"/>)}
@@ -74,4 +77,5 @@ const pieces:Piece[] = [
   [data-shoes=verde] .shoes, :global(.closet .wardrobe-sections button:is([data-wear=shoes],[data-category=shoes])[data-piece="verde"] img) { filter:hue-rotate(115deg) saturate(1.05) brightness(1.35); }
   [data-shoes=rojo] .shoes, :global(.closet .wardrobe-sections button:is([data-wear=shoes],[data-category=shoes])[data-piece="rojo"] img) { filter:hue-rotate(-26deg) saturate(1.5) brightness(1.3); }
   .contact { filter:drop-shadow(0 5px 4px #41160366); }
+  [data-value="#7452ad"] { filter:hue-rotate(95deg) saturate(.9); }
 </style>
