@@ -103,7 +103,7 @@ if (measureForm) {
     saved = activeCork(state);
     persist(state);
     showSaved();
-    setCorkStatus('Corcho activo actualizado.');
+    setCorkStatus('Guardado');
     cards.querySelector<HTMLButtonElement>('[aria-pressed=true]')?.focus();
   });
   const nameInput = measureForm.elements.namedItem('name') as HTMLInputElement;
@@ -392,6 +392,7 @@ if (measureForm) {
     renderCards();
     deleteButton.hidden = state.profiles.length < 2;
     confirmDelete.hidden = true;
+    measureError.textContent = '';
     nameInput.value = saved.name;
     circumference.value = String(saved.circumference);
     bodyHeight.value = String(saved.bodyHeight);
@@ -428,7 +429,8 @@ if (measureForm) {
   });
   measureForm.addEventListener('input', () => {
     if (!measureForm!.checkValidity()) {
-      measureError.textContent = 'Escribe un contorno y una altura dentro de los rangos indicados.';
+      measureError.textContent = !nameInput.value.trim() ? 'Escribe un nombre.' :
+        !circumference.validity.valid ? 'Contorno · 20 a 400 mm' : 'Altura · 10 a 250 mm';
       sections.forEach(section => section.render());
       return;
     }
@@ -441,7 +443,7 @@ if (measureForm) {
     document.querySelectorAll<HTMLElement>('[data-measure-summary]').forEach(element => {
       element.textContent = saved.name + ' · ' + saved.circumference + ' × ' + saved.bodyHeight + ' mm';
     });
-    setCorkStatus(changed && saved.pendingFits.length ? 'Guardado. Revisa las piezas ajustadas al cambiar de medida.' : 'Guardado en este dispositivo.');
+    setCorkStatus(changed && saved.pendingFits.length ? 'Guardado. Revisa las piezas ajustadas al cambiar de medida.' : 'Guardado');
     sections.forEach(section => { section.syncFields(); section.render(); });
   });
   deleteButton.addEventListener('click', () => {
@@ -470,7 +472,7 @@ if (measureForm) {
     saved = activeCork(state);
     persist(state);
     showSaved();
-    setCorkStatus('Corcho añadido. Escribe su nombre y sus medidas.');
+    setCorkStatus('Guardado');
     nameInput.focus();
     nameInput.select();
   });

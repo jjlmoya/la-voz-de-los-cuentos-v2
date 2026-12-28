@@ -3,6 +3,8 @@ import { projectImage, projectImageSrcset } from '../lib/craft-projects.mjs';
 import CorkMeasureVisual from './CorkMeasureVisual.astro';
 import CorkProfileCard from './CorkProfileCard.astro';
 import '../styles/workshop-measures.css';
+import '../styles/pattern-board.css';
+import PatternField from './PatternField.astro';
 const { compact = false } = Astro.props;
 ---
 <section class:list={['measure-panel', { 'measure-compact': compact }]} aria-labelledby="measure-title">
@@ -14,40 +16,28 @@ const { compact = false } = Astro.props;
       <CorkProfileCard/>
       <button type="button" class="cork-add-card" data-cork-add>
         <span class="cork-add-icon" aria-hidden="true">+</span>
-        <span>Añadir corcho</span>
+        <span>Añadir</span>
       </button>
     </div>
     <template data-cork-card-template><CorkProfileCard/></template>
   </div>
   <div class="measure-workspace" data-focused-measure="circumference">
     <div class="measure-preview">
-      <div class="measure-preview-heading"><span class="measure-live-dot" aria-hidden="true"></span> Vista del corcho</div>
       <CorkMeasureVisual/>
     </div>
     <div class="measure-editor">
-      <h2>Ajustar medidas</h2>
       <form class="measure-form" data-measure-form>
-        <label class="measure-name">Nombre del corcho
+        <label class="measure-name">Nombre
           <input name="name" type="text" maxlength="40" value="Mi corcho" required/>
         </label>
-        {[
-          {name:'circumference', title:'Contorno', min:20, max:400, value:75},
-          {name:'bodyHeight', title:'Altura', min:10, max:250, value:45},
-        ].map(field => <div class="measure-field">
-          <label for={'measure-' + field.name}>{field.title}</label>
-          <div class="measure-stepper">
-            <button type="button" data-measure-adjust={field.name} data-delta="-1" aria-label={'Reducir ' + field.title.toLowerCase()}>−</button>
-            <span class="measure-input-unit">
-              <input id={'measure-' + field.name} name={field.name} type="number" min={field.min} max={field.max} step="0.1" value={field.value} required/>
-              <span aria-hidden="true">mm</span>
-            </span>
-            <button type="button" data-measure-adjust={field.name} data-delta="1" aria-label={'Aumentar ' + field.title.toLowerCase()}>+</button>
-          </div>
-        </div>)}
+        <div class="guide-fields">
+          <PatternField field={['circumference','Contorno',20,400]} initial={{circumference:75}} id="measure"/>
+          <PatternField field={['bodyHeight','Altura',10,250]} initial={{bodyHeight:45}} id="measure"/>
+        </div>
       </form>
       <p class="measure-error" data-measure-error role="status"></p>
-      <p class="measure-save-status" data-cork-status role="status">Guardado en este dispositivo.</p>
-      <button type="button" class="measure-delete" data-cork-delete>Eliminar este corcho</button>
+      <p class="measure-save-status" data-cork-status role="status">Guardado</p>
+      <button type="button" class="measure-delete" data-cork-delete>Eliminar</button>
       <div class="delete-confirm" data-delete-confirm hidden>
         <p>¿Eliminar este corcho y sus medidas?</p>
         <button type="button" data-delete-yes>Eliminar corcho</button>
