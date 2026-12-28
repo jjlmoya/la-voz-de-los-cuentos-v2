@@ -21,8 +21,9 @@ const Editor = compact ? 'dialog' : 'div';
     </div>
     <div class="measure-editor">
       <form class="measure-form" data-measure-form>
-        <label class="measure-name">Nombre
-          <input name="name" type="text" maxlength="40" value="Mi corcho" required/>
+        <label class="measure-name">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 16 17 3l4 4L8 20l-5 1zM14 6l4 4"/></svg>
+          <input aria-label="Nombre del corcho" name="name" type="text" maxlength="40" value="Mi corcho" required/>
         </label>
         <div class="guide-fields">
           <PatternField field={['circumference','Contorno',20,400]} initial={{circumference:75}} id="measure"/>
@@ -31,7 +32,7 @@ const Editor = compact ? 'dialog' : 'div';
       </form>
       <p class="measure-error" data-measure-error role="status"></p>
       <p class="measure-save-status" data-cork-status role="status">Guardado</p>
-      <button type="button" class="measure-delete" data-cork-delete>Eliminar</button>
+      <button type="button" class="measure-delete" data-cork-delete aria-label="Eliminar corcho" title="Eliminar corcho"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg></button>
       <div class="delete-confirm" data-delete-confirm hidden>
         <p>¿Eliminar este corcho y sus medidas?</p>
         <button type="button" data-delete-yes>Eliminar corcho</button>
@@ -40,7 +41,7 @@ const Editor = compact ? 'dialog' : 'div';
     </div>
   </div>
   <details class="measure-help">
-    <summary>Cómo medir mi corcho</summary>
+    <summary>¿Cómo lo mido?</summary>
     <ol>
       <li>
         <img src={projectImage('base-medida-1',480)} srcset={projectImageSrcset('base-medida-1')} sizes="(max-width:640px) 90vw, 260px" alt="" width="762" height="506" loading="lazy" decoding="async"/>
