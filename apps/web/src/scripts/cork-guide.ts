@@ -110,6 +110,25 @@ if (measureForm) {
   const circumference = measureForm.elements.namedItem('circumference') as HTMLInputElement;
   const bodyHeight = measureForm.elements.namedItem('bodyHeight') as HTMLInputElement;
   const measureError = document.querySelector<HTMLElement>('[data-measure-error]')!;
+  const workspace = measureForm.closest<HTMLElement>('[data-focused-measure]')!;
+  function focusMeasure(name: string) {
+    if (name !== 'circumference' && name !== 'bodyHeight') return;
+    workspace.dataset.focusedMeasure = name;
+    workspace.querySelectorAll<HTMLButtonElement>('[data-measure-pick]').forEach(button => {
+      button.setAttribute('aria-pressed', String(button.dataset.measurePick === name));
+    });
+  }
+  measureForm.addEventListener('focusin', event => {
+    focusMeasure((event.target as HTMLInputElement).name || (event.target as HTMLElement).dataset.measureAdjust || '');
+  });
+  workspace.querySelectorAll<HTMLButtonElement>('[data-measure-pick]').forEach(button => {
+    button.addEventListener('click', () => {
+      focusMeasure(button.dataset.measurePick!);
+      const input = measureForm!.elements.namedItem(button.dataset.measurePick!) as HTMLInputElement;
+      input.focus();
+      input.select();
+    });
+  });
   const pages = document.querySelector<HTMLElement>('[data-pattern-pages]');
   function showCorkVisual() {
     const visual=document.querySelector<HTMLElement>('[data-measure-visual]');

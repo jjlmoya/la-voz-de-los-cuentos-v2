@@ -18,23 +18,22 @@ const shape=corkMeasureVisual(75,45);
     <path data-cork-side d={shape.side} fill="url(#measure-cork-shade)" stroke="#885b37" stroke-width="1.2"/>
     <path data-cork-grain d={shape.side} fill="url(#measure-cork-grain)"/>
     <ellipse data-cork-top cx={shape.cx} cy={shape.top} rx={shape.rx} ry={shape.ry} fill="#eac28a" stroke="#885b37" stroke-width="1.2"/>
-    <ellipse data-cork-contour cx={shape.cx} cy={shape.contourY} rx={shape.rx} ry={shape.ry} fill="none" stroke="#275f54" stroke-width="2.5" stroke-dasharray="5 4"/>
+    <ellipse data-cork-contour cx={shape.cx} cy={shape.contourY} rx={shape.rx} ry={shape.ry} fill="none" stroke="#92601f" stroke-width="2.5" stroke-dasharray="5 4"/>
     <path data-cork-height d={shape.heightMark} fill="none" stroke="#275f54" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
     <path data-cork-width d={shape.widthMark} fill="none" stroke="#92601f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
     </g>
     <circle data-top-view-shadow cx="300" cy="111" r={shape.topViewRadius+3} fill="#806542" opacity=".14"/>
     <circle data-top-view-face cx="300" cy="105" r={shape.topViewRadius} fill="url(#measure-cork-top-shade)" stroke="#885b37" stroke-width="1.5"/>
     <circle data-top-view-grain cx="300" cy="105" r={shape.topViewRadius} fill="url(#measure-cork-grain)"/>
-    <circle data-top-view-contour cx="300" cy="105" r={shape.topViewRadius+3} fill="none" stroke="#275f54" stroke-width="2" stroke-dasharray="4 3"/>
+    <circle data-top-view-contour cx="300" cy="105" r={shape.topViewRadius+3} fill="none" stroke="#92601f" stroke-width="2" stroke-dasharray="4 3"/>
     <path data-top-view-width d={`M${300-shape.topViewRadius} 105H${300+shape.topViewRadius}`} stroke="#92601f" stroke-width="1.5" fill="none"/>
     <g fill="#49635b" font-size="12" font-weight="700" text-anchor="middle">
       <text x="111" y="207">Vista lateral</text><text x="300" y="207">Vista superior</text>
     </g>
   </svg>
   <figcaption>
-    <strong>Vista aproximada</strong>
-    <span class="measure-visual-height">Altura <b data-visual-height>45 mm</b></span>
-    <span class="measure-visual-width">Diámetro <b data-visual-diameter>23,9 mm</b></span>
-    <span class="measure-visual-contour">Contorno <b data-visual-circumference>75 mm</b></span>
+    <button type="button" class="measure-visual-height" data-measure-pick="bodyHeight" aria-label="Editar altura" aria-pressed="false">Altura <b data-visual-height>45 mm</b></button>
+    <button type="button" class="measure-visual-contour" data-measure-pick="circumference" aria-label="Editar contorno" aria-pressed="true">Contorno <b data-visual-circumference>75 mm</b></button>
   </figcaption>
+  <p class="measure-derived">Diámetro aproximado <b data-visual-diameter>23,9 mm</b></p>
 </figure>

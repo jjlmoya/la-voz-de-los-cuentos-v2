@@ -8,7 +8,6 @@ const { compact = false } = Astro.props;
 <section class:list={['measure-panel', { 'measure-compact': compact }]} aria-labelledby="measure-title">
   <header class="measure-heading">
     {compact ? <h2 id="measure-title">El corcho de esta guía</h2> : <h1 id="measure-title">Mis corchos</h1>}
-    <p>Elige un corcho y ajusta sus medidas.</p>
   </header>
   <div class="measure-collection" aria-label="Tus corchos">
     <div class="cork-profile-grid" data-cork-cards>
@@ -20,14 +19,15 @@ const { compact = false } = Astro.props;
     </div>
     <template data-cork-card-template><CorkProfileCard/></template>
   </div>
-  <div class="measure-workspace">
+  <div class="measure-workspace" data-focused-measure="circumference">
     <div class="measure-preview">
+      <div class="measure-preview-heading"><span class="measure-live-dot" aria-hidden="true"></span> Vista del corcho</div>
       <CorkMeasureVisual/>
     </div>
     <div class="measure-editor">
-      <h2>Medidas del corcho</h2>
+      <h2>Ajustar medidas</h2>
       <form class="measure-form" data-measure-form>
-        <label class="measure-name">Nombre
+        <label class="measure-name">Nombre del corcho
           <input name="name" type="text" maxlength="40" value="Mi corcho" required/>
         </label>
         {[
@@ -46,7 +46,7 @@ const { compact = false } = Astro.props;
         </div>)}
       </form>
       <p class="measure-error" data-measure-error role="status"></p>
-      <p class="measure-save-status" data-cork-status role="status">Guardado en este dispositivo</p>
+      <p class="measure-save-status" data-cork-status role="status">Guardado en este dispositivo.</p>
       <button type="button" class="measure-delete" data-cork-delete>Eliminar este corcho</button>
       <div class="delete-confirm" data-delete-confirm hidden>
         <p>¿Eliminar este corcho y sus medidas?</p>
