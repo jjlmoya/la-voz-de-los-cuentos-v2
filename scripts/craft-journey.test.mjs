@@ -76,15 +76,17 @@ test('older base journeys preserve completed actions after adding the bottom mea
   assert.deepEqual(upgradeCraftJourneys(updated),updated);
 });
 
-test('older arm journeys preserve cutting, sewing and assembly progress', async () => {
+test('older arm journeys retain their work until the band measurement is confirmed', async () => {
   const {upgradeCraftJourneys}=await import('../apps/web/src/lib/craft-projects.mjs');
   const updated=upgradeCraftJourneys({brazos:{completed:[0,1,2],current:3,materials:[0]}});
-  assert.deepEqual(updated.brazos.completed,[0,1,2,3]);
-  assert.equal(updated.brazos.current,4);
+  assert.deepEqual(updated.brazos.completed,[]);
+  assert.equal(updated.brazos.current,0);
+  assert.deepEqual(updated.brazos.previousArms,{completed:[0,1,2,3],current:4});
   assert.deepEqual(upgradeCraftJourneys(updated),updated);
   const done=upgradeCraftJourneys({brazos:{completed:[0,1,2,3],current:4}});
-  assert.equal(done.brazos.current,7);
-  assert.equal(done.brazos.completed.length,7);
+  assert.equal(done.brazos.current,0);
+  assert.equal(done.brazos.previousArms.current,7);
+  assert.equal(done.brazos.previousArms.completed.length,7);
 });
 
 test('pinafore journeys preserve completed strap work when sewing steps expand', async () => {

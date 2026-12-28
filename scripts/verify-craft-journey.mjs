@@ -27,7 +27,7 @@ try {
     throw Error('No cargó '+path);
   }
   await send('Page.enable');await send('Runtime.enable');
-  const projects=[['ropa/pieza-jardin/',13],['caras/cara-pintada/',4],['extremidades/brazos-con-manos/',7],['bases/base-de-carton/',9]];
+  const projects=[['ropa/pieza-jardin/',13],['caras/cara-pintada/',4],['extremidades/brazos-con-manos/',9],['bases/base-de-carton/',9]];
   for(const width of [320,390,1280]){
     await send('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<600});
     await go('/taller-de-corcho/medidas/');
@@ -89,6 +89,17 @@ try {
       assert.equal(await ev('document.documentElement.scrollWidth > innerWidth + 1'), false, 'category overflow');
     }
     if (width === 390) {
+      for (const [contour,expected] of [[75,'done'],[82,'2']]) {
+        await ev(`localStorage.clear();
+          localStorage.setItem('lvc:v1:guest:taller:recorridos:v1:primer-corcho',JSON.stringify({
+            brazos:{revision:2,fitRevision:0,completed:[0,1,2,3,4,5,6],current:7,materials:[]}}));`);
+        await go('/taller-de-corcho/extremidades/brazos-con-manos/?qa=measure-'+contour);
+        await ev(`document.querySelector('[data-stage="0"] [data-next]').click()`);
+        await ev(`(()=>{const e=document.querySelector('[data-arm-band-measure]');e.value='${contour}';e.dispatchEvent(new Event('input',{bubbles:true}));})()`);
+        await ev(`document.querySelector('[data-stage="1"] [data-next]').click()`);
+        assert.equal(await ev('document.querySelector("[data-stage]:not([hidden])").dataset.stage'),expected,'restore only matching arm dimensions');
+      }
+      await ev('localStorage.clear()');
       await ev(`localStorage.setItem('lvc:v1:guest:taller:corchos:v2',JSON.stringify({
         activeId:'primer-corcho',profiles:[{id:'primer-corcho',name:'Prueba',circumference:75,bodyHeight:45,
           overrides:{'ropa-coat-jardin':{strapWidth:20}}}]}));
@@ -151,12 +162,12 @@ try {
       if(await ev('!!document.querySelector("[data-open-pattern]")')){
         await ev('document.querySelector("[data-open-pattern]").click()');
         assert.equal(await ev('document.querySelector("[data-pattern-picker]").open'),true);
-        if(route.startsWith('ropa/') || route.startsWith('bases/')) {
-          assert.equal(await ev('document.querySelector("[data-measure-go]").textContent'), route.startsWith('bases/') ? 'Medir la base' : 'Medir tirantes');
+        if(route.startsWith('ropa/') || route.startsWith('bases/') || route.startsWith('extremidades/')) {
+          assert.equal(await ev('document.querySelector("[data-measure-go]").textContent'), route.startsWith('bases/') ? 'Medir la base' : route.startsWith('extremidades/') ? 'Medir la banda' : 'Medir tirantes');
           assert.equal(await ev('document.querySelector("[data-print-part=main]").disabled'),true);
           await ev('document.querySelector("[data-measure-go]").click()');
           await ev('document.querySelectorAll("[data-stage]")[1].querySelector("[data-next]").click()');
-          await ev('(()=>{const e=document.querySelector("[data-strap-measure], [data-base-measure]");e.value="67";e.dispatchEvent(new Event("input",{bubbles:true}));})()');
+          await ev('(()=>{const e=document.querySelector("[data-strap-measure], [data-base-measure], [data-arm-band-measure]");e.value="67";e.dispatchEvent(new Event("input",{bubbles:true}));})()');
           await ev('document.querySelectorAll("[data-jump]")[0].click()');
           await ev('document.querySelector("[data-open-pattern]").click()');
         }
@@ -174,12 +185,19 @@ try {
       const selector = (value) => 'document.querySelector(' + JSON.stringify(value) + ')';
       const stage = (n) => '[data-stage="' + n + '"]';
       await ev(selector('[data-stage=materials] [data-next]') + '.click()');
-      const first = route.startsWith('ropa/') || route.startsWith('bases/') ? 1 : 0;
+      const first = route.startsWith('ropa/') || route.startsWith('bases/') || route.startsWith('extremidades/') ? 1 : 0;
       if(route.startsWith('ropa/')) {
         assert.equal(await ev('!document.querySelector("[data-placement]").hidden && /mm/.test(document.querySelector("[data-placement-front]").textContent)'),true,'placement');
       }
       if(route.startsWith('extremidades/')) {
-        await ev(selector(stage(0) + ' [data-open-pattern]') + '.click()');
+        await ev('(()=>{const e=document.querySelector("[data-arm-band-measure]");e.value="";e.dispatchEvent(new Event("input",{bubbles:true}));})()');
+        assert.equal(await ev(selector(stage(1) + ' [data-next]') + '.disabled'),true,'missing band measure blocks progress');
+        await ev(selector(stage(1) + ' [data-open-pattern]') + '.click()');
+        assert.equal(await ev('document.querySelector("[data-print-part=main]").disabled'),true,'missing band measure blocks printing');
+        await ev('document.querySelector("[data-picker-close]").click()');
+        await ev('(()=>{const e=document.querySelector("[data-arm-band-measure]");e.value="82";e.dispatchEvent(new Event("input",{bubbles:true}));})()');
+        assert.equal(await ev('JSON.parse(localStorage.getItem("lvc:v1:guest:taller:corchos:v2")).profiles[0].overrides.arms.bandWidth'),90,'band follows measured contour');
+        await ev(selector(stage(1) + ' [data-open-pattern]') + '.click()');
         assert.equal(await ev('document.querySelector("[data-pattern-picker]").open'),true,'hand template');
         await ev('document.querySelector("[data-picker-close]").click()');
       }

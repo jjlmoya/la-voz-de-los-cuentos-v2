@@ -160,6 +160,20 @@ export const craftImageManifest = {
     "w160": 160,
     "w480": 480
   },
+  "brazos-marca-banda": {
+    "width": 900,
+    "height": 600,
+    "hash": "f225380b2126276e4b96efdf58fa50508607e4bce3c5a0c910696ec37c7ef473",
+    "w160": 160,
+    "w480": 480
+  },
+  "brazos-mide-banda": {
+    "width": 900,
+    "height": 600,
+    "hash": "c1b6948ea8e7fedc6ebc0cf5173e16fb794214e25f3b1c2e50820882a4e6f4d4",
+    "w160": 160,
+    "w480": 480
+  },
   "brazos-union-1": {
     "width": 762,
     "height": 506,

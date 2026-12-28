@@ -42,8 +42,10 @@ export const craftProjects = [
   {
     id:'brazos', categoryId:'extremidades', category:'Extremidades', title:'Brazos con manos', href:'/taller-de-corcho/extremidades/brazos-con-manos/',
     cover:'brazos-4', guideId:'arms', template:'hand',
-    materials:['1 pieza de fieltro coral de 10 × 10 cm para las manos','1 tira de fieltro verde azulado de 15 × 3 cm para la banda','2 trozos iguales de cordón de algodón de 2 mm','1 m de hilo crema y 1 aguja','1 tijera y 1 plantilla a medida'],
+    materials:['1 pieza de fieltro coral de 10 × 10 cm para las manos','1 tira de fieltro verde azulado de 15 × 3 cm para la banda','2 trozos iguales de cordón de algodón verde azulado de 2 mm','1 m de hilo crema y 1 aguja','1 tijera, 1 regla, 1 lápiz, 1 tira de papel y 1 plantilla a medida'],
     steps:[
+      ['brazos-marca-banda','Marca el contorno','Rodea el corcho con papel a la altura de los brazos. Marca dónde se juntan los extremos.'],
+      ['brazos-mide-banda','Mide la banda','Estira el papel. Mide entre las marcas y escribe los milímetros. La plantilla añadirá el solape para cerrar.'],
       ['brazos-union-1','Recorta el fieltro',"Calca dos capas de cada mano y una banda de fieltro. Recorta por las líneas continuas con ayuda adulta."],
       ['brazos-check-2','Corta los cordones','Mide y corta dos cordones iguales con la regla.'],
       ['brazos-union-2','Cose las manos',"Mete 3 mm de cordón entre las dos capas de una mano. Una persona adulta cose el borde y atraviesa el cordón. Repite con la otra mano."],
@@ -124,12 +126,21 @@ export function upgradeCraftJourneys(raw) {
       current:started && Number.isInteger(base.current) && base.current >= 0 ? base.current+2 : -1};
   }
   const arms = result.brazos;
-  if (arms && arms.revision !== 2) {
+  if (arms && arms.revision !== 2 && arms.revision !== 3) {
     const completed = Array.isArray(arms.completed) ? arms.completed.filter(n => Number.isInteger(n) && n >= 0 && n < 4) : [];
     const map = [[0,1],[2],[3],[4,5,6]];
     const currentMap = [0,2,3,4,7];
     result.brazos = {...arms, revision:2, completed:completed.flatMap(n => map[n]),
       current:Number.isInteger(arms.current) && arms.current >= 0 ? currentMap[arms.current] ?? -1 : -1};
+  }
+  const updatedArms = result.brazos;
+  if (updatedArms?.revision === 2) {
+    const previous = {
+      completed:Array.isArray(updatedArms.completed) ? updatedArms.completed.filter(n => Number.isInteger(n) && n >= 0 && n < 7) : [],
+      current:Number.isInteger(updatedArms.current) ? updatedArms.current : -1,
+    };
+    result.brazos = {...updatedArms, revision:3, completed:[], current:previous.current < 0 && !previous.completed.length ? -1 : 0,
+      ...(previous.current >= 0 || previous.completed.length ? {previousArms:previous} : {})};
   }
   let old = result.peto;
   if (old && old.revision !== 2 && old.revision !== 3 && old.revision !== 4) {

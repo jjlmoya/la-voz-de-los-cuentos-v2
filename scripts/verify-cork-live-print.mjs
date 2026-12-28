@@ -73,6 +73,9 @@ try {
       if (route.startsWith('bases/')) {
         await evaluate(`(()=>{const input=document.querySelector('[data-base-measure]');input.value='75';input.dispatchEvent(new Event('input',{bubbles:true}));})()`);
       }
+      if (route.startsWith('extremidades/')) {
+        await evaluate(`(()=>{const input=document.querySelector('[data-arm-band-measure]');input.value='75';input.dispatchEvent(new Event('input',{bubbles:true}));})()`);
+      }
       await evaluate('document.querySelector("[data-open-pattern]").click();document.querySelector("[data-print-part=' + part + ']").click()');
     }
     const count = await evaluate('document.querySelectorAll("[data-pattern-pages] .pattern-sheet").length');

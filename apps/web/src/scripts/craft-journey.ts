@@ -7,6 +7,7 @@ import { braceDimensions, collarLength, supportSuggestions, supportFit, supportP
 import { faceDesignFromQuery, normalizeFaceDesign, facePaintGeometry, faceTones, faceShapes } from '../lib/face-designs.mjs';
 import { petoDecoration } from '../lib/peto-decoration.mjs';
 import { pinaforeParts, pinaforePlacement, maxPinaforeStrapWidth } from '../lib/pinafore-pattern.mjs';
+import { armBandLength, armFit } from '../lib/arm-pattern.mjs';
 import { printCorkPattern } from './cork-print';
 import { mountFitReview } from './fit-review';
 
@@ -51,6 +52,7 @@ if (player) {
     try { progress.setItem(workshopStorageKey, JSON.stringify(workshop)); } catch { storageAvailable = false; }
   });
   let state = journeyForFit(stored[project.id], project, cork.fitRevision);
+  let previousArms = project.id === 'brazos' && !journeyNeedsFitReview(stored.brazos, cork.fitRevision) ? stored.brazos?.previousArms : null;
   let baseChecks: string[] = journeyNeedsFitReview(stored.base, cork.fitRevision) ? [] : normalizeBaseChecks(stored.base?.baseChecks);
   const stages = [...player.querySelectorAll<HTMLElement>('[data-stage]')];
   const jumps = [...player.querySelectorAll<HTMLButtonElement>('[data-jump]')];
@@ -148,7 +150,7 @@ if (player) {
     setStepsExpanded(showSteps.getAttribute('aria-expanded') !== 'true');
   });
   function persist() {
-    stored = {...stored, [project.id]:{...state, fitRevision:cork.fitRevision, ...(project.id === 'peto' ? {revision:4} : ['base','brazos'].includes(project.id) ? {revision:2, ...(project.id === 'base' ? {baseChecks} : {})} : {})}};
+    stored = {...stored, [project.id]:{...state, fitRevision:cork.fitRevision, ...(project.id === 'peto' ? {revision:4} : project.id === 'brazos' ? {revision:3, ...(previousArms ? {previousArms} : {})} : project.id === 'base' ? {revision:2, baseChecks} : {})}};
     save();
   }
   function render(focus = false) {
@@ -223,8 +225,16 @@ if (player) {
     persist(); render();
   }));
   player.querySelectorAll<HTMLButtonElement>('[data-next]').forEach(button => button.addEventListener('click', () => {
-    const measure = button.closest('[data-stage]')?.querySelector<HTMLInputElement>('[data-strap-measure], [data-base-measure]');
+    const measure = button.closest('[data-stage]')?.querySelector<HTMLInputElement>('[data-strap-measure], [data-base-measure], [data-arm-band-measure]');
     if (measure && !measure.reportValidity()) return;
+    if (project.id === 'brazos' && state.current === 1 && previousArms) {
+      const saved = cork.overrides[project.guideId];
+      if (saved?.armBandCircumference === previousArms.circumference && values.bandWidth === previousArms.bandWidth) {
+        const completed = [...new Set([0,1,...previousArms.completed.map((n:number) => n+2)])].sort((a,b) => a-b);
+        state = {...state, completed, current:Math.min(project.steps.length, Math.max(2, previousArms.current+2))};
+      } else state = finishAction(state, project);
+      previousArms = null; persist(); render(true); return;
+    }
     state = finishAction(state, project); persist(); render(true);
   }));
   player.querySelectorAll<HTMLButtonElement>('[data-back]').forEach(button => button.addEventListener('click', () => {
@@ -239,7 +249,7 @@ if (player) {
   player.querySelector('[data-restart]')?.addEventListener('click', () => { confirm.hidden = false; });
   player.querySelector('[data-restart-no]')?.addEventListener('click', () => { confirm.hidden = true; });
   player.querySelector('[data-restart-yes]')?.addEventListener('click', () => {
-    state = normalizeJourney(null, project); baseChecks = []; confirm.hidden = true; persist(); render(true);
+    state = normalizeJourney(null, project); baseChecks = []; previousArms = null; confirm.hidden = true; persist(); render(true);
   });
   const corkLink = player.querySelector<HTMLElement>('[data-active-cork]');
   if (corkLink) {
@@ -259,6 +269,9 @@ if (player) {
     });
   }
   const values = baseValues;
+  if (previousArms && previousArms.circumference === undefined) {
+    previousArms = {...previousArms, circumference:cork.circumference, bandWidth:values.bandWidth};
+  }
   if (project.id === 'cara') {
     // Keep the drawing on the visible front of even a small cork.
     values.faceWidth = Math.min(values.faceWidth, cork.circumference / Math.PI * .85);
@@ -373,7 +386,8 @@ if (player) {
     if (project.id === 'brazos') {
       materials[0].textContent = '1 pieza de fieltro coral de al menos ' + size(values.handWidth * 2 + 8) + ' × ' + size(values.handHeight * 2 + 8) + ' cm';
       materials[1].textContent = '1 tira de fieltro verde azulado de al menos ' + size(values.bandWidth) + ' × ' + size(values.bandHeight) + ' cm';
-      materials[2].textContent = '2 cordones de algodón de 2 mm, de ' + (values.armLength + 6) + ' mm de largo cada uno';
+      materials[2].textContent = '2 cordones de algodón verde azulado de 2 mm, de ' + (values.armLength + 6) + ' mm de largo cada uno';
+      materials[4].textContent = '1 tijera, 1 regla, 1 lápiz, 1 tira de papel de al menos ' + Math.ceil((cork.circumference+20)/10) + ' cm y 1 plantilla a medida';
     }
     if (project.id === 'base') {
       materials[0].textContent = '1 cartón rígido marrón de al menos ' + size(values.baseWidth * 2) + ' × ' + size(values.baseDepth + 30) + ' cm';
@@ -386,10 +400,13 @@ if (player) {
     player.querySelectorAll<HTMLButtonElement>('[data-open-pattern]').forEach(trigger => trigger.addEventListener('click', () => { open = trigger; picker.showModal(); }));
     const measure = player.querySelector<HTMLInputElement>('[data-strap-measure]');
     const baseMeasure = player.querySelector<HTMLInputElement>('[data-base-measure]');
+    const armMeasure = player.querySelector<HTMLInputElement>('[data-arm-band-measure]');
     const savedLength = cork.overrides[project.guideId]?.strapLength;
     const savedBase = cork.overrides[project.guideId]?.baseCircumference;
+    const savedArm = cork.overrides[project.guideId]?.armBandCircumference;
     if (measure && savedLength) measure.value = String(Math.round((savedLength - 6) * 10) / 10);
     if (baseMeasure && savedBase) baseMeasure.value = String(savedBase);
+    if (armMeasure && savedArm) armMeasure.value = String(savedArm);
     function showMeasureError(input: HTMLInputElement) {
       const error = player!.querySelector<HTMLElement>('[data-measure-error]')!;
       const valid = input.validity.valid && Number.isFinite(input.valueAsNumber);
@@ -407,7 +424,7 @@ if (player) {
     function saveWorkshop() {
       try { progress.setItem(workshopStorageKey, JSON.stringify(workshop)); } catch { storageAvailable = false; }
     }
-    function clearMeasurement(key: 'strapLength' | 'baseCircumference') {
+    function clearMeasurement(key: 'strapLength' | 'baseCircumference' | 'armBandCircumference') {
       const saved = cork.overrides[project.guideId];
       if (!saved || saved[key] === undefined) return;
       delete saved[key];
@@ -448,22 +465,28 @@ if (player) {
       });
     }
     function updatePrintAccess() {
-      const currentMeasure = project.id === 'base' ? baseMeasure : measure;
+      const currentMeasure = project.id === 'base' ? baseMeasure : project.id === 'brazos' ? armMeasure : measure;
       const measureValid = !!currentMeasure && currentMeasure.validity.valid && Number.isFinite(currentMeasure.valueAsNumber);
       const platformValid = project.id !== 'base' || (
         [...player!.querySelectorAll<HTMLInputElement>('[data-base-width], [data-base-depth]')].every(input => input.validity.valid) &&
         supportFit(values).errors.length === 0);
       const ready = !pendingFit && measureValid && platformValid &&
-        !!(project.id === 'base' ? cork.overrides[project.guideId]?.baseCircumference : cork.overrides[project.guideId]?.strapLength);
+        !!(project.id === 'base' ? cork.overrides[project.guideId]?.baseCircumference : project.id === 'brazos' ? cork.overrides[project.guideId]?.armBandCircumference : cork.overrides[project.guideId]?.strapLength);
       if (prompt) {
-        prompt.querySelector('p')!.textContent = !fitsPeto ? 'Este peto necesita un corcho más alto.' : !fitsStraps ? 'Ajusta el ancho de los tirantes antes de imprimir.' : !platformValid ? 'Revisa el tamaño de la plataforma.' : ready ? 'Puedes revisar la medida antes de imprimir.' : project.id === 'base' ? 'Mide primero el contorno inferior del corcho.' : 'Mide primero el papel para ajustar los tirantes.';
-        prompt.querySelector('button')!.textContent = !fitsPeto ? 'Elegir otro corcho' : !fitsStraps ? 'Ajustar ancho' : !platformValid ? 'Revisar plataforma' : ready ? 'Revisar medida' : project.id === 'base' ? 'Medir la base' : 'Medir tirantes';
+        const armErrors = project.id === 'brazos' ? armFit(values) : [];
+        if (project.id === 'brazos') {
+          player!.querySelector<HTMLElement>('[data-arm-fit-warning]')!.hidden = !armErrors.length;
+          player!.querySelector<HTMLElement>('[data-arm-fit-error]')!.textContent = armErrors.join(' ');
+        }
+        prompt.querySelector('p')!.textContent = !fitsPeto ? 'Este peto necesita un corcho más alto.' : !fitsStraps ? 'Ajusta el ancho de los tirantes antes de imprimir.' : !platformValid ? 'Revisa el tamaño de la plataforma.' : armErrors.length ? 'Revisa el tamaño de las manos y la banda.' : ready ? 'Puedes revisar la medida antes de imprimir.' : project.id === 'base' ? 'Mide primero el contorno inferior del corcho.' : project.id === 'brazos' ? 'Mide el contorno a la altura de los brazos.' : 'Mide primero el papel para ajustar los tirantes.';
+        prompt.querySelector('button')!.textContent = !fitsPeto ? 'Elegir otro corcho' : !fitsStraps ? 'Ajustar ancho' : !platformValid ? 'Revisar plataforma' : armErrors.length ? 'Revisar tamaños' : ready ? 'Revisar medida' : project.id === 'base' ? 'Medir la base' : project.id === 'brazos' ? 'Medir la banda' : 'Medir tirantes';
         mainButton.disabled = !ready || !fitsPeto || !fitsStraps;
         if (project.id === 'base') picker.querySelectorAll<HTMLButtonElement>('[data-print-part]').forEach(button => { button.disabled = !ready; });
+        if (project.id === 'brazos') picker.querySelectorAll<HTMLButtonElement>('[data-print-part]').forEach(button => { button.disabled = !ready || armFit(values).length > 0; });
         if (project.id === 'peto') picker.querySelectorAll<HTMLButtonElement>('[data-print-part]').forEach(button => { button.disabled = !fitsPeto || !fitsStraps || (button === mainButton && !ready); });
-        if (project.id === 'base' || project.id === 'peto') {
+        if (project.id === 'base' || project.id === 'peto' || project.id === 'brazos') {
           player!.querySelector<HTMLButtonElement>('[data-stage="1"] [data-next]')!.disabled =
-            !ready || !fitsPeto || !fitsStraps;
+            !ready || !fitsPeto || !fitsStraps || !!armErrors.length;
         }
       if (pendingFit) picker.querySelectorAll<HTMLButtonElement>('[data-print-part]').forEach(button => { button.disabled = true; });
       }
@@ -471,7 +494,7 @@ if (player) {
     updatePrintAccess();
     picker.querySelector('[data-measure-go]')?.addEventListener('click', () => {
       if (!fitsPeto) { location.href = '/taller-de-corcho/medidas/'; return; }
-      picker.close(); state.current = !fitsStraps && state.completed.includes(0) ? 1 : 0; persist(); render(true);
+      picker.close(); state.current = (!fitsStraps || project.id === 'brazos') && state.completed.includes(0) ? 1 : 0; persist(); render(true);
       if (!fitsStraps) {
         const details = player.querySelector<HTMLDetailsElement>('[data-strap-width-details]')!;
         details.open = true;
@@ -489,6 +512,25 @@ if (player) {
       const size = (n:number) => Math.ceil((n + 10) / 10);
       materials[1].textContent = '1 pieza de fieltro azul vaquero de al menos ' + size(updated.width) + ' × ' + size(updated.canvasHeight) + ' cm';
       saveWorkshop();
+    });
+    armMeasure?.addEventListener('input', () => {
+      if (!showMeasureError(armMeasure)) { clearMeasurement('armBandCircumference'); return; }
+      const circumference = armMeasure.valueAsNumber;
+      const bandWidth = armBandLength(circumference);
+      if (values.armBandCircumference !== circumference || values.bandWidth !== bandWidth) invalidateCutting();
+      Object.assign(values, {armBandCircumference:circumference, bandWidth});
+      cork.overrides[project.guideId] = {...cork.overrides[project.guideId], armBandCircumference:circumference, bandWidth};
+      materials[1].textContent = '1 tira de fieltro verde azulado de al menos ' + Math.ceil((bandWidth+10)/10) + ' × ' + Math.ceil((values.bandHeight+10)/10) + ' cm';
+      materials[4].textContent = '1 tijera, 1 regla, 1 lápiz, 1 tira de papel de al menos ' + Math.ceil((circumference+20)/10) + ' cm y 1 plantilla a medida';
+      saveWorkshop(); updatePrintAccess();
+    });
+    player.querySelector('[data-arm-reset-size]')?.addEventListener('click', () => {
+      const defaults = workshopMeasurements(cork.circumference, cork.bodyHeight, Math.max(5,Math.round(cork.bodyHeight*.3)));
+      const circumference = values.armBandCircumference;
+      const sizes = {handWidth:defaults.handWidth, handHeight:defaults.handHeight, bandHeight:defaults.bandHeight, bandWidth:armBandLength(circumference)};
+      Object.assign(values,sizes);
+      cork.overrides[project.guideId] = {...cork.overrides[project.guideId], ...sizes};
+      previousArms = null; invalidateCutting(); saveWorkshop(); updatePrintAccess(); location.reload();
     });
     const baseWidth = player.querySelector<HTMLInputElement>('[data-base-width]');
     const baseDepth = player.querySelector<HTMLInputElement>('[data-base-depth]');
@@ -578,6 +620,7 @@ if (player) {
     if (JSON.stringify(loadWorkshop()) !== JSON.stringify(workshop)) { location.reload(); return; }
     stored = upgradeCraftJourneys(readJson(key));
     state = journeyForFit(stored[project.id], project, cork.fitRevision);
+    if (project.id === 'brazos') previousArms = journeyNeedsFitReview(stored.brazos, cork.fitRevision) ? null : stored.brazos?.previousArms;
     baseChecks = journeyNeedsFitReview(stored.base, cork.fitRevision) ? [] : normalizeBaseChecks(stored.base?.baseChecks);
     render();
   });

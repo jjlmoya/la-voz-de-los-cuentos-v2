@@ -35,7 +35,7 @@ export function corkPrintMarkup(pattern, name) {
       ${pattern.kind === 'flower-guide' ? '<p class="pattern-legend">Guía de dibujo. La línea discontinua muestra el bolsillo. Alinea sus bordes y copia la flor y la hoja. No recortes la flor.</p>' : ''}
       ${pattern.kind === 'support-platform' ? '<p class="pattern-legend">Corta el óvalo por el borde continuo. Copia el círculo y las dos rayas en la capa superior. El círculo sitúa el aro. Las rayas van hacia atrás y señalan los refuerzos.</p>' : ''}
       ${pattern.kind === 'pinafore' ? '<p class="pattern-legend">A Cuerpo · B Peto · C Bolsillo · D Tirantes. Corta dos D. Las líneas discontinuas indican las uniones.</p>' : ''}
-      ${pattern.kind === 'arms' ? '<p class="pattern-legend">A Mano izquierda ×2 · B Mano derecha ×2 · C Banda ×1. Las rayas señalan las uniones y el solape de la banda.</p>' : ''}
+      ${pattern.kind === 'arms' ? '<p class="pattern-legend">A Mano izquierda ×2 · B Mano derecha ×2 · C Banda ×1. Las dos rayas interiores sitúan los brazos. Alinea el extremo de la banda con la raya cercana al final para cerrar.</p>' : ''}
       ${pattern.kind === 'crown' ? '<p class="pattern-legend">Corta el borde continuo. Superpón los extremos hasta que coincidan las dos rayas y cose por ellas.</p>' : ''}
       ${pattern.kind === 'jacket' ? '<p class="pattern-legend">A y B Delanteros · C Espalda · D Mangas ×2. Corta los bordes continuos. Las rayas señalan los hombros.</p>' : ''}
       ${pattern.kind === 'dress' ? '<p class="pattern-legend">A Delantero · B y C Espalda. Corta los bordes continuos. Las líneas discontinuas indican el bordado y el cierre.</p>' : ''}

@@ -73,13 +73,20 @@ const materialsImage = project.id === 'peto' ? 'peto-1' : project.id + '-1';
         <div><span>Delante <b data-placement-front></b></span><span>Detrás <b data-placement-back></b></span></div>
       </div>}
       {project.id === 'peto' && index === 0 && <p class="craft-hint" data-placement-warning hidden>Este peto necesita un corcho más alto. <a href="/taller-de-corcho/medidas/">Elegir otro corcho</a></p>}
-      {((['peto','base'].includes(project.id) && index === 2) || (project.id === 'brazos' && index === 0)) &&
+      {(['peto','base','brazos'].includes(project.id) && index === 2) &&
         <button class="craft-print-link" type="button" data-open-pattern>Ver plantillas</button>}
       {project.id === 'cara' && index === 1 && <button class="craft-print-link" type="button" data-open-pattern>Ver guía de dibujo</button>}
       {project.id === 'peto' && index === 3 && <button class="craft-print-link" type="button" data-flower-guide>Ver guía del girasol</button>}
-      {((project.id === 'peto' && [6,7,8,9,10,11].includes(index)) || (project.id === 'brazos' && [2,3,5].includes(index))) &&
+      {((project.id === 'peto' && [6,7,8,9,10,11].includes(index)) || (project.id === 'brazos' && [4,5,7].includes(index))) &&
         <button class="craft-secondary craft-felt-help" type="button" data-felt-help>Ver cómo coser</button>}
       {project.id === 'cara' && index === 1 && <p class="craft-hint" data-face-spacing></p>}
+      {project.id === 'brazos' && index === 1 && <div class="craft-strap-field">
+        <label>Contorno de la banda en mm <input type="number" min="20" max="400" step="0.1" data-arm-band-measure required placeholder="Escribe la medida" aria-describedby="arms-measure-error"/></label>
+        <p id="arms-measure-error" data-measure-error role="status" hidden></p>
+        <div data-arm-fit-warning hidden><p data-arm-fit-error role="status"></p><button class="craft-secondary" type="button" data-arm-reset-size>Restablecer tamaño de manos y banda</button></div>
+        <small>La plantilla añadirá el solape para cerrar.</small>
+        <button type="button" class="craft-print-link" data-open-pattern>Ver plantilla a medida</button>
+      </div>}
       {project.id === 'base' && [1,7].includes(index) && <SupportPlacementArt/>}
       {project.id === 'peto' && index === 1 && <div class="craft-strap-field"><label>Medida del papel en mm <input type="number" min="5" max="694" step="0.1" data-strap-measure required placeholder="Escribe la medida" aria-describedby="peto-measure-error"/></label><small>La plantilla añadirá 6 mm para las costuras.</small>
         <p id="peto-measure-error" data-measure-error role="status" hidden></p>
@@ -148,7 +155,7 @@ const materialsImage = project.id === 'peto' ? 'peto-1' : project.id + '-1';
     <p>Imprime al 100 %. Comprueba la línea de 20 mm con una regla.</p>
     {project.id === 'cara' && <p>Usa la hoja como referencia. Pinta directamente sobre el corcho.</p>}
     {project.id === 'base' && <p>Prepara las tres plantillas antes de recortar.</p>}
-    {(project.id === 'peto' || project.id === 'base') && <div data-measure-prompt>{project.id === 'base' ? <p>Mide primero el contorno inferior del corcho.</p> : <p>Mide primero el papel para ajustar los tirantes.</p>}<button class="craft-secondary" type="button" data-measure-go>{project.id === 'base' ? 'Medir la base' : 'Medir tirantes'}</button></div>}
+    {['peto','base','brazos'].includes(project.id) && <div data-measure-prompt>{project.id === 'base' ? <p>Mide primero el contorno inferior del corcho.</p> : project.id === 'brazos' ? <p>Mide primero el contorno a la altura de los brazos.</p> : <p>Mide primero el papel para ajustar los tirantes.</p>}<button class="craft-secondary" type="button" data-measure-go>{project.id === 'base' ? 'Medir la base' : project.id === 'brazos' ? 'Medir la banda' : 'Medir tirantes'}</button></div>}
     <div class="craft-pattern-options">
       <button class="craft-primary" type="button" data-print-part="main">Ver plantilla</button>
       {project.id === 'peto' && <button class="craft-secondary" type="button" data-print-part="flower">Ver girasol</button>}

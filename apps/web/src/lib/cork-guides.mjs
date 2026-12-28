@@ -71,7 +71,7 @@ export function workshopMeasurements(circumference, bodyHeight, crownHeight) {
     faceWidth: details.face.width, faceHeight: details.face.height,
     ...supportSuggestions(circumference, bodyHeight),
     armLength: size.arm, armCutLength: size.arm + 6, handWidth: Math.max(7, details.hand.width), handHeight: Math.max(10, details.hand.height),
-    bandWidth: crown.top, bandHeight: 8,
+    bandWidth: crown.top, bandHeight: 8, armBandCircumference:circumference,
   };
 }
 
@@ -89,7 +89,7 @@ export const guideFields = {
   garment: [['garmentHeight', 'Alto de la prenda', 5, 250]],
   face: [['faceWidth', 'Ancho frontal', 5, 300], ['faceHeight', 'Alto de la cara', 5, 150]],
   base: [['baseCircumference', 'Contorno inferior del corcho', 20, 400], ['baseWidth', 'Ancho de la base', 5, 700], ['baseDepth', 'Fondo de la base', 5, 300], ['collarHeight', 'Alto del collar con pestañas', 16, 100]],
-  arms: [['armLength', 'Largo visible de cada brazo', 5, 300], ['handWidth', 'Ancho de la mano', 5, 700], ['handHeight', 'Alto de la mano', 5, 300], ['bandWidth', 'Largo de la banda', 5, 700], ['bandHeight', 'Alto de la banda', 5, 300]],
+  arms: [['armLength', 'Largo visible de cada brazo', 5, 300], ['handWidth', 'Ancho de la mano', 5, 700], ['handHeight', 'Alto de la mano', 5, 300], ['bandWidth', 'Largo de la banda', 5, 700], ['bandHeight', 'Alto de la banda', 5, 300], ['armBandCircumference','Contorno a la altura de los brazos',20,400]],
 };
 
 export function selectedGuidePattern(template, values, patternKind, faceDesign) {

@@ -156,7 +156,9 @@ El enlace de los ojos transmite forma y color a la ficha de cara. El recorrido c
 
 ### Brazos del recorrido destacado
 
-El patrón imprime dos capas de cada mano y una banda. Corta dos cordones de la longitud indicada, que incluye 3 mm en cada unión. Las marcas de la banda indican las uniones y el solape. Una persona adulta cose los cordones entre las capas, los fija a la banda y cierra el solape fuera del corcho. Prueba la banda y comprueba las costuras con un tirón suave. El progreso anterior se migra a los siete pasos ilustrados.
+El patrón imprime dos capas de cada mano y una banda. Primero se mide con papel el contorno a la altura de los brazos. El patrón añade el solape y sitúa los brazos en los laterales del contorno medido. Corta dos cordones de la longitud indicada, que incluye 3 mm en cada unión. Una persona adulta cose los cordones entre las capas, los fija a la banda y cierra el solape fuera del corcho. Prueba la banda y comprueba las costuras con un tirón suave.
+
+Los recorridos anteriores conservan sus pasos para recuperarlos al confirmar el mismo contorno y largo de banda. Si cambian las dimensiones, el corte y el montaje quedan pendientes. Las fotografías de la medición se documentan en `imagenes-medida-brazos.md`.
 
 ### Seguimiento del catálogo
 
