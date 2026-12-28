@@ -5,12 +5,13 @@ import WorkshopSteps from '../../../components/WorkshopSteps.astro';
 import CraftLayout from '../../../components/CraftLayout.astro';
 const imageBase = '/taller-corcho/pies/rigidos/';
 const steps = [
-  { image:'suela', title:'Forma las suelas', text:'Haz dos óvalos iguales. Aplana la parte de abajo sobre papel de horno. Redondea las puntas y deja la parte de atrás gruesa.', alt:'Un dedo aplana uno de dos pequeños zapatos marrones sobre papel de horno' },
-  { image:'piernas', title:'Marca las piernas', text:'Una persona adulta corta las dos varillas y marca 5 mm en un extremo. Presiona cada varilla recta en la parte trasera del zapato hasta la marca. Sácalas con cuidado y deja secar la pasta según el envase.', adult:true, alt:'Dos varillas de madera colocadas verticalmente en la parte trasera de los zapatos' },
-  { image:'agujeros', title:'Prepara el corcho', text:'Pon el corcho boca abajo. Una persona adulta marca los centros con la plantilla o una regla. Sujeta el corcho con un sargento y un paño. Marca 5 mm desde la punta de la broca con cinta. Perfora recto hasta la cinta con la broca de 3 mm.', adult:true, alt:'Base de un corcho con dos agujeros y una broca metálica con cinta de tope' },
-  { image:'encaje', title:'Prueba sin pegamento', text:'Cuando los zapatos estén secos, mete las varillas en ellos y encaja el corcho sin pegar. Ponlo de pie sobre la mesa. Las dos suelas deben apoyar planas. Si no encajan, pide ayuda antes de seguir. No fuerces las varillas.', alt:'Una mano acerca la base perforada del corcho a los dos zapatos con sus varillas' },
-  { image:'cola', title:'Pega las varillas', text:'Separa las piezas. Pon una gota pequeña de cola en cada agujero del corcho y de los zapatos. Encaja las varillas, limpia el sobrante y deja secar en plano el tiempo del envase.', alt:'Una gota de cola blanca entra en un agujero de la base del corcho' },
-  { image:'resultado', title:'Comprueba el equilibrio', text:'Cuando la cola esté seca, pon el corcho en una mesa plana. Tócalo suavemente por delante y por detrás. Si se tambalea, revisa las suelas con una persona adulta.', alt:'Corcho de pie con dos piernas cortas de madera y zapatos marrones' },
+  { image:'suela', title:'Forma las suelas', text:'Forma dos zapatos marrones sobre papel de horno. Aplana las suelas y deja el talón grueso. Usa los óvalos de la plantilla.', alt:'Un dedo aplana dos zapatos de pasta marrón sobre papel de horno' },
+  { image:'piernas', title:'Marca el encaje', text:'Una persona adulta corta y alisa dos varillas a la medida. Con la pasta blanda, marca 5 mm de profundidad en cada talón. Retira las varillas rectas y deja secar según el envase.', adult:true, alt:'Dos varillas colocadas en los talones de los zapatos marrones' },
+  { image:'marcar-v2', title:'Marca el corcho', text:'Una persona adulta sujeta el corcho en un pequeño tornillo de banco con un paño entre las mordazas. Deja libre la base. Marca los dos centros con la plantilla, a la distancia indicada.', adult:true, alt:'Corcho sujeto horizontalmente entre mordazas protegidas con tela y dos marcas de lápiz en la base' },
+  { image:'agujeros', title:'Perfora la base', text:'Una persona adulta retira la plantilla, marca 5 mm desde la punta de la broca de 3 mm con cinta y perfora perpendicularmente a la base, hasta la cinta. Mantén el corcho sujeto y retira las virutas.', adult:true, alt:'Base del corcho con dos agujeros y broca de 3 mm con cinta de tope' },
+  { image:'encaje', title:'Prueba el montaje', text:'Con los zapatos secos, coloca las varillas en los talones y acerca el corcho. Comprueba que entran rectas y que ambas suelas apoyan en la mesa. Pide ayuda si algún agujero queda desalineado.', alt:'Base perforada del corcho alineada con las dos varillas de los zapatos' },
+  { image:'cola', title:'Pega las piezas', text:'Separa las piezas. Pon poca cola compatible con la pasta seca, la madera y el corcho en los agujeros. Monta las varillas, limpia el sobrante y deja secar sobre una superficie plana el tiempo indicado en la cola.', alt:'Una gota de cola blanca en un agujero de la base del corcho' },
+  { image:'resultado', title:'Comprueba el equilibrio', text:'Cuando la cola esté seca, pon el corcho sobre una mesa plana. Tócalo suavemente por delante y por detrás. Si se tambalea, revisa con una persona adulta que las suelas sean planas y las piernas estén alineadas antes de usarlo.', alt:'Corcho de pie sobre dos zapatos marrones con piernas cortas de madera' },
 ];
 ---
 <CraftLayout title="Pies rígidos">
@@ -39,8 +40,8 @@ const steps = [
           <h2 tabindex="-1">{step.title}</h2>
           <p>{step.text}</p>
           {index === 0 && <div class="size-note"><span>Medida de cada zapato</span><strong data-shoe></strong><small>Largo × ancho × alto</small></div>}
-          {index === 1 && <div class="size-note"><span>Dos varillas de haya</span><strong data-dowel></strong><small>5 mm dentro de cada extremo</small></div>}
-          {index === 2 && <div class="size-note"><span>Distancia entre centros</span><strong data-spacing></strong><small>Profundidad de cada agujero · 5 mm</small></div>}
+          {index === 1 && <div class="size-note"><span>Dos varillas de haya</span><strong data-dowel></strong><small>5 mm dentro del corcho y 5 mm dentro del zapato</small></div>}
+          {index === 2 && <div class="size-note"><span>Distancia entre centros</span><strong data-spacing></strong><small>Profundidad · 5 mm</small></div>}
         </div>
       </section>)}
       <section class="stage-card" data-finished hidden>
@@ -64,7 +65,7 @@ const steps = [
         <li><b>Cola blanca</b> compatible con madera, corcho y pasta seca</li>
         <li><b>1 trozo</b> de papel de horno</li>
       </ul>
-      <details><summary>Para la persona adulta</summary><p>Regla, lápiz, tijeras, cinta de papel, taladro con broca de 3 mm, sargento pequeño y paño. Corta dos varillas a la medida con una sierra fina o pide que las corten en la tienda.</p></details>
+      <details><summary>Para la persona adulta</summary><p>Regla, lápiz, tijeras, cinta de papel, taladro con broca de 3 mm, cinta de papel, tornillo de banco pequeño y paño para proteger el corcho. Usa protección ocular al perforar. Corta dos varillas a la medida con una sierra fina o pide que las corten en la tienda.</p></details>
     </dialog>
     <dialog data-dialog="template" class="feet-dialog">
       <div class="dialog-heading"><h2>Plantilla</h2><button type="button" data-close>Cerrar</button></div>
@@ -130,6 +131,7 @@ const steps = [
     find('[data-warning]').hidden=!!size;
     root.querySelectorAll<HTMLElement>('.size-note').forEach(note=>note.hidden=!size);
     find<HTMLButtonElement>('[data-open=template]').disabled=!size;
+    root.querySelectorAll<HTMLButtonElement>('[data-jump]').forEach(button=>button.disabled=!size);
     text('[data-profile]',profile.name);
     if (!size) {
       text('[data-warning]','La guía sirve para corchos de 18 a 30 mm de diámetro y de 25 a 70 mm de alto. Revisa las medidas en Mi corcho.');
@@ -163,7 +165,7 @@ const steps = [
       find('.step-nav').scrollIntoView({block:'nearest'});
     }
   }
-  function go(i:number) {step=Math.max(0,Math.min(stages.length,i));save();render(true);}
+  function go(i:number) {if(!size)return;step=Math.max(0,Math.min(stages.length,i));save();render(true);}
   find('[data-print]').onclick=()=>{
     find<HTMLDialogElement>('[data-dialog=template]').close();
     window.print();

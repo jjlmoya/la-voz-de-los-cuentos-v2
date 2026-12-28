@@ -23,7 +23,7 @@ try {
     await ev('localStorage.clear()');await load();
     assert.equal(await ev('document.querySelector("[data-shoe]").textContent'),'21 × 10 × 8 mm');
     assert.equal(await ev('document.documentElement.scrollWidth <= innerWidth'),true,'overflow '+width);
-    assert.equal(await ev('document.querySelectorAll(".step-dots button img").length'),6);
+    assert.equal(await ev('document.querySelectorAll(".step-dots button img").length'),7);
     await ev('document.querySelector("[data-open=template]").click()');
     assert.equal(await ev('document.querySelector("[data-dialog=template]").open'),true);
     await ev('document.querySelector("[data-dialog=template] [data-close]").click()');
@@ -33,15 +33,17 @@ try {
     await ev('document.querySelector("[name=circumference]").value="90";document.querySelector("[data-form]").requestSubmit()');
     assert.equal(await ev('document.querySelector("[data-shoe]").textContent'),'25 × 12 × 8 mm');
     await ev('document.querySelector("[data-next]").click();document.querySelector("[data-next]").click()');
-    assert.equal(await ev('document.querySelector("[data-count]").textContent'),'Paso 3 de 6');
-    await load();assert.equal(await ev('document.querySelector("[data-count]").textContent'),'Paso 3 de 6','resume');
-    await ev('for(let i=0;i<4;i++)document.querySelector("[data-next]").click()');
+    assert.equal(await ev('document.querySelector("[data-count]").textContent'),'Paso 3 de 7');
+    await load();assert.equal(await ev('document.querySelector("[data-count]").textContent'),'Paso 3 de 7','resume');
+    await ev('for(let i=0;i<5;i++)document.querySelector("[data-next]").click()');
     assert.equal(await ev('document.querySelector("[data-finished]").hidden'),false);
     await ev('document.querySelector("[data-restart]").click()');
-    assert.equal(await ev('document.querySelector("[data-count]").textContent'),'Paso 1 de 6');
+    assert.equal(await ev('document.querySelector("[data-count]").textContent'),'Paso 1 de 7');
     await ev('document.querySelector("[data-open=measure]").click();document.querySelector("[name=circumference]").value="150";document.querySelector("[data-form]").requestSubmit()');
     assert.equal(await ev('document.querySelector("[data-warning]").hidden'),false);
     assert.equal(await ev('document.querySelector("[data-next]").disabled'),true);
+    assert.equal(await ev('Array.from(document.querySelectorAll("[data-jump]")).every(b=>b.disabled)'),true,'invalid size blocks step navigation');
+
     console.log('OK '+width+'px');
   }
   assert.deepEqual(errors,[]);
