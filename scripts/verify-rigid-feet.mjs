@@ -45,6 +45,12 @@ try {
     assert.ok(Math.abs(printed.cork-75/Math.PI*96/25.4)<1,'cork print diameter');
     assert.ok(Math.abs(printed.shoe-21*96/25.4)<1,'shoe print length');
     await send('Emulation.setEmulatedMedia',{media:''});
+    const pdf=await send('Page.printToPDF',{preferCSSPageSize:true,displayHeaderFooter:false});
+    const bytes=Buffer.from(pdf.data,'base64').toString('latin1');
+    assert.equal((bytes.match(/\/Type\s*\/Page\b/g)||[]).length,1,'template fits one PDF page');
+    const mediaBox=bytes.match(/\/MediaBox\s*\[\s*0\s+0\s+([\d.]+)\s+([\d.]+)\s*\]/);
+    assert.ok(mediaBox && Math.abs(Number(mediaBox[1])-595.28)<2 && Math.abs(Number(mediaBox[2])-841.89)<2,'A4 PDF');
+
 
     await ev('document.querySelector("[data-dialog=template] [data-close]").click()');
     await ev('document.querySelector("[data-open=kit]").click()');

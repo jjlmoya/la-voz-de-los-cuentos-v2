@@ -317,13 +317,16 @@ const steps = [
   }
   @media(prefers-reduced-motion:reduce) {.feet-workshop * {scroll-behavior:auto!important}}
   .feet-print {display:none}
+  @page {size:A4; margin:12mm}
   @media print {
     :global(body:has(.feet-print) > :not(main)),
     :global(body:has(.feet-print) .craft-shell),
     :global(body:has(.feet-print)::before) {display:none!important}
     :global(body:has(.feet-print)), :global(body:has(.feet-print) main) {background:white!important;color:black!important;display:block!important;margin:0!important;padding:0!important}
-    .feet-print {display:block;color:black;background:white;font:12pt/1.4 sans-serif;padding:12mm}
+    .feet-print {display:block;color:black;background:white;font:12pt/1.4 sans-serif;padding:0}
     .feet-print h1,.feet-print h2 {color:black;font-family:sans-serif;margin:5mm 0}
+    .feet-print p {margin:3mm 0;break-inside:avoid}
+    .feet-print .rigid-template {margin:5mm 0;break-inside:avoid}
     .print-square {box-sizing:border-box;width:20mm;height:20mm;border:.3mm solid black;display:grid;place-items:center}
 
   }
