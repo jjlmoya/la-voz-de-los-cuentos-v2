@@ -1,5 +1,7 @@
 ---
 import { projectImage, projectImageSrcset } from '../lib/craft-projects.mjs';
+import { corkPresets } from '../lib/workshop-profiles.mjs';
+import WorkshopIcon from './WorkshopIcon.astro';
 import CorkMeasureVisual from './CorkMeasureVisual.astro';
 import CorkProfileCard from './CorkProfileCard.astro';
 import '../styles/workshop-measures.css';
@@ -10,14 +12,28 @@ const { compact = false } = Astro.props;
 <section class:list={['measure-panel', { 'measure-compact': compact }]} aria-labelledby="measure-title">
   <header class="measure-heading">
     {compact ? <h2 id="measure-title">El corcho de esta guía</h2> : <h1 id="measure-title">Mis corchos</h1>}
+    <span data-collection-count hidden></span>
+    <button type="button" class="cork-add-card" data-cork-add aria-label="Añadir corcho" aria-haspopup="dialog">
+      <span class="cork-add-icon" aria-hidden="true">+</span>
+    </button>
   </header>
+  <dialog class="cork-chooser" data-cork-chooser aria-labelledby="new-cork-title">
+    <header><h2 id="new-cork-title">Nuevo corcho</h2>
+      <button type="button" data-chooser-close aria-label="Cerrar">×</button>
+    </header>
+    <div class="cork-presets">
+      {corkPresets.map(({name,diameter,height},i)=>
+        <button type="button" data-preset={i}>
+          <span class="preset-picture" aria-hidden="true"><i style={`height:${height*1.65}px;width:${diameter*1.65}px`}></i></span>
+          <strong>{name}</strong><span>{height} mm</span>
+        </button>)}
+    </div>
+    <p>Tapones de vino · Ø 24 mm</p>
+    <button class="custom-cork" type="button" data-custom-cork><WorkshopIcon name="ruler"/>A medida</button>
+  </dialog>
   <div class="measure-collection" aria-label="Tus corchos">
     <div class="cork-profile-grid" data-cork-cards>
       <CorkProfileCard/>
-      <button type="button" class="cork-add-card" data-cork-add>
-        <span class="cork-add-icon" aria-hidden="true">+</span>
-        <span>Añadir</span>
-      </button>
     </div>
     <template data-cork-card-template><CorkProfileCard/></template>
   </div>
@@ -45,7 +61,7 @@ const { compact = false } = Astro.props;
       </div>
     </div>
   </div>
-  <details class="measure-help" open={!compact}>
+  <details class="measure-help">
     <summary>Cómo medir mi corcho</summary>
     <ol>
       <li>

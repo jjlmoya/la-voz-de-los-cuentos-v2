@@ -22,7 +22,7 @@ import { prepareCorkPrint, printCorkPattern } from './cork-print';
 
 import { progress } from '../lib/progress';
 import { readGuideJourney, readStoredGuideJourney, completeGuideStep, guideJourneyKey } from '../lib/legacy-journey.mjs';
-import { workshopStorageKey, legacyWorkshopKey, normalizeWorkshop, activeCork, newCorkProfile, updateCorkDimensions, needsCorkFitReview, reviewCorkFit } from '../lib/workshop-profiles.mjs';
+import { workshopStorageKey, legacyWorkshopKey, normalizeWorkshop, activeCork, addCorkProfile, corkPresets, updateCorkDimensions, needsCorkFitReview, reviewCorkFit } from '../lib/workshop-profiles.mjs';
 import { saveWorkshopState } from './workshop-storage';
 import { corkMeasureVisual } from '../lib/cork-measure-visual.mjs';
 type GuideId = string;
@@ -65,11 +65,11 @@ if (measureForm) {
   const cards = document.querySelector<HTMLElement>('[data-cork-cards]')!;
   const cardTemplate = document.querySelector<HTMLTemplateElement>('[data-cork-card-template]')!;
   function renderCards() {
-    cards.querySelectorAll('[data-cork-card]').forEach(card => card.remove());
-    const add = cards.querySelector('[data-cork-add]')!;
+    const existing = new Map([...cards.querySelectorAll<HTMLButtonElement>('[data-cork-card]')].map(card => [card.dataset.corkCard,card] as const));
     const format = (n:number) => new Intl.NumberFormat('es', {maximumFractionDigits:1}).format(n);
     for (const profile of state.profiles) {
-      const card = cardTemplate.content.firstElementChild!.cloneNode(true) as HTMLButtonElement;
+      const card = existing.get(profile.id) ?? cardTemplate.content.firstElementChild!.cloneNode(true) as HTMLButtonElement;
+      existing.delete(profile.id);
       card.dataset.corkCard = profile.id;
       card.setAttribute('aria-pressed', String(profile.id === state.activeId));
       card.querySelector('[data-card-name]')!.textContent = profile.name;
@@ -92,11 +92,25 @@ if (measureForm) {
       const pad = Math.max(5, shape.rx*.2);
       set('svg:first-child', {viewBox:[shape.cx-shape.rx-pad,shape.top-shape.ry-pad,shape.rx*2+pad*2,
         shape.bottom-shape.top+shape.ry*2+pad*2].join(' ')});
-      cards.insertBefore(card, add);
+      if (!card.isConnected) cards.append(card);
     }
-    const addButton = add as HTMLButtonElement;
+    existing.forEach(card => card.remove());
+    const addButton = document.querySelector<HTMLButtonElement>('[data-cork-add]')!;
+    const count = document.querySelector<HTMLElement>('[data-collection-count]')!;
+    count.hidden = state.profiles.length < 2;
+    count.textContent = (state.profiles.indexOf(saved)+1) + ' / ' + state.profiles.length;
     addButton.disabled = state.profiles.length >= 100;
+    revealActiveCard();
   }
+  function revealActiveCard() {
+    const active = cards.querySelector<HTMLElement>('[aria-pressed=true]');
+    if (active) {
+      const row = active.getBoundingClientRect(), box = cards.getBoundingClientRect();
+      if (row.top < box.top) cards.scrollTop += row.top - box.top;
+      else if (row.bottom > box.bottom) cards.scrollTop += row.bottom - box.bottom;
+    }
+  }
+  new ResizeObserver(revealActiveCard).observe(cards);
   cards.addEventListener('click', event => {
     const card = (event.target as Element).closest<HTMLButtonElement>('[data-cork-card]');
     if (!card || card.dataset.corkCard === state.activeId) return;
@@ -474,25 +488,34 @@ if (measureForm) {
   });
   document.querySelector('[data-delete-yes]')?.addEventListener('click', () => {
     if (state.profiles.length < 2) return;
-    state.profiles = state.profiles.filter(profile => profile.id !== state.activeId);
-    state.activeId = state.profiles[0].id;
+    const index = state.profiles.indexOf(saved);
+    state.profiles.splice(index,1);
+    state.activeId = state.profiles[Math.min(index,state.profiles.length-1)].id;
     saved = activeCork(state);
     persist(state);
     showSaved();
     setCorkStatus('Corcho eliminado.');
     cards.querySelector<HTMLButtonElement>('[aria-pressed=true]')?.focus();
   });
-  document.querySelector('[data-cork-add]')?.addEventListener('click', () => {
-    if (state.profiles.length >= 100) { setCorkStatus('La colección admite hasta 100 corchos.'); return; }
-    const id = crypto.randomUUID();
-    state.profiles.push(newCorkProfile(id, 'Corcho ' + (state.profiles.length + 1)));
-    state.activeId = id;
-    saved = activeCork(state);
-    persist(state);
-    showSaved();
-    setCorkStatus('Guardado');
-    nameInput.focus();
-    nameInput.select();
+  const chooser = document.querySelector<HTMLDialogElement>('[data-cork-chooser]')!;
+  document.querySelector('[data-cork-add]')?.addEventListener('click', () => chooser.showModal());
+  chooser.querySelector('[data-chooser-close]')!.addEventListener('click', () => chooser.close());
+  chooser.querySelectorAll<HTMLButtonElement>('[data-preset], [data-custom-cork]').forEach(button => {
+    button.addEventListener('click', () => {
+      const preset = corkPresets[Number(button.dataset.preset)];
+      const profile = addCorkProfile(state, crypto.randomUUID(), preset);
+      chooser.close();
+      if (!profile) { setCorkStatus('La colección admite hasta 100 corchos.'); return; }
+      saved = profile;
+      persist(state);
+      showSaved();
+      setCorkStatus('Guardado');
+      if (preset) cards.querySelector<HTMLButtonElement>('[aria-pressed=true]')?.focus();
+      else { nameInput.focus(); nameInput.select(); }
+    });
+  });
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) {state = load(); saved = activeCork(state); showSaved();}
   });
   window.addEventListener('storage', event => {
     if (event.key === progress.key(workshopStorageKey) || event.key === null) { state = load(); saved = activeCork(state); showSaved(); }

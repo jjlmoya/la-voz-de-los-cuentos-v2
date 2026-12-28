@@ -51,7 +51,7 @@ try {
     assert.equal(await ev('document.documentElement.scrollWidth > innerWidth + 1'),false,'measurement overflow');
     assert.equal(await ev('document.querySelectorAll("[data-cork-select]").length'),0,'no cork dropdown');
     const originalCard = await ev('document.querySelector("[data-cork-card][aria-pressed=true]").dataset.corkCard');
-    await ev('document.querySelector("[data-cork-add]").click()');
+    await ev('document.querySelector("[data-cork-add]").click();document.querySelector("[data-custom-cork]").click()');
     assert.equal(await ev('document.querySelectorAll("[data-cork-card]").length'),2,'add visual cork card');
     await ev('document.querySelectorAll("[data-measure-adjust=bodyHeight]")[1].click()');
     assert.equal(await ev('document.querySelector("[name=bodyHeight]").value'),'46','height stepper');

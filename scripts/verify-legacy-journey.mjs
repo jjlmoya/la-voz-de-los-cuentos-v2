@@ -56,7 +56,7 @@ try {
     assert.deepEqual(await fitState(), ['13.5',true,true], 'changing height pauses custom printing immediately');
     await ev('window.dispatchEvent(new Event("beforeprint"))');
     assert.equal(await ev('document.querySelectorAll("[data-pattern-pages] .pattern-sheet").length'),0);
-    await ev('document.querySelector("[data-cork-add]").click()');
+    await ev('document.querySelector("[data-cork-add]").click();document.querySelector("[data-custom-cork]").click()');
     assert.deepEqual(await fitState(), ['11',false,false], 'new cork starts without a pending fit');
     await ev('document.querySelector("[data-cork-card]").click()');
     assert.deepEqual(await fitState(), ['13.5',true,true], 'review belongs to the original cork');
@@ -114,7 +114,7 @@ try {
     assert.equal(await ev('document.querySelectorAll(".step-done").length'),1);
     assert.equal(await ev('document.querySelector("[data-step-progress]").getAttribute("aria-valuenow")'),'1','progress reflects completed steps');
     const original = await ev('document.querySelector("[data-cork-card][aria-pressed=true]").dataset.corkCard');
-    await ev('document.querySelector("[data-cork-add]").click()');
+    await ev('document.querySelector("[data-cork-add]").click();document.querySelector("[data-custom-cork]").click()');
     assert.equal(await ev('document.querySelectorAll(".step-done").length === 0'),true);
     await ev('Array.from(document.querySelectorAll("[data-cork-card]")).find(card=>card.dataset.corkCard==='+JSON.stringify(original)+').click()');
     assert.equal(await ev('document.querySelectorAll(".step-done").length === 1'),true);
