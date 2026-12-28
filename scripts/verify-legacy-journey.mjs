@@ -34,6 +34,12 @@ try {
     await send('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<600});
     const route='/taller-de-corcho/ropa/pieza-mago/';
     await go(route);
+    const originalFelt = await ev('document.querySelector("[data-material-label]").textContent');
+    await ev(`(()=>{const input=document.querySelector('[data-guide-form] [name=pieceWidth]');
+      input.value='140';input.dispatchEvent(new Event('input',{bubbles:true}));})()`);
+    assert.notEqual(await ev('document.querySelector("[data-material-label]").textContent'), originalFelt, 'Felt size follows measurements');
+    await ev('document.querySelector("[data-guide-reset]").click()');
+    assert.equal(await ev('document.querySelector("[data-material-label]").textContent'), originalFelt, 'Felt size resets');
     await ev('document.querySelectorAll("[data-step-select]")[2].click();document.querySelector("[data-step-next]").click()');
     assert.equal(await ev('document.querySelector("[data-step-status]").textContent.includes("1 hecho")'),true);
     await go(route);

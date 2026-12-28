@@ -40,3 +40,10 @@ test('collar strips have an eight millimeter fold and cut tabs', () => {
   assert.equal(band.guide, '');
   assert.equal(band.width, 87);
 });
+
+test('catalog search includes the colors and tools in the measured materials list', async () => {
+  const {guideSearchText, matchesCatalogSearch} = await import('../apps/web/src/lib/workshop-catalog.mjs');
+  const wizard = workshopGuides.find(guide => guide.id === 'ropa-hat-mago');
+  assert.ok(wizard);
+  assert.equal(matchesCatalogSearch(guideSearchText(wizard), 'violeta cartón'), true);
+});

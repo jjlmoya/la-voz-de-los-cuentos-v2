@@ -1,3 +1,5 @@
+import { wearableMaterialList } from './wearable-materials.mjs';
+import { wearableSuggestions } from './wearable-patterns.mjs';
 import { workshopGuides } from './cork-guides.mjs';
 
 export const workshopCategories = [
@@ -51,10 +53,14 @@ const searchTerms = {
 };
 
 export function guideSearchText(guide) {
+  const materials = guide.template === 'wearable'
+    ? wearableMaterialList(guide, {circumference:75, bodyHeight:45, ...wearableSuggestions(guide.patternKind,75,45),
+        hatStyle:guide.hatStyle, dressMotif:guide.dressMotif})
+    : guide.materials ?? [];
   return normalizeCatalogText([
     guide.title, guide.category, guide.categoryId, workshopCategories.find(item => item.id === guide.categoryId)?.title,
     guide.description, guide.id, guide.value, searchTerms[guide.patternKind ?? guide.template],
-    guide.patternKind, ...(guide.materials ?? []).map(([, label]) => label),
+    guide.patternKind, ...materials.map(([, label]) => label),
   ].filter(Boolean).join(' '));
 }
 
