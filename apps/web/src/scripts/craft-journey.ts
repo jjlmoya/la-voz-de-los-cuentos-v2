@@ -55,6 +55,31 @@ if (player) {
   const bar = player.querySelector<HTMLElement>('[data-journey-bar]')!;
   const stepList = player.querySelector<HTMLElement>('.craft-steps')!;
   const showSteps = player.querySelector<HTMLButtonElement>('[data-show-steps]')!;
+  function loadThumbnail(image: HTMLImageElement) {
+    if (image.dataset.thumbSrc) {
+      image.src = image.dataset.thumbSrc;
+      delete image.dataset.thumbSrc;
+    }
+  }
+  const thumbnails = [...stepList.querySelectorAll<HTMLImageElement>('[data-thumb-src]')];
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) if (entry.isIntersecting) {
+        loadThumbnail(entry.target as HTMLImageElement);
+        observer.unobserve(entry.target);
+      }
+    }, {root:stepList, rootMargin:'0px 70px'});
+    thumbnails.forEach(image => observer.observe(image));
+  } else thumbnails.forEach(loadThumbnail);
+  function loadStageImages(stage: HTMLElement) {
+    stage.querySelectorAll<HTMLImageElement>('img[data-craft-src]').forEach(image => {
+      if (image.hidden || image.closest('[data-face-composite][hidden]')) return;
+      if (image.dataset.craftSrcset) image.srcset = image.dataset.craftSrcset;
+      image.src = image.dataset.craftSrc!;
+      delete image.dataset.craftSrc;
+      delete image.dataset.craftSrcset;
+    });
+  }
   const photoDialog = player.querySelector<HTMLDialogElement>('[data-photo-dialog]')!;
   const photoContent = photoDialog.querySelector<HTMLElement>('[data-photo-content]')!;
   let photoTrigger: HTMLButtonElement | null = null;
@@ -108,7 +133,10 @@ if (player) {
   }
   function render(focus = false) {
     const stage = state.current < 0 ? 'materials' : state.current >= total ? 'done' : String(state.current);
-    for (const el of stages) el.hidden = el.dataset.stage !== stage;
+    for (const el of stages) {
+      el.hidden = el.dataset.stage !== stage;
+      if (!el.hidden) loadStageImages(el);
+    }
     count.textContent = state.completed.length + ' de ' + total + ' pasos';
     label.textContent = stage === 'materials' ? 'Prepara tus materiales' : stage === 'done' ? 'Proyecto terminado' : 'Paso ' + (state.current + 1) + ' de ' + total;
     bar.style.width = (state.completed.length / total * 100) + '%';

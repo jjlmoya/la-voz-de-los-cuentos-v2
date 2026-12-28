@@ -17,7 +17,7 @@ const materialsImage = project.id === 'peto' ? 'peto-1' : project.id + '-1';
     <div class="craft-journey-track" role="progressbar" aria-label="Pasos completados" aria-valuemin="0" aria-valuemax={project.steps.length} aria-valuenow="0"><i data-journey-bar></i></div>
     <nav class="craft-steps" id="craft-step-list" aria-label="Pasos del proyecto">
       <button type="button" data-jump="-1" aria-label="Materiales" aria-current="step"><img src={projectImage(materialsImage,160)} alt="" width="160" height="106"/><span class="craft-step-number" aria-hidden="true">M</span><span class="craft-step-name">Materiales</span></button>
-      {project.steps.map(([art,title], index) => <button type="button" data-jump={index} aria-label={`Paso ${index+1} · ${title}`} disabled><img src={projectImage(art,160)} alt="" width="160" height="106" loading="lazy"/><span class="craft-step-number" aria-hidden="true">{index+1}</span><span class="craft-step-name">{title}</span></button>)}
+      {project.steps.map(([art,title], index) => <button type="button" data-jump={index} aria-label={`Paso ${index+1} · ${title}`} disabled><img data-thumb-src={projectImage(art,160)} alt="" width="160" height="106" decoding="async"/><span class="craft-step-number" aria-hidden="true">{index+1}</span><span class="craft-step-name">{title}</span></button>)}
     </nav>
     <button class="craft-show-steps" type="button" data-show-steps aria-controls="craft-step-list" aria-expanded="false">Ver todos los pasos</button>
   </div>
@@ -37,9 +37,9 @@ const materialsImage = project.id === 'peto' ? 'peto-1' : project.id + '-1';
   </div>
   {project.steps.map(([art,title,copy],index) => <div class="craft-stage" data-stage={index} hidden>
     <div class="craft-stage-image" data-step-image={index}>
-      <img src={projectImage(art,480)} srcset={projectImageSrcset(art)} sizes="(max-width:640px) 100vw, (max-width:900px) 48vw, 610px" alt={title} width="750" height="500" loading="lazy"/>
+      <img data-craft-src={projectImage(art,480)} data-craft-srcset={projectImageSrcset(art)} sizes="(max-width:640px) 100vw, (max-width:900px) 48vw, 610px" alt={title} width="750" height="500" decoding="async"/>
       {project.id === 'cara' && <div class="craft-face-composite" data-face-composite hidden>
-        <img src={projectImage('cara-lienzo',480)} srcset={projectImageSrcset('cara-lienzo')} sizes="(max-width:640px) 100vw, 610px" alt="Referencia de la cara pintada sobre el corcho" width="900" height="600"/>
+        <img data-craft-src={projectImage('cara-lienzo',480)} data-craft-srcset={projectImageSrcset('cara-lienzo')} sizes="(max-width:640px) 100vw, 610px" alt="Referencia de la cara pintada sobre el corcho" width="900" height="600" decoding="async"/>
         <svg viewBox="0 0 900 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" data-face-overlay></svg>
       </div>}
       <CraftPhotoZoom art={art} title={title}/>
@@ -89,7 +89,7 @@ const materialsImage = project.id === 'peto' ? 'peto-1' : project.id + '-1';
     </div>
   </div>)}
   <div class="craft-stage" data-stage="done" hidden>
-    <div class="craft-stage-image"><img src={projectImage(project.cover,480)} srcset={projectImageSrcset(project.cover)} sizes="(max-width:640px) 100vw, 610px" alt={`${project.title} terminado`} width="750" height="500"/><CraftPhotoZoom art={project.cover} title="Resultado"/></div>
+    <div class="craft-stage-image"><img data-craft-src={projectImage(project.cover,480)} data-craft-srcset={projectImageSrcset(project.cover)} sizes="(max-width:640px) 100vw, 610px" alt={`${project.title} terminado`} width="750" height="500" decoding="async"/><CraftPhotoZoom art={project.cover} title="Resultado"/></div>
     <div class="craft-stage-copy">
       <p class="craft-eyebrow"> Proyecto terminado</p>
       <h2 tabindex="-1" data-stage-heading>¡Lo has conseguido!</h2>

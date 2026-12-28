@@ -100,6 +100,8 @@ La ficha enlaza la pieza del armario con una capa de fieltro verde y doce hojas 
 
 Las fotos del taller se sirven en WebP a 160 px para miniaturas, 480 px para pantallas pequeñas y hasta 900 px para el detalle. El navegador elige mediante `srcset`. Las pruebas de `scripts/craft-images.test.mjs` verifican formato, dimensiones, integridad y límites de peso. Para preparar nuevas fotos, añádelas a la ficha y ejecuta `node scripts/optimize-cork-images.mjs --write`. El comando sin `--write` muestra una simulación. El manifiesto evita recomprimir los archivos que ya están optimizados.
 
+El recorrido carga la foto del paso activo al mostrarlo. Las miniaturas se cargan al entrar en la zona visible de la lista. `npm run qa:images` mide la transferencia real de imágenes con la caché desactivada en móvil y escritorio. Requiere el preview y Chrome instalado. Se puede indicar otro origen con `CORK_PREVIEW_URL` y otro ejecutable con `CHROME_BIN`.
+
 Ejecuta `npm run build` para revisar lint, pruebas, validación y compilación. Ejecuta `npx --no-install ai-qa-inbox doctor --previews` para comprobar los enlaces locales. Las capturas de referencia están en `qa/`.
 
 Para comprobar la salida PDF ejecuta `npm run qa:print`. La prueba usa Chrome o Chromium y las herramientas `pdfinfo` y `pdftoppm` de Poppler. Si Chrome está en otra ruta, define `CHROME_BIN`. La prueba verifica el tamaño A4, el número de hojas y la línea de 20 mm en un PDF renderizado. Usa `KEEP_CORK_PRINT_CHECK=1` para conservar los archivos temporales.

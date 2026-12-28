@@ -56,6 +56,8 @@ try {
     }
     for(const [route,total] of projects){
       await go('/taller-de-corcho/'+route);
+      assert.equal(await ev('document.querySelectorAll("[data-stage][hidden] img[src], [data-stage][hidden] img[srcset]").length'),0,'inactive stage images stay unloaded');
+      if (width < 600 && route.startsWith('ropa/')) assert.ok(await ev('document.querySelectorAll("[data-thumb-src]").length > 0'),'offscreen thumbnails stay unloaded');
       if (route.startsWith('ropa/')) {
         await ev(`localStorage.setItem('lvc:v1:guest:taller:recorridos:v1:primer-corcho',
           JSON.stringify({peto:{revision:3,completed:[0,1],current:2}}));
