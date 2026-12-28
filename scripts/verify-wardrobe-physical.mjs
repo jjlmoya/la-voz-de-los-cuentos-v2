@@ -82,6 +82,9 @@ try {
     await ev('document.querySelector("#profile-tab-armario").click()');
     await ev('document.querySelector("[data-category=coat]").click();document.querySelector("[data-wear=coat][data-piece=jardin]").click()');
     assert.equal(await ev('document.querySelector("[data-physical-guide]").getAttribute("href")'),'/taller-de-corcho/ropa/pieza-jardin/');
+    assert.equal(await ev('document.querySelector("#fitting .garden-arms").getAttribute("display")'),'inline','garden arms visible');
+    assert.equal(await ev('document.querySelectorAll("#fitting .garden-arms image[href]").length'),2,'both felt arms loaded');
+
     for (const [slot,value] of wardrobeBasics) {
       const selector='[data-wear='+JSON.stringify(slot)+'][data-piece='+JSON.stringify(value)+']';
       await ev('document.querySelector('+JSON.stringify('[data-category='+slot+']')+').click()');

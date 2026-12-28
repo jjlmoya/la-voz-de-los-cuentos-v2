@@ -37,6 +37,10 @@ const pieces:Piece[] = [
     <clipPath id={id('bib')}><path d="M90 240H211Q245 275 261 307Q312 311 368 307Q390 275 423 240H530V530H90Z"/></clipPath>
     <clipPath id={id('romper')}><path clip-rule="evenodd" d="M0 0H620V640H0Z M154 334L133 507H492L470 334Z"/></clipPath>
 
+    <mask id={id('garden-body-mask')} maskUnits="userSpaceOnUse" x="0" y="-215" width="620" height="850">
+      <rect x="0" y="-215" width="620" height="850" fill="white"/>
+      <path d="M0 265H170L161 425H0Z M460 265H620V425H469Z" fill="black"/>
+    </mask>
     <g id={id('body')}><image href={compact ? '/armario/thumbs/160/corcho.webp' : '/armario/corcho.webp'} x="62" y="0" width="500" height="629"/></g>
   </defs>
   <g data-layer="back">
@@ -47,7 +51,7 @@ const pieces:Piece[] = [
         x={x} y={y} width={width} height={height} preserveAspectRatio="none"
         display="none"/>)}
   </g>
-  <use href={'#'+id('body')} data-body style={'--romper:'+refBody}/>
+  <use href={'#'+id('body')} data-body style={'--romper:'+refBody+';--garden-mask:url(#'+id('garden-body-mask')+')'}/>
   <g class="buttons">
     <g data-slot="shape" data-value="star" display="none">
       <image data-src="/armario/boton-estrella.webp" x="209" y="141" width="76" height="76"/>
@@ -66,11 +70,16 @@ const pieces:Piece[] = [
         clip-path={file === 'jardin' ? 'url(#'+id('bib')+')' : undefined}
         x={x} y={y} width={width} height={height} preserveAspectRatio="none"
         class="contact" display="none"/>)}
+    <g data-slot="coat" data-value="jardin" display="none" class="garden-arms">
+      <image data-src="/armario/jardin-brazo-izquierdo.webp" x="75" y="235" width="175" height="125" preserveAspectRatio="none"/>
+      <image data-src="/armario/jardin-brazo-derecho.webp" x="370" y="235" width="175" height="125" preserveAspectRatio="none"/>
+    </g>
   </g>
 </svg>
 <style>
   .cork { display:block; width:var(--portrait,42px); height:auto; pointer-events:none; overflow:visible; isolation:isolate; }
   .cork:has(:is([data-value="jardin"],[data-value="rey-calzones"])[display="inline"]) [data-body] { clip-path:var(--romper); }
+  .cork:has(.garden-arms[display="inline"]) [data-body] {mask:var(--garden-mask)}
   .cork { background:center/cover; }
   .cork:not([data-shape=round],[data-shape=star]) .original-eyes { display:none; }
   [data-shape=round][data-buttons=natural] .buttons, [data-shoes=boots] .shoes, [data-shoes=natural] .shoes, .cork:not([data-buttons]) .buttons, .cork:not([data-shoes]) .shoes { display:none; }

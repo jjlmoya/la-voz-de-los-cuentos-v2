@@ -1,0 +1,111 @@
+---
+import CraftLayout from '../../../components/CraftLayout.astro';
+import WorkshopAction from '../../../components/WorkshopAction.astro';
+const pictures=['peto-manos-1','peto-manos-2','peto-jardin-manos'];
+const steps=[
+  {title:'Calca los brazos',text:'Imprime el patrón al 100 %. Calca los dos brazos en fieltro crema y las dos manos en fieltro marrón. Dale la vuelta al patrón para el lado opuesto.'},
+  {title:'Cose las manos',text:'Solapa 3 mm de cada mano sobre su brazo. Una persona adulta cose la unión con hilo crema y puntadas pequeñas.'},
+  {title:'Sujeta los tirantes',text:'Cose el hombro de cada brazo al borde lateral del peto. Lleva la mano hasta su tirante y cose el borde de la mano al fieltro. Deja la cara del corcho libre.'}
+];
+---
+<CraftLayout title="Manos del peto">
+  <article class="peto-hands" data-peto-hands>
+    <a class="hands-back" href="/taller-de-corcho/ropa/pieza-jardin/">Peto de jardín</a>
+    <h1>Manos del peto</h1>
+    <img class="hands-hero" src="/taller-corcho/projects/peto-jardin-manos.webp" width="900" height="600" alt="Corcho con el peto naranja y manos de fieltro sujetando los tirantes, con la cara libre"/>
+    <details class="hands-kit">
+      <summary>Materiales</summary>
+      <ul><li>1 retal de fieltro crema de 5 × 5 cm</li><li>1 retal de fieltro marrón de 3 × 3 cm</li><li>30 cm de hilo crema, aguja y tijeras</li><li>El peto de jardín y la plantilla impresa</li></ul>
+      <p>Una persona adulta ayuda a cortar y coser. Comprueba el tamaño del patrón antes de cortar.</p>
+    </details>
+    <div class="hands-pattern">
+      <strong>Patrón a medida</strong>
+      <svg data-hands-pattern viewBox="0 0 130 100" role="img" aria-label="Patrón de un brazo doblado y una mano de fieltro">
+        <path d="M75 5 Q87 5 88 17 L38 57 L69 75 L60 93 L14 67 Q3 59 12 47 L66 8 Q70 5 75 5Z" fill="#ead9b9" stroke="#755536" stroke-width="1.5"/>
+        <path transform="translate(32 0)" d="M77 72 Q82 68 87 73 L94 79 Q99 87 93 94 Q88 100 76 96 L65 90 L70 78Z" fill="#bf773e" stroke="#75431f" stroke-width="1.5"/>
+      </svg>
+      <span data-hands-size></span>
+      <a href="/taller-de-corcho/medidas/">Medidas del corcho</a>
+      <WorkshopAction icon="print" label="Imprimir patrón" data-hands-print/>
+    </div>
+    <div class="hands-step-nav" aria-label="Pasos">
+      {steps.map((step,i)=><button type="button" data-hands-jump={i} aria-label={step.title} aria-current={i===0?'step':undefined}><img src={'/taller-corcho/projects/'+pictures[i]+'.webp'} alt=""/><span>{i+1}</span></button>)}
+    </div>
+    {steps.map((step,i)=><section class="hands-step" data-hands-step={i} hidden={i!==0}>
+      <img src={'/taller-corcho/projects/'+pictures[i]+'.webp'} width="650" height="600" alt={step.title}/>
+      <div><h2 tabindex="-1">{step.title}</h2><p>{step.text}</p></div>
+    </section>)}
+    <button class="hands-next" type="button" data-hands-next>Siguiente paso</button>
+    <p data-hands-done hidden>Comprueba que ambas manos quedan bajo la cara y que las costuras sujetan los brazos.</p>
+  </article>
+  <div slot="print" class="hands-print">
+    <h1>Manos del peto</h1><p>Imprime al 100 %. Comprueba la línea de 20 mm. Recorta dos brazos y dos manos. Gira el patrón para el lado contrario.</p>
+    <div class="calibration"></div>
+    <svg data-hands-print-pattern viewBox="0 0 130 100">
+      <path d="M75 5 Q87 5 88 17 L38 57 L69 75 L60 93 L14 67 Q3 59 12 47 L66 8 Q70 5 75 5Z" fill="none" stroke="black" stroke-width="1.5"/>
+      <path transform="translate(32 0)" d="M77 72 Q82 68 87 73 L94 79 Q99 87 93 94 Q88 100 76 96 L65 90 L70 78Z" fill="none" stroke="black" stroke-width="1.5"/>
+    </svg>
+  </div>
+</CraftLayout>
+<script>
+  import { progress } from '../../../lib/progress';
+  import { workshopStorageKey, normalizeWorkshop, activeCork } from '../../../lib/workshop-profiles.mjs';
+  const root=document.querySelector<HTMLElement>('[data-peto-hands]')!;
+  let state=normalizeWorkshop(null,null);
+  try {state=normalizeWorkshop(JSON.parse(progress.getItem(workshopStorageKey)||'null'),null);} catch {}
+  const cork=activeCork(state);
+  const size=Math.round(Math.min(cork.circumference/Math.PI*.78,cork.bodyHeight*.46)*10)/10;
+  document.querySelectorAll<SVGElement>('[data-hands-pattern], [data-hands-print-pattern]').forEach(svg=>{
+    svg.style.width=(size*1.3)+'mm';svg.style.height=size+'mm';
+  });
+  root.querySelector('[data-hands-size]')!.textContent='Alto · '+size.toLocaleString('es')+' mm';
+  const steps=[...root.querySelectorAll<HTMLElement>('[data-hands-step]')];
+  const buttons=[...root.querySelectorAll<HTMLButtonElement>('[data-hands-jump]')];
+  const next=root.querySelector<HTMLButtonElement>('[data-hands-next]')!;
+  const done=root.querySelector<HTMLElement>('[data-hands-done]')!;
+  let current=0;
+  function show(n:number,focus=false) {
+    current=n;
+    steps.forEach((s,i)=>s.hidden=i!==n);
+    buttons.forEach((b,i)=>i===n?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
+    next.hidden=n===steps.length-1;done.hidden=n!==steps.length-1;
+    if(focus) steps[n].querySelector('h2')?.focus({preventScroll:true});
+  }
+  buttons.forEach((b,i)=>b.onclick=()=>show(i,true));
+  next.onclick=()=>show(Math.min(current+1,steps.length-1),true);
+  root.querySelector('[data-hands-print]')!.addEventListener('click',()=>window.print());
+  show(0);
+  root.dataset.ready='true';
+</script>
+<style>
+  .peto-hands {max-width:860px;margin:0 auto 30px;color:#23483f}
+  h1,h2 {font-family:var(--font-display,Georgia,serif);line-height:1.1}
+  h1 {font-size:clamp(2rem,5vw,3.4rem);margin:8px 0 15px}
+  .hands-back {color:#226b55;font-weight:800}
+  .hands-hero,.hands-step img {display:block;width:100%;height:auto;object-fit:cover;border-radius:20px}
+  .hands-hero {max-height:380px;object-position:center}
+  .hands-kit,.hands-pattern {margin:14px 0;padding:14px;background:#fff8e9;border:1px solid #d5c6a9;border-radius:16px}
+  summary {cursor:pointer;font-weight:800;min-height:44px;align-content:center}
+  .hands-pattern {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .hands-pattern svg {max-width:100%;height:auto}
+  .hands-step-nav {display:flex;gap:8px;margin:16px 0}
+  .hands-step-nav button {position:relative;width:72px;padding:2px;border:2px solid #c4d2c3;border-radius:12px;background:#fff8e9;cursor:pointer}
+  .hands-step-nav button[aria-current] {border-color:#b87816;box-shadow:0 0 0 2px #efb94e}
+  .hands-step-nav img {width:100%;height:44px;object-fit:cover;border-radius:8px}
+  .hands-step-nav span {position:absolute;bottom:2px;left:2px;background:#fff8e9;border-radius:50%;padding:2px 6px;font-weight:800}
+  .hands-step {display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:18px;background:#fff8e9;border-radius:20px;overflow:hidden}
+  .hands-step div {padding:12px}
+  .hands-step h2 {margin:0}
+  [hidden] {display:none!important}
+  .hands-next {display:block;margin:15px auto;background:#226b55;color:white;border:0;border-radius:14px;min-height:46px;padding:0 20px;font-weight:800;cursor:pointer}
+  .hands-print {display:none}
+  @page {size:A4;margin:12mm}
+  @media(max-width:640px) {.hands-step {grid-template-columns:1fr}}
+  @media print {
+    :global(body:has(.hands-print) > :not(main)),:global(body:has(.hands-print) .craft-shell) {display:none!important}
+    :global(body:has(.hands-print) main) {display:block!important;background:white!important;margin:0!important;padding:0!important}
+    .hands-print {display:block;color:black;background:white;font:12pt/1.4 sans-serif}
+    .calibration {width:20mm;height:0;border-top:.4mm solid black;margin:5mm 0}
+    .hands-print svg {width:24.31mm;height:18.7mm}
+  }
+</style>

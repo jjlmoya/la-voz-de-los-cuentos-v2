@@ -26,6 +26,10 @@ const materialsImage = project.id === 'peto' ? 'peto-1' : project.id + '-1';
     <div><p class="craft-eyebrow">{project.category}</p><h1>{project.title}</h1></div>
     <a class="craft-measures-link" href="/taller-de-corcho/medidas/" data-active-cork>Mis medidas </a>
   </header>
+  {project.id === 'peto' && <a class="peto-hands-link" href="/taller-de-corcho/ropa/peto-manos/">
+    <img src="/taller-corcho/projects/peto-jardin-manos.webp" alt="" width="180" height="120" loading="lazy"/>
+    <span>Manos del peto</span>
+  </a>}
   <FitReview project={project}/>
   <div class="craft-journey" aria-label="Tu recorrido">
     <div class="craft-journey-label"><strong data-journey-label>Tu progreso</strong><span data-journey-count>0 de {project.steps.length} pasos</span></div>
@@ -190,3 +194,9 @@ const materialsImage = project.id === 'peto' ? 'peto-1' : project.id + '-1';
     <div class="print-dialog-actions"><WorkshopAction icon="print" label="Imprimir" data-print-confirm/></div>
   </dialog>
 </article>
+
+<style>
+  .peto-hands-link {display:flex;align-items:center;gap:12px;width:fit-content;padding:6px 15px 6px 6px;border:1px solid #c7d7c5;border-radius:16px;background:#fff9eb;color:#25483f;text-decoration:none;font-weight:800}
+  .peto-hands-link img {width:64px;height:48px;object-fit:cover;border-radius:10px}
+  .peto-hands-link:focus-visible {outline:3px solid #a34a15;outline-offset:3px}
+</style>
