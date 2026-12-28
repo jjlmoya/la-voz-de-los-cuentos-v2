@@ -38,7 +38,7 @@ export const craftProjects = [
       ['brazos-union-1','Recorta el fieltro','Calca A y B dos veces cada una y C una vez. Recorta por la línea continua.'],
       ['brazos-check-2','Corta los cordones','Mide y corta dos cordones iguales con la regla.'],
       ['brazos-union-2','Cose las manos','Pon 3 mm de cordón entre las dos capas de cada mano. Una persona adulta cose el borde y atraviesa el cordón.'],
-      ['brazos-union-3','Cose los brazos a la banda','Pon 3 mm de cada punta sobre las marcas de C. Una persona adulta cose las puntas con varias puntadas.'],
+      ['brazos-banda-costura','Cose los brazos a la banda','Pon 3 mm de cada punta sobre las marcas de C. Una persona adulta cose las puntas con varias puntadas.'],
       ['brazos-check-3','Prueba la banda','Rodea el corcho con C. Marca el solape detrás y retira la banda.'],
       ['brazos-union-4','Cierra la banda','Una persona adulta cose el solape con la banda fuera del corcho.'],
       ['brazos-check-4','Comprueba las manos','Desliza la banda sobre el corcho. Tira muy suavemente de cada mano y refuerza las puntadas si se mueve.'],
