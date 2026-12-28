@@ -2,10 +2,18 @@
 import { projectImage, projectImageSrcset } from '../lib/craft-projects.mjs';
 import { wardrobeImage, wardrobeTintClass } from '../lib/wardrobe-images.mjs';
 import { guideHref } from '../lib/workshop-catalog.mjs';
+import { workshopTileFraming } from '../lib/workshop-tile-framing.mjs';
 const { project, guide, eager = false } = Astro.props;
 const title = project?.title ?? guide.title;
 const href = project?.href ?? guideHref(guide.id);
+const frame = guide?.digital ? workshopTileFraming[guide.digital] : null;
 const { sizes: _sizes, ...artImage } = guide?.digital ? wardrobeImage(guide.digital, 320) : {};
+let frameStyle = '';
+if (frame) {
+  const [width, height, left, top, boxWidth, boxHeight] = frame;
+  const displayWidth = Math.min(84, 78 * boxWidth / boxHeight / 1.5);
+  frameStyle = `width:${displayWidth}%;aspect-ratio:${boxWidth}/${boxHeight};--image-width:${width / boxWidth * 100}%;--image-left:${-left / boxWidth * 100}%;--image-top:${-top / boxHeight * 100}%`;
+}
 ---
 <article class="workshop-category-tile" data-category-tile={project?.id} data-home-guide={guide?.id}>
   <a class="workshop-category-link" href={href}>
@@ -14,8 +22,10 @@ const { sizes: _sizes, ...artImage } = guide?.digital ? wardrobeImage(guide.digi
         ? <img src={projectImage(project.cover,480)} srcset={projectImageSrcset(project.cover)}
             sizes="(max-width:640px) 46vw, (max-width:900px) 46vw, 250px" width="750" height="500"
             alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : undefined}/>
-        : <img class={wardrobeTintClass(guide.slot, guide.value)} {...artImage} sizes="(max-width:640px) 150px, (max-width:900px) 240px, 250px"
-              alt="" loading="lazy" decoding="async"/>}
+        : <div class:list={['workshop-art-frame', { 'workshop-art-unframed': !frame }]} style={frameStyle}>
+            <img class={wardrobeTintClass(guide.slot, guide.value)} {...artImage} sizes="(max-width:640px) 150px, (max-width:900px) 240px, 250px"
+              alt="" loading="lazy" decoding="async"/>
+          </div>}
       <span class="workshop-category-progress" data-category-resume hidden></span>
     </div>
     <div class="workshop-category-label">

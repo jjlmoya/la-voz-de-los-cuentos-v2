@@ -14,7 +14,10 @@
 .workshop-category-picture { position:relative; overflow:hidden; aspect-ratio:3/2; background:#dfcfb7; flex:none; }
 .workshop-category-picture img { width:100%; height:100%; display:block; object-fit:cover; object-position:center 48%; transition:transform .2s ease; }
 .workshop-digital-picture { display:grid; place-items:center; background:#eee2cb; }
-.workshop-digital-picture img { object-fit:contain; padding:8%; }
+.workshop-art-frame { position:relative; overflow:hidden; }
+.workshop-art-frame img { position:absolute; width:var(--image-width); height:auto; left:var(--image-left); top:var(--image-top); }
+.workshop-art-unframed { width:84%; height:78%; }
+.workshop-art-unframed img { position:static; width:100%; height:100%; object-fit:contain; }
 .workshop-category-label { position:relative; display:flex; align-items:center; flex:1; min-height:60px; padding:10px 12px; }
 .workshop-category-label h3 { margin:0; font:650 clamp(1.05rem,2vw,1.35rem)/1.15 var(--font-display,Georgia,serif); letter-spacing:-.025em; overflow-wrap:anywhere; }
 .workshop-category-progress { position:absolute; top:6px; right:6px; padding:3px 7px; border-radius:8px; background:#fffaf0; font:800 .7rem/1.2 var(--font-ui,system-ui,sans-serif); box-shadow:0 1px 5px #29453b30; }
