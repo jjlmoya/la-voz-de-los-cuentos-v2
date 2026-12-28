@@ -2,6 +2,7 @@
 import WorkshopLayout from '../../components/WorkshopLayout.astro';
 import FeltJoinArt from '../../components/FeltJoinArt.astro';
 import CorkArt from '../../components/CorkArt.astro';
+import { feltSewingSteps as sewing } from '../../lib/felt-techniques.mjs';
 const supplies = [
   ['base','card','Cartón rígido','Para la plataforma y los refuerzos del soporte. Usa dos capas en la base.','/taller-de-corcho/bases/base-de-carton/'],
   ['base','tape','Cinta de papel','Para fijar el aro y los refuerzos al cartón.','/taller-de-corcho/bases/base-de-carton/'],
@@ -12,12 +13,6 @@ const methods = [
   {id:'coser', scene:'stitch', title:'Coser', note:'Unión flexible y desmontable con hilo.'},
   {id:'adhesivo', scene:'fabric', title:'Adhesivo textil', note:'Comprueba que sea compatible con tu fieltro.'},
   {id:'pegamento', scene:'school', title:'Pegamento escolar', note:'Puede soltarse al separar las fibras.'},
-];
-const sewing = [
-  ['thread','Prepara el hilo','Una persona adulta enhebra la aguja y hace un nudo en el extremo del hilo. Usa hilo de coser y una aguja adecuada al grosor del fieltro.'],
-  ['layers','Alinea las capas','Pon las dos piezas una sobre otra. Haz coincidir los bordes. Sujétalas con los dedos lejos de la punta de la aguja.'],
-  ['sew','Da puntadas pequeñas','Pasa la aguja por las dos capas, a unos 2 o 3 mm del borde. Vuelve a subir y bajar a intervalos parecidos. En piezas muy pequeñas, reduce la distancia para no romper el borde.'],
-  ['finish','Cierra el hilo','Al llegar al final, una persona adulta hace un nudo por detrás y corta el hilo. Tira suavemente de las capas para comprobar la unión.'],
 ];
 const adhesive = [
   ['fabric','Prueba en un retal','Elige un adhesivo que indique que sirve para fieltro y el tipo de fibra que usas. Una persona adulta aplica la cantidad indicada en dos retales limpios.'],

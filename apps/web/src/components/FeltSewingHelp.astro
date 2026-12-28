@@ -1,0 +1,67 @@
+---
+import FeltJoinArt from './FeltJoinArt.astro';
+import { feltQuickSewingSteps } from '../lib/felt-techniques.mjs';
+---
+<dialog class="felt-help-dialog" data-felt-help-dialog aria-labelledby="felt-help-title">
+  <header>
+    <h2 id="felt-help-title">Coser fieltro</h2>
+    <button type="button" class="craft-secondary" data-felt-close>Volver al proyecto</button>
+  </header>
+  {feltQuickSewingSteps.map(([scene,title,copy],index) => <section data-felt-step={index} hidden={index !== 0}>
+    <FeltJoinArt scene={scene} uid={'craft-felt-help-' + index}/>
+    <p class="craft-eyebrow">Paso {index+1} de {feltQuickSewingSteps.length}</p>
+    <h3>{title}</h3>
+    <p>{copy}</p>
+  </section>)}
+  <footer>
+    <button type="button" class="craft-secondary" data-felt-prev>Anterior</button>
+    <span data-felt-status role="status"></span>
+    <button type="button" class="craft-primary" data-felt-next>Siguiente</button>
+  </footer>
+  <a class="craft-help-adhesive" href="/taller-de-corcho/materiales/#adhesivo">Cómo probar un adhesivo textil</a>
+</dialog>
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('[data-felt-help-dialog]');
+  if (dialog) {
+    const steps = [...dialog.querySelectorAll<HTMLElement>('[data-felt-step]')];
+    const prev = dialog.querySelector<HTMLButtonElement>('[data-felt-prev]')!;
+    const next = dialog.querySelector<HTMLButtonElement>('[data-felt-next]')!;
+    const status = dialog.querySelector<HTMLElement>('[data-felt-status]')!;
+    let index = 0;
+    let trigger: HTMLElement | null = null;
+    function render() {
+      steps.forEach((step, i) => { step.hidden = i !== index; });
+      prev.disabled = index === 0;
+      next.textContent = index === steps.length - 1 ? 'Listo' : 'Siguiente';
+      status.textContent = (index + 1) + ' de ' + steps.length;
+    }
+    document.querySelectorAll<HTMLElement>('[data-felt-help]').forEach(button => button.addEventListener('click', () => {
+      trigger = button; index = 0; render(); dialog.showModal();
+    }));
+    prev.addEventListener('click', () => { if (index > 0) index--; render(); });
+    next.addEventListener('click', () => {
+      if (index === steps.length - 1) dialog.close();
+      else { index++; render(); }
+    });
+    dialog.querySelector('[data-felt-close]')?.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', () => {
+      if (dialog.open) return;
+      trigger?.focus(); trigger = null;
+    });
+  }
+</script>
+<style>
+  .felt-help-dialog { width:min(520px,calc(100% - 24px)); max-height:calc(100% - 24px); overflow:auto; padding:clamp(16px,3vw,26px); border:1px solid #bdcfc0; border-radius:20px; background:#fffcf5; color:#213e3b; }
+  .felt-help-dialog::backdrop { background:#17342e80; }
+  header, footer { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+  header { margin-bottom:14px; }
+  h2, h3 { margin:0; line-height:1.2; }
+  h2 { font-size:1.35rem; }
+  h3 { font-size:1.25rem; }
+  section p { margin:8px 0; }
+  section[hidden] { display:none !important; }
+  section :global(svg) { display:block; width:100%; height:auto; border-radius:12px; }
+  footer { margin-top:16px; }
+  button:disabled { opacity:.5; cursor:default; }
+  .craft-help-adhesive { display:inline-block; margin-top:14px; color:#245c51; text-underline-offset:3px; font-size:.9rem; }
+</style>

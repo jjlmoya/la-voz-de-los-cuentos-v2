@@ -41,6 +41,17 @@ try {
     assert.equal(await ev('document.querySelector(".measure-art img").decode().then(()=>document.querySelector(".measure-art img").naturalWidth>0)'),true,'measurement photo');
     assert.equal(await ev('document.documentElement.scrollWidth > innerWidth + 1'),false,'measurement overflow');
     await go('/taller-de-corcho/');
+    await go('/taller-de-corcho/ropa/pieza-jardin/');
+    await ev('document.querySelector("[data-stage=materials] [data-material]").click();document.querySelector("[data-felt-help]").click()');
+    assert.equal(await ev('document.querySelector("[data-felt-help-dialog]").open'),true,'sewing help opens');
+    assert.equal(await ev('document.querySelector("[data-felt-prev]").disabled'),true,'first sewing step');
+    await ev('document.querySelector("[data-felt-next]").click();document.querySelector("[data-felt-next]").click();document.querySelector("[data-felt-prev]").click()');
+    assert.equal(await ev('document.querySelector("[data-felt-step=\\"1\\"]").hidden'),false,'sewing previous');
+    await ev('document.querySelector("[data-felt-next]").click();document.querySelector("[data-felt-next]").click();document.querySelector("[data-felt-next]").click()');
+    await sleep(100);
+    assert.equal(await ev('!document.querySelector("[data-felt-help-dialog]").open && document.activeElement.matches("[data-felt-help]")'),true,'sewing help returns focus');
+    assert.equal(await ev('document.querySelector("[data-stage=materials] [data-material]").checked'),true,'materials preserved');
+    await go('/taller-de-corcho/');
     assert.equal(await ev('document.querySelector(".profile-link [data-cork] [id] image").getAttribute("href")'),'/armario/thumbs/160/corcho.webp','compact header cork');
     assert.equal(await ev('Array.from(document.querySelectorAll(".profile-link [data-cork] image[href]")).every(e=>e.getAttribute("href").startsWith("/armario/thumbs/160/"))'),true,'compact header clothing');
     assert.equal(await ev('document.querySelectorAll("[data-project-card]").length'),4);
