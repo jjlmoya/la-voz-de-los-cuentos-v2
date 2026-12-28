@@ -108,10 +108,15 @@ try {
     for (const [slug,filter] of [
       ['calzado-azul','190deg'],['calzado-verde','115deg'],['calzado-rojo','-26deg'],['7452ad','95deg']
     ]) {
-      await go('/taller-de-corcho/ropa/pieza-' + slug + '/','.digital-reference img');
-      assert.ok(await ev('getComputedStyle(document.querySelector(".digital-reference img")).filter.includes(' + JSON.stringify(filter) + ')'),
+      await go('/taller-de-corcho/ropa/pieza-' + slug + '/','.workshop-guide-digital img');
+      assert.ok(await ev('getComputedStyle(document.querySelector(".workshop-guide-digital img")).filter.includes(' + JSON.stringify(filter) + ')'),
         slug + ' · color del armario');
-      assert.equal(await ev('document.querySelector(".digital-reference img").decode().then(()=>true)'),true,slug + ' · imagen cargada');
+      assert.equal(await ev('document.querySelector(".workshop-guide-digital img").decode().then(()=>true)'),true,slug + ' · imagen cargada');
+      assert.equal(await ev('document.querySelector("[data-guide-resume]").getAttribute("href")'),'#materiales',slug + ' · acceso a materiales');
+      const initialPath=await ev('document.querySelector("[data-hero-path]").getAttribute("d")');
+      await ev('(()=>{const input=document.querySelector("[data-guide-form] input[type=number]");input.value=String(Number(input.value)+1);input.dispatchEvent(new Event("input",{bubbles:true}));})()');
+      assert.notEqual(await ev('document.querySelector("[data-hero-path]").getAttribute("d")'),initialPath,slug + ' · patrón de portada adaptable');
+      assert.equal(await ev('document.querySelector("[data-hero-path]").getAttribute("d") === document.querySelector("[data-guide-path]").getAttribute("d")'),true,slug + ' · portada y plantilla coinciden');
     }
     await ev('localStorage.clear()');
     console.log('Armario y guías físicas · '+width+' px');
