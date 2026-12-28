@@ -157,3 +157,21 @@ La herramienta integrada de generación de imágenes produjo la referencia, guar
 > Create one photorealistic instructional craft photograph, landscape 3:2, macro overhead three-quarter view on warm beige woven linen, soft natural daylight, tactile dark denim-blue FELT. A single adult hand holds a flat WHITE PAPER sewing pattern against a blue felt sheet while small scissors cut the straight side. The paper pattern being cut is a long horizontal rectangular waist band, about 5 times wider than tall, with ONLY a tiny shallow V notch in the middle of its BOTTOM edge. Its TOP edge is straight horizontal. Absolutely no neck opening, no bib silhouette, no integrated garment, no clothes on a cork. On the linen behind it, separate small white paper templates are clearly visible: one small trapezoid bib, one tiny rounded pocket, two long narrow straight strips. Keep the cutting area and all pieces cleanly readable, realistic miniature craft scale, no text, no letters, no arrows, no graphics. Match an elegant children's step-by-step craft photography book. Frame the cutting action and the waist band prominently.
 
 En el primer paso del peto, `pinaforePlacement` propone las alturas del borde delantero y de la cintura trasera desde la base del corcho. Reserva hasta 3 mm para el bajo cuando hay espacio. Si el patrón supera la altura disponible, se indica que hace falta otro corcho y se bloquean el avance inicial y la impresión. La medida del papel entre marcas determina el largo real de los tirantes.
+
+## Navegación compartida
+
+`WorkshopNavigation.astro` se usa en las fichas y en el catálogo. Cada sección destaca su proyecto inicial. Las demás prendas quedan en «Más guías» y en el catálogo completo. Las tarjetas destacadas comparten `CraftProjectCard.astro` y recuperan el progreso del corcho activo al volver desde el historial.
+
+La prueba `node scripts/verify-craft-journey.mjs` comprueba la sección activa, el proyecto destacado y la recuperación del progreso. La mochila del sitio queda fuera de las tarjetas y los controles del recorrido.
+
+## Materiales de las prendas del catálogo
+
+`wearable-materials.mjs` calcula el tamaño del fieltro y el número de hojas a partir del patrón. Las cantidades de colores y herramientas dependen del tipo de prenda. Al editar una medida, la ficha actualiza la lista. La búsqueda del catálogo incluye los materiales calculados.
+
+`node --test scripts/wearable-materials.test.mjs` comprueba la lista para dos tamaños de corcho. `node scripts/verify-legacy-journey.mjs` comprueba la actualización y el restablecimiento desde la interfaz.
+
+## Imágenes y medidas
+
+La ficha de medidas reutiliza las fotografías del soporte. La ayuda muestra cómo marcar el contorno, medir el papel y medir la altura. La regla de la tercera imagen es una referencia gráfica.
+
+Las miniaturas del armario y del catálogo usan versiones WebP de 160 y 320 px cuando existen. Para regenerarlas, ejecuta `node scripts/optimize-wardrobe-thumbnails.mjs --write`. El manifiesto y las pruebas verifican las variantes y sus límites de tamaño. Los originales grandes registrados se pueden comprimir con `node scripts/optimize-large-webps.mjs --write`. El manifiesto evita recomprimir archivos que no han cambiado.

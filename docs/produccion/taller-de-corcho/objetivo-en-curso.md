@@ -7,14 +7,14 @@ Convertir el taller en una sección infantil de calidad visual excepcional. Cada
 - [x] Navegación independiente para ropa, extremidades, caras y soportes. Acceso desde el encabezado, el pie y el armario digital.
 - [x] Catálogo con imágenes del armario, búsqueda y enlaces a las fichas físicas.
 - [x] Fichas con materiales ilustrados, medidas, patrones imprimibles y un paso visual cada vez.
-- [x] Varios corchos con nombre, medidas editables y ajustes independientes por pieza.
+- [x] Varios corchos con nombre, medidas editables y ajustes independientes por pieza. La ayuda visual muestra cómo medir el contorno y la altura.
 - [x] Caras pintadas sobre el corcho y ejemplos de expresión.
 - [x] Plataforma rígida de cartón con aro y refuerzos. Los cordones se reservan para brazos decorativos.
 - [x] Orientación sobre costura y velcro para unir fieltro.
 
 ## Prioridad actual
 
-La portada destaca un proyecto por categoría. Cada recorrido muestra una acción ilustrada, materiales con cantidades y colores, y progreso guardado por corcho. El peto incluye referencia al armario digital y plantilla del girasol. Mantener el catálogo anterior accesible y ampliar los proyectos después de revisar su fabricación real.
+La portada y la navegación destacan un proyecto por categoría. Cada sección abre su proyecto visual y mantiene accesibles las guías adicionales. Cada recorrido muestra una acción ilustrada, materiales con cantidades y colores, y progreso guardado por corcho. El peto incluye referencia al armario digital y plantilla del girasol. Mantener el catálogo anterior accesible y ampliar los proyectos después de revisar su fabricación real.
 
 ## Ciclo de revisión
 
