@@ -2,33 +2,33 @@
 import CraftLayout from '../../../components/CraftLayout.astro';
 const images = '/taller-corcho/pies/';
 const steps = [
-  ['prepara','Prepara dos pies','Pide a una persona adulta que corte dos rectángulos iguales y lije los cantos. Ponlos juntos, con una ranura de 1 mm.'],
-  ['pega','Pon la cola','Pon una gota de cola blanca para madera en la parte trasera de cada pie.'],
-  ['apoya','Coloca el corcho','Centra el corcho sobre la ranura. Deja unos 5 mm de madera detrás del corcho. Presiona y deja secar según el envase.'],
+  ['prepara','Moldea los zapatos','Una persona adulta moldea dos óvalos de masilla marrón. Aplana las suelas sobre papel de horno y deja las puntas redondas.'],
+  ['pega','Coloca las piernas','Una persona adulta hunde un palito justo detrás del centro de cada zapato, dejando 5 mm dentro de la masilla. Pon ambos palitos rectos, a la misma altura, y deja endurecer los zapatos sobre la mesa según el envase.'],
+  ['apoya','Monta el corcho','Presenta los zapatos juntos con un pequeño hueco. Marca en el corcho dónde entran los palitos. Una persona adulta hace dos orificios de 5 mm de profundidad y fija los palitos con cola para madera. Deja secar.'],
 ];
 ---
 <CraftLayout title="Pies rígidos">
   <article class="feet-guide">
     <header>
-      <img src={images+'resultado.webp'} width="600" height="400" alt="Un corcho de pie sobre dos rectángulos planos de madera"/>
+      <img src={images+'resultado.webp'} width="600" height="400" alt="Un corcho con dos piernas marrones y zapatos redondeados"/>
       <div>
         <h1>Pies rígidos</h1>
-        <p>Dos pies de madera para que tu corcho se sostenga.</p>
+        <p>Zapatos redondos, piernas cortas y suelas planas.</p>
         <a href="#montaje">Empezar</a>
       </div>
     </header>
     <section id="montaje">
       <h2>Materiales</h2>
       <ul class="feet-materials">
-        <li>2 rectángulos de contrachapado de 3 mm</li>
+        <li>2 palitos redondos de madera de 3 × 18 mm</li>
         <li>Cola blanca para madera</li>
         <li>Regla, papel y lápiz</li>
-        <li>Lija fina</li>
+        <li>Masilla epoxi marrón, papel de horno y broca de 3 mm</li>
       </ul>
       <div class="feet-size">
         <label>Contorno de abajo <input data-feet-contour type="number" inputmode="decimal" min="20" max="400" step="0.1" value="75" required/> mm</label>
         <output data-feet-cut aria-live="polite"></output>
-        <small>Mide el contorno con una tira de papel.</small>
+        <small>Mide con una tira de papel. Haz los zapatos de 7 mm de alto.</small>
       </div>
       {steps.map(([image,title,copy],index) => <section class="feet-step" data-feet-step>
         <img src={images+image+'.webp'} width="600" height="400" loading="lazy" alt=""/>
@@ -39,7 +39,7 @@ const steps = [
         </div>
       </section>)}
       <section class="feet-step" data-feet-step>
-        <img src={images+'resultado.webp'} width="600" height="400" loading="lazy" alt="Los dos pies apoyados sobre una mesa plana"/>
+        <img src={images+'resultado.webp'} width="600" height="400" loading="lazy" alt="Los dos zapatos redondos apoyados sobre una mesa plana"/>
         <div>
           <h2>Prueba los pies</h2>
           <p>Cuando seque, pon el corcho vestido sobre una mesa plana. Tócalo suavemente por delante, detrás y a los lados. Los dos pies deben quedarse planos. Si se tambalea, revisa el apoyo con una persona adulta.</p>
@@ -66,9 +66,10 @@ const steps = [
       return;
     }
     const diameter = contour.valueAsNumber / Math.PI;
-    const length = Math.max(35, Math.ceil(diameter + 11));
-    const width = Math.max(13, Math.ceil((diameter + 1) / 2));
-    cut.textContent = 'Cada pie · ' + length + ' × ' + width + ' mm';
+    const length = Math.max(16, Math.ceil(diameter * .88));
+    const width = Math.max(10, Math.ceil(diameter * .57));
+    cut.textContent = 'Cada zapato · ' + length + ' × ' + width + ' mm';
+    if (diameter < 12) cut.textContent = 'Usa un corcho de al menos 12 mm de diámetro.';
   }
   contour.addEventListener('input', updateCut);
   updateCut();
