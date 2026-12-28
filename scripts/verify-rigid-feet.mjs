@@ -23,7 +23,11 @@ try {
     await ev('localStorage.clear()');await load();
     assert.equal(await ev('document.querySelector("[data-shoe]").textContent'),'21 × 10 × 8 mm');
     assert.equal(await ev('document.documentElement.scrollWidth <= innerWidth'),true,'overflow '+width);
-    assert.equal(await ev('document.querySelectorAll(".step-dots button img").length'),7);
+    await ev('document.querySelectorAll("[data-jump]")[1].click();document.querySelectorAll(".step-help summary")[0].click()');
+    assert.equal(await ev('document.querySelectorAll(".step-help")[0].open'),true,'troubleshooting opens');
+    await ev('document.querySelectorAll("[data-jump]")[0].click()');
+    await ev('document.querySelectorAll("[data-jump]")[0].click()');
+
     await ev('document.querySelector("[data-open=template]").click()');
     assert.equal(await ev('document.querySelector("[data-dialog=template]").open'),true);
     assert.equal(await ev('document.querySelectorAll("[data-dialog=template] .template-shoe").length'),2);

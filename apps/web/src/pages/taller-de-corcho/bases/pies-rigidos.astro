@@ -7,6 +7,12 @@ import Cork from '../../../components/Cork.astro';
 import RigidFeetTemplate from '../../../components/RigidFeetTemplate.astro';
 import CraftLayout from '../../../components/CraftLayout.astro';
 const imageBase = '/taller-corcho/pies/rigidos/';
+const help: Record<number, {title:string, text:string}> = {
+  1: {title:'El agujero se cierra al secar', text:'Si la varilla no entra suavemente o la pasta se agrieta, vuelve a formar el zapato. Prueba primero con una pequeña porción de pasta. Respeta el secado del envase.'},
+  4: {title:'Las piernas no entran rectas', text:'Para y comprueba la distancia entre centros con la plantilla. Una persona adulta revisa los agujeros. Sustituye el zapato si está agrietado.'},
+  5: {title:'La cola no sujeta', text:'Comprueba en un sobrante de pasta seca que la cola sea compatible y adhiera al secar. Si se desprende, usa un adhesivo indicado para los tres materiales y pide ayuda a una persona adulta.'},
+  6: {title:'El corcho se tambalea', text:'Comprueba sobre una mesa plana que ambas suelas toquen la mesa. Si una queda levantada, rehace ese zapato con ayuda adulta y repite el secado y el encaje.'},
+};
 const steps = [
   { image:'suela', title:'Forma las suelas', text:'Forma dos zapatos marrones sobre papel de horno. Aplana las suelas y deja el talón grueso. Usa los óvalos de la plantilla.', alt:'Un dedo aplana dos zapatos de pasta marrón sobre papel de horno' },
   { image:'piernas', title:'Marca el encaje', text:'Una persona adulta corta y alisa dos varillas a la medida. Con la pasta blanda, marca 5 mm de profundidad en cada talón. Retira las varillas rectas y deja secar según el envase.', adult:true, alt:'Dos varillas colocadas en los talones de los zapatos marrones' },
@@ -45,6 +51,7 @@ const steps = [
           {index === 0 && <div class="size-note"><span>Medida de cada zapato</span><strong data-shoe></strong><small>Largo × ancho × alto</small></div>}
           {index === 1 && <div class="size-note"><span>Dos varillas de haya</span><strong data-dowel></strong><small>5 mm dentro del corcho y 5 mm dentro del zapato</small></div>}
           {index === 2 && <div class="size-note"><span>Distancia entre centros</span><strong data-spacing></strong><small>Profundidad · 5 mm</small></div>}
+          {help[index] && <details class="step-help"><summary>{help[index].title}</summary><p>{help[index].text}</p></details>}
         </div>
       </section>)}
       <section class="stage-card" data-finished hidden>
@@ -218,6 +225,11 @@ const steps = [
   .size-note {background:#dcecd8;border-radius:14px;padding:10px 14px;display:grid;gap:2px;margin-top:12px}
   .size-note span,.size-note small {font-size:.85rem}
   .size-note strong {font-size:1.3rem}
+  .step-help {margin-top:12px;border-top:1px solid #d6bd8b;padding-top:5px}
+  .step-help summary {min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer;font-size:.9rem;font-weight:800;list-style:none}
+  .step-help summary::before {content:'+';display:grid;place-items:center;width:25px;height:25px;flex:none;border-radius:50%;background:#e2edda}
+  .step-help[open] summary::before {content:'−'}
+  .step-help p {font-size:.92rem;margin:0 0 8px}
   .adult-badge {display:inline-block;background:#ffe5a7;border-radius:20px;padding:5px 10px;font-size:.85rem;font-weight:800;margin-bottom:8px}
   .stage-controls,.quick-tools {display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
   .primary,.secondary,.quick-tools button,.dialog-heading button {min-height:48px;border:0;border-radius:15px;padding:10px 22px;font-weight:800}
