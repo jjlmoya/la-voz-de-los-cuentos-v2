@@ -56,7 +56,16 @@ const steps = [
       </section>)}
       <section class="stage-card" data-finished hidden>
         <img class="stage-photo" src={imageBase+'resultado.webp'} width="900" height="600" alt="Corcho sobre sus dos zapatos"/>
-        <div class="stage-content"><h2 tabindex="-1">¡Pies terminados!</h2><p>Ya puedes usar tu base.</p></div>
+        <div class="stage-content">
+          <h2 tabindex="-1" data-finish-title>Comprueba tus pies</h2>
+          <p>Marca cada prueba cuando la hayas hecho.</p>
+          <div class="finish-checks">
+            <label><input type="checkbox" data-foot-check="flat"/> <span>Las dos suelas apoyan.</span></label>
+            <label><input type="checkbox" data-foot-check="fit"/> <span>Las piernas están rectas.</span></label>
+            <label><input type="checkbox" data-foot-check="dry"/> <span>La cola está seca y sujeta.</span></label>
+          </div>
+          <p class="finish-status" data-finish-status role="status"></p>
+        </div>
       </section>
     </div>
     <p class="size-warning" data-warning hidden>Estas medidas están fuera del rango de la guía. Revisa el tamaño con una persona adulta antes de empezar.</p>
@@ -118,17 +127,21 @@ const steps = [
   let profile = activeCork(state);
   const stages = [...root.querySelectorAll<HTMLElement>('[data-stage]')];
   let step = 0;
+  const checks = [...root.querySelectorAll<HTMLInputElement>('[data-foot-check]')];
+  let checked: string[] = [];
   let size = rigidFeetSize(profile.circumference,profile.bodyHeight);
   const key = () => 'taller:rigidos:v3:' + profile.id;
   const sizeKey = () => profile.circumference + ':' + profile.bodyHeight;
   function restore() {
     try {
       const saved = JSON.parse(progress.getItem(key()) || 'null');
+      checked=[];
       if (saved?.size !== sizeKey()) {step=0;return;}
+      checked=Array.isArray(saved.checked) ? saved.checked.filter((key:unknown)=>typeof key==='string') : [];
       step = Number.isInteger(saved?.step) ? Math.max(0,Math.min(stages.length,saved.step)) : 0;
-    } catch { step=0;  }
+    } catch { step=0; checked=[]; }
   }
-  function save() { try {progress.setItem(key(),JSON.stringify({step,size:sizeKey()}));} catch {} }
+  function save() { try {progress.setItem(key(),JSON.stringify({step,size:sizeKey(),checked}));} catch {} }
   function text(s:string,value:string) {find(s).textContent=value;}
   function dimensions() {
     size=rigidFeetSize(profile.circumference,profile.bodyHeight);
@@ -157,13 +170,24 @@ const steps = [
   import { bindWorkshopSteps, updateStepToken } from '../../../scripts/workshop-steps';
   const selectStep=bindWorkshopSteps(root,go);
   const next=find<HTMLButtonElement>('[data-next]');
+  function renderChecks() {
+    checks.forEach(input=>{input.checked=checked.includes(input.dataset.footCheck!);});
+    const complete=checks.every(input=>input.checked);
+    text('[data-finish-title]',complete?'¡Pies terminados!':'Comprueba tus pies');
+    text('[data-finish-status]',complete?'Las tres pruebas están marcadas.':checks.filter(input=>input.checked).length+' de '+checks.length+' pruebas');
+  }
+  checks.forEach(input=>input.addEventListener('change',()=>{
+    checked=checks.filter(item=>item.checked).map(item=>item.dataset.footCheck!);
+    save();render();
+  }));
   function render(move=false) {
+    renderChecks();
     stages.forEach((s,i)=>s.hidden=i!==step);
     find('[data-finished]').hidden=step!==stages.length;
     find('[data-restart]').hidden=step!==stages.length;
     next.hidden=step===stages.length; next.disabled=!size;
     updateStepToken(next,step,stages.length);
-    text('[data-count]',step===stages.length?'Montaje terminado':'Paso '+(step+1)+' de '+stages.length);
+    text('[data-count]',step===stages.length?(checked.length===checks.length?'Montaje comprobado':'Comprobar montaje'):'Paso '+(step+1)+' de '+stages.length);
     selectStep(step);
     if(move) {
       const current = step===stages.length ? find('[data-finished]') : stages[step];
@@ -177,7 +201,7 @@ const steps = [
     window.print();
   };
   next.onclick=()=>{if(size)go(step+1);};
-  find('[data-restart]').onclick=()=>{go(0);};
+  find('[data-restart]').onclick=()=>{checked=[];go(0);};
   root.querySelectorAll<HTMLButtonElement>('[data-open]').forEach(button=>{
     button.onclick=()=>{
       const dialog=find<HTMLDialogElement>('[data-dialog="'+button.dataset.open+'"]');
@@ -225,6 +249,10 @@ const steps = [
   .size-note {background:#dcecd8;border-radius:14px;padding:10px 14px;display:grid;gap:2px;margin-top:12px}
   .size-note span,.size-note small {font-size:.85rem}
   .size-note strong {font-size:1.3rem}
+  .finish-checks {display:grid;gap:6px}
+  .finish-checks label {display:flex;align-items:center;gap:10px;min-height:44px;background:#e4eedb;border-radius:12px;padding:4px 10px;font-weight:750;cursor:pointer}
+  .finish-checks input {width:22px;height:22px;accent-color:#226b55;flex:none}
+  .finish-status {font-size:.9rem!important;font-weight:750;color:#426453}
   .step-help {margin-top:12px;border-top:1px solid #d6bd8b;padding-top:5px}
   .step-help summary {min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer;font-size:.9rem;font-weight:800;list-style:none}
   .step-help summary::before {content:'+';display:grid;place-items:center;width:25px;height:25px;flex:none;border-radius:50%;background:#e2edda}

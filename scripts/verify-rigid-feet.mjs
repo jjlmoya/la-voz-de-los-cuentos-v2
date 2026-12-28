@@ -63,8 +63,19 @@ try {
 
     await ev('for(let i=0;i<5;i++)document.querySelector("[data-next]").click()');
     assert.equal(await ev('document.querySelector("[data-finished]").hidden'),false);
+    assert.equal(await ev('document.querySelector("[data-count]").textContent'),'Comprobar montaje');
+    await ev('document.querySelectorAll("[data-foot-check]")[0].click()');
+    assert.equal(await ev('document.querySelector("[data-finish-status]").textContent'),'1 de 3 pruebas');
+    await load();
+    assert.equal(await ev('document.querySelectorAll("[data-foot-check]")[0].checked'),true,'partial checks persist');
+    await ev('document.querySelectorAll("[data-foot-check]")[1].click();document.querySelectorAll("[data-foot-check]")[2].click()');
+    assert.equal(await ev('document.querySelector("[data-count]").textContent'),'Montaje comprobado');
+
     await ev('document.querySelector("[data-restart]").click()');
     assert.equal(await ev('document.querySelector("[data-count]").textContent'),'Paso 1 de 7');
+    await ev('for(let i=0;i<7;i++)document.querySelector("[data-next]").click()');
+    assert.equal(await ev('document.querySelectorAll("[data-foot-check]:checked").length'),0,'restart clears checks');
+
     await ev('document.querySelector("[data-open=measure]").click();document.querySelector("[data-edit-current]").click();(()=>{const input=document.querySelector("[data-measure-form] [name=circumference]");input.value="150";input.dispatchEvent(new Event("input",{bubbles:true}))})();document.querySelector("dialog.cork-editor-container").close();document.querySelector("[data-dialog=measure] [data-close]").click()');
     assert.equal(await ev('document.querySelector("[data-warning]").hidden'),false);
     assert.equal(await ev('document.querySelector("[data-next]").disabled'),true);
