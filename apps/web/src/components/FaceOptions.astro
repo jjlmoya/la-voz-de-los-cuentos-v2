@@ -1,4 +1,5 @@
 ---
+import { wardrobeImage } from '../lib/wardrobe-images.mjs';
 import PaintedFaceArt from './PaintedFaceArt.astro';
 import { faceShapes, faceTones, faceExpressions } from '../lib/face-designs.mjs';
 const shapeImages = {round:'boton',star:'boton-estrella',mate:'mate','mate-star':'mate-star',esmalte:'esmalte'};
@@ -11,7 +12,7 @@ const shapeImages = {round:'boton',star:'boton-estrella',mate:'mate','mate-star'
     <div class="face-shapes">
       {Object.entries(faceShapes).map(([key,shape]) => <label class="face-choice">
         <input type="radio" name="face-shape" value={key} checked={key === 'round'}/>
-        <img src={`/armario/${shapeImages[key as keyof typeof shapeImages]}.webp`} alt="" loading="lazy"/>
+        <img {...wardrobeImage(`/armario/${shapeImages[key as keyof typeof shapeImages]}.webp`, 80)} decoding="async" alt="" loading="lazy"/>
         <span>{shape.label}</span>
       </label>)}
     </div>

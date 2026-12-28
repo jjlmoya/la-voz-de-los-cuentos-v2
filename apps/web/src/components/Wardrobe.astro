@@ -2,6 +2,7 @@
 import Cork from './Cork.astro';
 import { wardrobe } from '../lib/wardrobe';
 import { wardrobeBasics, wardrobeThumbnail as thumbnail } from '../lib/wardrobe-pieces.mjs';
+import { wardrobeImage } from '../lib/wardrobe-images.mjs';
 import { wearableHref } from '../lib/workshop-wearables.mjs';
 import { faceShapes } from '../lib/face-designs.mjs';
 const clothes = [
@@ -50,7 +51,7 @@ const sections = [
     <div class="wardrobe-sections">
       <div class="categories" role="group" aria-label="Categorías">
         {sections.map(([title,slot]) => <button data-category={slot} aria-controls={'options-'+slot} aria-pressed={slot==='coat'}>
-          <img alt="" src={thumbnail(slot,clothes.find(item=>item[0]===slot)![2])}/><span>{title}</span>
+          <img alt="" {...wardrobeImage(thumbnail(slot,clothes.find(item=>item[0]===slot)![2]), 68)}/><span>{title}</span>
           <span class="new-reward" data-new-reward hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.2 6.1L21 10l-5.3 3.8.2 6.6-5.4-3.8-6.1 2.1 2.1-6.1L2 7.8l6.5.2L12 2Z"/></svg>Nuevo</span>
         </button>)}
       </div>
@@ -58,13 +59,13 @@ const sections = [
         {slot === 'buttons' && <div class="pieces shapes" role="group" aria-label="Forma de los ojos">
           {clothes.filter(([category]) => category === 'shape').map(([category,value,file,itemTitle]) =>
             <button data-wear={category} data-piece={value} title={itemTitle} aria-label={itemTitle} aria-pressed="false">
-              <img src={thumbnail(category,file)} alt="" draggable="false" width="120" height="120"/>
+              <img {...wardrobeImage(thumbnail(category,file))} alt="" loading="lazy" decoding="async" draggable="false" width="120" height="120"/>
             </button>)}
         </div>}
         <div class="pieces" role="group" aria-label={slot === 'buttons' ? 'Color de ojos' : title}>
           {clothes.filter(([category]) => category === slot).map(([category,value,file,itemTitle,rewardKey,rewardDrop,legacy]) =>
             <button data-wear={category} data-piece={value} data-reward-mission={rewardKey} data-reward-drop={rewardDrop} data-reward-legacy={legacy} hidden={!!rewardKey || !!legacy} title={itemTitle} aria-label={itemTitle} aria-pressed="false">
-              <img src={thumbnail(category,file)} alt="" draggable="false" width="120" height="120"/>
+              <img {...wardrobeImage(thumbnail(category,file))} alt="" loading="lazy" decoding="async" draggable="false" width="120" height="120"/>
             </button>
           )}
         </div>
