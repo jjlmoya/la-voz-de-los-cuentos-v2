@@ -57,6 +57,7 @@ try {
         await ev('document.querySelector("[data-open-pattern]").click()');
         assert.equal(await ev('document.querySelector("[data-pattern-picker]").open'),true);
         if(route.startsWith('ropa/') || route.startsWith('bases/')) {
+          assert.equal(await ev('document.querySelector("[data-measure-go]").textContent'), route.startsWith('bases/') ? 'Medir la base' : 'Medir tirantes');
           assert.equal(await ev('document.querySelector("[data-print-part=main]").disabled'),true);
           await ev('document.querySelector("[data-measure-go]").click()');
           await ev('document.querySelectorAll("[data-stage]")[1].querySelector("[data-next]").click()');

@@ -1,5 +1,6 @@
 ---
 import { projectImage, projectImageSrcset } from '../lib/craft-projects.mjs';
+import { wardrobeImage } from '../lib/wardrobe-images.mjs';
 import CraftPhotoZoom from './CraftPhotoZoom.astro';
 import '../styles/cork-workshop.css';
 const {project} = Astro.props;
@@ -26,7 +27,7 @@ const materialsImage = project.id === 'peto' ? 'peto-1' : project.id + '-1';
       <p class="craft-eyebrow">Antes de empezar</p>
       <h2 tabindex="-1" data-stage-heading>Prepara tus materiales</h2>
       <p class="craft-hint">Marca lo que ya tienes.</p>
-      {project.digital && <details class="craft-digital"><summary>Ver el modelo digital</summary><img src={project.digital} alt="Peto azul con girasol del armario digital" width="100" height="100"/></details>}
+      {project.digital && <details class="craft-digital"><summary>Ver el modelo digital</summary><img {...wardrobeImage(project.digital, 100)} alt={`${project.title} del armario digital`} width="100" height="100" decoding="async"/></details>}
       <ul class="craft-material-list">
         {project.materials.map((material,index) => <li><label><input type="checkbox" data-material={index}/><span data-material-text={index}>{material}</span></label></li>)}
       </ul>
@@ -92,7 +93,7 @@ const materialsImage = project.id === 'peto' ? 'peto-1' : project.id + '-1';
     <p>Imprime al 100 %. Comprueba la línea de 20 mm con una regla.</p>
     {project.id === 'cara' && <p>Usa la hoja como referencia. Pinta directamente sobre el corcho.</p>}
     {project.id === 'base' && <p>Prepara las tres plantillas antes de recortar.</p>}
-    {(project.id === 'peto' || project.id === 'base') && <div data-measure-prompt><p>Mide primero el papel para ajustar los tirantes.</p><button class="craft-secondary" type="button" data-measure-go>Medir tirantes</button></div>}
+    {(project.id === 'peto' || project.id === 'base') && <div data-measure-prompt>{project.id === 'base' ? <p>Mide primero el contorno inferior del corcho.</p> : <p>Mide primero el papel para ajustar los tirantes.</p>}<button class="craft-secondary" type="button" data-measure-go>{project.id === 'base' ? 'Medir la base' : 'Medir tirantes'}</button></div>}
     <div class="craft-pattern-options">
       <button class="craft-primary" type="button" data-print-part="main">Ver plantilla</button>
       {project.id === 'peto' && <button class="craft-secondary" type="button" data-print-part="flower">Ver girasol</button>}
