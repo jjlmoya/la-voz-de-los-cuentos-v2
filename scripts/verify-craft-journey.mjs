@@ -40,6 +40,11 @@ try {
     assert.equal(await ev('getComputedStyle(document.querySelector(".backpack-toggle")).position'), 'relative', 'backpack stays clear of projects');
     assert.equal(await ev('document.querySelector(".craft-intro-action").getAttribute("href")'), '#proyectos');
     assert.equal(await ev('Array.from(document.querySelectorAll("[data-project-card] img")).every(img=>img.srcset.includes("480w"))'),true);
+    await ev(`localStorage.setItem('lvc:v1:guest:taller:recorridos:v1:primer-corcho',
+      JSON.stringify({peto:{revision:3,completed:[0,1],current:2}}));
+      dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true}));`);
+    assert.equal(await ev('document.querySelector("[data-project-card=peto] [data-card-progress]").textContent'), '2 de 11 pasos', 'restored card progress');
+    await ev("localStorage.removeItem('lvc:v1:guest:taller:recorridos:v1:primer-corcho');dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true}));");
     for (const [category,project] of [['ropa','peto'],['caras','cara'],['extremidades','brazos'],['bases','base']]) {
       await go('/taller-de-corcho/' + category + '/');
       assert.equal(await ev('document.querySelector(".craft-section-nav [aria-current=page]").getAttribute("href")'), '/taller-de-corcho/' + category + '/', 'active category');
@@ -49,6 +54,13 @@ try {
     }
     for(const [route,total] of projects){
       await go('/taller-de-corcho/'+route);
+      if (route.startsWith('ropa/')) {
+        await ev(`localStorage.setItem('lvc:v1:guest:taller:recorridos:v1:primer-corcho',
+          JSON.stringify({peto:{revision:3,completed:[0,1],current:2}}));
+          dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true}));`);
+        assert.equal(await ev(`!document.querySelector('[data-stage="2"]').hidden`), true, 'restored player');
+        await ev("localStorage.removeItem('lvc:v1:guest:taller:recorridos:v1:primer-corcho');dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true}));");
+      }
       const source=await ev('document.querySelector(".craft-steps img").src');
       assert.match(source,/\/160\//,'thumbnail '+route);
       const stageSource=await ev('document.querySelector("[data-stage=materials] img").decode().then(()=>document.querySelector("[data-stage=materials] img").currentSrc)');

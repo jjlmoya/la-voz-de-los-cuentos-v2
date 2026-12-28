@@ -12,9 +12,12 @@ import { printCorkPattern } from './cork-print';
 function readJson(key:string) {
   try { return JSON.parse(progress.getItem(key) || 'null'); } catch { return null; }
 }
-const workshop = normalizeWorkshop(readJson(workshopStorageKey), (() => {
-  try { return JSON.parse(localStorage.getItem(legacyWorkshopKey) || 'null'); } catch { return null; }
-})());
+function loadWorkshop() {
+  let legacy = null;
+  try { legacy = JSON.parse(localStorage.getItem(legacyWorkshopKey) || 'null'); } catch {}
+  return normalizeWorkshop(readJson(workshopStorageKey), legacy);
+}
+const workshop = loadWorkshop();
 const cork = activeCork(workshop);
 // Progress belongs to the reader and to the selected physical cork.
 const key = craftStorageKey + ':' + cork.id;
@@ -25,10 +28,12 @@ function save() {
   catch { storageAvailable = false; }
 }
 function updateCards() {
+  const latestCork = activeCork(loadWorkshop());
+  const latest = upgradeCraftJourneys(readJson(craftStorageKey + ':' + latestCork.id));
   document.querySelectorAll<HTMLElement>('[data-project-card]').forEach(card => {
     const project = craftProjects.find(p => p.id === card.dataset.projectCard);
     if (!project) return;
-    const state = normalizeJourney(stored[project.id], project);
+    const state = normalizeJourney(latest[project.id], project);
     const count = state.completed.length, total = project.steps.length;
     card.querySelector<HTMLElement>('[data-card-progress]')!.textContent = count + ' de ' + total + ' pasos';
     card.querySelector<HTMLElement>('[data-card-bar]')!.style.width = (count / total * 100) + '%';
@@ -37,6 +42,7 @@ function updateCards() {
   });
 }
 updateCards();
+window.addEventListener('pageshow', event => { if (event.persisted) updateCards(); });
 const player = document.querySelector<HTMLElement>('[data-craft-player]');
 if (player) {
   const project = craftProjects.find(p => p.id === player.dataset.projectId)!;
@@ -343,9 +349,16 @@ if (player) {
     }));
   }
   render();
+  window.addEventListener('pageshow', event => {
+    if (!event.persisted) return;
+    if (JSON.stringify(loadWorkshop()) !== JSON.stringify(workshop)) { location.reload(); return; }
+    stored = upgradeCraftJourneys(readJson(key));
+    state = normalizeJourney(stored[project.id], project);
+    render();
+  });
 }
 window.addEventListener('storage', event => {
-  if (event.key === null || event.key?.endsWith(':' + workshopStorageKey) || event.key === 'lvc:v1:active' || event.key?.endsWith(':' + key)) {
+  if (event.key === null || event.key?.endsWith(':' + workshopStorageKey) || event.key === 'lvc:v1:active' || event.key?.endsWith(':' + key) || (!player && event.key?.includes(':' + craftStorageKey + ':'))) {
     stored = upgradeCraftJourneys(readJson(key));
     if (player) location.reload(); else updateCards();
   }
