@@ -36,6 +36,8 @@ try {
     assert.equal(await ev('document.querySelector(".measure-art img").decode().then(()=>document.querySelector(".measure-art img").naturalWidth>0)'),true,'measurement photo');
     assert.equal(await ev('document.documentElement.scrollWidth > innerWidth + 1'),false,'measurement overflow');
     await go('/taller-de-corcho/');
+    assert.equal(await ev('document.querySelector(".profile-link [data-cork] [id] image").getAttribute("href")'),'/armario/thumbs/160/corcho.webp','compact header cork');
+    assert.equal(await ev('Array.from(document.querySelectorAll(".profile-link [data-cork] image[href]")).every(e=>e.getAttribute("href").startsWith("/armario/thumbs/160/"))'),true,'compact header clothing');
     assert.equal(await ev('document.querySelectorAll("[data-project-card]").length'),4);
     assert.equal(await ev('getComputedStyle(document.querySelector(".backpack-toggle")).position'), 'relative', 'backpack stays clear of projects');
     assert.equal(await ev('document.querySelector(".craft-intro-action").getAttribute("href")'), '#proyectos');

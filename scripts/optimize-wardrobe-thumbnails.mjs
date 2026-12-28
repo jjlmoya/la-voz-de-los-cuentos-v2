@@ -8,7 +8,9 @@ const sharp = createRequire(new URL('../apps/web/package.json', import.meta.url)
 const root = new URL('../apps/web/public/armario/', import.meta.url);
 const manifestFile = new URL('../apps/web/src/lib/wardrobe-image-manifest.mjs', import.meta.url);
 const write = process.argv.includes('--write');
-const extra = ['boton','boton-estrella','mate','mate-star','esmalte','zapatos','botas','teatro','bosque','observatorio','peto','corona-bordado','rayas'];
+const extra = ['boton','boton-estrella','mate','mate-star','esmalte','zapatos','botas','teatro','bosque','observatorio','peto','corona-bordado','rayas',
+  'corcho','patillas','violin-delante','calzones-delante','calzones-detras','copa','copa-detras','pluma','pluma-detras',
+  ...['botas','jardin','paja','sombrero-carlota','capa-carlota','chaleco-tupi','pala-corteza','luna','vestido','panuelo','estrella','mago','corona'].map(name => name + '-bordado-detras')];
 const files = new Set([
   ...wardrobeBasics.map(([slot,,file]) => wardrobeThumbnail(slot,file).split('/').at(-1)),
   ...wearableRecipes.map(item => item.digital.split('/').at(-1)),

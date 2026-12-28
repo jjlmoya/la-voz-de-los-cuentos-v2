@@ -1,4 +1,5 @@
 import { progress } from '../lib/progress.ts';
+import { wardrobeImage } from '../lib/wardrobe-images.mjs';
 
 export const outfitKey = 'cuentos:corcho:v1';
 const eyeFilters:Record<string,string> = {
@@ -54,7 +55,7 @@ export function dress(node:SVGElement, design:Outfit) {
     const images = piece.matches('image[data-src]') ? [piece] : [...piece.querySelectorAll<SVGElement>('image[data-src]')];
     for (const image of images) {
       const source = image.getAttribute('data-src');
-      if (active && source) image.setAttribute('href',source);
+      if (active && source) image.setAttribute('href',node.hasAttribute('data-cork-compact') ? wardrobeImage(source,48).src : source);
       else image.removeAttribute('href');
     }
   }

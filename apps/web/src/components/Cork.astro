@@ -1,6 +1,7 @@
 ---
 import { randomUUID } from 'node:crypto';
 const prefix = 'doll-' + randomUUID();
+const { compact = false } = Astro.props;
 const id = (name:string) => prefix + '-' + name;
 type Rect = [number,number,number,number];
 type Piece = [string,string,string,Rect,Rect];
@@ -28,7 +29,7 @@ const pieces:Piece[] = [
   ['hat','corona','corona',[163,-46,298,48],[134,-99,356,184]],
 ];
 ---
-<svg class="cork" data-cork viewBox="0 -215 620 850" aria-hidden="true">
+<svg class="cork" data-cork data-cork-compact={compact ? '' : undefined} viewBox="0 -215 620 850" aria-hidden="true">
   <defs>
     <clipPath id={id('violin-back')}><rect x="0" y="0" width="620" height="404"/></clipPath>
     <clipPath id={id('eyes')}><circle cx="247" cy="179" r="28"/><circle cx="383" cy="179" r="28"/></clipPath>
@@ -36,7 +37,7 @@ const pieces:Piece[] = [
     <clipPath id={id('bib')}><path d="M90 240H211Q245 275 261 307Q312 311 368 307Q390 275 423 240H530V530H90Z"/></clipPath>
     <clipPath id={id('romper')}><path clip-rule="evenodd" d="M0 0H620V640H0Z M154 334L133 507H492L470 334Z"/></clipPath>
 
-    <g id={id('body')}><image href="/armario/corcho.webp" x="62" y="0" width="500" height="629"/></g>
+    <g id={id('body')}><image href={compact ? '/armario/thumbs/160/corcho.webp' : '/armario/corcho.webp'} x="62" y="0" width="500" height="629"/></g>
   </defs>
   <g data-layer="back">
     {pieces.map(([slot,value,file,[x,y,width,height]]) =>
