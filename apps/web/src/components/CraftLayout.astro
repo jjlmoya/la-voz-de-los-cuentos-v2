@@ -1,14 +1,12 @@
 ---
+import WorkshopNavigation from './WorkshopNavigation.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import '../styles/craft-journey.css';
 const {title, description = 'Cuatro proyectos visuales para crear muñecos de corcho paso a paso.'} = Astro.props;
 ---
 <SiteLayout title={title} description={description}>
   <div class="craft-shell">
-    <nav class="craft-nav" aria-label="Navegación del taller">
-      <a class="craft-brand" href="/taller-de-corcho/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1 15 9 23 12 15 15 12 23 9 15 1 12 9 9Z"/></svg> Taller de corchos</a>
-      <a class="craft-measures-link" href="/taller-de-corcho/medidas/">Mis medidas </a>
-    </nav>
+    <WorkshopNavigation/>
     <slot/>
   </div>
   <slot name="print"/>

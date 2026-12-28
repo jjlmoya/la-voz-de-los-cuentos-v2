@@ -38,6 +38,13 @@ try {
     await go('/taller-de-corcho/');
     assert.equal(await ev('document.querySelectorAll("[data-project-card]").length'),4);
     assert.equal(await ev('Array.from(document.querySelectorAll("[data-project-card] img")).every(img=>img.srcset.includes("480w"))'),true);
+    for (const [category,project] of [['ropa','peto'],['caras','cara'],['extremidades','brazos'],['bases','base']]) {
+      await go('/taller-de-corcho/' + category + '/');
+      assert.equal(await ev('document.querySelector(".craft-section-nav [aria-current=page]").getAttribute("href")'), '/taller-de-corcho/' + category + '/', 'active category');
+      assert.equal(await ev('document.querySelectorAll("[data-project-card]").length'), 1, 'featured category');
+      assert.equal(await ev('document.querySelector("[data-project-card]").dataset.projectCard'), project, 'featured project');
+      assert.equal(await ev('document.documentElement.scrollWidth > innerWidth + 1'), false, 'category overflow');
+    }
     for(const [route,total] of projects){
       await go('/taller-de-corcho/'+route);
       const source=await ev('document.querySelector(".craft-steps img").src');

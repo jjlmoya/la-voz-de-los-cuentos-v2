@@ -1,8 +1,8 @@
 ---
 import WorkshopCard from './WorkshopCard.astro';
 import { workshopCategories, workshopRoutes, guideHref } from '../lib/workshop-catalog.mjs';
-const { category } = Astro.props;
-const routes = workshopRoutes().filter(route => !category || route.category.id === category.id);
+const { category, excludeIds = [] } = Astro.props;
+const routes = workshopRoutes().filter(route => (!category || route.category.id === category.id) && !excludeIds.includes(route.guide.id));
 const searchable = !category || routes.length > 5;
 ---
 <section class="catalog-browser" data-catalog-browser data-catalog-scope={category?.id ?? ''} aria-labelledby="catalog-title">

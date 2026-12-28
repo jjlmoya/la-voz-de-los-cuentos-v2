@@ -481,3 +481,21 @@ svg[data-face-expression="dormida"] [data-eye-shape] { display:none; }
 .measure-height-visual { position: relative; overflow: hidden; width: min(100%, 150px); aspect-ratio: 190 / 250; border-radius: 9px; margin: 4px 0 6px; }
 .measure-height-visual img { position: absolute; width: 401.053% !important; max-width: none; left: -136.842%; top: -56%; margin: 0 !important; border-radius: 0 !important; }
 .measure-height-visual svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.craft-category-feature { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 300px), 420px)); gap:16px; }
+.category-more-guides { margin-top:20px; }
+.category-more-guides > summary { cursor:pointer; padding:10px 0; min-height:44px; color:#285d56; font:800 1rem/1.4 var(--font-ui); }
+
+.craft-shell.craft-category-feature { width:100%; margin:0; }
+.category-heading { margin:22px 0 16px; }
+.category-heading h1 { margin:4px 0; font:500 clamp(2.2rem,4.5vw,4rem)/1.08 var(--font-display); letter-spacing:-.03em; }
+.category-heading p:not(.workshop-kicker) { color:var(--muted); }
+.craft-shell.craft-category-feature { max-width:960px; grid-template-columns:1fr; }
+.craft-category-feature .craft-card { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr); }
+.craft-category-feature .craft-card-body { padding:clamp(18px,3vw,34px); justify-content:center; }
+.craft-category-feature .craft-card h2 { font-size:clamp(1.7rem,3vw,2.7rem); }
+.craft-category-feature .craft-card-progress { margin-top:4px; }
+@media(max-width:640px) {
+  .craft-category-feature .craft-card { display:flex; }
+  .craft-category-feature .craft-card-body { padding:15px; }
+}

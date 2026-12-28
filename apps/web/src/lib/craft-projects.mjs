@@ -2,7 +2,7 @@ import {craftImageManifest} from './craft-image-manifest.mjs';
 // The four introductory projects. Each image shows the action beside it.
 export const craftProjects = [
   {
-    id:'peto', category:'Ropa', title:'Peto de jardín', href:'/taller-de-corcho/ropa/pieza-jardin/',
+    id:'peto', categoryId:'ropa', category:'Ropa', title:'Peto de jardín', href:'/taller-de-corcho/ropa/pieza-jardin/',
     cover:'peto-union-4', digital:'/armario/peto.webp', guideId:'ropa-coat-jardin', template:'wearable', kind:'pinafore',
     materials:['1 corcho medido','1 pieza de fieltro azul vaquero de 15 × 15 cm','3 rotuladores textiles finos no tóxicos, amarillo, marrón y verde','1 m de hilo crema y 30 cm de hilo amarillo','1 aguja de coser','1 tijera y 1 regla','1 plantilla a medida','1 tira de papel y 1 lápiz','2 botones de madera natural de 5 mm con agujeros'],
     steps:[
@@ -20,7 +20,7 @@ export const craftProjects = [
     ],
   },
   {
-    id:'cara', category:'Cara', title:'Sonrisa pintada', href:'/taller-de-corcho/caras/cara-pintada/',
+    id:'cara', categoryId:'caras', category:'Cara', title:'Sonrisa pintada', href:'/taller-de-corcho/caras/cara-pintada/',
     cover:'cara-4', guideId:'face', template:'face',
     materials:['1 corcho limpio','1 lápiz suave','2 pinturas al agua no tóxicas, marrón oscuro y rosa','1 pincel fino','1 paño seco'],
     steps:[
@@ -31,7 +31,7 @@ export const craftProjects = [
     ],
   },
   {
-    id:'brazos', category:'Extremidades', title:'Brazos con manos', href:'/taller-de-corcho/extremidades/brazos-con-manos/',
+    id:'brazos', categoryId:'extremidades', category:'Extremidades', title:'Brazos con manos', href:'/taller-de-corcho/extremidades/brazos-con-manos/',
     cover:'brazos-4', guideId:'arms', template:'hand',
     materials:['1 pieza de fieltro coral de 10 × 10 cm para las manos','1 tira de fieltro verde azulado de 15 × 3 cm para la banda','2 trozos iguales de cordón de algodón de 2 mm','1 m de hilo crema y 1 aguja','1 tijera y 1 plantilla a medida'],
     steps:[
@@ -45,7 +45,7 @@ export const craftProjects = [
     ],
   },
   {
-    id:'base', category:'Soporte', title:'Base rígida de cartón', href:'/taller-de-corcho/bases/base-de-carton/',
+    id:'base', categoryId:'bases', category:'Soporte', title:'Base rígida de cartón', href:'/taller-de-corcho/bases/base-de-carton/',
     cover:'base-4', guideId:'base', template:'base',
     materials:['1 trozo de cartón rígido marrón de 20 × 20 cm','1 tira de cartón flexible marrón de 20 × 5 cm','1 rollo de cinta de papel','1 regla y 1 lápiz','1 plantilla a medida','1 tijera para que la use una persona adulta','1 tira de papel'],
     steps:[

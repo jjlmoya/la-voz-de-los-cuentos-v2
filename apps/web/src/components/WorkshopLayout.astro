@@ -1,21 +1,14 @@
 ---
+import WorkshopNavigation from './WorkshopNavigation.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
-import { workshopCategories, categoryHref } from '../lib/workshop-catalog.mjs';
+import { categoryHref } from '../lib/workshop-catalog.mjs';
 import '../styles/cork-workshop.css';
 const { title, description, category, guide, section = 'catalog' } = Astro.props;
 const root = '/taller-de-corcho/';
 ---
 <SiteLayout title={title} description={description}>
   <div class="workshop-shell">
-    <nav class="workshop-nav" aria-label="Secciones del taller">
-      <a class="workshop-nav-home" href={root} aria-current={section === 'home' ? 'page' : undefined}>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8v10h-6v-7H9v7H3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
-        <span>Taller</span>
-      </a>
-      {workshopCategories.map(item => <a href={categoryHref(item.id)} aria-current={category?.id === item.id && !guide ? 'page' : category?.id === item.id ? 'location' : undefined}>{item.title}</a>)}
-      <a href={root+'materiales/'} aria-current={section === 'materials' ? 'page' : undefined}>Materiales</a>
-      <a class="workshop-nav-measures" href={root+'medidas/'} aria-current={section === 'measures' ? 'page' : undefined}>Mis medidas</a>
-    </nav>
+    <WorkshopNavigation/>
     {section !== 'home' && <nav class="workshop-breadcrumb" aria-label="Ruta del taller">
       <a href={root}>Taller de corchos</a>
       {category && <><span aria-hidden="true">/</span><a href={categoryHref(category.id)}>{category.title}</a></>}
