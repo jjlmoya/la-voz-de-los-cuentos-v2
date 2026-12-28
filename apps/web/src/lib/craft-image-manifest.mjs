@@ -14,30 +14,37 @@ export const craftImageManifest = {
     "w480": 480
   },
   "peto-union-4": {
-    "width": 762,
-    "height": 506,
-    "hash": "0d5f8cbc0e9f40bbb7e801cd6b0c6c8b4095da1ab87a92faa5bcefbfe0ae57d3",
+    "width": 900,
+    "height": 600,
+    "hash": "4ab488cee8474677f1c5d90b380a9875ff9cff247477a037abd634418620d344",
     "w160": 160,
     "w480": 480
   },
-  "peto-tirante-papel-v2": {
+  "peto-medida-cintura": {
     "width": 900,
     "height": 600,
-    "hash": "48ff32b97c14db884126376c3cc48c8d1b6acaeb2451e503560f5cbe784454f2",
+    "hash": "29078c8e89421fceea93a9bf0742adc029daca18898dfe4b479ced17b2efba0b",
     "w160": 160,
     "w480": 480
   },
-  "peto-tirante-regla": {
+  "peto-medida-plana": {
     "width": 900,
     "height": 600,
-    "hash": "b8527662caabec260f5d7c757d4c5e4cf25dc57baf69659e6598808700f0b4e6",
+    "hash": "407995a334a6c203f541bcc167a9f4441891bd265495b51fb51996a9b73de292",
     "w160": 160,
     "w480": 480
   },
-  "peto-recorte-v2": {
+  "peto-corte-curvo": {
     "width": 900,
     "height": 600,
-    "hash": "c034f7041dab54851f66c4f2ef6ecc933353903a993b5c90c9ca3646feb80f3b",
+    "hash": "786649bb7d9bf3f50b60561c449240e6e264d662125cb47f14757177499ad561",
+    "w160": 160,
+    "w480": 480
+  },
+  "peto-prueba-curva": {
+    "width": 900,
+    "height": 600,
+    "hash": "beadc8427548c9f7f480e49f0e1f0d95cdbd0f0543580523cec26d435c6b19e3",
     "w160": 160,
     "w480": 480
   },
@@ -62,45 +69,31 @@ export const craftImageManifest = {
     "w160": 160,
     "w480": 480
   },
-  "peto-bolsillo-v2": {
+  "peto-cose-bolsillo": {
     "width": 900,
     "height": 600,
-    "hash": "6f66e307e29e15eae2f09e331c17c07fcf5ea2300598c4253b77b5ea564fe56a",
+    "hash": "f0f929342db9f40b99caf5203d18c9caf031a1c6a00fac1761ac6f9e11302586",
     "w160": 160,
     "w480": 480
   },
-  "peto-union-v2": {
+  "peto-cose-cintura": {
     "width": 900,
     "height": 600,
-    "hash": "a4a1ec4f269eccdcb8c620e43d701126d063f0f4cdec0c6b4eef7256294daa1a",
+    "hash": "b7bbffcfcadf4c53960c16d5b74225e381d068743509ff7013adfba32361360c",
     "w160": 160,
     "w480": 480
   },
-  "peto-cierre-v2": {
+  "peto-cose-bajo": {
     "width": 900,
     "height": 600,
-    "hash": "0603caee5820431ea697e3a2da3732729e85dc54360956b7777ad49ea5bc8894",
+    "hash": "6dc870902093bbc806d40b3f1fde3df555ceb7ad9331c3f4fbc1c07abed833b3",
     "w160": 160,
     "w480": 480
   },
-  "peto-tirantes-plano": {
+  "peto-cose-tira": {
     "width": 900,
     "height": 600,
-    "hash": "6bf3254de49b7a7549797cb65ad7da16629d6460a687144ccd292fd614564c26",
-    "w160": 160,
-    "w480": 480
-  },
-  "peto-tirantes-espalda": {
-    "width": 900,
-    "height": 600,
-    "hash": "74f46fe5d388741e098a3394f05269e64b308fd7b001a4f40983b9fdbc2e0953",
-    "w160": 160,
-    "w480": 480
-  },
-  "peto-boton": {
-    "width": 900,
-    "height": 600,
-    "hash": "c2855c2bed2c5b119ce4b485b2f26ff1a4f4df1e950c858c7dad2dbc1f91014a",
+    "hash": "a519a0ae052c46bb37013cfa46d5f2ca7cc1b4d15f346ff02f194f8e6877f79c",
     "w160": 160,
     "w480": 480
   },

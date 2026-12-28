@@ -54,7 +54,7 @@ const materials = guide.template === 'wearable' ? wearableMaterialList(guide, {.
           <WorkshopAction icon="print" label={guide.print} data-guide-print/>
           <WorkshopAction icon="reset" label="Restablecer medidas" data-guide-reset/>
         </div>
-        {(guide.template === 'base' || ['bow','glasses','pinafore','top-hat','feather-hat'].includes(guide.patternKind)) && <div class="guide-extra-print">
+        {(guide.template === 'base' || ['bow','glasses','top-hat','feather-hat'].includes(guide.patternKind)) && <div class="guide-extra-print">
           <button type="button" class="guide-reset" data-extra-print><WorkshopIcon name="paper"/>{guide.patternKind === 'glasses' ? 'Banda y patillas' : 'Otras piezas'}</button>
         </div>}
         {guide.template === 'base' && <button type="button" class="guide-reset" data-brace-print>Imprimir dos refuerzos</button>}
@@ -84,7 +84,7 @@ const materials = guide.template === 'wearable' ? wearableMaterialList(guide, {.
       {guide.patternKind === 'shorts' && <p class="pattern-key">A Cuerpo ×2 · B Banda ×1 · Círculos para pintar</p>}
       {guide.patternKind === 'vest' && <p class="pattern-key">A y B Delanteros · C Espalda · D Bolsillos ×2 · E Presillas ×2 · F Cierre</p>}
       {guide.patternKind === 'cape' && <p class="pattern-key">A Capa ×1 · B Hoja grande ×4 · C Hoja pequeña ×8</p>}
-      {guide.patternKind === 'pinafore' && <p class="pattern-key">A Cuerpo · B Peto · C Bolsillo · D Tirantes</p>}
+      {guide.patternKind === 'pinafore' && <p class="pattern-key">A Falda curva · B Bolsillo · C Tira continua</p>}
     </div>
   </div>
 

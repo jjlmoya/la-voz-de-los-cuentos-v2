@@ -309,3 +309,8 @@ body:has(.craft-shell) .backpack-toggle { position:relative; right:auto; bottom:
   .craft-paints [data-paint] { font-size:.8rem }
   .craft-paints .craft-material-art { width:40px; height:40px; margin-right:18px }
 }
+
+/* Keep both ends of the unfolded felt visible while sewing the garden apron. */
+[data-project-id="peto"] [data-step-image] > img {
+  object-fit: contain;
+}

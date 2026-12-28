@@ -26,10 +26,6 @@ const materialsImage = project.id === 'peto' ? 'peto-1' : project.id + '-1';
     <div><p class="craft-eyebrow">{project.category}</p><h1>{project.title}</h1></div>
     <a class="craft-measures-link" href="/taller-de-corcho/medidas/" data-active-cork>Mis medidas </a>
   </header>
-  {project.id === 'peto' && <a class="peto-hands-link" href="/taller-de-corcho/ropa/peto-manos/">
-    <img src="/taller-corcho/projects/peto-jardin-manos.webp" alt="" width="180" height="120" loading="lazy"/>
-    <span>Manos del peto</span>
-  </a>}
   <FitReview project={project}/>
   <div class="craft-journey" aria-label="Tu recorrido">
     <div class="craft-journey-label"><strong data-journey-label>Tu progreso</strong><span data-journey-count>0 de {project.steps.length} pasos</span></div>
@@ -37,6 +33,7 @@ const materialsImage = project.id === 'peto' ? 'peto-1' : project.id + '-1';
     <WorkshopSteps mode="project" materials={projectImage(materialsImage,160)} steps={project.steps.map(([art,title])=>({title,image:projectImage(art,160)}))}/>
     <button class="craft-show-steps" type="button" data-show-steps aria-controls="craft-step-list" aria-expanded="false" aria-label="Todos los pasos"><WorkshopIcon name="grid"/><span>Pasos</span></button>
   </div>
+  {project.id === 'peto' && <p class="craft-fit-notice" data-peto-notice hidden>El patrón cambió. Comprueba el recorrido de la tira antes de cortar.</p>}
   <p class="craft-fit-notice" data-fit-notice role="status" hidden>Las medidas del corcho cambiaron. Revisa el ajuste y repite los pasos de esta pieza.</p>
   <div class="craft-stage" data-stage="materials">
     <div class="craft-stage-image"><img src={projectImage(materialsImage,480)} srcset={projectImageSrcset(materialsImage)} sizes="(max-width:640px) 100vw, (max-width:900px) 48vw, 610px" alt={`Materiales para ${project.title}`} width="750" height="500" fetchpriority="high"/><CraftPhotoZoom art={materialsImage} title="Materiales"/></div>
@@ -98,8 +95,8 @@ const materialsImage = project.id === 'peto' ? 'peto-1' : project.id + '-1';
       {(['peto','base','brazos'].includes(project.id) && index === 2) &&
         <WorkshopAction icon="paper" label="Plantilla" data-open-pattern/>}
       {project.id === 'cara' && index === 1 && <WorkshopAction icon="paper" label="Dibujo" data-open-pattern/>}
-      {project.id === 'peto' && index === 3 && <button class="craft-print-link" type="button" data-flower-guide>Girasol</button>}
-      {((project.id === 'peto' && [6,7,8,9,10,11].includes(index)) || (project.id === 'brazos' && [4,5,7].includes(index))) &&
+      {project.id === 'peto' && index === 4 && <button class="craft-print-link" type="button" data-flower-guide>Girasol</button>}
+      {((project.id === 'peto' && [7,8,9,10].includes(index)) || (project.id === 'brazos' && [4,5,7].includes(index))) &&
         <WorkshopAction icon="sew" label="Cómo coser el fieltro" data-felt-help/>}
       {project.id === 'cara' && index === 1 && <p class="craft-hint" data-face-spacing></p>}
       {project.id === 'brazos' && index === 1 && <div class="craft-strap-field guide-fields">
@@ -194,9 +191,3 @@ const materialsImage = project.id === 'peto' ? 'peto-1' : project.id + '-1';
     <div class="print-dialog-actions"><WorkshopAction icon="print" label="Imprimir" data-print-confirm/></div>
   </dialog>
 </article>
-
-<style>
-  .peto-hands-link {display:flex;align-items:center;gap:12px;width:fit-content;padding:6px 15px 6px 6px;border:1px solid #c7d7c5;border-radius:16px;background:#fff9eb;color:#25483f;text-decoration:none;font-weight:800}
-  .peto-hands-link img {width:64px;height:48px;object-fit:cover;border-radius:10px}
-  .peto-hands-link:focus-visible {outline:3px solid #a34a15;outline-offset:3px}
-</style>

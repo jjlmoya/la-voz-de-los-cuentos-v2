@@ -80,6 +80,17 @@ if (player) {
   const project = craftProjects.find(p => p.id === player.dataset.projectId)!;
   const pendingFit = mountFitReview(player.querySelector('[data-fit-review]'), cork, project, saveWorkshop);
   let state = journeyForFit(stored[project.id], project, cork.fitRevision);
+  let previousPeto = project.id === 'peto' ? stored.peto?.previousPeto : null;
+  if (project.id === 'peto' && previousPeto && readJson(key)?.peto?.revision !== 5) {
+    const saved = cork.overrides[project.guideId];
+    if (saved?.strapLength !== undefined) {
+      previousPeto = {...previousPeto, strapLength:saved.strapLength};
+      delete saved.strapLength;
+      saveWorkshop();
+    }
+    stored.peto = {...stored.peto, previousPeto};
+    save();
+  }
   let previousArms = project.id === 'brazos' && !journeyNeedsFitReview(stored.brazos, cork.fitRevision) ? stored.brazos?.previousArms : null;
   let baseChecks: string[] = journeyNeedsFitReview(stored.base, cork.fitRevision) ? [] : normalizeBaseChecks(stored.base?.baseChecks);
   const stages = [...player.querySelectorAll<HTMLElement>('[data-stage]')];
@@ -179,13 +190,15 @@ if (player) {
     setStepsExpanded(showSteps.getAttribute('aria-expanded') !== 'true');
   });
   function persist() {
-    stored = {...stored, [project.id]:{...state, materialRevision:project.id === 'cara' ? 3 : 2, fitRevision:cork.fitRevision, ...(project.id === 'peto' ? {revision:4} : project.id === 'brazos' ? {revision:3, ...(previousArms ? {previousArms} : {})} : project.id === 'base' ? {revision:2, baseChecks} : {})}};
+    stored = {...stored, [project.id]:{...state, materialRevision:project.id === 'cara' ? 3 : 2, fitRevision:cork.fitRevision, ...(project.id === 'peto' ? {revision:5, ...(previousPeto ? {previousPeto} : {})} : project.id === 'brazos' ? {revision:3, ...(previousArms ? {previousArms} : {})} : project.id === 'base' ? {revision:2, baseChecks} : {})}};
     save();
   }
   const selectStep = bindWorkshopSteps(player, index => {
     state.current = index; persist(); render(true);
   });
   function render(focus = false) {
+    const petoNotice = player.querySelector<HTMLElement>('[data-peto-notice]');
+    if (petoNotice) petoNotice.hidden = !previousPeto || state.current >= 0;
     const fitNotice = player.querySelector<HTMLElement>('[data-fit-notice]')!;
     fitNotice.hidden = pendingFit || !journeyNeedsFitReview(stored[project.id], cork.fitRevision);
     const stage = state.current < 0 ? 'materials' : state.current >= total ? 'done' : String(state.current);
@@ -271,7 +284,7 @@ if (player) {
   player.querySelector('[data-restart]')?.addEventListener('click', () => { confirm.hidden = false; });
   player.querySelector('[data-restart-no]')?.addEventListener('click', () => { confirm.hidden = true; });
   player.querySelector('[data-restart-yes]')?.addEventListener('click', () => {
-    state = normalizeJourney(null, project); baseChecks = []; previousArms = null; confirm.hidden = true; persist(); render(true);
+    state = normalizeJourney(null, project); baseChecks = []; previousArms = null; previousPeto = null; confirm.hidden = true; persist(); render(true);
   });
   const corkLink = player.querySelector<HTMLElement>('[data-active-cork]');
   if (corkLink) {
@@ -451,7 +464,7 @@ if (player) {
     function updatePetoMaterials() {
       const pattern = selectedGuidePattern(project.template, values, project.kind);
       const paper = Math.max(2 * cork.bodyHeight + cork.circumference / Math.PI, strapPaperLength(values.strapLength));
-      materials[1].textContent = '1 pieza de fieltro azul vaquero · ' + size(pattern.width) + ' × ' + size(pattern.canvasHeight) + ' cm';
+      materials[1].textContent = '1 pieza de fieltro azul · ' + size(pattern.width) + ' × ' + size(pattern.canvasHeight) + ' cm';
       materials[7].textContent = '1 tira de papel · ' + size(paper) + ' cm de largo y ' + Math.max(10, Math.ceil(values.strapWidth)) + ' mm de ancho';
     }
     function updateArmMaterials() {
@@ -469,30 +482,17 @@ if (player) {
       player.querySelector<HTMLElement>('[data-placement-warning]')!.hidden = placement.fits;
       player.querySelector<HTMLElement>('[data-placement-front]')!.textContent = placement.front + ' mm';
       player.querySelector<HTMLElement>('[data-placement-back]')!.textContent = placement.back + ' mm';
-      const bib = pinaforeParts(values)[1];
-      const buttonSize = [5,4,3].find(size => size <= bib.width * .26 && size <= bib.height * .35);
+      const pocket = pinaforeParts(values)[1];
+      const buttonSize = [5,4,3].find(size => size <= pocket.width * .35 && size <= values.pieceWidth * .08);
       if (buttonSize) {
-        materials[8].textContent = '2 botones de madera natural de ' + buttonSize + ' mm con agujeros';
+        materials[8].textContent = '2 botones de madera de ' + buttonSize + ' mm con dos agujeros';
         materials[3].textContent = '1 m de hilo crema';
       } else {
         materials[8].closest('li')!.hidden = true;
-        const stage = player.querySelector<HTMLElement>('[data-stage="11"]')!;
-        stage.querySelector<HTMLElement>('[data-stage-heading]')!.textContent = 'Comprueba los tirantes';
+        const stage = player.querySelector<HTMLElement>('[data-stage="10"]')!;
         stage.querySelector<HTMLElement>('[data-step-copy]')!.textContent =
-          'En este tamaño no caben botones. Comprueba que las cuatro uniones están cosidas.';
-        const image = stage.querySelector<HTMLImageElement>('.craft-stage-image img')!;
-        image.dataset.craftSrc = projectImage('peto-tirantes-plano',480);
-        image.dataset.craftSrcset = projectImageSrcset('peto-tirantes-plano');
-        image.alt = 'Cose los tirantes delante';
-        const zoom = stage.querySelector<HTMLElement>('[data-zoom-photo]')!;
-        zoom.dataset.zoomSrc = projectImage('peto-tirantes-plano');
-        zoom.dataset.zoomTitle = 'Cose los tirantes delante';
-        zoom.setAttribute('aria-label','Ampliar foto · Cose los tirantes delante');
-        stage.querySelectorAll('[data-step-marks], [data-mark-toggle], [data-mark-legend]').forEach(element => element.setAttribute('hidden',''));
-        const jump = player.querySelector<HTMLElement>('[data-jump="11"]')!;
-        jump.setAttribute('aria-label','Paso 12 · Comprueba los tirantes');
-        jump.querySelector<HTMLElement>('.craft-step-name')!.textContent = 'Comprueba los tirantes';
-        jump.querySelector<HTMLImageElement>('img')!.dataset.thumbSrc = projectImage('peto-tirantes-plano',160);
+          'Cose el solape marcado. Lleva la única tira C por los lados y la espalda. Cose su centro detrás y sus extremos delante con hilo crema.';
+
       }
     }
     if (project.id === 'brazos') updateArmMaterials();
@@ -581,7 +581,7 @@ if (player) {
           player!.querySelector<HTMLElement>('[data-arm-fit-warning]')!.hidden = !armErrors.length;
           player!.querySelector<HTMLElement>('[data-arm-fit-error]')!.textContent = armErrors.join(' ');
         }
-        prompt.querySelector('p')!.textContent = !fitsPeto ? 'Este peto necesita un corcho más alto.' : !fitsStraps ? 'Ajusta el ancho de los tirantes antes de imprimir.' : !platformValid ? 'Revisa el tamaño de la plataforma.' : armErrors.length ? 'Revisa el tamaño de las manos y la banda.' : ready ? 'Puedes revisar la medida antes de imprimir.' : project.id === 'base' ? 'Mide primero el contorno inferior del corcho.' : project.id === 'brazos' ? 'Mide el contorno a la altura de los brazos.' : 'Mide primero el papel para ajustar los tirantes.';
+        prompt.querySelector('p')!.textContent = !fitsPeto ? 'Este peto necesita un corcho más alto.' : !fitsStraps ? 'Ajusta el ancho de los tirantes antes de imprimir.' : !platformValid ? 'Revisa el tamaño de la plataforma.' : armErrors.length ? 'Revisa el tamaño de las manos y la banda.' : ready ? 'Puedes revisar la medida antes de imprimir.' : project.id === 'base' ? 'Mide primero el contorno inferior del corcho.' : project.id === 'brazos' ? 'Mide el contorno a la altura de los brazos.' : 'Mide primero el recorrido de la tira de papel.';
         const measureGo = prompt.querySelector('button')!;
         measureGo.querySelector('span')!.textContent = !fitsPeto ? 'Corchos' : !fitsStraps || !platformValid || armErrors.length ? 'Ajustar' : ready ? 'Revisar' : 'Medir';
         measureGo.setAttribute('aria-label', !fitsPeto ? 'Elegir otro corcho' : !fitsStraps ? 'Ajustar ancho' : !platformValid ? 'Revisar plataforma' : armErrors.length ? 'Revisar tamaños' : ready ? 'Revisar medida' : project.id === 'base' ? 'Medir la base' : project.id === 'brazos' ? 'Medir la banda' : 'Medir tirantes');

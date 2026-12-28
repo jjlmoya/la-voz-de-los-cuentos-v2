@@ -1,7 +1,7 @@
 import {craftImageManifest} from './craft-image-manifest.mjs';
 import {wardrobeThumbnail} from './wardrobe-pieces.mjs';
 export const craftMaterialIcons = {
-  peto:['cork','felt-coral','markers','thread','needle','scissors','pattern','paper','buttons','ruler','pencil'],
+  peto:['cork','felt-blue','markers','thread','needle','scissors','pattern','paper','buttons','ruler','pencil'],
   cara:['cork','pencil','paint','brush','cloth','paint','paint'],
   brazos:['felt-coral','felt-teal','cord','thread','scissors','needle','ruler','pencil','pattern','paper'],
   base:['card','card-flex','tape','ruler','pattern','scissors','paper','pencil'],
@@ -11,21 +11,20 @@ export const craftProjects = [
   {
     id:'peto', categoryId:'ropa', category:'Ropa', title:'Peto de jardín', href:'/taller-de-corcho/ropa/pieza-jardin/',
     cover:'peto-union-4', digital:wardrobeThumbnail('coat','peto'), guideId:'ropa-coat-jardin', template:'wearable', kind:'pinafore',
-    materials:['1 corcho medido','1 pieza de fieltro naranja óxido de 15 × 15 cm','3 rotuladores textiles finos no tóxicos, amarillo, marrón y verde','1 m de hilo crema','1 aguja de coser','1 tijera','1 plantilla','1 tira de papel','2 botones de madera natural de 5 mm con agujeros','1 regla','1 lápiz'],
+    materials:['1 corcho medido','1 pieza de fieltro azul','3 rotuladores textiles no tóxicos, amarillo, marrón y verde','1 m de hilo crema','1 aguja de coser','1 tijera','1 plantilla','1 tira de papel','2 botones de madera de dos agujeros','1 regla','1 lápiz'],
     steps:[
-      ['peto-tirante-papel-v2','Marca el tirante en papel',"Pon un extremo del papel donde irá la parte alta del peto. Pásalo sobre el corcho hasta la cintura de atrás y marca los dos extremos."],
-      ['peto-tirante-regla','Mide el papel',"Estira el papel y mide entre las marcas. Escribe los milímetros. La plantilla añade 3 mm en cada extremo para coser."],
-      ['peto-recorte-v2','Recorta las piezas',"Calca el cuerpo A, el peto B, el bolsillo C y dos tirantes D. Una persona adulta recorta los bordes continuos."],
-      ['peto-pintura-amarillo','Pinta los pétalos',"Prueba el amarillo en un retal. Dibuja seis pétalos sobre el bolsillo."],
+      ['peto-medida-cintura','Mide la cintura',"Rodea el corcho con papel a la altura de la cintura. Marca el contorno sin apretar."],
+      ['peto-medida-plana','Mide la tira',"Estira el papel y mide su recorrido. Para la tira larga, prueba el papel desde un botón, por el lado y la espalda, hasta el otro botón. Deja 3 mm en cada extremo para coser."],
+      ['peto-corte-curvo','Recorta las tres piezas',"Calca A una vez, B una vez y C una vez. La cintura de A mide el contorno más el solape. El bajo es más largo para dar vuelo. Una persona adulta recorta el fieltro azul."],
+      ['peto-prueba-curva','Prueba la curva',"Rodea el corcho con A. Los extremos se encuentran detrás y se solapan un poco. Marca el encuentro y retira la falda antes de pintar o coser."],
+      ['peto-pintura-amarillo','Pinta los pétalos',"Prueba el amarillo en un retal. Dibuja seis pétalos planos sobre el bolsillo."],
       ['peto-pintura-marron','Pinta el centro','Rellena el centro con el rotulador marrón.'],
-      ['peto-pintura-verde','Pinta la hoja','Añade una hoja verde debajo. Deja secar la pintura según el envase.'],
-      ['peto-bolsillo-v2','Cose el bolsillo',"Cuando se seque la pintura, coloca el bolsillo sobre el peto. Cose los lados y la base. Deja libre el borde de arriba."],
-      ['peto-union-v2','Une el peto',"Pon 3 mm del borde inferior del peto sobre el centro del cuerpo. Una persona adulta cose la unión."],
-      ['peto-cierre-v2','Cierra la cintura',"Rodea el corcho con el cuerpo del peto. Marca el solape detrás. Retira la ropa y cose el cierre."],
-      ['peto-tirantes-plano','Cose los tirantes delante',"Marca dónde llegan los tirantes detrás con el peto sobre el corcho. Retira la ropa. Una persona adulta cose los dos extremos delanteros al peto."],
-      ['peto-tirantes-espalda','Cose los tirantes detrás',"Pon cada extremo libre sobre la cintura trasera, en su marca. Una persona adulta cose los dos extremos con varias puntadas."],
-      ['peto-boton','Añade los botones',"Una persona adulta cose un botón sobre cada unión delantera. Pasa el hilo por los agujeros y el fieltro. Remata por detrás."],
-      ['peto-union-4','Prueba el peto','Desliza la prenda sobre el corcho. Comprueba que el bolsillo y los tirantes quedan delante.'],
+      ['peto-pintura-verde','Pinta la hoja','Añade una hoja verde y un tallo corto. Deja secar según el envase.'],
+      ['peto-cose-bolsillo','Cose el bolsillo',"Con A sobre la mesa, coloca B en la marca. Una persona adulta cose los lados y la base con hilo crema. Deja libre el borde superior."],
+      ['peto-cose-cintura','Borda la cintura',"Con la falda abierta sobre la mesa, cose una fila de puntadas pequeñas de hilo crema siguiendo la curva superior. Remata el hilo por detrás."],
+      ['peto-cose-bajo','Borda el bajo',"Con la falda aún sobre la mesa, cose otra fila de puntadas crema siguiendo el borde inferior largo y curvo. Remata por detrás."],
+      ['peto-cose-tira','Cose la tira y los botones',"Cose el solape marcado. Lleva la única tira C por los lados y la espalda. Cose su centro a la cintura trasera y sus extremos delante. Añade un botón de dos agujeros en cada extremo con hilo crema."],
+      ['peto-union-4','Prueba el peto','Desliza la prenda sobre el corcho. La falda rodea el cuerpo y cubre el bajo. Las manos se preparan en la guía de brazos.'],
     ],
   },
   {
@@ -161,6 +160,17 @@ export function upgradeCraftJourneys(raw) {
     result.peto = {...peto, revision:4,
       completed:completed.flatMap(n => n === 9 ? [9,10,11] : n === 10 ? [12] : [n]),
       current:Number.isInteger(peto.current) && peto.current > 9 ? peto.current+2 : peto.current};
+  }
+  // The curved wrap and single strip need a fresh paper fitting. Keep the
+  // previous journey available rather than treating the old cuts as complete.
+  const curvedPeto = result.peto;
+  if (curvedPeto?.revision === 4) {
+    const previous = {
+      completed:Array.isArray(curvedPeto.completed) ? curvedPeto.completed : [],
+      current:Number.isInteger(curvedPeto.current) ? curvedPeto.current : -1,
+    };
+    result.peto = {...curvedPeto, revision:5, completed:[], current:-1,
+      ...(previous.current >= 0 || previous.completed.length ? {previousPeto:previous} : {})};
   }
   // The old paint checkbox represented every pot needed for the saved face.
   if (Array.isArray(result.cara?.materials) && result.cara.materials.includes(2) && result.cara.materialRevision !== 3) {

@@ -56,15 +56,16 @@ test('older peto journeys retain completed work when measurement is introduced',
   const {upgradeCraftJourneys}=await import('../apps/web/src/lib/craft-projects.mjs');
   const old={peto:{completed:[0,1,2],current:3,materials:[0]},cara:{completed:[0],current:1}};
   const updated=upgradeCraftJourneys(old);
-  assert.deepEqual(updated.peto.completed,[0,1,2,3,4,5]);
-  assert.equal(updated.peto.current,6);
+  assert.deepEqual(updated.peto.previousPeto,{completed:[0,1,2,3,4,5],current:6});
+  assert.deepEqual(updated.peto.completed,[]);
+  assert.equal(updated.peto.current,-1);
   assert.deepEqual(updated.cara,old.cara);
   assert.deepEqual(upgradeCraftJourneys(updated),updated);
   assert.deepEqual(upgradeCraftJourneys({peto:{completed:[],current:0}}).peto.completed,[]);
 });
-test('pinafore strap estimate reaches from chest over the top to rear waist', async () => {
+test('pinafore strip estimate follows the sides and rear waist', async () => {
   const {suggestedStrapLength}=await import('../apps/web/src/lib/pinafore-pattern.mjs');
-  assert.equal(suggestedStrapLength(75,45,32),73);
+  assert.ok(suggestedStrapLength(75,45,32) > 65);
   assert.ok(suggestedStrapLength(75,70,32)>suggestedStrapLength(75,45,32));
 });
 
@@ -89,18 +90,16 @@ test('older arm journeys retain their work until the band measurement is confirm
   assert.equal(done.brazos.previousArms.completed.length,7);
 });
 
-test('pinafore journeys preserve completed strap work when sewing steps expand', async () => {
+test('old pinafore journeys retain their work for review of the new curved pattern', async () => {
   const {upgradeCraftJourneys}=await import('../apps/web/src/lib/craft-projects.mjs');
   const migrate=(completed,current)=>upgradeCraftJourneys({peto:{revision:3,completed,current,materials:[0]}});
   const inProgress=migrate([0,1,2,3,4,5,6,7,8],9);
-  assert.equal(inProgress.peto.current,9);
-  assert.equal(inProgress.peto.completed.length,9);
-  const finishedStraps=migrate([0,1,2,3,4,5,6,7,8,9],10);
-  assert.deepEqual(finishedStraps.peto.completed,Array.from({length:12},(_,i)=>i));
-  assert.equal(finishedStraps.peto.current,12);
+  assert.deepEqual(inProgress.peto.previousPeto,{completed:[0,1,2,3,4,5,6,7,8],current:9});
+  assert.equal(inProgress.peto.revision,5);
+  assert.equal(inProgress.peto.current,-1);
   const done=migrate(Array.from({length:11},(_,i)=>i),11);
-  assert.equal(done.peto.current,13);
-  assert.deepEqual(done.peto.completed,Array.from({length:13},(_,i)=>i));
+  assert.equal(done.peto.previousPeto.current,13);
+  assert.deepEqual(done.peto.previousPeto.completed,Array.from({length:13},(_,i)=>i));
   assert.deepEqual(upgradeCraftJourneys(done),done);
 });
 

@@ -2,7 +2,7 @@ import {pinaforeParts} from './pinafore-pattern.mjs';
 
 // A drawing reference at pocket size. The flower is painted directly on the felt.
 export function petoDecoration(values) {
-  const pocket = pinaforeParts(values)[2];
+  const pocket = pinaforeParts(values)[1];
   const r = Math.min(pocket.width * .21, pocket.height * .23);
   const x = pocket.width / 2 + 2, y = 2 + pocket.height * .36;
   const round = n => Math.round(n * 100) / 100;

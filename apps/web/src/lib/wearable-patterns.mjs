@@ -14,7 +14,7 @@ export const wearableKinds = {
   shorts: ['Contorno de cintura', .35, 1],
   skirt: ['Contorno de cintura', .5, 1],
   cape: ['Contorno superior', .7, 1],
-  pinafore: ['Contorno de cintura', .7, 1],
+  pinafore: ['Contorno de cintura', .45, 1],
   vest: ['Contorno del cuerpo', .55, 1],
   cone: ['Contorno de la cabeza', .55, 1],
   brim: ['Contorno de la cabeza', .25, 1],
@@ -83,8 +83,8 @@ export function wearableFields(kind) {
     ['garmentHeight',heightLabels[kind] ?? 'Alto de la pieza',['dress','cape'].includes(kind) ? 20 : kind === 'brim' ? 5 : kind === 'cone' ? 25 : kind === 'scarf' ? 6 : kind === 'vest' ? 24 : kind === 'shorts' ? 18 : ['pinafore','jacket'].includes(kind) ? 16 : 5,kind === 'scarf' ? 40 : kind === 'cone' ? 200 : kind === 'brim' ? 60 : 250]];
   if (kind === 'cone') fields.push(['wizardBrimWidth','Ancho del ala',5,60]);
   if (kind === 'scarf') fields.push(['scarfTailLength','Largo de cada extremo',10,150]);
-  if (kind === 'pinafore') fields.push(['strapLength','Largo de cada tirante',8,700]);
-  if (kind === 'pinafore') fields.push(['strapWidth','Ancho de cada tirante',2,20]);
+  if (kind === 'pinafore') fields.push(['strapLength','Largo de la tira continua',8,700]);
+  if (kind === 'pinafore') fields.push(['strapWidth','Ancho de la tira',2,20]);
   if (kind === 'jacket') fields.push(['sleeveLength','Largo de manga desde la sisa',5,150]);
   if (['bow','glasses'].includes(kind)) fields.push(['bandLength',kind === 'glasses' ? 'Largo de banda trasera con uniones' : 'Largo de la banda con cierre',5,700]);
   if (kind === 'glasses') fields.push(['templeLength','Largo de cada patilla con uniones',8,300]);
@@ -175,9 +175,9 @@ export function wearableExtraPattern(kind, values) {
       guide:'M5 2V8 M'+(w-1)+' 2V8',labels:[]};
   }
   if (kind === 'pinafore') {
-    const strap=pinaforeParts(values)[3], w=strap.width, len=strap.height;
-    return {width:2*w+12,canvasHeight:len+4,path:'M2 2H'+(2+w)+'V'+(2+len)+'H2Z M'+(w+10)+' 2H'+(2*w+10)+'V'+(2+len)+'H'+(w+10)+'Z',
-      guide:'M2 5H'+(2+w)+' M2 '+(len-1)+'H'+(2+w)+' M'+(w+10)+' 5H'+(2*w+10)+' M'+(w+10)+' '+(len-1)+'H'+(2*w+10),labels:[]};
+    const strap=pinaforeParts(values)[2], w=strap.width, len=strap.height;
+    return {width:w+4,canvasHeight:len+4,path:'M2 2H'+(2+w)+'V'+(2+len)+'H2Z',
+      guide:'M2 5H'+(2+w)+' M2 '+(len-1)+'H'+(2+w),labels:[]};
   }
   if (kind === 'feather-hat') {
     const len=Math.min(300,Math.max(8,Number(values.featherLength)||h*.65)), w=Math.max(5,len*.24);
